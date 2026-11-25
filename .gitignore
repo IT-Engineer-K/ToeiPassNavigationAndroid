@@ -11,11 +11,3 @@ captures/
 .cxx/
 *.apk
 *.aab
-
-# Legacy / design scratch files
-*.psd
-*.vsdx
-debug.log
-icon.jpg
-app/release/
-app/src/main/ic_launcher-playstore.png
