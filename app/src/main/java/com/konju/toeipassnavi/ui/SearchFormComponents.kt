@@ -21,6 +21,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.ConfirmationNumber
+import androidx.compose.material.icons.filled.DirectionsBus
+import androidx.compose.material.icons.filled.Elevator
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -42,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -327,12 +330,14 @@ fun SearchFormCard(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 OptionToggleRow(
+                    icon = Icons.Default.Elevator,
                     label = stringResource(R.string.option_accessible_transfer),
                     checked = state.accessibleTransfer,
                     onCheckedChange = onToggleAccessible,
                     modifier = Modifier.weight(1f)
                 )
                 OptionToggleRow(
+                    icon = Icons.Default.DirectionsBus,
                     label = stringResource(R.string.option_toei_bus),
                     checked = state.includeToeiBus,
                     onCheckedChange = onToggleBus,
@@ -597,6 +602,7 @@ private fun TimeModeButton(
 
 @Composable
 private fun OptionToggleRow(
+    icon: ImageVector,
     label: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
@@ -614,6 +620,13 @@ private fun OptionToggleRow(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp)
         ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (checked) ToeiGreenDark else SlateMuted,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(Modifier.width(5.dp))
             Text(
                 text = label,
                 fontSize = 12.sp,

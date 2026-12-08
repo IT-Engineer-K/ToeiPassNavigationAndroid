@@ -27,8 +27,8 @@
     <string name="pass_mode_toei">도에이 무료권(0엔)</string>
     <string name="pass_mode_tst">Tokyo Subway</string>
     <string name="pass_mode_none">패스 없음</string>
-    <string name="option_accessible_transfer">🛗 여유 환승</string>
-    <string name="option_toei_bus">🚌 도에이 버스</string>
+    <string name="option_accessible_transfer">여유 환승</string>
+    <string name="option_toei_bus">도에이 버스</string>
     <string name="btn_search_routes">경로 검색</string>
 
     <string name="commuter_none">정기권 설정(미등록)</string>

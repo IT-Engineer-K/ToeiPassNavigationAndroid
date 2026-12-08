@@ -27,8 +27,8 @@
     <string name="pass_mode_toei">Toei Pass (¥0)</string>
     <string name="pass_mode_tst">Tokyo Subway</string>
     <string name="pass_mode_none">No Pass</string>
-    <string name="option_accessible_transfer">🛗 Easy Transfer</string>
-    <string name="option_toei_bus">🚌 Toei Bus</string>
+    <string name="option_accessible_transfer">Easy Transfer</string>
+    <string name="option_toei_bus">Toei Bus</string>
     <string name="btn_search_routes">Search Routes</string>
 
     <string name="commuter_none">Set Commuter Pass (None)</string>

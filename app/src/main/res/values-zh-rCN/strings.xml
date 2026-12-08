@@ -27,8 +27,8 @@
     <string name="pass_mode_toei">都营免费券(0日元)</string>
     <string name="pass_mode_tst">Tokyo Subway</string>
     <string name="pass_mode_none">不使用通票</string>
-    <string name="option_accessible_transfer">🛗 宽裕换乘</string>
-    <string name="option_toei_bus">🚌 都营巴士</string>
+    <string name="option_accessible_transfer">宽裕换乘</string>
+    <string name="option_toei_bus">都营巴士</string>
     <string name="btn_search_routes">搜索路线</string>
 
     <string name="commuter_none">设置定期券（未添加）</string>

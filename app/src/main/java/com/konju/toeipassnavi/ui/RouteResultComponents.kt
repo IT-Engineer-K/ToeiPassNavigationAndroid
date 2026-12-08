@@ -18,9 +18,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Elevator
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -327,13 +330,24 @@ private fun StationNodeRow(
                     shape = RoundedCornerShape(4.dp),
                     border = BorderStroke(1.dp, Color(0xFFBBF7D0))
                 ) {
-                    Text(
-                        text = "🛗 $barrierFree",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = ToeiGreen,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Elevator,
+                            contentDescription = null,
+                            tint = ToeiGreen,
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Text(
+                            text = barrierFree,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = ToeiGreen
+                        )
+                    }
                 }
             }
             if (transferWaitMinutes != null) {
