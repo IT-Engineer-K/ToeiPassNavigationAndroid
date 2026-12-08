@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei Free Pass</string>
+    <string name="header_badge_tst">Tokyo Subway Ticket</string>
+    <string name="header_badge_standard">Standard Fare</string>
+    <string name="header_title">ToeiPassNavi</string>
+    <string name="header_subtitle">Toei Free Pass (¥0) + Commuter Pass + JR / Metro / Private Rail</string>
+    <string name="cd_settings_billing">Settings, Remove Ads &amp; Language</string>
+
+    <string name="loading_transit_data">Loading transit data…</string>
+    <string name="error_load_data">Failed to load transit data: %1$s</string>
+    <string name="empty_same_station">Please select different departure and arrival stations.</string>
+    <string name="empty_no_routes">No matching routes were found.</string>
+
+    <string name="label_from">From</string>
+    <string name="label_to">To</string>
+    <string name="btn_home">Shinjuku</string>
+    <string name="btn_swap">Swap</string>
+    <string name="cd_search_station">Search station</string>
+    <string name="cd_select_time">Select time</string>
+    <string name="time_mode_departure">Depart</string>
+    <string name="time_mode_arrival">Arrive</string>
+    <string name="btn_now">Now</string>
+
+    <string name="pass_mode_label">Pass Mode</string>
+    <string name="pass_mode_toei">Toei Pass (¥0)</string>
+    <string name="pass_mode_tst">Tokyo Subway</string>
+    <string name="pass_mode_none">No Pass</string>
+    <string name="option_accessible_transfer">🛗 Easy Transfer</string>
+    <string name="option_toei_bus">🚌 Toei Bus</string>
+    <string name="btn_search_routes">Search Routes</string>
+
+    <string name="commuter_none">Set Commuter Pass (None)</string>
+    <string name="commuter_multi">Commuter Pass (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Commuter Pass (%1$d paused)</string>
+    <string name="commuter_single">Commuter Pass (%1$s↔%2$s)</string>
+    <string name="commuter_count">Commuter Pass (%1$d)</string>
+    <string name="commuter_register">Add</string>
+    <string name="commuter_settings">Edit</string>
+
+    <string name="presets_title">Popular Routes (Tap to Search)</string>
+    <string name="picker_from_title">Select Departure Station</string>
+    <string name="picker_to_title">Select Arrival Station</string>
+
+    <string name="station_search_placeholder">Search by station, kana, or area</string>
+    <string name="cd_clear">Clear</string>
+    <string name="station_not_found">No matching stations found</string>
+
+    <string name="route_tab_title">Route %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Through</string>
+    <string name="route_summary_short">%1$d min · %2$d xfer</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Ride %1$d min</string>
+    <string name="transfer_count_margin">Transfers %1$d (%2$d min ea.)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Transfer buffer ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_count">%1$d stops (%2$d intermediate)</string>
+    <string name="segment_direct">Direct (1 stop)</string>
+
+    <string name="mode_badge_cheapest">Cheap</string>
+    <string name="mode_badge_fastest">Fast</string>
+    <string name="mode_badge_easiest">Easy</string>
+    <string name="mode_badge_balanced">Std</string>
+    <string name="mode_label_cheapest">Cheapest (Prioritize Pass Lines)</string>
+    <string name="mode_label_fastest">Fastest (Shortest Travel Time)</string>
+    <string name="mode_label_easiest">Fewest Transfers</string>
+    <string name="mode_label_balanced">Balanced Time &amp; Fare</string>
+
+    <string name="fare_label_toei_free">Toei Free Pass</string>
+    <string name="fare_label_tst">Tokyo Subway Ticket</string>
+    <string name="fare_label_commuter">Commuter Pass</string>
+    <string name="fare_label_commuter_out">%1$s Extra (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Through</string>
+    <string name="fare_label_commuter_through">%1$s Through (Pass)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Back</string>
+    <string name="commuter_back_label">Back to Commuter Passes</string>
+    <string name="commuter_pick_from">Pass: Select Departure</string>
+    <string name="commuter_pick_to">Pass: Select Arrival</string>
+    <string name="commuter_sheet_title">Commuter Passes</string>
+    <string name="btn_close">Close</string>
+    <string name="commuter_sheet_desc">Covered sections are calculated as ¥0 (only segments outside the pass are charged).</string>
+    <string name="commuter_empty">No commuter passes registered yet. Add one below.</string>
+    <string name="commuter_registered_count">Registered Passes (%1$d)</string>
+    <string name="commuter_add_title">Add New Commuter Pass</string>
+    <string name="commuter_from_label">From</string>
+    <string name="commuter_to_label">To</string>
+    <string name="commuter_select_station">Select a station</string>
+    <string name="commuter_same_station_error">Please select different stations.</string>
+    <string name="commuter_select_route">Select Pass Route</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Register This Commuter Pass</string>
+    <string name="cd_delete">Delete</string>
+    <string name="status_commuter_added">Commuter pass added (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Commuter pass removed.</string>
+
+    <string name="settings_sheet_title">Settings, Remove Ads &amp; Language</string>
+    <string name="remove_ads_banner_cta">Remove Ads</string>
+    <string name="remove_ads_title">Remove Ads (One-Time Purchase)</string>
+    <string name="remove_ads_desc">Pay once to permanently remove all banner ads inside the app.</string>
+    <string name="remove_ads_default_price">¥320</string>
+    <string name="remove_ads_buy_btn">Remove Ads (%1$s)</string>
+    <string name="remove_ads_restore_btn">Restore Purchases</string>
+    <string name="remove_ads_active_badge">Ad-Free Active</string>
+    <string name="remove_ads_pending_note">Payment is pending. Ads will be hidden automatically once confirmed.</string>
+    <string name="remove_ads_offline_note">Offline mode: keeping ad-free state from local cache.</string>
+
+    <string name="billing_status_purchased">Thank you! Ads are now removed.</string>
+    <string name="billing_status_restored">Purchases synced (Ad-Free active).</string>
+    <string name="billing_status_not_found">No active purchases were found.</string>
+    <string name="billing_status_pending">Payment pending confirmation.</string>
+    <string name="billing_status_canceled">Purchase canceled.</string>
+    <string name="billing_status_failed">Purchase failed (%1$s). Please check your connection and try again.</string>
+
+    <string name="language_section_title">Language</string>
+    <string name="legal_section_title">Privacy &amp; Legal</string>
+    <string name="btn_privacy_policy">Privacy Policy</string>
+    <string name="btn_tokushoho">Specified Commercial Transactions Act</string>
+    <string name="btn_ad_privacy_options">Ad Privacy Settings</string>
+</resources>

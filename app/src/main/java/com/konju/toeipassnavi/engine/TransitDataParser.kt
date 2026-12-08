@@ -1,9 +1,23 @@
-package com.toeipass.navi.engine
+package com.konju.toeipassnavi.engine
 
 import org.json.JSONArray
 import org.json.JSONObject
 
 object TransitDataParser {
+
+    private fun parseLocaleMap(obj: JSONObject, key: String): Map<String, String> {
+        val mapObj = obj.optJSONObject(key) ?: return emptyMap()
+        val result = LinkedHashMap<String, String>()
+        val keys = mapObj.keys()
+        while (keys.hasNext()) {
+            val lang = keys.next()
+            val text = mapObj.optString(lang, "")
+            if (text.isNotEmpty()) {
+                result[lang] = text
+            }
+        }
+        return result
+    }
 
     fun parse(jsonText: String): TransitDataset {
         val root = JSONObject(jsonText)
@@ -35,7 +49,8 @@ object TransitDataParser {
                 isFreeWithToeiPass = obj.optBoolean("isFreeWithToeiPass", false),
                 badgeColor = obj.optString("badgeColor", "#475569"),
                 flatFare = if (obj.has("flatFare") && !obj.isNull("flatFare")) obj.getInt("flatFare") else null,
-                fareTable = tiers
+                fareTable = tiers,
+                names = parseLocaleMap(obj, "names")
             )
         }
 
@@ -51,7 +66,9 @@ object TransitDataParser {
                 operatorId = obj.getString("operator"),
                 color = obj.optString("color", "#64748B"),
                 code = obj.optString("code", ""),
-                dirHint = obj.optString("dirHint", "")
+                dirHint = obj.optString("dirHint", ""),
+                names = parseLocaleMap(obj, "names"),
+                dirHints = parseLocaleMap(obj, "dirHints")
             )
         }
 
@@ -65,7 +82,10 @@ object TransitDataParser {
                     name = obj.getString("name"),
                     kana = obj.optString("kana", ""),
                     area = obj.optString("area", ""),
-                    barrierFree = obj.optString("barrierFree", "")
+                    barrierFree = obj.optString("barrierFree", ""),
+                    names = parseLocaleMap(obj, "names"),
+                    areas = parseLocaleMap(obj, "areas"),
+                    barrierFrees = parseLocaleMap(obj, "barrierFrees")
                 )
             )
         }

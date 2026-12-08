@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">都营免费乘车券</string>
+    <string name="header_badge_tst">Tokyo Subway Ticket</string>
+    <string name="header_badge_standard">普通票价查询</string>
+    <string name="header_title">ToeiPassNavi</string>
+    <string name="header_subtitle">都营交通免费乘车券（都营0日元）+ 定期券 + JR·东京Metro·私铁换乘</string>
+    <string name="cd_settings_billing">设置·去广告·语言</string>
+
+    <string name="loading_transit_data">正在加载线路数据…</string>
+    <string name="error_load_data">线路数据加载失败: %1$s</string>
+    <string name="empty_same_station">请选择不同的出发站和到达站。</string>
+    <string name="empty_no_routes">未找到符合条件的路线。</string>
+
+    <string name="label_from">出发</string>
+    <string name="label_to">到达</string>
+    <string name="btn_home">新宿</string>
+    <string name="btn_swap">互换</string>
+    <string name="cd_search_station">搜索车站</string>
+    <string name="cd_select_time">选择时间</string>
+    <string name="time_mode_departure">出发</string>
+    <string name="time_mode_arrival">到达</string>
+    <string name="btn_now">现在时间</string>
+
+    <string name="pass_mode_label">乘车券模式</string>
+    <string name="pass_mode_toei">都营免费券(0日元)</string>
+    <string name="pass_mode_tst">Tokyo Subway</string>
+    <string name="pass_mode_none">不使用通票</string>
+    <string name="option_accessible_transfer">🛗 宽裕换乘</string>
+    <string name="option_toei_bus">🚌 都营巴士</string>
+    <string name="btn_search_routes">搜索路线</string>
+
+    <string name="commuter_none">设置定期券（未添加）</string>
+    <string name="commuter_multi">已启用定期券（%1$s↔%2$s 等%3$d条）</string>
+    <string name="commuter_paused">定期券（共%1$d条·已暂停）</string>
+    <string name="commuter_single">已启用定期券（%1$s↔%2$s）</string>
+    <string name="commuter_count">已启用定期券（%1$d条）</string>
+    <string name="commuter_register">添加</string>
+    <string name="commuter_settings">设置</string>
+
+    <string name="presets_title">常用区间（点击即刻查询）</string>
+    <string name="picker_from_title">选择出发站</string>
+    <string name="picker_to_title">选择到达站</string>
+
+    <string name="station_search_placeholder">按站名·假名·区域搜索</string>
+    <string name="cd_clear">清除</string>
+    <string name="station_not_found">未找到匹配的车站</string>
+
+    <string name="route_tab_title">路线 %1$d</string>
+    <string name="fare_yen">%1$d日元</string>
+    <string name="fare_free">0日元</string>
+    <string name="fare_through">联程通算</string>
+    <string name="route_summary_short">%1$d分钟·换乘%2$d次</string>
+    <string name="route_depart_arrive">%1$s发 → %2$s到</string>
+    <string name="minutes_short">%1$d分钟</string>
+    <string name="ride_minutes">乘车 %1$d分钟</string>
+    <string name="transfer_count_margin">换乘 %1$d次（每次约%2$d分钟）</string>
+    <string name="distance_km">%1$.1fkm</string>
+    <string name="transfer_wait_minutes">换乘参考 %1$d分钟</string>
+    <string name="segment_ride_km">乘车%1$d分钟 (%2$.1fkm)</string>
+    <string name="segment_stops_count">%1$d站（途经%2$d站）</string>
+    <string name="segment_direct">直达（1区间）</string>
+
+    <string name="mode_badge_cheapest">省</string>
+    <string name="mode_badge_fastest">快</string>
+    <string name="mode_badge_easiest">少换</string>
+    <string name="mode_badge_balanced">标准</string>
+    <string name="mode_label_cheapest">最省钱（优先免费区间）</string>
+    <string name="mode_label_fastest">最快（优先所需时间）</string>
+    <string name="mode_label_easiest">少换乘（减少换乘负担）</string>
+    <string name="mode_label_balanced">时间与票价均衡</string>
+
+    <string name="fare_label_toei_free">都营免费乘车券</string>
+    <string name="fare_label_tst">Tokyo Subway Ticket</string>
+    <string name="fare_label_commuter">已适用定期券</string>
+    <string name="fare_label_commuter_out">%1$s 区间外 (%2$.1fkm)</string>
+    <string name="fare_label_through">%1$s 联程通算</string>
+    <string name="fare_label_commuter_through">%1$s 联程通算(含定期)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1fkm)</string>
+
+    <string name="cd_back">返回</string>
+    <string name="commuter_back_label">返回定期券设置</string>
+    <string name="commuter_pick_from">定期区间：选择上车站</string>
+    <string name="commuter_pick_to">定期区间：选择下车站</string>
+    <string name="commuter_sheet_title">定期券管理</string>
+    <string name="btn_close">关闭</string>
+    <string name="commuter_sheet_desc">已登记的定期区间车费按0日元计算（超出区间时仅计超出部分）。</string>
+    <string name="commuter_empty">暂无已登记的定期券，可在下方添加。</string>
+    <string name="commuter_registered_count">已登记定期券（%1$d条）</string>
+    <string name="commuter_add_title">添加新定期券</string>
+    <string name="commuter_from_label">上车站</string>
+    <string name="commuter_to_label">下车站</string>
+    <string name="commuter_select_station">请选择车站</string>
+    <string name="commuter_same_station_error">请选择不同的上车站和下车站。</string>
+    <string name="commuter_select_route">选择定期区间路线</string>
+    <string name="commuter_candidate_meta">%1$s·%2$.1fkm·约%3$d分钟</string>
+    <string name="commuter_add_button">保存此定期券</string>
+    <string name="cd_delete">删除</string>
+    <string name="status_commuter_added">已添加定期券（%1$s ↔ %2$s）</string>
+    <string name="status_commuter_removed">已删除定期券。</string>
+
+    <string name="settings_sheet_title">设置·去广告·语言</string>
+    <string name="remove_ads_banner_cta">去广告</string>
+    <string name="remove_ads_title">移除广告（买断制）</string>
+    <string name="remove_ads_desc">一次购买，永久隐藏应用内的所有横幅广告。</string>
+    <string name="remove_ads_default_price">¥320</string>
+    <string name="remove_ads_buy_btn">购买并移除广告（%1$s）</string>
+    <string name="remove_ads_restore_btn">恢复购买</string>
+    <string name="remove_ads_active_badge">已启用无广告模式</string>
+    <string name="remove_ads_pending_note">付款确认中，确认完成后将自动隐藏广告。</string>
+    <string name="remove_ads_offline_note">离线状态下已通过本地缓存保持无广告状态。</string>
+
+    <string name="billing_status_purchased">感谢购买！广告已永久移除。</string>
+    <string name="billing_status_restored">购买状态已同步（无广告模式已启用）。</string>
+    <string name="billing_status_not_found">未找到有效的购买记录。</string>
+    <string name="billing_status_pending">付款正在确认中，完成后将自动生效。</string>
+    <string name="billing_status_canceled">已取消购买。</string>
+    <string name="billing_status_failed">购买失败（%1$s），请检查网络后重试。</string>
+
+    <string name="language_section_title">显示语言 / Language</string>
+    <string name="legal_section_title">隐私政策与法律声明</string>
+    <string name="btn_privacy_policy">隐私政策</string>
+    <string name="btn_tokushoho">特定商业交易法声明</string>
+    <string name="btn_ad_privacy_options">广告隐私设置</string>
+</resources>

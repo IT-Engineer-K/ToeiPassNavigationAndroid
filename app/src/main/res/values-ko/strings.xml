@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">도에이 무료승차권</string>
+    <string name="header_badge_tst">Tokyo Subway Ticket</string>
+    <string name="header_badge_standard">일반 요금 검색</string>
+    <string name="header_title">ToeiPassNavi</string>
+    <string name="header_subtitle">도에이 교통 무료승차권(0엔) + 정기권 + JR·도쿄메트로·사철 환승 안내</string>
+    <string name="cd_settings_billing">설정·광고 제거·언어</string>
+
+    <string name="loading_transit_data">노선 데이터를 불러오는 중…</string>
+    <string name="error_load_data">노선 데이터를 불러오지 못했습니다: %1$s</string>
+    <string name="empty_same_station">출발역과 도착역에 서로 다른 역을 선택해 주세요.</string>
+    <string name="empty_no_routes">조건에 맞는 경로를 찾지 못했습니다.</string>
+
+    <string name="label_from">출발</string>
+    <string name="label_to">도착</string>
+    <string name="btn_home">신주쿠</string>
+    <string name="btn_swap">전환</string>
+    <string name="cd_search_station">역 검색</string>
+    <string name="cd_select_time">시간 선택</string>
+    <string name="time_mode_departure">출발</string>
+    <string name="time_mode_arrival">도착</string>
+    <string name="btn_now">현재 시각</string>
+
+    <string name="pass_mode_label">승차권 모드</string>
+    <string name="pass_mode_toei">도에이 무료권(0엔)</string>
+    <string name="pass_mode_tst">Tokyo Subway</string>
+    <string name="pass_mode_none">패스 없음</string>
+    <string name="option_accessible_transfer">🛗 여유 환승</string>
+    <string name="option_toei_bus">🚌 도에이 버스</string>
+    <string name="btn_search_routes">경로 검색</string>
+
+    <string name="commuter_none">정기권 설정(미등록)</string>
+    <string name="commuter_multi">정기권 적용(%1$s↔%2$s 외 %3$d건)</string>
+    <string name="commuter_paused">정기권(총 %1$d건·중지됨)</string>
+    <string name="commuter_single">정기권 적용(%1$s↔%2$s)</string>
+    <string name="commuter_count">정기권 적용(%1$d건)</string>
+    <string name="commuter_register">등록</string>
+    <string name="commuter_settings">설정</string>
+
+    <string name="presets_title">자주 쓰는 구간(탭하여 바로 검색)</string>
+    <string name="picker_from_title">출발역 선택</string>
+    <string name="picker_to_title">도착역 선택</string>
+
+    <string name="station_search_placeholder">역명·가나·지역으로 검색</string>
+    <string name="cd_clear">지우기</string>
+    <string name="station_not_found">일치하는 역을 찾을 수 없습니다</string>
+
+    <string name="route_tab_title">경로 %1$d</string>
+    <string name="fare_yen">%1$d엔</string>
+    <string name="fare_free">0엔</string>
+    <string name="fare_through">환승통산</string>
+    <string name="route_summary_short">%1$d분·환승 %2$d회</string>
+    <string name="route_depart_arrive">%1$s 출발 → %2$s 도착</string>
+    <string name="minutes_short">%1$d분</string>
+    <string name="ride_minutes">탑승 %1$d분</string>
+    <string name="transfer_count_margin">환승 %1$d회(1회 %2$d분 기준)</string>
+    <string name="distance_km">%1$.1fkm</string>
+    <string name="transfer_wait_minutes">환승·이동 약 %1$d분</string>
+    <string name="segment_ride_km">탑승 %1$d분 (%2$.1fkm)</string>
+    <string name="segment_stops_count">%1$d개 역(경유 %2$d개 역)</string>
+    <string name="segment_direct">직통(1구간)</string>
+
+    <string name="mode_badge_cheapest">최저</string>
+    <string name="mode_badge_fastest">최단</string>
+    <string name="mode_badge_easiest">최소환승</string>
+    <string name="mode_badge_balanced">표준</string>
+    <string name="mode_label_cheapest">최저가(무료 구간 우선)</string>
+    <string name="mode_label_fastest">최단 시간(소요 시간 우선)</string>
+    <string name="mode_label_easiest">최소 환승(이동 부담 경감)</string>
+    <string name="mode_label_balanced">시간·요금 균형</string>
+
+    <string name="fare_label_toei_free">도에이 무료승차권</string>
+    <string name="fare_label_tst">Tokyo Subway Ticket</string>
+    <string name="fare_label_commuter">정기권 적용</string>
+    <string name="fare_label_commuter_out">%1$s 구간 외 (%2$.1fkm)</string>
+    <string name="fare_label_through">%1$s 환승통산</string>
+    <string name="fare_label_commuter_through">%1$s 환승통산(정기권)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1fkm)</string>
+
+    <string name="cd_back">뒤로</string>
+    <string name="commuter_back_label">정기권 설정으로 돌아가기</string>
+    <string name="commuter_pick_from">정기 구간: 승차역 선택</string>
+    <string name="commuter_pick_to">정기 구간: 하차역 선택</string>
+    <string name="commuter_sheet_title">정기권 관리</string>
+    <string name="btn_close">닫기</string>
+    <string name="commuter_sheet_desc">등록한 정기 구간의 요금은 0엔으로 계산됩니다(구간 외 이용 시 초과 구간만 합산).</string>
+    <string name="commuter_empty">등록된 정기권이 없습니다. 아래에서 추가할 수 있습니다.</string>
+    <string name="commuter_registered_count">등록된 정기권(%1$d건)</string>
+    <string name="commuter_add_title">새 정기권 등록</string>
+    <string name="commuter_from_label">승차역</string>
+    <string name="commuter_to_label">하차역</string>
+    <string name="commuter_select_station">역을 선택해 주세요</string>
+    <string name="commuter_same_station_error">승차역과 하차역은 서로 다른 역을 선택해 주세요.</string>
+    <string name="commuter_select_route">정기 구간 경로 선택</string>
+    <string name="commuter_candidate_meta">%1$s·%2$.1fkm·약 %3$d분</string>
+    <string name="commuter_add_button">이 구간으로 정기권 등록</string>
+    <string name="cd_delete">삭제</string>
+    <string name="status_commuter_added">정기권이 등록되었습니다(%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">정기권이 삭제되었습니다.</string>
+
+    <string name="settings_sheet_title">설정·광고 제거·언어</string>
+    <string name="remove_ads_banner_cta">광고 제거</string>
+    <string name="remove_ads_title">광고 제거(영구 소장)</string>
+    <string name="remove_ads_desc">한 번 구매하면 앱 내의 모든 배너 광고를 영구적으로 숨길 수 있습니다.</string>
+    <string name="remove_ads_default_price">¥320</string>
+    <string name="remove_ads_buy_btn">구매하고 광고 제거(%1$s)</string>
+    <string name="remove_ads_restore_btn">구매 복원</string>
+    <string name="remove_ads_active_badge">광고 제거 활성화됨</string>
+    <string name="remove_ads_pending_note">결제 확인 대기 중입니다. 확정 후 자동으로 광고가 숨겨집니다.</string>
+    <string name="remove_ads_offline_note">오프라인 중에는 기기 내 캐시로 광고 제거 상태를 유지합니다.</string>
+
+    <string name="billing_status_purchased">광고 제거를 구매해 주셔서 감사합니다.</string>
+    <string name="billing_status_restored">구매 상태가 동기화되었습니다(광고 제거 활성).</string>
+    <string name="billing_status_not_found">유효한 구매 내역을 찾지 못했습니다.</string>
+    <string name="billing_status_pending">결제 확인 대기 중입니다. 완료 후 자동으로 반영됩니다.</string>
+    <string name="billing_status_canceled">구매가 취소되었습니다.</string>
+    <string name="billing_status_failed">결제 처리에 실패했습니다(%1$s). 네트워크 상태를 확인한 후 다시 시도해 주세요.</string>
+
+    <string name="language_section_title">표시 언어 / Language</string>
+    <string name="legal_section_title">개인정보 및 법적 고지</string>
+    <string name="btn_privacy_policy">개인정보처리방침</string>
+    <string name="btn_tokushoho">특정상거래법 표기</string>
+    <string name="btn_ad_privacy_options">광고 개인정보 설정</string>
+</resources>

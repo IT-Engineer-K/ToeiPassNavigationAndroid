@@ -1,3 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ToeiPassNavi</string>
+    <string name="app_name">都営パスナビ</string>
+    <string name="header_badge_toei">都営無料乗車券</string>
+    <string name="header_badge_tst">Tokyo Subway Ticket</string>
+    <string name="header_badge_standard">通常運賃検索</string>
+    <string name="header_title">ToeiPassNavi</string>
+    <string name="header_subtitle">都営交通無料乗車券（都営0円）＋定期券＋JR・メトロ・私鉄 乗換案内</string>
+    <string name="cd_settings_billing">設定・広告解除・言語</string>
+
+    <string name="loading_transit_data">路線データを読み込み中…</string>
+    <string name="error_load_data">路線データの読み込みに失敗しました: %1$s</string>
+    <string name="empty_same_station">出発駅と到着駅に異なる駅を選択してください。</string>
+    <string name="empty_no_routes">条件に合う経路が見つかりませんでした。</string>
+
+    <string name="label_from">出発</string>
+    <string name="label_to">到着</string>
+    <string name="btn_home">自宅</string>
+    <string name="btn_swap">入替</string>
+    <string name="cd_search_station">駅を検索</string>
+    <string name="cd_select_time">時刻選択</string>
+    <string name="time_mode_departure">出発</string>
+    <string name="time_mode_arrival">到着</string>
+    <string name="btn_now">現在時刻</string>
+
+    <string name="pass_mode_label">乗車券モード</string>
+    <string name="pass_mode_toei">都営無料券（0円）</string>
+    <string name="pass_mode_tst">Tokyo Subway</string>
+    <string name="pass_mode_none">パスなし</string>
+    <string name="option_accessible_transfer">🛗 余裕乗換</string>
+    <string name="option_toei_bus">🚌 都営バス</string>
+    <string name="btn_search_routes">ルートを検索</string>
+
+    <string name="commuter_none">定期券を設定（未登録）</string>
+    <string name="commuter_multi">定期券を適用（%1$s↔%2$s ほか%3$d件）</string>
+    <string name="commuter_paused">定期券（全%1$d件・停止中）</string>
+    <string name="commuter_single">定期券を適用（%1$s↔%2$s）</string>
+    <string name="commuter_count">定期券を適用（%1$d件）</string>
+    <string name="commuter_register">登録する</string>
+    <string name="commuter_settings">設定</string>
+
+    <string name="presets_title">よく使う区間（タップで即検索）</string>
+    <string name="picker_from_title">出発駅を選択</string>
+    <string name="picker_to_title">到着駅を選択</string>
+
+    <string name="station_search_placeholder">駅名・かな・エリアで検索（例: 新宿、ろっぽんぎ）</string>
+    <string name="cd_clear">クリア</string>
+    <string name="station_not_found">該当する駅が見つかりません</string>
+
+    <string name="route_tab_title">ルート%1$d</string>
+    <string name="fare_yen">%1$d円</string>
+    <string name="fare_free">0円</string>
+    <string name="fare_through">乗継通算</string>
+    <string name="route_summary_short">%1$d分・乗換%2$d回</string>
+    <string name="route_depart_arrive">%1$s発 → %2$s着</string>
+    <string name="minutes_short">%1$d分</string>
+    <string name="ride_minutes">乗車 %1$d分</string>
+    <string name="transfer_count_margin">乗換 %1$d回（1回%2$d分換算）</string>
+    <string name="distance_km">%1$.1fkm</string>
+    <string name="transfer_wait_minutes">乗換・移動目安 %1$d分</string>
+    <string name="segment_ride_km">乗車%1$d分 (%2$.1fkm)</string>
+    <string name="segment_stops_count">%1$d駅（途中%2$d駅）</string>
+    <string name="segment_direct">直行（1区間）</string>
+
+    <string name="mode_badge_cheapest">安</string>
+    <string name="mode_badge_fastest">早</string>
+    <string name="mode_badge_easiest">楽</string>
+    <string name="mode_badge_balanced">標準</string>
+    <string name="mode_label_cheapest">最安（無料区間を優先）</string>
+    <string name="mode_label_fastest">最速（所要時間を優先）</string>
+    <string name="mode_label_easiest">乗換少（移動負担を軽減）</string>
+    <string name="mode_label_balanced">時間・運賃バランス</string>
+
+    <string name="fare_label_toei_free">都営無料乗車券</string>
+    <string name="fare_label_tst">Tokyo Subway Ticket</string>
+    <string name="fare_label_commuter">定期券適用</string>
+    <string name="fare_label_commuter_out">%1$s 区間外 (%2$.1fkm)</string>
+    <string name="fare_label_through">%1$s 乗継通算</string>
+    <string name="fare_label_commuter_through">%1$s 乗継通算(定期適用)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1fkm)</string>
+
+    <string name="cd_back">戻る</string>
+    <string name="commuter_back_label">定期券設定に戻る</string>
+    <string name="commuter_pick_from">定期区間：乗車駅を選択</string>
+    <string name="commuter_pick_to">定期区間：降車駅を選択</string>
+    <string name="commuter_sheet_title">定期券の管理</string>
+    <string name="btn_close">閉じる</string>
+    <string name="commuter_sheet_desc">登録した定期区間の運賃を0円として計算します（区間外に乗り越した場合は区間外分のみ加算）。</string>
+    <string name="commuter_empty">登録済みの定期券はありません。下のフォームから登録できます。</string>
+    <string name="commuter_registered_count">登録済み定期券（%1$d件）</string>
+    <string name="commuter_add_title">新しい定期券を登録</string>
+    <string name="commuter_from_label">乗車駅</string>
+    <string name="commuter_to_label">降車駅</string>
+    <string name="commuter_select_station">駅を選択してください</string>
+    <string name="commuter_same_station_error">乗車駅と降車駅には異なる駅を選択してください。</string>
+    <string name="commuter_select_route">定期区間の経路を選択</string>
+    <string name="commuter_candidate_meta">%1$s・%2$.1fkm・約%3$d分</string>
+    <string name="commuter_add_button">この区間で定期券を登録</string>
+    <string name="cd_delete">削除</string>
+    <string name="status_commuter_added">定期券を登録しました（%1$s ↔ %2$s）</string>
+    <string name="status_commuter_removed">定期券を削除しました。</string>
+
+    <string name="settings_sheet_title">設定・広告解除・言語</string>
+    <string name="remove_ads_banner_cta">広告非表示</string>
+    <string name="remove_ads_title">広告を非表示（買い切り）</string>
+    <string name="remove_ads_desc">一度のご購入で、アプリ内のすべてのバナー広告を永久に非表示にできます。</string>
+    <string name="remove_ads_default_price">¥320</string>
+    <string name="remove_ads_buy_btn">購入して広告を解除（%1$s）</string>
+    <string name="remove_ads_restore_btn">購入を復元</string>
+    <string name="remove_ads_active_badge">広告非表示が有効です</string>
+    <string name="remove_ads_pending_note">お支払い確認待ちです。確定後に自動で広告が非表示になります。</string>
+    <string name="remove_ads_offline_note">オフライン中は端末内の購入キャッシュで広告非表示を維持しています。</string>
+
+    <string name="billing_status_purchased">広告非表示を購入しました。ありがとうございます。</string>
+    <string name="billing_status_restored">購入状態を同期しました（広告非表示：有効）。</string>
+    <string name="billing_status_not_found">有効な購入履歴は見つかりませんでした。</string>
+    <string name="billing_status_pending">お支払い確認待ちです。完了後に自動で反映されます。</string>
+    <string name="billing_status_canceled">購入がキャンセルされました。</string>
+    <string name="billing_status_failed">課金処理に失敗しました（%1$s）。通信環境を確認して再度お試しください。</string>
+
+    <string name="language_section_title">表示言語 / Language</string>
+    <string name="legal_section_title">プライバシー・法的表記</string>
+    <string name="btn_privacy_policy">プライバシーポリシー</string>
+    <string name="btn_tokushoho">特定商取引法に基づく表記</string>
+    <string name="btn_ad_privacy_options">広告のプライバシー設定</string>
 </resources>

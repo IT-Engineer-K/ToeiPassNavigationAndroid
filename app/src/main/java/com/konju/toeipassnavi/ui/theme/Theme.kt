@@ -1,4 +1,4 @@
-package com.toeipass.navi.ui.theme
+package com.konju.toeipassnavi.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme

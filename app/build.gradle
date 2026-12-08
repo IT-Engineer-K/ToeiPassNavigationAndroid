@@ -5,15 +5,28 @@ plugins {
 }
 
 android {
-    namespace 'com.toeipass.navi'
-    compileSdk 36
+    namespace 'com.konju.toeipassnavi'
+    compileSdk 37
+
+    def admobAppId = (project.findProperty('ADMOB_APP_ID') ?: 'ca-app-pub-3940256099942544~3347511713').toString()
+    def admobBannerUnitId = (project.findProperty('ADMOB_BANNER_AD_UNIT_ID') ?: 'ca-app-pub-3940256099942544/9214589741').toString()
+    def removeAdsProductId = (project.findProperty('REMOVE_ADS_PRODUCT_ID') ?: 'toeipass_remove_ads').toString()
 
     defaultConfig {
-        applicationId "com.toeipass.navi"
+        applicationId "com.konju.toeipassnavi"
         minSdk 26
-        targetSdk 36
+        targetSdk 37
         versionCode 1
         versionName "1.0.0"
+
+        manifestPlaceholders = [
+            admobAppId: admobAppId
+        ]
+
+        buildConfigField "String", "ADMOB_BANNER_AD_UNIT_ID", "\"${admobBannerUnitId}\""
+        buildConfigField "String", "REMOVE_ADS_PRODUCT_ID", "\"${removeAdsProductId}\""
+        buildConfigField "String", "PRIVACY_POLICY_URL", "\"https://toei-pass-navigation.vercel.app/privacypolicy.html\""
+        buildConfigField "String", "TOKUSHOHO_URL", "\"https://toei-pass-navigation.vercel.app/tokushoho.html\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -40,6 +53,7 @@ android {
 
     buildFeatures {
         compose true
+        buildConfig true
     }
 
     packaging {
@@ -59,9 +73,14 @@ dependencies {
     androidTestImplementation composeBom
 
     implementation 'androidx.core:core-ktx:1.16.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.0'
     implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0'
     implementation 'androidx.activity:activity-compose:1.10.1'
+
+    implementation 'com.google.android.gms:play-services-ads:25.0.0'
+    implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
+    implementation 'com.android.billingclient:billing-ktx:7.1.1'
 
     implementation 'androidx.compose.ui:ui'
     implementation 'androidx.compose.ui:ui-graphics'
@@ -71,6 +90,7 @@ dependencies {
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20250107'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     androidTestImplementation 'androidx.compose.ui:ui-test-junit4'

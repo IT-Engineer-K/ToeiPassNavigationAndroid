@@ -1,0 +1,331 @@
+package com.konju.toeipassnavi.engine
+
+import java.util.Locale
+
+object TransitLocale {
+    const val JA = "ja"
+    const val EN = "en"
+    const val ZH_HANS = "zh-Hans"
+    const val ZH_HANT = "zh-Hant"
+    const val KO = "ko"
+
+    val SUPPORTED_KEYS = listOf(JA, EN, ZH_HANS, ZH_HANT, KO)
+
+    fun keyFor(locale: Locale = Locale.getDefault()): String {
+        return when (locale.language.lowercase(Locale.US)) {
+            "ja" -> JA
+            "en" -> EN
+            "ko" -> KO
+            "zh" -> {
+                val script = locale.script
+                val country = locale.country.uppercase(Locale.US)
+                if (script.equals("Hant", ignoreCase = true) || country in setOf("TW", "HK", "MO")) {
+                    ZH_HANT
+                } else {
+                    ZH_HANS
+                }
+            }
+            else -> EN
+        }
+    }
+
+    fun isJapanese(locale: Locale = Locale.getDefault()): Boolean =
+        locale.language.equals("ja", ignoreCase = true)
+}
+
+private fun resolveLocalizedText(
+    localizedMap: Map<String, String>,
+    fallback: String,
+    locale: Locale
+): String {
+    if (localizedMap.isEmpty()) return fallback
+    val key = TransitLocale.keyFor(locale)
+    val direct = localizedMap[key]?.takeIf { it.isNotBlank() }
+    if (direct != null) return direct
+    if (key != TransitLocale.JA) {
+        val en = localizedMap[TransitLocale.EN]?.takeIf { it.isNotBlank() }
+        if (en != null) return en
+    }
+    return fallback
+}
+
+data class FareTier(
+    val maxKm: Double,
+    val ic: Int,
+    val ticket: Int
+)
+
+data class Operator(
+    val id: String,
+    val name: String,
+    val isFreeWithToeiPass: Boolean,
+    val badgeColor: String,
+    val flatFare: Int? = null,
+    val fareTable: List<FareTier> = emptyList(),
+    val names: Map<String, String> = emptyMap()
+) {
+    fun localizedName(locale: Locale = Locale.getDefault()): String =
+        resolveLocalizedText(names, name, locale)
+}
+
+data class TransitLine(
+    val id: String,
+    val name: String,
+    val operatorId: String,
+    val color: String,
+    val code: String,
+    val dirHint: String = "",
+    val names: Map<String, String> = emptyMap(),
+    val dirHints: Map<String, String> = emptyMap()
+) {
+    fun localizedName(locale: Locale = Locale.getDefault()): String =
+        resolveLocalizedText(names, name, locale)
+
+    fun localizedDirHint(locale: Locale = Locale.getDefault()): String =
+        resolveLocalizedText(dirHints, dirHint, locale)
+}
+
+data class Station(
+    val id: String,
+    val name: String,
+    val kana: String = "",
+    val area: String = "",
+    val barrierFree: String = "",
+    val names: Map<String, String> = emptyMap(),
+    val areas: Map<String, String> = emptyMap(),
+    val barrierFrees: Map<String, String> = emptyMap()
+) {
+    fun localizedName(locale: Locale = Locale.getDefault()): String =
+        resolveLocalizedText(names, name, locale)
+
+    fun localizedArea(locale: Locale = Locale.getDefault()): String =
+        resolveLocalizedText(areas, area, locale)
+
+    fun localizedBarrierFree(locale: Locale = Locale.getDefault()): String =
+        resolveLocalizedText(barrierFrees, barrierFree, locale)
+}
+
+data class Edge(
+    val from: String,
+    val to: String,
+    val lineId: String,
+    val minutes: Int,
+    val km: Double
+)
+
+data class TransitDataset(
+    val updatedAt: String,
+    val operators: Map<String, Operator>,
+    val lines: Map<String, TransitLine>,
+    val stations: List<Station>,
+    val edges: List<Edge>
+) {
+    private val stationMap: Map<String, Station> = stations.associateBy { it.id }
+
+    fun getStation(id: String): Station? = stationMap[id]
+
+    fun getStationName(id: String, locale: Locale = Locale.getDefault()): String =
+        stationMap[id]?.localizedName(locale) ?: id
+
+    fun getStationArea(id: String, locale: Locale = Locale.getDefault()): String =
+        stationMap[id]?.localizedArea(locale).orEmpty()
+
+    fun getStationBarrierFree(id: String, locale: Locale = Locale.getDefault()): String =
+        stationMap[id]?.localizedBarrierFree(locale).orEmpty()
+
+    fun getLineName(id: String, locale: Locale = Locale.getDefault()): String =
+        lines[id]?.localizedName(locale) ?: id
+
+    fun getLineDirHint(id: String, locale: Locale = Locale.getDefault()): String =
+        lines[id]?.localizedDirHint(locale).orEmpty()
+
+    fun getOperatorName(id: String, locale: Locale = Locale.getDefault()): String =
+        operators[id]?.localizedName(locale) ?: id
+
+    fun filterStations(query: String): List<Station> {
+        val q = query.trim().lowercase(Locale.ROOT)
+        if (q.isEmpty()) return stations
+        return stations.filter { st ->
+            st.name.lowercase(Locale.ROOT).contains(q) ||
+                st.kana.lowercase(Locale.ROOT).contains(q) ||
+                st.area.lowercase(Locale.ROOT).contains(q) ||
+                st.names.values.any { it.lowercase(Locale.ROOT).contains(q) } ||
+                st.areas.values.any { it.lowercase(Locale.ROOT).contains(q) }
+        }
+    }
+}
+
+enum class FareType {
+    IC, TICKET
+}
+
+enum class TimeMode {
+    DEPARTURE, ARRIVAL
+}
+
+enum class PassMode {
+    TOEI_FREE_PASS,
+    TOKYO_SUBWAY_TICKET,
+    NONE
+}
+
+enum class FareLabelType {
+    TOEI_FREE_PASS,
+    TOKYO_SUBWAY_TICKET,
+    COMMUTER_PASS,
+    COMMUTER_OUT_OF_RANGE,
+    THROUGH_FARE,
+    COMMUTER_THROUGH_FARE,
+    OPERATOR_DISTANCE,
+    OPERATOR_FLAT
+}
+
+enum class SearchMode(
+    val badgeText: String,
+    val badgeColorHex: String,
+    val label: String
+) {
+    CHEAPEST("安", "#16A34A", "最安（都営無料区間を優先）"),
+    FASTEST("早", "#EA580C", "最速（所要時間を優先）"),
+    EASIEST("楽", "#0284C7", "乗換少（移動負担を軽減）"),
+    BALANCED("標準", "#475569", "時間・運賃バランス")
+}
+
+data class CommuterPassEdge(
+    val stationA: String,
+    val stationB: String,
+    val operatorId: String
+) {
+    companion object {
+        /**
+         * 駅IDの順序を正規化した無向エッジキーを生成する。
+         */
+        fun normalized(from: String, to: String, operatorId: String): CommuterPassEdge {
+            return if (from <= to) {
+                CommuterPassEdge(from, to, operatorId)
+            } else {
+                CommuterPassEdge(to, from, operatorId)
+            }
+        }
+    }
+}
+
+data class CommuterPass(
+    val id: String,
+    val fromStationId: String,
+    val toStationId: String,
+    val summary: String,
+    val operatorNames: List<String> = emptyList(),
+    val edges: List<CommuterPassEdge>,
+    val enabled: Boolean = true
+)
+
+data class SearchOptions(
+    val useToeiFreePass: Boolean = true,
+    val passMode: PassMode? = null,
+    val useCommuterPass: Boolean = true,
+    val commuterPasses: List<CommuterPass> = emptyList(),
+    val accessibleTransfer: Boolean = true,
+    val includeToeiBus: Boolean = true,
+    val fareType: FareType = FareType.IC,
+    val timeMode: TimeMode = TimeMode.DEPARTURE,
+    val baseTimeMinutes: Int = 9 * 60
+) {
+    fun effectivePassMode(): PassMode =
+        passMode ?: if (useToeiFreePass) PassMode.TOEI_FREE_PASS else PassMode.NONE
+}
+
+data class StopPoint(
+    val stationId: String,
+    val minutesFromStart: Int
+)
+
+data class RouteSegment(
+    val lineId: String,
+    val lineName: String,
+    val lineColor: String,
+    val lineCode: String,
+    val dirHint: String,
+    val operatorId: String,
+    val operatorName: String,
+    val isToeiFree: Boolean,
+    val fromStationId: String,
+    val toStationId: String,
+    val minutes: Int,
+    val km: Double,
+    val stops: List<StopPoint>,
+    val fare: Int,
+    val isThroughFare: Boolean,
+    val fareLabel: String,
+    val depTime: String,
+    val arrTime: String,
+    val transferWaitMinutes: Int? = null,
+    val isCommuterPassApplied: Boolean = false,
+    val fareLabelType: FareLabelType = FareLabelType.OPERATOR_DISTANCE,
+    val fareLabelKm: Double = km,
+    val isPassCoveredFree: Boolean = false
+)
+
+data class RouteBadge(
+    val text: String,
+    val colorHex: String,
+    val mode: SearchMode = SearchMode.BALANCED
+)
+
+data class RouteResult(
+    val segments: List<RouteSegment>,
+    val totalFare: Int,
+    val rideMinutes: Int,
+    val transferCount: Int,
+    val transferMargin: Int,
+    val totalMinutes: Int,
+    val departTime: String,
+    val arriveTime: String,
+    val totalKm: Double,
+    val signature: String,
+    val label: String,
+    val badges: List<RouteBadge>,
+    val primaryMode: SearchMode = SearchMode.BALANCED
+)
+
+data class PresetQuery(
+    val fromStationId: String,
+    val toStationId: String,
+    val label: String
+)
+
+object DefaultPresets {
+    const val HOME_STATION_ID = "musashi_koganei"
+    const val DEFAULT_TO_STATION_ID = "roppongi"
+    const val INBOUND_DEFAULT_FROM_STATION_ID = "shinjuku"
+    const val INBOUND_DEFAULT_TO_STATION_ID = "asakusa"
+
+    val list: List<PresetQuery> = listOf(
+        PresetQuery("musashi_koganei", "roppongi", "武蔵小金井 → 六本木"),
+        PresetQuery("musashi_koganei", "higashi_ginza", "武蔵小金井 → 東銀座"),
+        PresetQuery("musashi_koganei", "asakusa", "武蔵小金井 → 浅草"),
+        PresetQuery("musashi_koganei", "otemachi", "武蔵小金井 → 大手町"),
+        PresetQuery("musashi_koganei", "daiba", "武蔵小金井 → お台場"),
+        PresetQuery("musashi_koganei", "haneda_airport", "武蔵小金井 → 羽田空港")
+    )
+
+    val inboundList: List<PresetQuery> = listOf(
+        PresetQuery("shinjuku", "asakusa", "Shinjuku → Asakusa"),
+        PresetQuery("otemachi", "roppongi", "Otemachi (Tokyo Sta.) → Roppongi"),
+        PresetQuery("shibuya", "higashi_ginza", "Shibuya → Higashi-ginza (Ginza)"),
+        PresetQuery("asakusa", "daiba", "Asakusa → Odaiba"),
+        PresetQuery("haneda_airport", "shinjuku", "Haneda Airport → Shinjuku"),
+        PresetQuery("oshiage", "ueno_okachimachi", "Oshiage (Skytree) → Ueno-okachimachi"),
+        PresetQuery("shinjuku", "akabanebashi", "Shinjuku → Akabanebashi (Tokyo Tower)"),
+        PresetQuery("harajuku", "iwamotocho", "Harajuku → Iwamotocho (Akihabara)")
+    )
+
+    fun presetsFor(locale: Locale = Locale.getDefault()): List<PresetQuery> =
+        if (TransitLocale.isJapanese(locale)) list else inboundList
+
+    fun defaultFromStationId(locale: Locale = Locale.getDefault()): String =
+        if (TransitLocale.isJapanese(locale)) HOME_STATION_ID else INBOUND_DEFAULT_FROM_STATION_ID
+
+    fun defaultToStationId(locale: Locale = Locale.getDefault()): String =
+        if (TransitLocale.isJapanese(locale)) DEFAULT_TO_STATION_ID else INBOUND_DEFAULT_TO_STATION_ID
+}

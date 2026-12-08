@@ -15,6 +15,9 @@
 # Preserve line number information for readable crash stack traces
 -keepattributes SourceFile,LineNumberTable
 
+# Keep billing data/gateway models from aggressive obfuscation issues
+-keep class com.konju.toeipassnavi.billing.** { *; }
+
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile

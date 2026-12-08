@@ -5,14 +5,28 @@
       "id": "TOEI",
       "name": "都営地下鉄・舎人・都電",
       "isFreeWithToeiPass": true,
-      "badgeColor": "#16a34a"
+      "badgeColor": "#16a34a",
+      "names": {
+        "ja": "都営地下鉄・舎人・都電",
+        "en": "Toei Subway / Liner / Tram",
+        "zh-Hans": "都营地铁·舍人线·都电",
+        "zh-Hant": "都營地鐵·舍人線·都電",
+        "ko": "도에이 지하철·도네리·도덴"
+      }
     },
     "TOEI_BUS": {
       "id": "TOEI_BUS",
       "name": "都営バス",
       "isFreeWithToeiPass": true,
       "badgeColor": "#15803d",
-      "flatFare": 210
+      "flatFare": 210,
+      "names": {
+        "ja": "都営バス",
+        "en": "Toei Bus",
+        "zh-Hans": "都营巴士",
+        "zh-Hant": "都營巴士",
+        "ko": "도에이 버스"
+      }
     },
     "METRO": {
       "id": "METRO",
@@ -45,7 +59,14 @@
           "ic": 324,
           "ticket": 330
         }
-      ]
+      ],
+      "names": {
+        "ja": "東京メトロ",
+        "en": "Tokyo Metro",
+        "zh-Hans": "东京Metro",
+        "zh-Hant": "東京Metro",
+        "ko": "도쿄 메트로"
+      }
     },
     "JR": {
       "id": "JR",
@@ -103,7 +124,14 @@
           "ic": 658,
           "ticket": 660
         }
-      ]
+      ],
+      "names": {
+        "ja": "JR東日本",
+        "en": "JR East",
+        "zh-Hans": "JR东日本",
+        "zh-Hant": "JR東日本",
+        "ko": "JR 동일본"
+      }
     },
     "KEIO": {
       "id": "KEIO",
@@ -146,14 +174,28 @@
           "ic": 400,
           "ticket": 400
         }
-      ]
+      ],
+      "names": {
+        "ja": "京王電鉄",
+        "en": "Keio Line",
+        "zh-Hans": "京王电铁",
+        "zh-Hant": "京王電鐵",
+        "ko": "게이오 전철"
+      }
     },
     "KEIO_BUS": {
       "id": "KEIO_BUS",
       "name": "京王バス",
       "isFreeWithToeiPass": false,
       "badgeColor": "#9d174d",
-      "flatFare": 220
+      "flatFare": 220,
+      "names": {
+        "ja": "京王バス",
+        "en": "Keio Bus",
+        "zh-Hans": "京王巴士",
+        "zh-Hant": "京王巴士",
+        "ko": "게이오 버스"
+      }
     },
     "SEIBU": {
       "id": "SEIBU",
@@ -191,7 +233,14 @@
           "ic": 377,
           "ticket": 380
         }
-      ]
+      ],
+      "names": {
+        "ja": "西武鉄道",
+        "en": "Seibu Railway",
+        "zh-Hans": "西武铁道",
+        "zh-Hant": "西武鐵道",
+        "ko": "세이부 철도"
+      }
     },
     "TOBU": {
       "id": "TOBU",
@@ -224,7 +273,14 @@
           "ic": 324,
           "ticket": 330
         }
-      ]
+      ],
+      "names": {
+        "ja": "東武鉄道",
+        "en": "Tobu Railway",
+        "zh-Hans": "东武铁道",
+        "zh-Hant": "東武鐵道",
+        "ko": "도부 철도"
+      }
     },
     "TOKYU": {
       "id": "TOKYU",
@@ -262,7 +318,14 @@
           "ic": 310,
           "ticket": 310
         }
-      ]
+      ],
+      "names": {
+        "ja": "東急電鉄",
+        "en": "Tokyu Railways",
+        "zh-Hans": "东急电铁",
+        "zh-Hant": "東急電鐵",
+        "ko": "도큐 전철"
+      }
     },
     "ODAKYU": {
       "id": "ODAKYU",
@@ -300,7 +363,14 @@
           "ic": 320,
           "ticket": 320
         }
-      ]
+      ],
+      "names": {
+        "ja": "小田急電鉄",
+        "en": "Odakyu Line",
+        "zh-Hans": "小田急电铁",
+        "zh-Hant": "小田急電鐵",
+        "ko": "오다큐 전철"
+      }
     },
     "KEIKYU": {
       "id": "KEIKYU",
@@ -333,7 +403,14 @@
           "ic": 320,
           "ticket": 320
         }
-      ]
+      ],
+      "names": {
+        "ja": "京急電鉄",
+        "en": "Keikyu Line",
+        "zh-Hans": "京急电铁",
+        "zh-Hant": "京急電鐵",
+        "ko": "게이큐 전철"
+      }
     },
     "KEISEI": {
       "id": "KEISEI",
@@ -366,7 +443,14 @@
           "ic": 330,
           "ticket": 330
         }
-      ]
+      ],
+      "names": {
+        "ja": "京成電鉄",
+        "en": "Keisei Line",
+        "zh-Hans": "京成电铁",
+        "zh-Hant": "京成電鐵",
+        "ko": "게이세이 전철"
+      }
     },
     "YURIKAMOME": {
       "id": "YURIKAMOME",
@@ -394,7 +478,14 @@
           "ic": 390,
           "ticket": 390
         }
-      ]
+      ],
+      "names": {
+        "ja": "ゆりかもめ",
+        "en": "Yurikamome",
+        "zh-Hans": "百合海鸥线",
+        "zh-Hant": "百合海鷗線",
+        "ko": "유리카모메"
+      }
     }
   },
   "lines": {
@@ -404,7 +495,21 @@
       "operator": "TOEI",
       "color": "#FF535F",
       "code": "A",
-      "dirHint": "西馬込・泉岳寺・押上方面"
+      "dirHint": "西馬込・泉岳寺・押上方面",
+      "names": {
+        "ja": "都営浅草線",
+        "en": "Toei Asakusa Line",
+        "zh-Hans": "都营浅草线",
+        "zh-Hant": "都營淺草線",
+        "ko": "도에이 아사쿠사선"
+      },
+      "dirHints": {
+        "ja": "西馬込・泉岳寺・押上方面",
+        "en": "For Nishi-magome / Sengakuji / Oshiage",
+        "zh-Hans": "往西马込·泉岳寺·押上方向",
+        "zh-Hant": "往西馬込·泉岳寺·押上方向",
+        "ko": "니시마고메·센가쿠지·오시아게 방면"
+      }
     },
     "TOEI_MITA": {
       "id": "TOEI_MITA",
@@ -412,7 +517,21 @@
       "operator": "TOEI",
       "color": "#0067B0",
       "code": "I",
-      "dirHint": "目黒・大手町・西高島平方面"
+      "dirHint": "目黒・大手町・西高島平方面",
+      "names": {
+        "ja": "都営三田線",
+        "en": "Toei Mita Line",
+        "zh-Hans": "都营三田线",
+        "zh-Hant": "都營三田線",
+        "ko": "도에이 미타선"
+      },
+      "dirHints": {
+        "ja": "目黒・大手町・西高島平方面",
+        "en": "For Meguro / Otemachi / Nishi-takashimadaira",
+        "zh-Hans": "往目黑·大手町·西高岛平方向",
+        "zh-Hant": "往目黑·大手町·西高島平方向",
+        "ko": "메구로·오테마치·니시타카시마다이라 방면"
+      }
     },
     "TOEI_SHINJUKU": {
       "id": "TOEI_SHINJUKU",
@@ -420,7 +539,21 @@
       "operator": "TOEI",
       "color": "#B0BF1E",
       "code": "S",
-      "dirHint": "新宿・神保町・本八幡方面"
+      "dirHint": "新宿・神保町・本八幡方面",
+      "names": {
+        "ja": "都営新宿線",
+        "en": "Toei Shinjuku Line",
+        "zh-Hans": "都营新宿线",
+        "zh-Hant": "都營新宿線",
+        "ko": "도에이 신주쿠선"
+      },
+      "dirHints": {
+        "ja": "新宿・神保町・本八幡方面",
+        "en": "For Shinjuku / Jimbocho / Motoyawata",
+        "zh-Hans": "往新宿·神保町·本八幡方向",
+        "zh-Hant": "往新宿·神保町·本八幡方向",
+        "ko": "신주쿠·진보초·모토야와타 방면"
+      }
     },
     "TOEI_OEDO": {
       "id": "TOEI_OEDO",
@@ -428,7 +561,21 @@
       "operator": "TOEI",
       "color": "#CE045B",
       "code": "E",
-      "dirHint": "光が丘・都庁前・六本木・大門・両国方面"
+      "dirHint": "光が丘・都庁前・六本木・大門・両国方面",
+      "names": {
+        "ja": "都営大江戸線",
+        "en": "Toei Oedo Line",
+        "zh-Hans": "都营大江户线",
+        "zh-Hant": "都營大江戶線",
+        "ko": "도에이 오에도선"
+      },
+      "dirHints": {
+        "ja": "光が丘・都庁前・六本木・大門・両国方面",
+        "en": "For Hikarigaoka / Tochomae / Roppongi / Daimon / Ryogoku",
+        "zh-Hans": "往光丘·都厅前·六本木·大门·两国方向",
+        "zh-Hant": "往光丘·都廳前·六本木·大門·兩國方向",
+        "ko": "히카리가오카·도초마에·롯폰기·다이몬·료고쿠 방면"
+      }
     },
     "TOEI_ARAKAWA": {
       "id": "TOEI_ARAKAWA",
@@ -436,7 +583,21 @@
       "operator": "TOEI",
       "color": "#EC6E9A",
       "code": "SA",
-      "dirHint": "早稲田・王子・三ノ輪橋方面"
+      "dirHint": "早稲田・王子・三ノ輪橋方面",
+      "names": {
+        "ja": "東京さくらトラム（都電荒川線）",
+        "en": "Tokyo Sakura Tram (Toden Arakawa Line)",
+        "zh-Hans": "东京樱花有轨电车（都电荒川线）",
+        "zh-Hant": "東京櫻花路面電車（都電荒川線）",
+        "ko": "도쿄 사쿠라 트램(도덴 아라카와선)"
+      },
+      "dirHints": {
+        "ja": "早稲田・王子・三ノ輪橋方面",
+        "en": "For Waseda / Oji / Minowabashi",
+        "zh-Hans": "往早稻田·王子·三之轮桥方向",
+        "zh-Hant": "往早稻田·王子·三之輪橋方向",
+        "ko": "와세다·오지·미노와바시 방면"
+      }
     },
     "TOEI_TONERI": {
       "id": "TOEI_TONERI",
@@ -444,7 +605,21 @@
       "operator": "TOEI",
       "color": "#FF69B4",
       "code": "NT",
-      "dirHint": "日暮里・見沼代親水公園方面"
+      "dirHint": "日暮里・見沼代親水公園方面",
+      "names": {
+        "ja": "日暮里・舎人ライナー",
+        "en": "Nippori-Toneri Liner",
+        "zh-Hans": "日暮里·舍人线",
+        "zh-Hant": "日暮里·舍人線",
+        "ko": "닛포리·도네리 라이너"
+      },
+      "dirHints": {
+        "ja": "日暮里・見沼代親水公園方面",
+        "en": "For Nippori / Minumadai-shinsuikoen",
+        "zh-Hans": "往日暮里·见沼代亲水公园方向",
+        "zh-Hant": "往日暮里·見沼代親水公園方向",
+        "ko": "닛포리·미누마다이신스이코엔 방면"
+      }
     },
     "TOEI_BUS_MAIN": {
       "id": "TOEI_BUS_MAIN",
@@ -452,7 +627,21 @@
       "operator": "TOEI_BUS",
       "color": "#16a34a",
       "code": "都バス",
-      "dirHint": "ノンステップバス運行"
+      "dirHint": "ノンステップバス運行",
+      "names": {
+        "ja": "都営バス",
+        "en": "Toei Bus",
+        "zh-Hans": "都营巴士",
+        "zh-Hant": "都營巴士",
+        "ko": "도에이 버스"
+      },
+      "dirHints": {
+        "ja": "ノンステップバス運行",
+        "en": "Low-floor accessible buses",
+        "zh-Hans": "无障碍低地板巴士运行",
+        "zh-Hant": "無障礙低地板巴士行駛",
+        "ko": "저상 버스 운행"
+      }
     },
     "METRO_GINZA": {
       "id": "METRO_GINZA",
@@ -460,7 +649,21 @@
       "operator": "METRO",
       "color": "#FF9500",
       "code": "G",
-      "dirHint": "渋谷・銀座・上野・浅草方面"
+      "dirHint": "渋谷・銀座・上野・浅草方面",
+      "names": {
+        "ja": "東京メトロ銀座線",
+        "en": "Tokyo Metro Ginza Line",
+        "zh-Hans": "东京Metro银座线",
+        "zh-Hant": "東京Metro銀座線",
+        "ko": "도쿄 메트로 긴자선"
+      },
+      "dirHints": {
+        "ja": "渋谷・銀座・上野・浅草方面",
+        "en": "For Shibuya / Ginza / Ueno / Asakusa",
+        "zh-Hans": "往涩谷·银座·上野·浅草方向",
+        "zh-Hant": "往澀谷·銀座·上野·淺草方向",
+        "ko": "시부야·긴자·우에노·아사쿠사 방면"
+      }
     },
     "METRO_MARUNOUCHI": {
       "id": "METRO_MARUNOUCHI",
@@ -468,7 +671,21 @@
       "operator": "METRO",
       "color": "#F62E36",
       "code": "M",
-      "dirHint": "荻窪・新宿・東京・池袋方面"
+      "dirHint": "荻窪・新宿・東京・池袋方面",
+      "names": {
+        "ja": "東京メトロ丸ノ内線",
+        "en": "Tokyo Metro Marunouchi Line",
+        "zh-Hans": "东京Metro丸之内线",
+        "zh-Hant": "東京Metro丸之內線",
+        "ko": "도쿄 메트로 마루노우치선"
+      },
+      "dirHints": {
+        "ja": "荻窪・新宿・東京・池袋方面",
+        "en": "For Ogikubo / Shinjuku / Tokyo / Ikebukuro",
+        "zh-Hans": "往荻洼·新宿·东京·池袋方向",
+        "zh-Hant": "往荻窪·新宿·東京·池袋方向",
+        "ko": "오기쿠보·신주쿠·도쿄·이케부쿠로 방면"
+      }
     },
     "METRO_HIBIYA": {
       "id": "METRO_HIBIYA",
@@ -476,7 +693,21 @@
       "operator": "METRO",
       "color": "#B5B5AC",
       "code": "H",
-      "dirHint": "中目黒・六本木・銀座・北千住方面"
+      "dirHint": "中目黒・六本木・銀座・北千住方面",
+      "names": {
+        "ja": "東京メトロ日比谷線",
+        "en": "Tokyo Metro Hibiya Line",
+        "zh-Hans": "东京Metro日比谷线",
+        "zh-Hant": "東京Metro日比谷線",
+        "ko": "도쿄 메트로 히비야선"
+      },
+      "dirHints": {
+        "ja": "中目黒・六本木・銀座・北千住方面",
+        "en": "For Naka-meguro / Roppongi / Ginza / Kita-senju",
+        "zh-Hans": "往中目黑·六本木·银座·北千住方向",
+        "zh-Hant": "往中目黑·六本木·銀座·北千住方向",
+        "ko": "나카메구로·롯폰기·긴자·기타센주 방면"
+      }
     },
     "METRO_TOZAI": {
       "id": "METRO_TOZAI",
@@ -484,7 +715,21 @@
       "operator": "METRO",
       "color": "#009BBF",
       "code": "T",
-      "dirHint": "中野・高田馬場・大手町・西船橋方面"
+      "dirHint": "中野・高田馬場・大手町・西船橋方面",
+      "names": {
+        "ja": "東京メトロ東西線",
+        "en": "Tokyo Metro Tozai Line",
+        "zh-Hans": "东京Metro东西线",
+        "zh-Hant": "東京Metro東西線",
+        "ko": "도쿄 메트로 도자이선"
+      },
+      "dirHints": {
+        "ja": "中野・高田馬場・大手町・西船橋方面",
+        "en": "For Nakano / Takadanobaba / Otemachi / Nishi-funabashi",
+        "zh-Hans": "往中野·高田马场·大手町·西船桥方向",
+        "zh-Hant": "往中野·高田馬場·大手町·西船橋方向",
+        "ko": "나카노·다카다노바바·오테마치·니시후나바시 방면"
+      }
     },
     "METRO_CHIYODA": {
       "id": "METRO_CHIYODA",
@@ -492,7 +737,21 @@
       "operator": "METRO",
       "color": "#00BB85",
       "code": "C",
-      "dirHint": "代々木上原・大手町・北千住方面"
+      "dirHint": "代々木上原・大手町・北千住方面",
+      "names": {
+        "ja": "東京メトロ千代田線",
+        "en": "Tokyo Metro Chiyoda Line",
+        "zh-Hans": "东京Metro千代田线",
+        "zh-Hant": "東京Metro千代田線",
+        "ko": "도쿄 메트로 지요다선"
+      },
+      "dirHints": {
+        "ja": "代々木上原・大手町・北千住方面",
+        "en": "For Yoyogi-uehara / Otemachi / Kita-senju",
+        "zh-Hans": "往代代木上原·大手町·北千住方向",
+        "zh-Hant": "往代代木上原·大手町·北千住方向",
+        "ko": "요요기우에하라·오테마치·기타센주 방면"
+      }
     },
     "METRO_YURAKUCHO": {
       "id": "METRO_YURAKUCHO",
@@ -500,7 +759,21 @@
       "operator": "METRO",
       "color": "#C1A470",
       "code": "Y",
-      "dirHint": "和光市・池袋・有楽町・新木場方面"
+      "dirHint": "和光市・池袋・有楽町・新木場方面",
+      "names": {
+        "ja": "東京メトロ有楽町線",
+        "en": "Tokyo Metro Yurakucho Line",
+        "zh-Hans": "东京Metro有乐町线",
+        "zh-Hant": "東京Metro有樂町線",
+        "ko": "도쿄 메트로 유라쿠초선"
+      },
+      "dirHints": {
+        "ja": "和光市・池袋・有楽町・新木場方面",
+        "en": "For Wakoshi / Ikebukuro / Yurakucho / Shin-kiba",
+        "zh-Hans": "往和光市·池袋·有乐町·新木场方向",
+        "zh-Hant": "往和光市·池袋·有樂町·新木場方向",
+        "ko": "와코시·이케부쿠로·유라쿠초·신키바 방면"
+      }
     },
     "METRO_HANZOMON": {
       "id": "METRO_HANZOMON",
@@ -508,7 +781,21 @@
       "operator": "METRO",
       "color": "#8F76D6",
       "code": "Z",
-      "dirHint": "渋谷・表参道・大手町・押上方面"
+      "dirHint": "渋谷・表参道・大手町・押上方面",
+      "names": {
+        "ja": "東京メトロ半蔵門線",
+        "en": "Tokyo Metro Hanzomon Line",
+        "zh-Hans": "东京Metro半藏门线",
+        "zh-Hant": "東京Metro半藏門線",
+        "ko": "도쿄 메트로 한조몬선"
+      },
+      "dirHints": {
+        "ja": "渋谷・表参道・大手町・押上方面",
+        "en": "For Shibuya / Omotesando / Otemachi / Oshiage",
+        "zh-Hans": "往涩谷·表参道·大手町·押上方向",
+        "zh-Hant": "往澀谷·表參道·大手町·押上方向",
+        "ko": "시부야·오모테산도·오테마치·오시아게 방면"
+      }
     },
     "METRO_NAMBOKU": {
       "id": "METRO_NAMBOKU",
@@ -516,7 +803,21 @@
       "operator": "METRO",
       "color": "#00AC9B",
       "code": "N",
-      "dirHint": "目黒・麻布十番・飯田橋・赤羽岩淵方面"
+      "dirHint": "目黒・麻布十番・飯田橋・赤羽岩淵方面",
+      "names": {
+        "ja": "東京メトロ南北線",
+        "en": "Tokyo Metro Namboku Line",
+        "zh-Hans": "东京Metro南北线",
+        "zh-Hant": "東京Metro南北線",
+        "ko": "도쿄 메트로 난보쿠선"
+      },
+      "dirHints": {
+        "ja": "目黒・麻布十番・飯田橋・赤羽岩淵方面",
+        "en": "For Meguro / Azabu-juban / Iidabashi / Akabane-iwabuchi",
+        "zh-Hans": "往目黑·麻布十番·饭田桥·赤羽岩渊方向",
+        "zh-Hant": "往目黑·麻布十番·飯田橋·赤羽岩淵方向",
+        "ko": "메구로·아자부주반·이다바시·아카바네이와부치 방면"
+      }
     },
     "METRO_FUKUTOSHIN": {
       "id": "METRO_FUKUTOSHIN",
@@ -524,7 +825,21 @@
       "operator": "METRO",
       "color": "#9C5E31",
       "code": "F",
-      "dirHint": "和光市・池袋・新宿三丁目・渋谷方面"
+      "dirHint": "和光市・池袋・新宿三丁目・渋谷方面",
+      "names": {
+        "ja": "東京メトロ副都心線",
+        "en": "Tokyo Metro Fukutoshin Line",
+        "zh-Hans": "东京Metro副都心线",
+        "zh-Hant": "東京Metro副都心線",
+        "ko": "도쿄 메트로 후쿠토신선"
+      },
+      "dirHints": {
+        "ja": "和光市・池袋・新宿三丁目・渋谷方面",
+        "en": "For Wakoshi / Ikebukuro / Shinjuku-sanchome / Shibuya",
+        "zh-Hans": "往和光市·池袋·新宿三丁目·涩谷方向",
+        "zh-Hant": "往和光市·池袋·新宿三丁目·澀谷方向",
+        "ko": "와코시·이케부쿠로·신주쿠산초메·시부야 방면"
+      }
     },
     "JR_YAMANOTE": {
       "id": "JR_YAMANOTE",
@@ -532,7 +847,21 @@
       "operator": "JR",
       "color": "#9ACD32",
       "code": "JY",
-      "dirHint": "内回り・外回り"
+      "dirHint": "内回り・外回り",
+      "names": {
+        "ja": "JR山手線",
+        "en": "JR Yamanote Line",
+        "zh-Hans": "JR山手线",
+        "zh-Hant": "JR山手線",
+        "ko": "JR 야마노테선"
+      },
+      "dirHints": {
+        "ja": "内回り・外回り",
+        "en": "Inner & Outer Loop",
+        "zh-Hans": "内环·外环",
+        "zh-Hant": "內環·外環",
+        "ko": "내선순환·외선순환"
+      }
     },
     "JR_CHUO": {
       "id": "JR_CHUO",
@@ -540,7 +869,21 @@
       "operator": "JR",
       "color": "#F15A22",
       "code": "JC",
-      "dirHint": "高尾・立川・武蔵小金井・新宿・東京・千葉方面"
+      "dirHint": "高尾・立川・武蔵小金井・新宿・東京・千葉方面",
+      "names": {
+        "ja": "JR中央線・総武線",
+        "en": "JR Chuo / Sobu Line",
+        "zh-Hans": "JR中央线·总武线",
+        "zh-Hant": "JR中央線·總武線",
+        "ko": "JR 주오선·소부선"
+      },
+      "dirHints": {
+        "ja": "高尾・立川・武蔵小金井・新宿・東京・千葉方面",
+        "en": "For Takao / Tachikawa / Shinjuku / Tokyo / Chiba",
+        "zh-Hans": "往高尾·立川·武藏小金井·新宿·东京·千叶方向",
+        "zh-Hant": "往高尾·立川·武藏小金井·新宿·東京·千葉方向",
+        "ko": "다카오·다치카와·무사시코가네이·신주쿠·도쿄·지바 방면"
+      }
     },
     "JR_MUSASHINO": {
       "id": "JR_MUSASHINO",
@@ -548,7 +891,21 @@
       "operator": "JR",
       "color": "#F15A22",
       "code": "JM",
-      "dirHint": "府中本町・西国分寺・武蔵浦和・川崎方面"
+      "dirHint": "府中本町・西国分寺・武蔵浦和・川崎方面",
+      "names": {
+        "ja": "JR武蔵野線・南武線",
+        "en": "JR Musashino / Nambu Line",
+        "zh-Hans": "JR武藏野线·南武线",
+        "zh-Hant": "JR武藏野線·南武線",
+        "ko": "JR 무사시노선·난부선"
+      },
+      "dirHints": {
+        "ja": "府中本町・西国分寺・武蔵浦和・川崎方面",
+        "en": "For Fuchuhommachi / Nishi-kokubunji / Kawasaki",
+        "zh-Hans": "往府中本町·西国分寺·武藏浦和·川崎方向",
+        "zh-Hant": "往府中本町·西國分寺·武藏浦和·川崎方向",
+        "ko": "후추혼마치·니시코쿠분지·무사시우라와·가와사키 방면"
+      }
     },
     "JR_SAIKYO": {
       "id": "JR_SAIKYO",
@@ -556,7 +913,21 @@
       "operator": "JR",
       "color": "#00AC9A",
       "code": "JA",
-      "dirHint": "大宮・赤羽・池袋・新宿・渋谷・大崎方面"
+      "dirHint": "大宮・赤羽・池袋・新宿・渋谷・大崎方面",
+      "names": {
+        "ja": "JR埼京線・湘南新宿ライン",
+        "en": "JR Saikyo / Shonan-Shinjuku Line",
+        "zh-Hans": "JR埼京线·湘南新宿线",
+        "zh-Hant": "JR埼京線·湘南新宿線",
+        "ko": "JR 사이쿄선·쇼난신주쿠 라인"
+      },
+      "dirHints": {
+        "ja": "大宮・赤羽・池袋・新宿・渋谷・大崎方面",
+        "en": "For Omiya / Akabane / Ikebukuro / Shinjuku / Shibuya / Osaki",
+        "zh-Hans": "往大宫·赤羽·池袋·新宿·涩谷·大崎方向",
+        "zh-Hant": "往大宮·赤羽·池袋·新宿·澀谷·大崎方向",
+        "ko": "오미야·아카바네·이케부쿠로·신주쿠·시부야·오사키 방면"
+      }
     },
     "JR_KEIHIN": {
       "id": "JR_KEIHIN",
@@ -564,7 +935,21 @@
       "operator": "JR",
       "color": "#00B2E5",
       "code": "JK",
-      "dirHint": "大宮・赤羽・上野・東京・品川・横浜方面"
+      "dirHint": "大宮・赤羽・上野・東京・品川・横浜方面",
+      "names": {
+        "ja": "JR京浜東北線・宇都宮・高崎線",
+        "en": "JR Keihin-Tohoku / Utsunomiya / Takasaki Line",
+        "zh-Hans": "JR京滨东北线·宇都宫·高崎线",
+        "zh-Hant": "JR京濱東北線·宇都宮·高崎線",
+        "ko": "JR 게이힌도호쿠선·우쓰노미야·다카사키선"
+      },
+      "dirHints": {
+        "ja": "大宮・赤羽・上野・東京・品川・横浜方面",
+        "en": "For Omiya / Ueno / Tokyo / Shinagawa / Yokohama",
+        "zh-Hans": "往大宫·赤羽·上野·东京·品川·横滨方向",
+        "zh-Hant": "往大宮·赤羽·上野·東京·品川·橫濱方向",
+        "ko": "오미야·아카바네·우에노·도쿄·시나가와·요코하마 방면"
+      }
     },
     "JR_JOBAN": {
       "id": "JR_JOBAN",
@@ -572,7 +957,21 @@
       "operator": "JR",
       "color": "#00B261",
       "code": "JJ",
-      "dirHint": "上野・日暮里・北千住・松戸・柏方面"
+      "dirHint": "上野・日暮里・北千住・松戸・柏方面",
+      "names": {
+        "ja": "JR常磐線",
+        "en": "JR Joban Line",
+        "zh-Hans": "JR常磐线",
+        "zh-Hant": "JR常磐線",
+        "ko": "JR 조반선"
+      },
+      "dirHints": {
+        "ja": "上野・日暮里・北千住・松戸・柏方面",
+        "en": "For Ueno / Nippori / Kita-senju / Matsudo / Kashiwa",
+        "zh-Hans": "往上野·日暮里·北千住·松户·柏方向",
+        "zh-Hant": "往上野·日暮里·北千住·松戶·柏方向",
+        "ko": "우에노·닛포리·기타센주·마쓰도·가시와 방면"
+      }
     },
     "KEIO_MAIN": {
       "id": "KEIO_MAIN",
@@ -580,7 +979,21 @@
       "operator": "KEIO",
       "color": "#DD0077",
       "code": "KO",
-      "dirHint": "新宿・笹塚・明大前・調布・府中・京王八王子方面"
+      "dirHint": "新宿・笹塚・明大前・調布・府中・京王八王子方面",
+      "names": {
+        "ja": "京王線・京王新線",
+        "en": "Keio Line / Keio New Line",
+        "zh-Hans": "京王线·京王新线",
+        "zh-Hant": "京王線·京王新線",
+        "ko": "게이오선·게이오 신선"
+      },
+      "dirHints": {
+        "ja": "新宿・笹塚・明大前・調布・府中・京王八王子方面",
+        "en": "For Shinjuku / Sasazuka / Chofu / Fuchu / Keio-Hachioji",
+        "zh-Hans": "往新宿·笹塚·明大前·调布·府中·京王八王子方向",
+        "zh-Hant": "往新宿·笹塚·明大前·調布·府中·京王八王子方向",
+        "ko": "신주쿠·사사즈카·메이다이마에·조후·후추·게이오하치오지 방면"
+      }
     },
     "KEIO_INOKASHIRA": {
       "id": "KEIO_INOKASHIRA",
@@ -588,7 +1001,21 @@
       "operator": "KEIO",
       "color": "#1E3A8A",
       "code": "IN",
-      "dirHint": "渋谷・下北沢・明大前・吉祥寺方面"
+      "dirHint": "渋谷・下北沢・明大前・吉祥寺方面",
+      "names": {
+        "ja": "京王井の頭線",
+        "en": "Keio Inokashira Line",
+        "zh-Hans": "京王井之头线",
+        "zh-Hant": "京王井之頭線",
+        "ko": "게이오 이노카시라선"
+      },
+      "dirHints": {
+        "ja": "渋谷・下北沢・明大前・吉祥寺方面",
+        "en": "For Shibuya / Shimokitazawa / Meidaimae / Kichijoji",
+        "zh-Hans": "往涩谷·下北泽·明大前·吉祥寺方向",
+        "zh-Hant": "往澀谷·下北澤·明大前·吉祥寺方向",
+        "ko": "시부야·시모키타자와·메이다이마에·기치조지 방면"
+      }
     },
     "KEIO_BUS_LINE": {
       "id": "KEIO_BUS_LINE",
@@ -596,7 +1023,21 @@
       "operator": "KEIO_BUS",
       "color": "#9d174d",
       "code": "京王バス",
-      "dirHint": "武蔵小金井駅南口〜府中駅・東府中駅・調布駅"
+      "dirHint": "武蔵小金井駅南口〜府中駅・東府中駅・調布駅",
+      "names": {
+        "ja": "京王バス（武71/武73/府75/調35等）",
+        "en": "Keio Bus (Ta71/Ta73/Fu75/Cho35)",
+        "zh-Hans": "京王巴士（武71/武73/府75/调35等）",
+        "zh-Hant": "京王巴士（武71/武73/府75/調35等）",
+        "ko": "게이오 버스(무71/무73/후75/조35 등)"
+      },
+      "dirHints": {
+        "ja": "武蔵小金井駅南口〜府中駅・東府中駅・調布駅",
+        "en": "Musashi-Koganei Sta. South - Fuchu / Higashi-Fuchu / Chofu",
+        "zh-Hans": "武藏小金井站南口～府中站·东府中站·调布站",
+        "zh-Hant": "武藏小金井站南口～府中站·東府中站·調布站",
+        "ko": "무사시코가네이역 남쪽출구~후추·히가시후추·조후역"
+      }
     },
     "SEIBU_SHINJUKU": {
       "id": "SEIBU_SHINJUKU",
@@ -604,7 +1045,21 @@
       "operator": "SEIBU",
       "color": "#0099CC",
       "code": "SS",
-      "dirHint": "西武新宿・高田馬場・田無・花小金井・小平・所沢方面"
+      "dirHint": "西武新宿・高田馬場・田無・花小金井・小平・所沢方面",
+      "names": {
+        "ja": "西武新宿線・池袋線・国分寺線",
+        "en": "Seibu Shinjuku / Ikebukuro / Kokubunji Line",
+        "zh-Hans": "西武新宿线·池袋线·国分寺线",
+        "zh-Hant": "西武新宿線·池袋線·國分寺線",
+        "ko": "세이부 신주쿠선·이케부쿠로선·고쿠분지선"
+      },
+      "dirHints": {
+        "ja": "西武新宿・高田馬場・田無・花小金井・小平・所沢方面",
+        "en": "For Seibu-Shinjuku / Takadanobaba / Tanashi / Tokorozawa",
+        "zh-Hans": "往西武新宿·高田马场·田无·花小金井·小平·所泽方向",
+        "zh-Hant": "往西武新宿·高田馬場·田無·花小金井·小平·所澤方向",
+        "ko": "세이부신주쿠·다카다노바바·다나시·하나코가네이·고다이라·도코로자와 방면"
+      }
     },
     "TOBU_LINES": {
       "id": "TOBU_LINES",
@@ -612,7 +1067,21 @@
       "operator": "TOBU",
       "color": "#1e40af",
       "code": "TS",
-      "dirHint": "浅草・押上・北千住・池袋・和光市方面"
+      "dirHint": "浅草・押上・北千住・池袋・和光市方面",
+      "names": {
+        "ja": "東武スカイツリーライン・東上線",
+        "en": "Tobu Skytree / Tojo Line",
+        "zh-Hans": "东武晴空塔线·东上线",
+        "zh-Hant": "東武晴空塔線·東上線",
+        "ko": "도부 스카이트리 라인·도조선"
+      },
+      "dirHints": {
+        "ja": "浅草・押上・北千住・池袋・和光市方面",
+        "en": "For Asakusa / Oshiage / Kita-senju / Ikebukuro / Wakoshi",
+        "zh-Hans": "往浅草·押上·北千住·池袋·和光市方向",
+        "zh-Hant": "往淺草·押上·北千住·池袋·和光市方向",
+        "ko": "아사쿠사·오시아게·기타센주·이케부쿠로·와코시 방면"
+      }
     },
     "TOKYU_TOYOKO": {
       "id": "TOKYU_TOYOKO",
@@ -620,7 +1089,21 @@
       "operator": "TOKYU",
       "color": "#DA0442",
       "code": "TY",
-      "dirHint": "渋谷・中目黒・自由が丘・武蔵小杉・横浜方面"
+      "dirHint": "渋谷・中目黒・自由が丘・武蔵小杉・横浜方面",
+      "names": {
+        "ja": "東急東横線",
+        "en": "Tokyu Toyoko Line",
+        "zh-Hans": "东急东横线",
+        "zh-Hant": "東急東橫線",
+        "ko": "도큐 도요코선"
+      },
+      "dirHints": {
+        "ja": "渋谷・中目黒・自由が丘・武蔵小杉・横浜方面",
+        "en": "For Shibuya / Naka-meguro / Jiyugaoka / Yokohama",
+        "zh-Hans": "往涩谷·中目黑·自由之丘·武藏小杉·横滨方向",
+        "zh-Hant": "往澀谷·中目黑·自由之丘·武藏小杉·橫濱方向",
+        "ko": "시부야·나카메구로·지유가오카·무사시코스기·요코하마 방면"
+      }
     },
     "TOKYU_MEGURO": {
       "id": "TOKYU_MEGURO",
@@ -628,7 +1111,21 @@
       "operator": "TOKYU",
       "color": "#009CD2",
       "code": "MG",
-      "dirHint": "目黒（都営三田線直通）・武蔵小杉・日吉方面"
+      "dirHint": "目黒（都営三田線直通）・武蔵小杉・日吉方面",
+      "names": {
+        "ja": "東急目黒線",
+        "en": "Tokyu Meguro Line",
+        "zh-Hans": "东急目黑线",
+        "zh-Hant": "東急目黑線",
+        "ko": "도큐 메구로선"
+      },
+      "dirHints": {
+        "ja": "目黒（都営三田線直通）・武蔵小杉・日吉方面",
+        "en": "For Meguro (Through to Toei Mita Line) / Musashi-kosugi",
+        "zh-Hans": "往目黑（直通都营三田线）·武藏小杉·日吉方向",
+        "zh-Hant": "往目黑（直通都營三田線）·武藏小杉·日吉方向",
+        "ko": "메구로(도에이 미타선 직통)·무사시코스기·히요시 방면"
+      }
     },
     "TOKYU_DENENTOSHI": {
       "id": "TOKYU_DENENTOSHI",
@@ -636,7 +1133,21 @@
       "operator": "TOKYU",
       "color": "#20A288",
       "code": "DT",
-      "dirHint": "渋谷・三軒茶屋・二子玉川・溝の口・中央林間方面"
+      "dirHint": "渋谷・三軒茶屋・二子玉川・溝の口・中央林間方面",
+      "names": {
+        "ja": "東急田園都市線",
+        "en": "Tokyu Den-en-toshi Line",
+        "zh-Hans": "东急田园都市线",
+        "zh-Hant": "東急田園都市線",
+        "ko": "도큐 덴엔토시선"
+      },
+      "dirHints": {
+        "ja": "渋谷・三軒茶屋・二子玉川・溝の口・中央林間方面",
+        "en": "For Shibuya / Sangen-jaya / Futako-tamagawa / Chuo-rinkan",
+        "zh-Hans": "往涩谷·三轩茶屋·二子玉川·沟之口·中央林间方向",
+        "zh-Hant": "往澀谷·三軒茶屋·二子玉川·溝之口·中央林間方向",
+        "ko": "시부야·산겐자야·후타코타마가와·미조노쿠치·주오린칸 방면"
+      }
     },
     "ODAKYU_MAIN": {
       "id": "ODAKYU_MAIN",
@@ -644,7 +1155,21 @@
       "operator": "ODAKYU",
       "color": "#2288CC",
       "code": "OH",
-      "dirHint": "新宿・代々木上原・下北沢・登戸・町田方面"
+      "dirHint": "新宿・代々木上原・下北沢・登戸・町田方面",
+      "names": {
+        "ja": "小田急小田原線",
+        "en": "Odakyu Odawara Line",
+        "zh-Hans": "小田急小田原线",
+        "zh-Hant": "小田急小田原線",
+        "ko": "오다큐 오다와라선"
+      },
+      "dirHints": {
+        "ja": "新宿・代々木上原・下北沢・登戸・町田方面",
+        "en": "For Shinjuku / Yoyogi-uehara / Shimokitazawa / Machida",
+        "zh-Hans": "往新宿·代代木上原·下北泽·登户·町田方向",
+        "zh-Hant": "往新宿·代代木上原·下北澤·登戶·町田方向",
+        "ko": "신주쿠·요요기우에하라·시모키타자와·노보리토·마치다 방면"
+      }
     },
     "KEIKYU_MAIN": {
       "id": "KEIKYU_MAIN",
@@ -652,7 +1177,21 @@
       "operator": "KEIKYU",
       "color": "#E5002B",
       "code": "KK",
-      "dirHint": "泉岳寺（都営浅草線直通）・品川・羽田空港・横浜方面"
+      "dirHint": "泉岳寺（都営浅草線直通）・品川・羽田空港・横浜方面",
+      "names": {
+        "ja": "京急本線・空港線",
+        "en": "Keikyu Main / Airport Line",
+        "zh-Hans": "京急本线·机场线",
+        "zh-Hant": "京急本線·機場線",
+        "ko": "게이큐 본선·공항선"
+      },
+      "dirHints": {
+        "ja": "泉岳寺（都営浅草線直通）・品川・羽田空港・横浜方面",
+        "en": "For Sengakuji (Toei Asakusa Line) / Shinagawa / Haneda Airport",
+        "zh-Hans": "往泉岳寺（直通都营浅草线）·品川·羽田机场·横滨方向",
+        "zh-Hant": "往泉岳寺（直通都營淺草線）·品川·羽田機場·橫濱方向",
+        "ko": "센가쿠지(도에이 아사쿠사선 직통)·시나가와·하네다 공항·요코하마 방면"
+      }
     },
     "KEISEI_MAIN": {
       "id": "KEISEI_MAIN",
@@ -660,7 +1199,21 @@
       "operator": "KEISEI",
       "color": "#005AAA",
       "code": "KS",
-      "dirHint": "押上（都営浅草線直通）・日暮里・青砥・京成八幡・成田空港方面"
+      "dirHint": "押上（都営浅草線直通）・日暮里・青砥・京成八幡・成田空港方面",
+      "names": {
+        "ja": "京成本線・押上線",
+        "en": "Keisei Main / Oshiage Line",
+        "zh-Hans": "京成本线·押上线",
+        "zh-Hant": "京成本線·押上線",
+        "ko": "게이세이 본선·오시아게선"
+      },
+      "dirHints": {
+        "ja": "押上（都営浅草線直通）・日暮里・青砥・京成八幡・成田空港方面",
+        "en": "For Oshiage (Toei Asakusa Line) / Nippori / Narita Airport",
+        "zh-Hans": "往押上（直通都营浅草线）·日暮里·青砥·成田机场方向",
+        "zh-Hant": "往押上（直通都營淺草線）·日暮里·青砥·成田機場方向",
+        "ko": "오시아게(도에이 아사쿠사선 직통)·닛포리·아오토·나리타 공항 방면"
+      }
     },
     "YURIKAMOME_LINE": {
       "id": "YURIKAMOME_LINE",
@@ -668,7 +1221,21 @@
       "operator": "YURIKAMOME",
       "color": "#00B5AD",
       "code": "U",
-      "dirHint": "新橋・汐留・お台場海浜公園・豊洲方面"
+      "dirHint": "新橋・汐留・お台場海浜公園・豊洲方面",
+      "names": {
+        "ja": "ゆりかもめ",
+        "en": "Yurikamome",
+        "zh-Hans": "百合海鸥线",
+        "zh-Hant": "百合海鷗線",
+        "ko": "유리카모메"
+      },
+      "dirHints": {
+        "ja": "新橋・汐留・お台場海浜公園・豊洲方面",
+        "en": "For Shimbashi / Shiodome / Odaiba-kaihinkoen / Toyosu",
+        "zh-Hans": "往新桥·汐留·台场海滨公园·丰洲方向",
+        "zh-Hant": "往新橋·汐留·台場海濱公園·豐洲方向",
+        "ko": "신바시·시오도메·오다이바카이힌코엔·도요스 방면"
+      }
     }
   },
   "stations": [
@@ -677,1400 +1244,5600 @@
       "name": "武蔵小金井",
       "kana": "むさしこがねい musashikoganei",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "武蔵小金井",
+        "en": "Musashi-koganei",
+        "zh-Hans": "武藏小金井",
+        "zh-Hant": "武藏小金井",
+        "ko": "무사시코가네이"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "higashi_koganei",
       "name": "東小金井",
       "kana": "ひがしこがねい higashikoganei",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "東小金井",
+        "en": "Higashi-koganei",
+        "zh-Hans": "东小金井",
+        "zh-Hant": "東小金井",
+        "ko": "히가시코가네이"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "musashi_sakai",
       "name": "武蔵境",
       "kana": "むさしさかい musashisakai",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "武蔵境",
+        "en": "Musashi-sakai",
+        "zh-Hans": "武藏境",
+        "zh-Hant": "武藏境",
+        "ko": "무사시사카이"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "mitaka",
       "name": "三鷹",
       "kana": "みたか mitaka",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "三鷹",
+        "en": "Mitaka",
+        "zh-Hans": "三鹰",
+        "zh-Hant": "三鷹",
+        "ko": "미타카"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "kichijoji",
       "name": "吉祥寺",
       "kana": "きちじょうじ kichijoji",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "吉祥寺",
+        "en": "Kichijoji",
+        "zh-Hans": "吉祥寺",
+        "zh-Hant": "吉祥寺",
+        "ko": "기치조지"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "nishi_ogikubo",
       "name": "西荻窪",
       "kana": "にしおぎくぼ nishiogikubo",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "西荻窪",
+        "en": "Nishi-ogikubo",
+        "zh-Hans": "西荻洼",
+        "zh-Hant": "西荻窪",
+        "ko": "니시오기쿠보"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "ogikubo",
       "name": "荻窪",
       "kana": "おぎくぼ ogikubo",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "荻窪",
+        "en": "Ogikubo",
+        "zh-Hans": "荻洼",
+        "zh-Hant": "荻窪",
+        "ko": "오기쿠보"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "asagaya",
       "name": "阿佐ヶ谷",
       "kana": "あさがや asagaya",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "阿佐ヶ谷",
+        "en": "Asagaya",
+        "zh-Hans": "阿佐谷",
+        "zh-Hant": "阿佐谷",
+        "ko": "아사가야"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "koenji",
       "name": "高円寺",
       "kana": "こうえんじ koenji",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "高円寺",
+        "en": "Koenji",
+        "zh-Hans": "高圆寺",
+        "zh-Hant": "高圓寺",
+        "ko": "고엔지"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "kokubunji",
       "name": "国分寺",
       "kana": "こくぶんじ kokubunji",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "国分寺",
+        "en": "Kokubunji",
+        "zh-Hans": "国分寺",
+        "zh-Hant": "國分寺",
+        "ko": "고쿠분지"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "nishi_kokubunji",
       "name": "西国分寺",
       "kana": "にしこくぶんじ nishikokubunji",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "西国分寺",
+        "en": "Nishi-kokubunji",
+        "zh-Hans": "西国分寺",
+        "zh-Hant": "西國分寺",
+        "ko": "니시코쿠분지"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kunitachi",
       "name": "国立",
       "kana": "くにたち kunitachi",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "国立",
+        "en": "Kunitachi",
+        "zh-Hans": "国立",
+        "zh-Hant": "國立",
+        "ko": "구니타치"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "tachikawa",
       "name": "立川",
       "kana": "たちかわ tachikawa",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "立川",
+        "en": "Tachikawa",
+        "zh-Hans": "立川",
+        "zh-Hant": "立川",
+        "ko": "다치카와"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "hachioji",
       "name": "八王子",
       "kana": "はちおうじ hachioji",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "八王子",
+        "en": "Hachioji",
+        "zh-Hans": "八王子",
+        "zh-Hant": "八王子",
+        "ko": "하치오지"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "takao",
       "name": "高尾",
       "kana": "たかお takao",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "高尾",
+        "en": "Takao",
+        "zh-Hans": "高尾",
+        "zh-Hant": "高尾",
+        "ko": "다카오"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "fuchu",
       "name": "府中",
       "kana": "ふちゅう fuchu",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "府中",
+        "en": "Fuchu",
+        "zh-Hans": "府中",
+        "zh-Hant": "府中",
+        "ko": "후추"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "higashi_fuchu",
       "name": "東府中",
       "kana": "ひがしふちゅう higashifuchu",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "東府中",
+        "en": "Higashi-fuchu",
+        "zh-Hans": "东府中",
+        "zh-Hant": "東府中",
+        "ko": "히가시후추"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "bubaigawara",
       "name": "分倍河原",
       "kana": "ぶばいがわら bubaigawara",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "分倍河原",
+        "en": "Bubaigawara",
+        "zh-Hans": "分倍河原",
+        "zh-Hant": "分倍河原",
+        "ko": "부바이가와라"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "chofu",
       "name": "調布",
       "kana": "ちょうふ chofu",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "地下駅・エレベーター完備"
+      "barrierFree": "地下駅・エレベーター完備",
+      "names": {
+        "ja": "調布",
+        "en": "Chofu",
+        "zh-Hans": "调布",
+        "zh-Hant": "調布",
+        "ko": "조후"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "地下駅・エレベーター完備",
+        "en": "Underground station with elevator",
+        "zh-Hans": "地下车站·配备电梯",
+        "zh-Hant": "地下車站·配備電梯",
+        "ko": "지하역·엘리베이터 완비"
+      }
     },
     {
       "id": "tsutsujigaoka",
       "name": "つつじヶ丘",
       "kana": "つつじがおか tsutsujigaoka",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "つつじヶ丘",
+        "en": "Tsutsujigaoka",
+        "zh-Hans": "杜鹃丘",
+        "zh-Hant": "杜鵑丘",
+        "ko": "쓰쓰지가오카"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "chitose_karasuyama",
       "name": "千歳烏山",
       "kana": "ちとせからすやま chitosekarasuyama",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "千歳烏山",
+        "en": "Chitose-karasuyama",
+        "zh-Hans": "千岁乌山",
+        "zh-Hant": "千歲烏山",
+        "ko": "지토세카라스야마"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "sakurajosui",
       "name": "桜上水",
       "kana": "さくらじょうすい sakurajosui",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "桜上水",
+        "en": "Sakurajosui",
+        "zh-Hans": "樱上水",
+        "zh-Hant": "櫻上水",
+        "ko": "사쿠라조스이"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "meidaimae",
       "name": "明大前",
       "kana": "めいだいまえ meidaimae",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "明大前",
+        "en": "Meidaimae",
+        "zh-Hans": "明大前",
+        "zh-Hant": "明大前",
+        "ko": "메이다이마에"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "sasazuka",
       "name": "笹塚",
       "kana": "ささづか sasazuka",
       "area": "新宿・中野・杉並",
-      "barrierFree": "対面乗換・エレベーター完備（都営新宿線直通起点）"
+      "barrierFree": "対面乗換・エレベーター完備（都営新宿線直通起点）",
+      "names": {
+        "ja": "笹塚",
+        "en": "Sasazuka",
+        "zh-Hans": "笹塚",
+        "zh-Hant": "笹塚",
+        "ko": "사사즈카"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "対面乗換・エレベーター完備（都営新宿線直通起点）",
+        "en": "Cross-platform transfer & elevator (Toei Shinjuku through hub)",
+        "zh-Hans": "同台换乘·配备电梯（都营新宿线直通起点）",
+        "zh-Hant": "同月台轉乘·配備電梯（都營新宿線直通起點）",
+        "ko": "대면 환승·엘리베이터 완비(도에이 신주쿠선 직통 기점)"
+      }
     },
     {
       "id": "hanakoganei",
       "name": "花小金井",
       "kana": "はなこがねい hanakoganei",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "花小金井",
+        "en": "Hanakoganei",
+        "zh-Hans": "花小金井",
+        "zh-Hant": "花小金井",
+        "ko": "하나코가네이"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kodaira",
       "name": "小平",
       "kana": "こだいら kodaira",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "小平",
+        "en": "Kodaira",
+        "zh-Hans": "小平",
+        "zh-Hant": "小平",
+        "ko": "고다이라"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "tanashi",
       "name": "田無",
       "kana": "たなし tanashi",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "田無",
+        "en": "Tanashi",
+        "zh-Hans": "田无",
+        "zh-Hant": "田無",
+        "ko": "다나시"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "tokorozawa",
       "name": "所沢",
       "kana": "ところざわ tokorozawa",
       "area": "多摩・中央線・京王線",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "所沢",
+        "en": "Tokorozawa",
+        "zh-Hans": "所泽",
+        "zh-Hant": "所澤",
+        "ko": "도코로자와"
+      },
+      "areas": {
+        "ja": "多摩・中央線・京王線",
+        "en": "Tama / Chuo & Keio Lines",
+        "zh-Hans": "多摩·中央线·京王线",
+        "zh-Hant": "多摩·中央線·京王線",
+        "ko": "다마·주오선·게이오선"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nakano",
       "name": "中野",
       "kana": "なかの nakano",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "中野",
+        "en": "Nakano",
+        "zh-Hans": "中野",
+        "zh-Hant": "中野",
+        "ko": "나카노"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "higashi_nakano",
       "name": "東中野",
       "kana": "ひがしなかの higashinakano",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備（JR〜都営大江戸線乗換対応）"
+      "barrierFree": "エレベーター完備（JR〜都営大江戸線乗換対応）",
+      "names": {
+        "ja": "東中野",
+        "en": "Higashi-nakano",
+        "zh-Hans": "东中野",
+        "zh-Hant": "東中野",
+        "ko": "히가시나카노"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（JR〜都営大江戸線乗換対応）",
+        "en": "Elevator (JR - Toei Oedo Line transfer)",
+        "zh-Hans": "配备电梯（支持JR～都营大江户线换乘）",
+        "zh-Hant": "配備電梯（支援JR～都營大江戶線轉乘）",
+        "ko": "엘리베이터 완비(JR~도에이 오에도선 환승 지원)"
+      }
     },
     {
       "id": "nakano_sakaue",
       "name": "中野坂上",
       "kana": "なかのさかうえ nakanosakaue",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "中野坂上",
+        "en": "Nakano-sakaue",
+        "zh-Hans": "中野坂上",
+        "zh-Hant": "中野坂上",
+        "ko": "나카노사카우에"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "okubo",
       "name": "大久保（新大久保）",
       "kana": "おおくぼ しんおおくぼ shinokubo",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "大久保（新大久保）",
+        "en": "Okubo (Shin-Okubo)",
+        "zh-Hans": "大久保（新大久保）",
+        "zh-Hant": "大久保（新大久保）",
+        "ko": "오쿠보(신오쿠보)"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shinjuku",
       "name": "新宿",
       "kana": "しんじゅく shinjuku",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・スロープ・多機能トイレ完備"
+      "barrierFree": "エレベーター・スロープ・多機能トイレ完備",
+      "names": {
+        "ja": "新宿",
+        "en": "Shinjuku",
+        "zh-Hans": "新宿",
+        "zh-Hant": "新宿",
+        "ko": "신주쿠"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・スロープ・多機能トイレ完備",
+        "en": "Elevator, ramp & accessible toilet",
+        "zh-Hans": "配备电梯·无障碍坡道·多功能卫生间",
+        "zh-Hant": "配備電梯·無障礙坡道·多功能廁所",
+        "ko": "엘리베이터·경사로·다기능 화장실 완비"
+      }
     },
     {
       "id": "tocho_mae",
       "name": "都庁前",
       "kana": "とちょうまえ tochomae",
       "area": "新宿・中野・杉並",
-      "barrierFree": "対面ホーム乗換・エレベーター完備"
+      "barrierFree": "対面ホーム乗換・エレベーター完備",
+      "names": {
+        "ja": "都庁前",
+        "en": "Tochomae",
+        "zh-Hans": "都厅前",
+        "zh-Hant": "都廳前",
+        "ko": "도초마에"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "対面ホーム乗換・エレベーター完備",
+        "en": "Cross-platform transfer & elevator",
+        "zh-Hans": "同台换乘·配备电梯",
+        "zh-Hant": "同月台轉乘·配備電梯",
+        "ko": "대면 환승·엘리베이터 완비"
+      }
     },
     {
       "id": "nishi_shinjuku_gochome",
       "name": "西新宿五丁目",
       "kana": "にししんじゅくごちょうめ nishishinjukugochome",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "西新宿五丁目",
+        "en": "Nishi-shinjuku-gochome",
+        "zh-Hans": "西新宿五丁目",
+        "zh-Hant": "西新宿五丁目",
+        "ko": "니시신주쿠고초메"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shinjuku_nishiguchi",
       "name": "新宿西口",
       "kana": "しんじゅくにしぐち shinjukunishiguchi",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "新宿西口",
+        "en": "Shinjuku-nishiguchi",
+        "zh-Hans": "新宿西口",
+        "zh-Hant": "新宿西口",
+        "ko": "신주쿠니시구치"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shinjuku_sanchome",
       "name": "新宿三丁目",
       "kana": "しんじゅくさんちょうめ shinjukusanchome",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・地下連絡通路完備"
+      "barrierFree": "エレベーター・地下連絡通路完備",
+      "names": {
+        "ja": "新宿三丁目",
+        "en": "Shinjuku-sanchome",
+        "zh-Hans": "新宿三丁目",
+        "zh-Hant": "新宿三丁目",
+        "ko": "신주쿠산초메"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・地下連絡通路完備",
+        "en": "Elevator & underground connecting passage",
+        "zh-Hans": "配备电梯·地下联络通道",
+        "zh-Hant": "配備電梯·地下聯絡通道",
+        "ko": "엘리베이터·지하 연결통로 완비"
+      }
     },
     {
       "id": "higashi_shinjuku",
       "name": "東新宿",
       "kana": "ひがししんじゅく higashishinjuku",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "東新宿",
+        "en": "Higashi-shinjuku",
+        "zh-Hans": "东新宿",
+        "zh-Hant": "東新宿",
+        "ko": "히가시신주쿠"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "wakamatsu_kawada",
       "name": "若松河田",
       "kana": "わかまつかわだ wakamatsukawada",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "若松河田",
+        "en": "Wakamatsu-kawada",
+        "zh-Hans": "若松河田",
+        "zh-Hant": "若松河田",
+        "ko": "와카마쓰카와다"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ushigome_yanagicho",
       "name": "牛込柳町",
       "kana": "うしごめやなぎちょう ushigomeyanagicho",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "牛込柳町",
+        "en": "Ushigome-yanagicho",
+        "zh-Hans": "牛込柳町",
+        "zh-Hant": "牛込柳町",
+        "ko": "우시고메야나기초"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ushigome_kagurazaka",
       "name": "牛込神楽坂（神楽坂）",
       "kana": "うしごめかぐらざか かぐらざか kagurazaka",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "牛込神楽坂（神楽坂）",
+        "en": "Ushigome-kagurazaka (Kagurazaka)",
+        "zh-Hans": "牛込神乐坂（神乐坂）",
+        "zh-Hant": "牛込神樂坂（神樂坂）",
+        "ko": "우시고메카구라자카(카구라자카)"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "akebonobashi",
       "name": "曙橋",
       "kana": "あけぼのばし akebonobashi",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "曙橋",
+        "en": "Akebonobashi",
+        "zh-Hans": "曙桥",
+        "zh-Hant": "曙橋",
+        "ko": "아케보노바시"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "yotsuya",
       "name": "四ツ谷",
       "kana": "よつや yotsuya",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "四ツ谷",
+        "en": "Yotsuya",
+        "zh-Hans": "四谷",
+        "zh-Hant": "四谷",
+        "ko": "요쓰야"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "yoyogi",
       "name": "代々木",
       "kana": "よよぎ yoyogi",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備（JR〜大江戸線乗換）"
+      "barrierFree": "エレベーター完備（JR〜大江戸線乗換）",
+      "names": {
+        "ja": "代々木",
+        "en": "Yoyogi",
+        "zh-Hans": "代代木",
+        "zh-Hant": "代代木",
+        "ko": "요요기"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（JR〜大江戸線乗換）",
+        "en": "Elevator (JR - Oedo Line transfer)",
+        "zh-Hans": "配备电梯（JR～大江户线换乘）",
+        "zh-Hant": "配備電梯（JR～大江戶線轉乘）",
+        "ko": "엘리베이터 완비(JR~오에도선 환승)"
+      }
     },
     {
       "id": "yoyogi_uehara",
       "name": "代々木上原",
       "kana": "よよぎうえはら yoyogiuehara",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "代々木上原",
+        "en": "Yoyogi-uehara",
+        "zh-Hans": "代代木上原",
+        "zh-Hant": "代代木上原",
+        "ko": "요요기우에하라"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kokuritsu_kyogijo",
       "name": "国立競技場（千駄ケ谷）",
       "kana": "こくりつきょうぎじょう せんだがや sendagaya",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・大型多機能トイレ完備"
+      "barrierFree": "エレベーター・大型多機能トイレ完備",
+      "names": {
+        "ja": "国立競技場（千駄ケ谷）",
+        "en": "Kokuritsu-kyogijo (Sendagaya)",
+        "zh-Hans": "国立竞技场（千駄谷）",
+        "zh-Hant": "國立競技場（千駄谷）",
+        "ko": "고쿠리쓰쿄기조(센다가야)"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・大型多機能トイレ完備",
+        "en": "Elevator & large accessible toilet",
+        "zh-Hans": "配备电梯·大型多功能卫生间",
+        "zh-Hant": "配備電梯·大型多功能廁所",
+        "ko": "엘리베이터·대형 다기능 화장실 완비"
+      }
     },
     {
       "id": "waseda",
       "name": "早稲田",
       "kana": "わせだ waseda",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・スロープ完備"
+      "barrierFree": "エレベーター・スロープ完備",
+      "names": {
+        "ja": "早稲田",
+        "en": "Waseda",
+        "zh-Hans": "早稻田",
+        "zh-Hant": "早稻田",
+        "ko": "와세다"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・スロープ完備",
+        "en": "Elevator & ramp available",
+        "zh-Hans": "配备电梯·无障碍坡道",
+        "zh-Hant": "配備電梯·無障礙坡道",
+        "ko": "엘리베이터·경사로 완비"
+      }
     },
     {
       "id": "takadanobaba",
       "name": "高田馬場",
       "kana": "たかだのばば takadanobaba",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "高田馬場",
+        "en": "Takadanobaba",
+        "zh-Hans": "高田马场",
+        "zh-Hant": "高田馬場",
+        "ko": "다카다노바바"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "shibuya",
       "name": "渋谷",
       "kana": "しぶや shibuya",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "渋谷",
+        "en": "Shibuya",
+        "zh-Hans": "涩谷",
+        "zh-Hant": "澀谷",
+        "ko": "시부야"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "omotesando",
       "name": "表参道",
       "kana": "おもてさんどう omotesando",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "対面乗換・エレベーター完備"
+      "barrierFree": "対面乗換・エレベーター完備",
+      "names": {
+        "ja": "表参道",
+        "en": "Omotesando",
+        "zh-Hans": "表参道",
+        "zh-Hant": "表參道",
+        "ko": "오모테산도"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "対面乗換・エレベーター完備",
+        "en": "Cross-platform transfer & elevator",
+        "zh-Hans": "同台换乘·配备电梯",
+        "zh-Hant": "同月台轉乘·配備電梯",
+        "ko": "대면 환승·엘리베이터 완비"
+      }
     },
     {
       "id": "harajuku",
       "name": "原宿（明治神宮前）",
       "kana": "はらじゅく めいじじんぐうまえ harajuku",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "原宿（明治神宮前）",
+        "en": "Harajuku (Meiji-jingumae)",
+        "zh-Hans": "原宿（明治神宫前）",
+        "zh-Hant": "原宿（明治神宮前）",
+        "ko": "하라주쿠(메이지진구마에)"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "shimokitazawa",
       "name": "下北沢",
       "kana": "しもきたざわ shimokitazawa",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "下北沢",
+        "en": "Shimokitazawa",
+        "zh-Hans": "下北泽",
+        "zh-Hant": "下北澤",
+        "ko": "시모키타자와"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "sangenjaya",
       "name": "三軒茶屋",
       "kana": "さんげんぢゃや sangenjaya",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "三軒茶屋",
+        "en": "Sangen-jaya",
+        "zh-Hans": "三轩茶屋",
+        "zh-Hant": "三軒茶屋",
+        "ko": "산겐자야"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "futako_tamagawa",
       "name": "二子玉川",
       "kana": "ふたこたまがわ futakotamagawa",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "二子玉川",
+        "en": "Futako-tamagawa",
+        "zh-Hans": "二子玉川",
+        "zh-Hant": "二子玉川",
+        "ko": "후타코타마가와"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ebisu",
       "name": "恵比寿",
       "kana": "えびす ebisu",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "恵比寿",
+        "en": "Ebisu",
+        "zh-Hans": "惠比寿",
+        "zh-Hant": "惠比壽",
+        "ko": "에비스"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "nakameguro",
       "name": "中目黒",
       "kana": "なかめぐろ nakameguro",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "対面乗換・エレベーター完備"
+      "barrierFree": "対面乗換・エレベーター完備",
+      "names": {
+        "ja": "中目黒",
+        "en": "Naka-meguro",
+        "zh-Hans": "中目黑",
+        "zh-Hant": "中目黑",
+        "ko": "나카메구로"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "対面乗換・エレベーター完備",
+        "en": "Cross-platform transfer & elevator",
+        "zh-Hans": "同台换乘·配备电梯",
+        "zh-Hant": "同月台轉乘·配備電梯",
+        "ko": "대면 환승·엘리베이터 완비"
+      }
     },
     {
       "id": "jiyugaoka",
       "name": "自由が丘",
       "kana": "じゆうがおか jiyugaoka",
       "area": "世田谷・渋谷・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "自由が丘",
+        "en": "Jiyugaoka",
+        "zh-Hans": "自由之丘",
+        "zh-Hant": "自由之丘",
+        "ko": "지유가오카"
+      },
+      "areas": {
+        "ja": "世田谷・渋谷・目黒",
+        "en": "Setagaya / Shibuya / Meguro",
+        "zh-Hans": "世田谷·涩谷·目黑",
+        "zh-Hant": "世田谷·澀谷·目黑",
+        "ko": "세타가야·시부야·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "meguro",
       "name": "目黒",
       "kana": "めぐろ meguro",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター完備（都営三田線始発・直通）"
+      "barrierFree": "エレベーター完備（都営三田線始発・直通）",
+      "names": {
+        "ja": "目黒",
+        "en": "Meguro",
+        "zh-Hans": "目黑",
+        "zh-Hant": "目黑",
+        "ko": "메구로"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（都営三田線始発・直通）",
+        "en": "Elevator (Toei Mita Line terminal / through)",
+        "zh-Hans": "配备电梯（都营三田线始发·直通）",
+        "zh-Hant": "配備電梯（都營三田線起點·直通）",
+        "ko": "엘리베이터 완비(도에이 미타선 시발·직통)"
+      }
     },
     {
       "id": "shirokanedai",
       "name": "白金台",
       "kana": "しろかねだい shirokanedai",
       "area": "港・六本木・赤坂",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "白金台",
+        "en": "Shirokanedai",
+        "zh-Hans": "白金台",
+        "zh-Hant": "白金台",
+        "ko": "시로카네다이"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "aoyama_itchome",
       "name": "青山一丁目",
       "kana": "あおやまいっちょうめ aoyamaitchome",
       "area": "港・六本木・赤坂",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "青山一丁目",
+        "en": "Aoyama-itchome",
+        "zh-Hans": "青山一丁目",
+        "zh-Hant": "青山一丁目",
+        "ko": "아오야마잇초메"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "akasaka_mitsuke",
       "name": "赤坂見附（永田町）",
       "kana": "あかさかみつけ ながたちょう akasakamitsuke",
       "area": "港・六本木・赤坂",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "赤坂見附（永田町）",
+        "en": "Akasaka-mitsuke (Nagatacho)",
+        "zh-Hans": "赤坂见附（永田町）",
+        "zh-Hant": "赤坂見附（永田町）",
+        "ko": "아카사카미쓰케(나가타초)"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "roppongi",
       "name": "六本木",
       "kana": "ろっぽんぎ roppongi",
       "area": "港・六本木・赤坂",
-      "barrierFree": "大型エレベーター・多機能トイレ完備"
+      "barrierFree": "大型エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "六本木",
+        "en": "Roppongi",
+        "zh-Hans": "六本木",
+        "zh-Hant": "六本木",
+        "ko": "롯폰기"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "大型エレベーター・多機能トイレ完備",
+        "en": "Large elevator & accessible toilet",
+        "zh-Hans": "配备大型电梯·多功能卫生间",
+        "zh-Hant": "配備大型電梯·多功能廁所",
+        "ko": "대형 엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "azabu_juban",
       "name": "麻布十番",
       "kana": "あざぶじゅうばん azabujuban",
       "area": "港・六本木・赤坂",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "麻布十番",
+        "en": "Azabu-juban",
+        "zh-Hans": "麻布十番",
+        "zh-Hant": "麻布十番",
+        "ko": "아자부주반"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "akabanebashi",
       "name": "赤羽橋（東京タワー前）",
       "kana": "あかばねばし とうきょうたわー akabanebashi",
       "area": "港・六本木・赤坂",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "赤羽橋（東京タワー前）",
+        "en": "Akabanebashi (Tokyo Tower)",
+        "zh-Hans": "赤羽桥（东京塔前）",
+        "zh-Hant": "赤羽橋（東京鐵塔前）",
+        "ko": "아카바네바시(도쿄타워 앞)"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shirokane_takanawa",
       "name": "白金高輪",
       "kana": "しろかねたかなわ shirokanetakanawa",
       "area": "港・六本木・赤坂",
-      "barrierFree": "対面ホーム乗換・エレベーター完備"
+      "barrierFree": "対面ホーム乗換・エレベーター完備",
+      "names": {
+        "ja": "白金高輪",
+        "en": "Shirokane-takanawa",
+        "zh-Hans": "白金高轮",
+        "zh-Hant": "白金高輪",
+        "ko": "시로카네타카나와"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "対面ホーム乗換・エレベーター完備",
+        "en": "Cross-platform transfer & elevator",
+        "zh-Hans": "同台换乘·配备电梯",
+        "zh-Hant": "同月台轉乘·配備電梯",
+        "ko": "대면 환승·엘리베이터 완비"
+      }
     },
     {
       "id": "shibakoen",
       "name": "芝公園",
       "kana": "しばこうえん shibakoen",
       "area": "港・六本木・赤坂",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "芝公園",
+        "en": "Shibakoen",
+        "zh-Hans": "芝公园",
+        "zh-Hant": "芝公園",
+        "ko": "시바코엔"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "onamon",
       "name": "御成門",
       "kana": "おなりもん onarimon",
       "area": "港・六本木・赤坂",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "御成門",
+        "en": "Onarimon",
+        "zh-Hans": "御成门",
+        "zh-Hant": "御成門",
+        "ko": "오나리몬"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "daimon",
       "name": "大門（浜松町）",
       "kana": "だいもん はままつちょう daimon hamamatsucho",
       "area": "港・六本木・赤坂",
-      "barrierFree": "エレベーター完備（浅草線〜大江戸線乗換）"
+      "barrierFree": "エレベーター完備（浅草線〜大江戸線乗換）",
+      "names": {
+        "ja": "大門（浜松町）",
+        "en": "Daimon (Hamamatsucho)",
+        "zh-Hans": "大门（滨松町）",
+        "zh-Hant": "大門（濱松町）",
+        "ko": "다이몬(하마마쓰초)"
+      },
+      "areas": {
+        "ja": "港・六本木・赤坂",
+        "en": "Minato / Roppongi / Akasaka",
+        "zh-Hans": "港区·六本木·赤坂",
+        "zh-Hant": "港區·六本木·赤坂",
+        "ko": "미나토·롯폰기·아카사카"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（浅草線〜大江戸線乗換）",
+        "en": "Elevator (Asakusa - Oedo Line transfer)",
+        "zh-Hans": "配备电梯（浅草线～大江户线换乘）",
+        "zh-Hant": "配備電梯（淺草線～大江戶線轉乘）",
+        "ko": "엘리베이터 완비(아사쿠사선~오에도선 환승)"
+      }
     },
     {
       "id": "mita",
       "name": "三田（田町）",
       "kana": "みた たまち mita tamachi",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター完備（浅草線〜三田線乗換）"
+      "barrierFree": "エレベーター完備（浅草線〜三田線乗換）",
+      "names": {
+        "ja": "三田（田町）",
+        "en": "Mita (Tamachi)",
+        "zh-Hans": "三田（田町）",
+        "zh-Hant": "三田（田町）",
+        "ko": "미타(다마치)"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（浅草線〜三田線乗換）",
+        "en": "Elevator (Asakusa - Mita Line transfer)",
+        "zh-Hans": "配备电梯（浅草线～三田线换乘）",
+        "zh-Hant": "配備電梯（淺草線～三田線轉乘）",
+        "ko": "엘리베이터 완비(아사쿠사선~미타선 환승)"
+      }
     },
     {
       "id": "sengakuji",
       "name": "泉岳寺（高輪ゲートウェイ）",
       "kana": "せんがくじ たかなわ sengakuji",
       "area": "品川・五反田・目黒",
-      "barrierFree": "対面乗換・エレベーター完備（京急直通境界）"
+      "barrierFree": "対面乗換・エレベーター完備（京急直通境界）",
+      "names": {
+        "ja": "泉岳寺（高輪ゲートウェイ）",
+        "en": "Sengakuji (Takanawa Gateway)",
+        "zh-Hans": "泉岳寺（高轮Gateway）",
+        "zh-Hant": "泉岳寺（高輪Gateway）",
+        "ko": "센가쿠지(다카나와 게이트웨이)"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "対面乗換・エレベーター完備（京急直通境界）",
+        "en": "Cross-platform transfer & elevator (Keikyu through boundary)",
+        "zh-Hans": "同台换乘·配备电梯（京急直通分界站）",
+        "zh-Hant": "同月台轉乘·配備電梯（京急直通分界站）",
+        "ko": "대면 환승·엘리베이터 완비(게이큐 직통 경계)"
+      }
     },
     {
       "id": "takanawadai",
       "name": "高輪台",
       "kana": "たかなわだい takanawadai",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "高輪台",
+        "en": "Takanawadai",
+        "zh-Hans": "高轮台",
+        "zh-Hant": "高輪台",
+        "ko": "다카나와다이"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shinagawa",
       "name": "品川",
       "kana": "しながわ shinagawa",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "品川",
+        "en": "Shinagawa",
+        "zh-Hans": "品川",
+        "zh-Hant": "品川",
+        "ko": "시나가와"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "osaki",
       "name": "大崎",
       "kana": "おおさき osaki",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "大崎",
+        "en": "Osaki",
+        "zh-Hans": "大崎",
+        "zh-Hant": "大崎",
+        "ko": "오사키"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "gotanda",
       "name": "五反田",
       "kana": "ごたんだ gotanda",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター完備（JR〜都営浅草線乗換）"
+      "barrierFree": "エレベーター完備（JR〜都営浅草線乗換）",
+      "names": {
+        "ja": "五反田",
+        "en": "Gotanda",
+        "zh-Hans": "五反田",
+        "zh-Hant": "五反田",
+        "ko": "고탄다"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（JR〜都営浅草線乗換）",
+        "en": "Elevator (JR - Toei Asakusa Line transfer)",
+        "zh-Hans": "配备电梯（JR～都营浅草线换乘）",
+        "zh-Hant": "配備電梯（JR～都營淺草線轉乘）",
+        "ko": "엘리베이터 완비(JR~도에이 아사쿠사선 환승)"
+      }
     },
     {
       "id": "togoshi",
       "name": "戸越（戸越銀座）",
       "kana": "とごし とごしぎんざ togoshi",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "戸越（戸越銀座）",
+        "en": "Togoshi (Togoshi-ginza)",
+        "zh-Hans": "户越（户越银座）",
+        "zh-Hant": "戶越（戶越銀座）",
+        "ko": "도고시(도고시긴자)"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nakanobu",
       "name": "中延",
       "kana": "なかのぶ nakanobu",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "中延",
+        "en": "Nakanobu",
+        "zh-Hans": "中延",
+        "zh-Hant": "中延",
+        "ko": "나카노부"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "magome",
       "name": "西馬込（馬込）",
       "kana": "にしまごめ まごめ nishimagome",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター完備（都営浅草線始発）"
+      "barrierFree": "エレベーター完備（都営浅草線始発）",
+      "names": {
+        "ja": "西馬込（馬込）",
+        "en": "Nishi-magome (Magome)",
+        "zh-Hans": "西马込（马込）",
+        "zh-Hant": "西馬込（馬込）",
+        "ko": "니시마고메(마고메)"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（都営浅草線始発）",
+        "en": "Elevator (Toei Asakusa Line terminal)",
+        "zh-Hans": "配备电梯（都营浅草线始发站）",
+        "zh-Hant": "配備電梯（都營淺草線起點站）",
+        "ko": "엘리베이터 완비(도에이 아사쿠사선 시발역)"
+      }
     },
     {
       "id": "kamata",
       "name": "蒲田（京急蒲田）",
       "kana": "かまた kamata",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "蒲田（京急蒲田）",
+        "en": "Kamata (Keikyu-Kamata)",
+        "zh-Hans": "蒲田（京急蒲田）",
+        "zh-Hant": "蒲田（京急蒲田）",
+        "ko": "가마타(게이큐 가마타)"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "haneda_airport",
       "name": "羽田空港第1・第2ターミナル",
       "kana": "はねだくうこう haneda",
       "area": "品川・五反田・目黒",
-      "barrierFree": "エレベーター・バリアフリー完全対応"
+      "barrierFree": "エレベーター・バリアフリー完全対応",
+      "names": {
+        "ja": "羽田空港第1・第2ターミナル",
+        "en": "Haneda Airport Terminal 1 & 2",
+        "zh-Hans": "羽田机场第1·第2航站楼",
+        "zh-Hant": "羽田機場第1·第2航廈",
+        "ko": "하네다 공항 제1·제2터미널"
+      },
+      "areas": {
+        "ja": "品川・五反田・目黒",
+        "en": "Shinagawa / Gotanda / Meguro",
+        "zh-Hans": "品川·五反田·目黑",
+        "zh-Hant": "品川·五反田·目黑",
+        "ko": "시나가와·고탄다·메구로"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・バリアフリー完全対応",
+        "en": "Full elevator & barrier-free access",
+        "zh-Hans": "电梯及全套无障碍设施齐全",
+        "zh-Hant": "電梯及全套無障礙設施齊全",
+        "ko": "엘리베이터·배리어프리 완비"
+      }
     },
     {
       "id": "shiodome",
       "name": "汐留（新橋）",
       "kana": "しおどめ しんばし shiodome shimbashi",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "汐留（新橋）",
+        "en": "Shiodome (Shimbashi)",
+        "zh-Hans": "汐留（新桥）",
+        "zh-Hant": "汐留（新橋）",
+        "ko": "시오도메(신바시)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "tsukijishijo",
       "name": "築地市場（築地）",
       "kana": "つきじしじょう つきじ tsukiji",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "築地市場（築地）",
+        "en": "Tsukijishijo (Tsukiji)",
+        "zh-Hans": "筑地市场（筑地）",
+        "zh-Hant": "築地市場（築地）",
+        "ko": "쓰키지시조(쓰키지)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "higashi_ginza",
       "name": "東銀座（銀座）",
       "kana": "ひがしぎんざ ぎんざ ginza",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "東銀座（銀座）",
+        "en": "Higashi-ginza (Ginza)",
+        "zh-Hans": "东银座（银座）",
+        "zh-Hant": "東銀座（銀座）",
+        "ko": "히가시긴자(긴자)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "takara_cho",
       "name": "宝町（京橋・東京駅八重洲口）",
       "kana": "たからちょう きょうばし とうきょう tokyo",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "宝町（京橋・東京駅八重洲口）",
+        "en": "Takaracho (Kyobashi / Tokyo Sta. Yaesu)",
+        "zh-Hans": "宝町（京桥·东京站八重洲口）",
+        "zh-Hant": "寶町（京橋·東京站八重洲口）",
+        "ko": "다카라초(교바시·도쿄역 야에스출구)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nihombashi",
       "name": "日本橋",
       "kana": "にほんばし nihombashi",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "日本橋",
+        "en": "Nihombashi",
+        "zh-Hans": "日本桥",
+        "zh-Hant": "日本橋",
+        "ko": "니혼바시"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ningyocho",
       "name": "人形町（水天宮前）",
       "kana": "にんぎょうちょう すいてんぐうまえ ningyocho",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "人形町（水天宮前）",
+        "en": "Ningyocho (Suitengumae)",
+        "zh-Hans": "人形町（水天宫前）",
+        "zh-Hant": "人形町（水天宮前）",
+        "ko": "닌교초(스이텐구마에)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "hamacho",
       "name": "浜町",
       "kana": "はまちょう hamacho",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "浜町",
+        "en": "Hamacho",
+        "zh-Hans": "滨町",
+        "zh-Hant": "濱町",
+        "ko": "하마초"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "bakuro_yokoyama",
       "name": "馬喰横山（東日本橋・馬喰町）",
       "kana": "ばくろよこやま ひがしにほんばし bakuroyokoyama",
       "area": "東京・銀座・新橋",
-      "barrierFree": "地下連絡通路・エレベーター完備（新宿線〜浅草線乗換）"
+      "barrierFree": "地下連絡通路・エレベーター完備（新宿線〜浅草線乗換）",
+      "names": {
+        "ja": "馬喰横山（東日本橋・馬喰町）",
+        "en": "Bakuro-yokoyama (Higashi-nihombashi / Bakurocho)",
+        "zh-Hans": "马喰横山（东日本桥·马喰町）",
+        "zh-Hant": "馬喰橫山（東日本橋·馬喰町）",
+        "ko": "바쿠로요코야마(히가시니혼바시·바쿠로초)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "地下連絡通路・エレベーター完備（新宿線〜浅草線乗換）",
+        "en": "Underground passage & elevator (Shinjuku - Asakusa transfer)",
+        "zh-Hans": "地下联络通道·电梯（新宿线～浅草线换乘）",
+        "zh-Hant": "地下聯絡通道·電梯（新宿線～淺草線轉乘）",
+        "ko": "지하 연결통로·엘리베이터 완비(신주쿠선~아사쿠사선 환승)"
+      }
     },
     {
       "id": "iwamotocho",
       "name": "岩本町（秋葉原）",
       "kana": "いわもとちょう あきはばら akihabara iwamotocho",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "岩本町（秋葉原）",
+        "en": "Iwamotocho (Akihabara)",
+        "zh-Hans": "岩本町（秋叶原）",
+        "zh-Hant": "岩本町（秋葉原）",
+        "ko": "이와모토초(아키하바라)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "otemachi",
       "name": "大手町（東京駅丸の内口）",
       "kana": "おおてまち とうきょう otemachi tokyo",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター・地下通路完備"
+      "barrierFree": "エレベーター・地下通路完備",
+      "names": {
+        "ja": "大手町（東京駅丸の内口）",
+        "en": "Otemachi (Tokyo Sta. Marunouchi)",
+        "zh-Hans": "大手町（东京站丸之内口）",
+        "zh-Hant": "大手町（東京站丸之內口）",
+        "ko": "오테마치(도쿄역 마루노우치출구)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・地下通路完備",
+        "en": "Elevator & underground passage",
+        "zh-Hans": "配备电梯·地下通道",
+        "zh-Hant": "配備電梯·地下通道",
+        "ko": "엘리베이터·지하 통로 완비"
+      }
     },
     {
       "id": "hibiya",
       "name": "日比谷（有楽町）",
       "kana": "ひびや ゆうらくちょう hibiya yurakucho",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "日比谷（有楽町）",
+        "en": "Hibiya (Yurakucho)",
+        "zh-Hans": "日比谷（有乐町）",
+        "zh-Hant": "日比谷（有樂町）",
+        "ko": "히비야(유라쿠초)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "uchisaiwaicho",
       "name": "内幸町（霞ケ関）",
       "kana": "うちさいわいちょう かすみがせき uchisaiwaicho",
       "area": "東京・銀座・新橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "内幸町（霞ケ関）",
+        "en": "Uchisaiwaicho (Kasumigaseki)",
+        "zh-Hans": "内幸町（霞关）",
+        "zh-Hant": "內幸町（霞關）",
+        "ko": "우치사이와이초(가스미가세키)"
+      },
+      "areas": {
+        "ja": "東京・銀座・新橋",
+        "en": "Tokyo / Ginza / Shimbashi",
+        "zh-Hans": "东京·银座·新桥",
+        "zh-Hant": "東京·銀座·新橋",
+        "ko": "도쿄·긴자·신바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ichigaya",
       "name": "市ヶ谷",
       "kana": "いちがや ichigaya",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "市ヶ谷",
+        "en": "Ichigaya",
+        "zh-Hans": "市谷",
+        "zh-Hant": "市谷",
+        "ko": "이치가야"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kudanshita",
       "name": "九段下",
       "kana": "くだんした kudanshita",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "対面ホーム乗換（新宿線〜半蔵門線）・エレベーター完備"
+      "barrierFree": "対面ホーム乗換（新宿線〜半蔵門線）・エレベーター完備",
+      "names": {
+        "ja": "九段下",
+        "en": "Kudanshita",
+        "zh-Hans": "九段下",
+        "zh-Hant": "九段下",
+        "ko": "구단시타"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "対面ホーム乗換（新宿線〜半蔵門線）・エレベーター完備",
+        "en": "Cross-platform transfer (Shinjuku - Hanzomon) & elevator",
+        "zh-Hans": "同台换乘（新宿线～半藏门线）·配备电梯",
+        "zh-Hant": "同月台轉乘（新宿線～半藏門線）·配備電梯",
+        "ko": "대면 환승(신주쿠선~한조몬선)·엘리베이터 완비"
+      }
     },
     {
       "id": "jimbocho",
       "name": "神保町",
       "kana": "じんぼうちょう jimbocho",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "エレベーター完備（都営新宿線〜三田線乗換拠点）"
+      "barrierFree": "エレベーター完備（都営新宿線〜三田線乗換拠点）",
+      "names": {
+        "ja": "神保町",
+        "en": "Jimbocho",
+        "zh-Hans": "神保町",
+        "zh-Hant": "神保町",
+        "ko": "진보초"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（都営新宿線〜三田線乗換拠点）",
+        "en": "Elevator (Toei Shinjuku - Mita Line hub)",
+        "zh-Hans": "配备电梯（都营新宿线～三田线换乘枢纽）",
+        "zh-Hant": "配備電梯（都營新宿線～三田線轉乘樞紐）",
+        "ko": "엘리베이터 완비(도에이 신주쿠선~미타선 환승 거점)"
+      }
     },
     {
       "id": "suidobashi",
       "name": "水道橋",
       "kana": "すいどうばし suidobashi",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "水道橋",
+        "en": "Suidobashi",
+        "zh-Hans": "水道桥",
+        "zh-Hant": "水道橋",
+        "ko": "스이도바시"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ogawamachi",
       "name": "小川町（淡路町・新御茶ノ水・御茶ノ水）",
       "kana": "おがわまち おちゃのみず あわじちょう ochanomizu ogawamachi",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "小川町（淡路町・新御茶ノ水・御茶ノ水）",
+        "en": "Ogawamachi (Awajicho / Ochanomizu)",
+        "zh-Hans": "小川町（淡路町·新御茶之水·御茶之水）",
+        "zh-Hant": "小川町（淡路町·新御茶之水·御茶之水）",
+        "ko": "오가와마치(아와지초·신오차노미즈·오차노미즈)"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "iidabashi",
       "name": "飯田橋",
       "kana": "いいだばし iidabashi",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "飯田橋",
+        "en": "Iidabashi",
+        "zh-Hans": "饭田桥",
+        "zh-Hant": "飯田橋",
+        "ko": "이다바시"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kasuga",
       "name": "春日（後楽園）",
       "kana": "かすが こうらくえん kasuga korakuen",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "エレベーター完備（三田線〜大江戸線改札内乗換）"
+      "barrierFree": "エレベーター完備（三田線〜大江戸線改札内乗換）",
+      "names": {
+        "ja": "春日（後楽園）",
+        "en": "Kasuga (Korakuen)",
+        "zh-Hans": "春日（后乐园）",
+        "zh-Hant": "春日（後樂園）",
+        "ko": "가스가(고라쿠엔)"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（三田線〜大江戸線改札内乗換）",
+        "en": "Elevator (In-gate Mita - Oedo Line transfer)",
+        "zh-Hans": "配备电梯（三田线～大江户线站内换乘）",
+        "zh-Hant": "配備電梯（三田線～大江戶線站內轉乘）",
+        "ko": "엘리베이터 완비(미타선~오에도선 개찰구 내 환승)"
+      }
     },
     {
       "id": "sengoku",
       "name": "千石",
       "kana": "せんごく sengoku",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "千石",
+        "en": "Sengoku",
+        "zh-Hans": "千石",
+        "zh-Hant": "千石",
+        "ko": "센고쿠"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "hakusan",
       "name": "白山",
       "kana": "はくさん hakusan",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "白山",
+        "en": "Hakusan",
+        "zh-Hans": "白山",
+        "zh-Hant": "白山",
+        "ko": "하쿠산"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "hongo_sanchome",
       "name": "本郷三丁目",
       "kana": "ほんごうさんちょうめ hongosanchome",
       "area": "千代田・文京・飯田橋",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "本郷三丁目",
+        "en": "Hongo-sanchome",
+        "zh-Hans": "本乡三丁目",
+        "zh-Hant": "本鄉三丁目",
+        "ko": "혼고산초메"
+      },
+      "areas": {
+        "ja": "千代田・文京・飯田橋",
+        "en": "Chiyoda / Bunkyo / Iidabashi",
+        "zh-Hans": "千代田·文京·饭田桥",
+        "zh-Hant": "千代田·文京·飯田橋",
+        "ko": "지요다·분쿄·이다바시"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nakai",
       "name": "中井",
       "kana": "なかい nakai",
       "area": "新宿・中野・杉並",
-      "barrierFree": "エレベーター完備（大江戸線〜西武新宿線乗換）"
+      "barrierFree": "エレベーター完備（大江戸線〜西武新宿線乗換）",
+      "names": {
+        "ja": "中井",
+        "en": "Nakai",
+        "zh-Hans": "中井",
+        "zh-Hant": "中井",
+        "ko": "나카이"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（大江戸線〜西武新宿線乗換）",
+        "en": "Elevator (Oedo - Seibu Shinjuku Line transfer)",
+        "zh-Hans": "配备电梯（大江户线～西武新宿线换乘）",
+        "zh-Hant": "配備電梯（大江戶線～西武新宿線轉乘）",
+        "ko": "엘리베이터 완비(오에도선~세이부 신주쿠선 환승)"
+      }
     },
     {
       "id": "asakusabashi",
       "name": "浅草橋",
       "kana": "あさくさばし asakusabashi",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備（JR総武線〜都営浅草線乗換）"
+      "barrierFree": "エレベーター完備（JR総武線〜都営浅草線乗換）",
+      "names": {
+        "ja": "浅草橋",
+        "en": "Asakusabashi",
+        "zh-Hans": "浅草桥",
+        "zh-Hant": "淺草橋",
+        "ko": "아사쿠사바시"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（JR総武線〜都営浅草線乗換）",
+        "en": "Elevator (JR Sobu - Toei Asakusa Line transfer)",
+        "zh-Hans": "配备电梯（JR总武线～都营浅草线换乘）",
+        "zh-Hant": "配備電梯（JR總武線～都營淺草線轉乘）",
+        "ko": "엘리베이터 완비(JR 소부선~도에이 아사쿠사선 환승)"
+      }
     },
     {
       "id": "ueno_okachimachi",
       "name": "上野御徒町（上野・御徒町・仲御徒町）",
       "kana": "うえのおかちまち うえの ueno",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター・地下通路完備"
+      "barrierFree": "エレベーター・地下通路完備",
+      "names": {
+        "ja": "上野御徒町（上野・御徒町・仲御徒町）",
+        "en": "Ueno-okachimachi (Ueno / Okachimachi)",
+        "zh-Hans": "上野御徒町（上野·御徒町·仲御徒町）",
+        "zh-Hant": "上野御徒町（上野·御徒町·仲御徒町）",
+        "ko": "우에노오카치마치(우에노·오카치마치)"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・地下通路完備",
+        "en": "Elevator & underground passage",
+        "zh-Hans": "配备电梯·地下通道",
+        "zh-Hant": "配備電梯·地下通道",
+        "ko": "엘리베이터·지하 통로 완비"
+      }
     },
     {
       "id": "shin_okachimachi",
       "name": "新御徒町",
       "kana": "しんおかちまち shinokachimachi",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "新御徒町",
+        "en": "Shin-okachimachi",
+        "zh-Hans": "新御徒町",
+        "zh-Hant": "新御徒町",
+        "ko": "신오카치마치"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kuramae",
       "name": "蔵前",
       "kana": "くらまえ kuramae",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備（※浅草線〜大江戸線は地上乗換）"
+      "barrierFree": "エレベーター完備（※浅草線〜大江戸線は地上乗換）",
+      "names": {
+        "ja": "蔵前",
+        "en": "Kuramae",
+        "zh-Hans": "藏前",
+        "zh-Hant": "藏前",
+        "ko": "구라마에"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（※浅草線〜大江戸線は地上乗換）",
+        "en": "Elevator (Street-level transfer: Asakusa - Oedo)",
+        "zh-Hans": "配备电梯（浅草线～大江户线需地面换乘）",
+        "zh-Hant": "配備電梯（淺草線～大江戶線需地面轉乘）",
+        "ko": "엘리베이터 완비(아사쿠사선~오에도선은 지상 환승)"
+      }
     },
     {
       "id": "asakusa",
       "name": "浅草",
       "kana": "あさくさ asakusa",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "浅草",
+        "en": "Asakusa",
+        "zh-Hans": "浅草",
+        "zh-Hant": "淺草",
+        "ko": "아사쿠사"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "honjo_azumabashi",
       "name": "本所吾妻橋",
       "kana": "ほんじょあづまばし honjoazumabashi",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "本所吾妻橋",
+        "en": "Honjo-azumabashi",
+        "zh-Hans": "本所吾妻桥",
+        "zh-Hant": "本所吾妻橋",
+        "ko": "혼조아즈마바시"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "oshiage",
       "name": "押上（スカイツリー前）",
       "kana": "おしあげ すかいつりー oshiage skytree",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "押上（スカイツリー前）",
+        "en": "Oshiage (Skytree)",
+        "zh-Hans": "押上（晴空塔前）",
+        "zh-Hant": "押上（晴空塔前）",
+        "ko": "오시아게(스카이트리 앞)"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "kinshicho",
       "name": "錦糸町",
       "kana": "きんしちょう kinshicho",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "錦糸町",
+        "en": "Kinshicho",
+        "zh-Hans": "锦糸町",
+        "zh-Hant": "錦糸町",
+        "ko": "긴시초"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kameido",
       "name": "亀戸",
       "kana": "かめいど kameido",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "亀戸",
+        "en": "Kameido",
+        "zh-Hans": "龟户",
+        "zh-Hant": "龜戶",
+        "ko": "가메이도"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ryogoku",
       "name": "両国",
       "kana": "りょうごく ryogoku",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "両国",
+        "en": "Ryogoku",
+        "zh-Hans": "两国",
+        "zh-Hant": "兩國",
+        "ko": "료고쿠"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "morishita",
       "name": "森下",
       "kana": "もりした morishita",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備（新宿線〜大江戸線改札内乗換）"
+      "barrierFree": "エレベーター完備（新宿線〜大江戸線改札内乗換）",
+      "names": {
+        "ja": "森下",
+        "en": "Morishita",
+        "zh-Hans": "森下",
+        "zh-Hant": "森下",
+        "ko": "모리시타"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（新宿線〜大江戸線改札内乗換）",
+        "en": "Elevator (In-gate Shinjuku - Oedo Line transfer)",
+        "zh-Hans": "配备电梯（新宿线～大江户线站内换乘）",
+        "zh-Hant": "配備電梯（新宿線～大江戶線站內轉乘）",
+        "ko": "엘리베이터 완비(신주쿠선~오에도선 개찰구 내 환승)"
+      }
     },
     {
       "id": "kikukawa",
       "name": "菊川",
       "kana": "きくかわ kikukawa",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "菊川",
+        "en": "Kikukawa",
+        "zh-Hans": "菊川",
+        "zh-Hant": "菊川",
+        "ko": "기쿠카와"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "sumiyoshi",
       "name": "住吉",
       "kana": "すみよし sumiyoshi",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "住吉",
+        "en": "Sumiyoshi",
+        "zh-Hans": "住吉",
+        "zh-Hant": "住吉",
+        "ko": "스미요시"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nishi_ojima",
       "name": "西大島",
       "kana": "にしおおじま nishiojima",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "西大島",
+        "en": "Nishi-ojima",
+        "zh-Hans": "西大岛",
+        "zh-Hant": "西大島",
+        "ko": "니시오지마"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ojima",
       "name": "大島",
       "kana": "おおじま ojima",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "大島",
+        "en": "Ojima",
+        "zh-Hans": "大岛",
+        "zh-Hant": "大島",
+        "ko": "오지마"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "higashi_ojima",
       "name": "東大島",
       "kana": "ひがしおおじま higashiojima",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "東大島",
+        "en": "Higashi-ojima",
+        "zh-Hans": "东大岛",
+        "zh-Hant": "東大島",
+        "ko": "히가시오지마"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "funabori",
       "name": "船堀",
       "kana": "ふなぼり funabori",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター・スロープ完備"
+      "barrierFree": "エレベーター・スロープ完備",
+      "names": {
+        "ja": "船堀",
+        "en": "Funabori",
+        "zh-Hans": "船堀",
+        "zh-Hant": "船堀",
+        "ko": "후나보리"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・スロープ完備",
+        "en": "Elevator & ramp available",
+        "zh-Hans": "配备电梯·无障碍坡道",
+        "zh-Hant": "配備電梯·無障礙坡道",
+        "ko": "엘리베이터·경사로 완비"
+      }
     },
     {
       "id": "ichinoe",
       "name": "一之江",
       "kana": "いちのえ ichinoe",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "一之江",
+        "en": "Ichinoe",
+        "zh-Hans": "一之江",
+        "zh-Hant": "一之江",
+        "ko": "이치노에"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "mizue",
       "name": "瑞江",
       "kana": "みずえ mizue",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "瑞江",
+        "en": "Mizue",
+        "zh-Hans": "瑞江",
+        "zh-Hant": "瑞江",
+        "ko": "미즈에"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shinozaki",
       "name": "篠崎",
       "kana": "しのざき shinozaki",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "篠崎",
+        "en": "Shinozaki",
+        "zh-Hans": "篠崎",
+        "zh-Hant": "篠崎",
+        "ko": "시노자키"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kiyosumi_shirakawa",
       "name": "清澄白河",
       "kana": "きよすみしらかわ kiyosumishirakawa",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "清澄白河",
+        "en": "Kiyosumi-shirakawa",
+        "zh-Hans": "清澄白河",
+        "zh-Hant": "清澄白河",
+        "ko": "기요스미시라카와"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "monzen_nakacho",
       "name": "門前仲町",
       "kana": "もんぜんなかちょう monzennakacho",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "門前仲町",
+        "en": "Monzen-nakacho",
+        "zh-Hans": "门前仲町",
+        "zh-Hant": "門前仲町",
+        "ko": "몬젠나카초"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kachidoki",
       "name": "勝どき",
       "kana": "かちどき kachidoki",
       "area": "湾岸・豊洲・お台場",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "勝どき",
+        "en": "Kachidoki",
+        "zh-Hans": "胜哄",
+        "zh-Hant": "勝鬨",
+        "ko": "가치도키"
+      },
+      "areas": {
+        "ja": "湾岸・豊洲・お台場",
+        "en": "Bayfront / Toyosu / Odaiba",
+        "zh-Hans": "海湾·丰洲·台场",
+        "zh-Hant": "海灣·豐洲·台場",
+        "ko": "완간·도요스·오다이바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "tsukishima",
       "name": "月島",
       "kana": "つきしま tsukishima",
       "area": "湾岸・豊洲・お台場",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "月島",
+        "en": "Tsukishima",
+        "zh-Hans": "月岛",
+        "zh-Hant": "月島",
+        "ko": "쓰키시마"
+      },
+      "areas": {
+        "ja": "湾岸・豊洲・お台場",
+        "en": "Bayfront / Toyosu / Odaiba",
+        "zh-Hans": "海湾·丰洲·台场",
+        "zh-Hant": "海灣·豐洲·台場",
+        "ko": "완간·도요스·오다이바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "toyosu",
       "name": "豊洲",
       "kana": "とよす toyosu",
       "area": "湾岸・豊洲・お台場",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "豊洲",
+        "en": "Toyosu",
+        "zh-Hans": "丰洲",
+        "zh-Hant": "豐洲",
+        "ko": "도요스"
+      },
+      "areas": {
+        "ja": "湾岸・豊洲・お台場",
+        "en": "Bayfront / Toyosu / Odaiba",
+        "zh-Hans": "海湾·丰洲·台场",
+        "zh-Hant": "海灣·豐洲·台場",
+        "ko": "완간·도요스·오다이바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "daiba",
       "name": "お台場海浜公園（東京テレポート）",
       "kana": "おだいば とうきょうてれぽーと odaiba",
       "area": "湾岸・豊洲・お台場",
-      "barrierFree": "エレベーター・スロープ完備"
+      "barrierFree": "エレベーター・スロープ完備",
+      "names": {
+        "ja": "お台場海浜公園（東京テレポート）",
+        "en": "Odaiba-kaihinkoen (Tokyo Teleport)",
+        "zh-Hans": "台场海滨公园（东京电讯港）",
+        "zh-Hant": "台場海濱公園（東京電訊港）",
+        "ko": "오다이바카이힌코엔(도쿄 텔레포트)"
+      },
+      "areas": {
+        "ja": "湾岸・豊洲・お台場",
+        "en": "Bayfront / Toyosu / Odaiba",
+        "zh-Hans": "海湾·丰洲·台场",
+        "zh-Hant": "海灣·豐洲·台場",
+        "ko": "완간·도요스·오다이바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・スロープ完備",
+        "en": "Elevator & ramp available",
+        "zh-Hans": "配备电梯·无障碍坡道",
+        "zh-Hant": "配備電梯·無障礙坡道",
+        "ko": "엘리베이터·경사로 완비"
+      }
     },
     {
       "id": "ikebukuro",
       "name": "池袋",
       "kana": "いけぶくろ ikebukuro",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター・多機能トイレ完備"
+      "barrierFree": "エレベーター・多機能トイレ完備",
+      "names": {
+        "ja": "池袋",
+        "en": "Ikebukuro",
+        "zh-Hans": "池袋",
+        "zh-Hant": "池袋",
+        "ko": "이케부쿠로"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・多機能トイレ完備",
+        "en": "Elevator & accessible toilet",
+        "zh-Hans": "配备电梯·多功能卫生间",
+        "zh-Hant": "配備電梯·多功能廁所",
+        "ko": "엘리베이터·다기능 화장실 완비"
+      }
     },
     {
       "id": "sugamo",
       "name": "巣鴨",
       "kana": "すがも sugamo",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備（JR〜都営三田線乗換）"
+      "barrierFree": "エレベーター完備（JR〜都営三田線乗換）",
+      "names": {
+        "ja": "巣鴨",
+        "en": "Sugamo",
+        "zh-Hans": "巢鸭",
+        "zh-Hant": "巢鴨",
+        "ko": "스가모"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（JR〜都営三田線乗換）",
+        "en": "Elevator (JR - Toei Mita Line transfer)",
+        "zh-Hans": "配备电梯（JR～都营三田线换乘）",
+        "zh-Hant": "配備電梯（JR～都營三田線轉乘）",
+        "ko": "엘리베이터 완비(JR~도에이 미타선 환승)"
+      }
     },
     {
       "id": "nishi_sugamo",
       "name": "西巣鴨",
       "kana": "にしすがも nishisugamo",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "西巣鴨",
+        "en": "Nishi-sugamo",
+        "zh-Hans": "西巢鸭",
+        "zh-Hant": "西巢鴨",
+        "ko": "니시스가모"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shin_itabashi",
       "name": "新板橋（板橋）",
       "kana": "しんいたばし いたばし itabashi",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "新板橋（板橋）",
+        "en": "Shin-itabashi (Itabashi)",
+        "zh-Hans": "新板桥（板桥）",
+        "zh-Hant": "新板橋（板橋）",
+        "ko": "신이타바시(이타바시)"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "itabashi_kuyakushomae",
       "name": "板橋区役所前",
       "kana": "いたばしくやくしょまえ itabashikuyakushomae",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "板橋区役所前",
+        "en": "Itabashi-kuyakushomae",
+        "zh-Hans": "板桥区役所前",
+        "zh-Hant": "板橋區役所前",
+        "ko": "이타바시쿠야쿠쇼마에"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "itabashi_honcho",
       "name": "板橋本町",
       "kana": "いたばしほんちょう itabashihoncho",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "板橋本町",
+        "en": "Itabashi-honcho",
+        "zh-Hans": "板桥本町",
+        "zh-Hant": "板橋本町",
+        "ko": "이타바시혼초"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "motohasunuma",
       "name": "本蓮沼",
       "kana": "もとはすぬま motohasunuma",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "本蓮沼",
+        "en": "Motohasunuma",
+        "zh-Hans": "本莲沼",
+        "zh-Hant": "本蓮沼",
+        "ko": "모토하스누마"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shimura_sakaue",
       "name": "志村坂上",
       "kana": "しむらさかうえ shimurasakaue",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "志村坂上",
+        "en": "Shimura-sakaue",
+        "zh-Hans": "志村坂上",
+        "zh-Hant": "志村坂上",
+        "ko": "시무라사카우에"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shimura_sanchome",
       "name": "志村三丁目",
       "kana": "しむらさんちょうめ shimurasanchome",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "志村三丁目",
+        "en": "Shimura-sanchome",
+        "zh-Hans": "志村三丁目",
+        "zh-Hant": "志村三丁目",
+        "ko": "시무라산초메"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "hasune",
       "name": "蓮根",
       "kana": "はすね hasune",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "蓮根",
+        "en": "Hasune",
+        "zh-Hans": "莲根",
+        "zh-Hant": "蓮根",
+        "ko": "하스네"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nishidai",
       "name": "西台",
       "kana": "にしだい nishidai",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "西台",
+        "en": "Nishidai",
+        "zh-Hans": "西台",
+        "zh-Hant": "西台",
+        "ko": "니시다이"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "takashimadaira",
       "name": "高島平",
       "kana": "たかしまだいら takashimadaira",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "高島平",
+        "en": "Takashimadaira",
+        "zh-Hans": "高岛平",
+        "zh-Hant": "高島平",
+        "ko": "타카시마다이라"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nishi_takashimadaira",
       "name": "西高島平",
       "kana": "にしたかしまだいら nishitakashimadaira",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "西高島平",
+        "en": "Nishi-takashimadaira",
+        "zh-Hans": "西高岛平",
+        "zh-Hant": "西高島平",
+        "ko": "니시타카시마다이라"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ochiai_minaminagasaki",
       "name": "落合南長崎",
       "kana": "おちあいみなみながさき ochiaiminaminagasaki",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "落合南長崎",
+        "en": "Ochiai-minami-nagasaki",
+        "zh-Hans": "落合南长崎",
+        "zh-Hant": "落合南長崎",
+        "ko": "오치아이미나미나가사키"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "shin_egota",
       "name": "新江古田",
       "kana": "しんえごた shinegota",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "新江古田",
+        "en": "Shin-egota",
+        "zh-Hans": "新江古田",
+        "zh-Hant": "新江古田",
+        "ko": "신에고타"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nerima",
       "name": "練馬",
       "kana": "ねりま nerima",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "練馬",
+        "en": "Nerima",
+        "zh-Hans": "练马",
+        "zh-Hant": "練馬",
+        "ko": "네리마"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "toshimaen",
       "name": "豊島園",
       "kana": "としまえん toshimaen",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "豊島園",
+        "en": "Toshimaen",
+        "zh-Hans": "丰岛园",
+        "zh-Hant": "豐島園",
+        "ko": "도시마엔"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nerima_kasugacho",
       "name": "練馬春日町",
       "kana": "ねりまかすがちょう nerimakasugacho",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "練馬春日町",
+        "en": "Nerima-kasugacho",
+        "zh-Hans": "练马春日町",
+        "zh-Hant": "練馬春日町",
+        "ko": "네리마카스가초"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "hikarigaoka",
       "name": "光が丘",
       "kana": "ひかりがおか hikarigaoka",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備（都営大江戸線始発）"
+      "barrierFree": "エレベーター完備（都営大江戸線始発）",
+      "names": {
+        "ja": "光が丘",
+        "en": "Hikarigaoka",
+        "zh-Hans": "光丘",
+        "zh-Hant": "光丘",
+        "ko": "히카리가오카"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（都営大江戸線始発）",
+        "en": "Elevator (Toei Oedo Line terminal)",
+        "zh-Hans": "配备电梯（都营大江户线始发站）",
+        "zh-Hant": "配備電梯（都營大江戶線起點站）",
+        "ko": "엘리베이터 완비(도에이 오에도선 시발역)"
+      }
     },
     {
       "id": "nippori",
       "name": "日暮里",
       "kana": "にっぽり nippori",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備（舎人ライナー始発）"
+      "barrierFree": "エレベーター完備（舎人ライナー始発）",
+      "names": {
+        "ja": "日暮里",
+        "en": "Nippori",
+        "zh-Hans": "日暮里",
+        "zh-Hant": "日暮里",
+        "ko": "닛포리"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（舎人ライナー始発）",
+        "en": "Elevator (Toneri Liner terminal)",
+        "zh-Hans": "配备电梯（舍人线始发站）",
+        "zh-Hant": "配備電梯（舍人線起點站）",
+        "ko": "엘리베이터 완비(도네리 라이너 시발역)"
+      }
     },
     {
       "id": "nishi_nippori",
       "name": "西日暮里",
       "kana": "にしにっぽり nishinippori",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "西日暮里",
+        "en": "Nishi-nippori",
+        "zh-Hans": "西日暮里",
+        "zh-Hant": "西日暮里",
+        "ko": "니시닛포리"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "akado_shogakkomae",
       "name": "赤土小学校前",
       "kana": "あかどしょうがっこうまえ akadoshogakkomae",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "赤土小学校前",
+        "en": "Akado-shogakkomae",
+        "zh-Hans": "赤土小学前",
+        "zh-Hant": "赤土小學前",
+        "ko": "아카도쇼갓코마에"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kumanomae",
       "name": "熊野前",
       "kana": "くまのまえ kumanomae",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター・スロープ完備（都電〜舎人ライナー乗換）"
+      "barrierFree": "エレベーター・スロープ完備（都電〜舎人ライナー乗換）",
+      "names": {
+        "ja": "熊野前",
+        "en": "Kumanomae",
+        "zh-Hans": "熊野前",
+        "zh-Hant": "熊野前",
+        "ko": "구마노마에"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター・スロープ完備（都電〜舎人ライナー乗換）",
+        "en": "Elevator & ramp (Toden - Toneri Liner transfer)",
+        "zh-Hans": "配备电梯·坡道（都电～舍人线换乘）",
+        "zh-Hant": "配備電梯·坡道（都電～舍人線轉乘）",
+        "ko": "엘리베이터·경사로 완비(도덴~도네리 라이너 환승)"
+      }
     },
     {
       "id": "adachi_odai",
       "name": "足立小台",
       "kana": "あだちおだい adachiodai",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "足立小台",
+        "en": "Adachi-odai",
+        "zh-Hans": "足立小台",
+        "zh-Hant": "足立小台",
+        "ko": "아다치오다이"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "ogi_ohashi",
       "name": "扇大橋",
       "kana": "おうぎおおはし ogiohashi",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "扇大橋",
+        "en": "Ogi-ohashi",
+        "zh-Hans": "扇大桥",
+        "zh-Hant": "扇大橋",
+        "ko": "오기오하시"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "takano",
       "name": "高野",
       "kana": "こうや takano koya",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "高野",
+        "en": "Koya",
+        "zh-Hans": "高野",
+        "zh-Hant": "高野",
+        "ko": "고야"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kohoku",
       "name": "江北",
       "kana": "こうほく kohoku",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "江北",
+        "en": "Kohoku",
+        "zh-Hans": "江北",
+        "zh-Hant": "江北",
+        "ko": "고호쿠"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "nishiaraidaishi_nishi",
       "name": "西新井大師西",
       "kana": "にしあらいだいしにし nishiaraidaishinishi",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "西新井大師西",
+        "en": "Nishiaraidaishi-nishi",
+        "zh-Hans": "西新井大师西",
+        "zh-Hant": "西新井大師西",
+        "ko": "니시아라이다이시니시"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "yazaike",
       "name": "谷在家",
       "kana": "やざいけ yazaike",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "谷在家",
+        "en": "Yazaike",
+        "zh-Hans": "谷在家",
+        "zh-Hant": "谷在家",
+        "ko": "야자이케"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "toneri_koen",
       "name": "舎人公園",
       "kana": "とねりこうえん tonerikoen",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "舎人公園",
+        "en": "Toneri-koen",
+        "zh-Hans": "舍人公园",
+        "zh-Hant": "舍人公園",
+        "ko": "도네리코엔"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "toneri",
       "name": "舎人",
       "kana": "とねり toneri",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "舎人",
+        "en": "Toneri",
+        "zh-Hans": "舍人",
+        "zh-Hant": "舍人",
+        "ko": "도네리"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "minumadai_shinsuikoen",
       "name": "見沼代親水公園",
       "kana": "みぬまだいしんすいこうえん minumadai",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "見沼代親水公園",
+        "en": "Minumadai-shinsuikoen",
+        "zh-Hans": "见沼代亲水公园",
+        "zh-Hant": "見沼代親水公園",
+        "ko": "미누마다이신스이코엔"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "omokagebashi",
       "name": "面影橋",
       "kana": "おもかげばし omokagebashi",
       "area": "新宿・中野・杉並",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "面影橋",
+        "en": "Omokagebashi",
+        "zh-Hans": "面影桥",
+        "zh-Hant": "面影橋",
+        "ko": "오모카게바시"
+      },
+      "areas": {
+        "ja": "新宿・中野・杉並",
+        "en": "Shinjuku / Nakano / Suginami",
+        "zh-Hans": "新宿·中野·杉并",
+        "zh-Hant": "新宿·中野·杉並",
+        "ko": "신주쿠·나카노·스기나미"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "gakushuinshita",
       "name": "学習院下",
       "kana": "がくしゅういんした gakushuinshita",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "学習院下",
+        "en": "Gakushuinshita",
+        "zh-Hans": "学习院下",
+        "zh-Hant": "學習院下",
+        "ko": "가쿠슈인시타"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "kishibojimmae",
       "name": "鬼子母神前（雑司が谷）",
       "kana": "きしぼじんまえ ぞうしがや kishibojimmae zoshigaya",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備（副都心線雑司が谷乗換）"
+      "barrierFree": "スロープ完備（副都心線雑司が谷乗換）",
+      "names": {
+        "ja": "鬼子母神前（雑司が谷）",
+        "en": "Kishibojimmae (Zoshigaya)",
+        "zh-Hans": "鬼子母神前（杂司谷）",
+        "zh-Hant": "鬼子母神前（雜司谷）",
+        "ko": "기시보진마에(조시가야)"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備（副都心線雑司が谷乗換）",
+        "en": "Ramp (Fukutoshin Line Zoshigaya transfer)",
+        "zh-Hans": "配备坡道（换乘副都心线杂司谷站）",
+        "zh-Hant": "配備坡道（轉乘副都心線雜司谷站）",
+        "ko": "경사로 완비(후쿠토신선 조시가야 환승)"
+      }
     },
     {
       "id": "toden_zoshigaya",
       "name": "都電雑司ヶ谷",
       "kana": "とでんぞうしがや todenzoshigaya",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "都電雑司ヶ谷",
+        "en": "Toden-zoshigaya",
+        "zh-Hans": "都电杂司谷",
+        "zh-Hant": "都電雜司谷",
+        "ko": "도덴조시가야"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "higashi_ikebukuro_yonchome",
       "name": "東池袋四丁目（東池袋・サンシャイン前）",
       "kana": "ひがしいけぶくろよんちょうめ ひがしいけぶくろ higashiikebukuroyonchome higashiikebukuro",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ・エレベーター完備（東京さくらトラム／有楽町線東池袋駅直結）"
+      "barrierFree": "スロープ・エレベーター完備（東京さくらトラム／有楽町線東池袋駅直結）",
+      "names": {
+        "ja": "東池袋四丁目（東池袋・サンシャイン前）",
+        "en": "Higashi-ikebukuro-yonchome (Sunshine City)",
+        "zh-Hans": "东池袋四丁目（东池袋·太阳城前）",
+        "zh-Hant": "東池袋四丁目（東池袋·太陽城前）",
+        "ko": "히가시이케부쿠로욘초메(선샤인시티 앞)"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ・エレベーター完備（東京さくらトラム／有楽町線東池袋駅直結）",
+        "en": "Ramp & elevator (Direct to Yurakucho Line Higashi-ikebukuro)",
+        "zh-Hans": "配备坡道·电梯（直通有乐町线东池袋站）",
+        "zh-Hant": "配備坡道·電梯（直通有樂町線東池袋站）",
+        "ko": "경사로·엘리베이터 완비(유라쿠초선 히가시이케부쿠로역 직결)"
+      }
     },
     {
       "id": "mukohara",
       "name": "向原",
       "kana": "むこうはら mukohara",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "向原",
+        "en": "Mukohara",
+        "zh-Hans": "向原",
+        "zh-Hant": "向原",
+        "ko": "무코하라"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "otsuka_ekimae",
       "name": "大塚駅前（大塚）",
       "kana": "おおつかえきまえ おおつか otsuka",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ・エレベーター完備"
+      "barrierFree": "スロープ・エレベーター完備",
+      "names": {
+        "ja": "大塚駅前（大塚）",
+        "en": "Otsuka-ekimae (Otsuka)",
+        "zh-Hans": "大冢站前（大冢）",
+        "zh-Hant": "大塚站前（大塚）",
+        "ko": "오쓰카에키마에(오쓰카)"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ・エレベーター完備",
+        "en": "Ramp & elevator available",
+        "zh-Hans": "配备坡道·电梯",
+        "zh-Hant": "配備坡道·電梯",
+        "ko": "경사로·엘리베이터 완비"
+      }
     },
     {
       "id": "sugamoshinden",
       "name": "巣鴨新田",
       "kana": "すがもしんでん sugamoshinden",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "巣鴨新田",
+        "en": "Sugamo-shinden",
+        "zh-Hans": "巢鸭新田",
+        "zh-Hant": "巢鴨新田",
+        "ko": "스가모신덴"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "koshinzuka",
       "name": "庚申塚",
       "kana": "こうしんづか koshinzuka",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "庚申塚",
+        "en": "Koshinzuka",
+        "zh-Hans": "庚申塚",
+        "zh-Hant": "庚申塚",
+        "ko": "고신즈카"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "shin_koshinzuka",
       "name": "新庚申塚（西巣鴨）",
       "kana": "しんこうしんづか にしすがも shinkoshinzuka",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備（都営三田線西巣鴨駅乗換）"
+      "barrierFree": "スロープ完備（都営三田線西巣鴨駅乗換）",
+      "names": {
+        "ja": "新庚申塚（西巣鴨）",
+        "en": "Shin-koshinzuka (Nishi-sugamo)",
+        "zh-Hans": "新庚申塚（西巢鸭）",
+        "zh-Hant": "新庚申塚（西巢鴨）",
+        "ko": "신고신즈카(니시스가모)"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備（都営三田線西巣鴨駅乗換）",
+        "en": "Ramp (Toei Mita Line Nishi-sugamo transfer)",
+        "zh-Hans": "配备坡道（换乘都营三田线西巢鸭站）",
+        "zh-Hant": "配備坡道（轉乘都營三田線西巢鴨站）",
+        "ko": "경사로 완비(도에이 미타선 니시스가모역 환승)"
+      }
     },
     {
       "id": "nishigahara_yonchome",
       "name": "西ヶ原四丁目",
       "kana": "にしがはらよんちょうめ nishigaharayonchome",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "西ヶ原四丁目",
+        "en": "Nishigahara-yonchome",
+        "zh-Hans": "西原四丁目",
+        "zh-Hant": "西原四丁目",
+        "ko": "니시가하라욘초메"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "takino_gawa_itchome",
       "name": "滝野川一丁目",
       "kana": "たきのがわいっちょうめ takinogawaitchome",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "滝野川一丁目",
+        "en": "Takinogawa-itchome",
+        "zh-Hans": "泷野川一丁目",
+        "zh-Hant": "瀧野川一丁目",
+        "ko": "다키노가와잇초메"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "asambayama",
       "name": "飛鳥山",
       "kana": "あすかやま asukayama",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "飛鳥山",
+        "en": "Asukayama",
+        "zh-Hans": "飞鸟山",
+        "zh-Hant": "飛鳥山",
+        "ko": "아스카야마"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "oji_ekimae",
       "name": "王子駅前（王子）",
       "kana": "おうじえきまえ おうじ oji",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ・エレベーター完備"
+      "barrierFree": "スロープ・エレベーター完備",
+      "names": {
+        "ja": "王子駅前（王子）",
+        "en": "Oji-ekimae (Oji)",
+        "zh-Hans": "王子站前（王子）",
+        "zh-Hant": "王子站前（王子）",
+        "ko": "오지에키마에(오지)"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ・エレベーター完備",
+        "en": "Ramp & elevator available",
+        "zh-Hans": "配备坡道·电梯",
+        "zh-Hant": "配備坡道·電梯",
+        "ko": "경사로·엘리베이터 완비"
+      }
     },
     {
       "id": "sakaecho",
       "name": "栄町",
       "kana": "さかえちょう sakaecho",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "栄町",
+        "en": "Sakaecho",
+        "zh-Hans": "荣町",
+        "zh-Hant": "榮町",
+        "ko": "사카에초"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "kajiwara",
       "name": "梶原",
       "kana": "かじわら kajiwara",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "梶原",
+        "en": "Kajiwara",
+        "zh-Hans": "梶原",
+        "zh-Hant": "梶原",
+        "ko": "가지와라"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "arakawa_shakomae",
       "name": "荒川車庫前",
       "kana": "あらかわしゃこまえ arakawashakomae",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "荒川車庫前",
+        "en": "Arakawa-shakomae",
+        "zh-Hans": "荒川车库前",
+        "zh-Hant": "荒川車庫前",
+        "ko": "아라카와샤코마에"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "arakawa_yuenchimae",
       "name": "荒川遊園地前",
       "kana": "あらかわゆうえんちまえ arakawayuenchimae",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "荒川遊園地前",
+        "en": "Arakawa-yuenchimae",
+        "zh-Hans": "荒川游园地前",
+        "zh-Hant": "荒川遊園地前",
+        "ko": "아라카와유엔치마에"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "odai",
       "name": "小台",
       "kana": "おだい odai",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "小台",
+        "en": "Odai",
+        "zh-Hans": "小台",
+        "zh-Hant": "小台",
+        "ko": "오다이"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "miyano_mae",
       "name": "宮ノ前",
       "kana": "みやのまえ miyanomae",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "宮ノ前",
+        "en": "Miyanomae",
+        "zh-Hans": "宫之前",
+        "zh-Hant": "宮之前",
+        "ko": "미야노마에"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "higashi_ogu_sanchome",
       "name": "東尾久三丁目",
       "kana": "ひがしおぐさんちょうめ higashiogusanchome",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "東尾久三丁目",
+        "en": "Higashi-ogu-sanchome",
+        "zh-Hans": "东尾久三丁目",
+        "zh-Hant": "東尾久三丁目",
+        "ko": "히가시오구산초메"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "machiya_nichome",
       "name": "町屋二丁目",
       "kana": "まちやにちょうめ machiyanichome",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "町屋二丁目",
+        "en": "Machiya-nichome",
+        "zh-Hans": "町屋二丁目",
+        "zh-Hant": "町屋二丁目",
+        "ko": "마치야니초메"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "machiya_ekimae",
       "name": "町屋駅前（町屋）",
       "kana": "まちやえきまえ まちや machiya",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ・エレベーター完備"
+      "barrierFree": "スロープ・エレベーター完備",
+      "names": {
+        "ja": "町屋駅前（町屋）",
+        "en": "Machiya-ekimae (Machiya)",
+        "zh-Hans": "町屋站前（町屋）",
+        "zh-Hant": "町屋站前（町屋）",
+        "ko": "마치야에키마에(마치야)"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ・エレベーター完備",
+        "en": "Ramp & elevator available",
+        "zh-Hans": "配备坡道·电梯",
+        "zh-Hant": "配備坡道·電梯",
+        "ko": "경사로·엘리베이터 완비"
+      }
     },
     {
       "id": "arakawa_nanachome",
       "name": "荒川七丁目",
       "kana": "あらかわななちょうめ arakawananachome",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "荒川七丁目",
+        "en": "Arakawa-nanachome",
+        "zh-Hans": "荒川七丁目",
+        "zh-Hant": "荒川七丁目",
+        "ko": "아라카와나나초메"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "arakawa_nichome",
       "name": "荒川二丁目",
       "kana": "あらかわにちょうめ arakawanichome",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "荒川二丁目",
+        "en": "Arakawa-nichome",
+        "zh-Hans": "荒川二丁目",
+        "zh-Hant": "荒川二丁目",
+        "ko": "아라카와니초메"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "arakawa_kuyakushomae",
       "name": "荒川区役所前",
       "kana": "あらかわくやくしょまえ arakawakuyakushomae",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "荒川区役所前",
+        "en": "Arakawa-kuyakushomae",
+        "zh-Hans": "荒川区役所前",
+        "zh-Hant": "荒川區役所前",
+        "ko": "아라카와쿠야쿠쇼마에"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "arakawa_itchumae",
       "name": "荒川一中前",
       "kana": "あらかわいっちゅうまえ arakawaitchumae",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "荒川一中前",
+        "en": "Arakawa-itchumae",
+        "zh-Hans": "荒川一中前",
+        "zh-Hant": "荒川一中前",
+        "ko": "아라카와잇추마에"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "minowabashi",
       "name": "三ノ輪橋（三ノ輪）",
       "kana": "みのわばし みのわ minowa",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "スロープ完備"
+      "barrierFree": "スロープ完備",
+      "names": {
+        "ja": "三ノ輪橋（三ノ輪）",
+        "en": "Minowabashi (Minowa)",
+        "zh-Hans": "三之轮桥（三之轮）",
+        "zh-Hant": "三之輪橋（三之輪）",
+        "ko": "미노와바시(미노와)"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "スロープ完備",
+        "en": "Ramp available",
+        "zh-Hans": "配备无障碍坡道",
+        "zh-Hant": "配備無障礙坡道",
+        "ko": "경사로 완비"
+      }
     },
     {
       "id": "akabane",
       "name": "赤羽",
       "kana": "あかばね akabane",
       "area": "池袋・板橋・練馬・北",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "赤羽",
+        "en": "Akabane",
+        "zh-Hans": "赤羽",
+        "zh-Hant": "赤羽",
+        "ko": "아카바네"
+      },
+      "areas": {
+        "ja": "池袋・板橋・練馬・北",
+        "en": "Ikebukuro / Itabashi / Nerima / Kita",
+        "zh-Hans": "池袋·板桥·练马·北区",
+        "zh-Hant": "池袋·板橋·練馬·北區",
+        "ko": "이케부쿠로·이타바시·네리마·기타"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kita_senju",
       "name": "北千住",
       "kana": "きたせんじゅ kitasenju",
       "area": "上野・浅草・押上・江東",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "北千住",
+        "en": "Kita-senju",
+        "zh-Hans": "北千住",
+        "zh-Hant": "北千住",
+        "ko": "기타센주"
+      },
+      "areas": {
+        "ja": "上野・浅草・押上・江東",
+        "en": "Ueno / Asakusa / Oshiage / Koto",
+        "zh-Hans": "上野·浅草·押上·江东",
+        "zh-Hant": "上野·淺草·押上·江東",
+        "ko": "우에노·아사쿠사·오시아게·고토"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "musashi_kosugi",
       "name": "武蔵小杉",
       "kana": "むさしこすぎ musashikosugi",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "武蔵小杉",
+        "en": "Musashi-kosugi",
+        "zh-Hans": "武藏小杉",
+        "zh-Hant": "武藏小杉",
+        "ko": "무사시코스기"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "kawasaki",
       "name": "川崎",
       "kana": "かわさき kawasaki",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "川崎",
+        "en": "Kawasaki",
+        "zh-Hans": "川崎",
+        "zh-Hant": "川崎",
+        "ko": "가와사키"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "yokohama",
       "name": "横浜",
       "kana": "よこはま yokohama",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "横浜",
+        "en": "Yokohama",
+        "zh-Hans": "横滨",
+        "zh-Hant": "橫濱",
+        "ko": "요코하마"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "motoyawata",
       "name": "本八幡",
       "kana": "もとやわた motoyawata",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備（都営新宿線終点）"
+      "barrierFree": "エレベーター完備（都営新宿線終点）",
+      "names": {
+        "ja": "本八幡",
+        "en": "Motoyawata",
+        "zh-Hans": "本八幡",
+        "zh-Hant": "本八幡",
+        "ko": "모토야와타"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備（都営新宿線終点）",
+        "en": "Elevator (Toei Shinjuku Line terminal)",
+        "zh-Hans": "配备电梯（都营新宿线终点站）",
+        "zh-Hant": "配備電梯（都營新宿線終點站）",
+        "ko": "엘리베이터 완비(도에이 신주쿠선 종점)"
+      }
     },
     {
       "id": "nishi_funabashi",
       "name": "西船橋",
       "kana": "にしふなばし nishifunabashi",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "西船橋",
+        "en": "Nishi-funabashi",
+        "zh-Hans": "西船桥",
+        "zh-Hant": "西船橋",
+        "ko": "니시후나바시"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "funabashi",
       "name": "船橋",
       "kana": "ふなばし funabashi",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "船橋",
+        "en": "Funabashi",
+        "zh-Hans": "船桥",
+        "zh-Hant": "船橋",
+        "ko": "후나바시"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "chiba",
       "name": "千葉",
       "kana": "ちば chiba",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "千葉",
+        "en": "Chiba",
+        "zh-Hans": "千叶",
+        "zh-Hant": "千葉",
+        "ko": "지바"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "omiya",
       "name": "大宮",
       "kana": "おおみや omiya",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "大宮",
+        "en": "Omiya",
+        "zh-Hans": "大宫",
+        "zh-Hant": "大宮",
+        "ko": "오미야"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "urawa",
       "name": "浦和",
       "kana": "うらわ urawa",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "浦和",
+        "en": "Urawa",
+        "zh-Hans": "浦和",
+        "zh-Hant": "浦和",
+        "ko": "우라와"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     },
     {
       "id": "wakoshi",
       "name": "和光市",
       "kana": "わこうし wakoshi",
       "area": "神奈川・埼玉・千葉",
-      "barrierFree": "エレベーター完備"
+      "barrierFree": "エレベーター完備",
+      "names": {
+        "ja": "和光市",
+        "en": "Wakoshi",
+        "zh-Hans": "和光市",
+        "zh-Hant": "和光市",
+        "ko": "와코시"
+      },
+      "areas": {
+        "ja": "神奈川・埼玉・千葉",
+        "en": "Kanagawa / Saitama / Chiba",
+        "zh-Hans": "神奈川·埼玉·千叶",
+        "zh-Hant": "神奈川·埼玉·千葉",
+        "ko": "가나가와·사이타마·지바"
+      },
+      "barrierFrees": {
+        "ja": "エレベーター完備",
+        "en": "Elevator available",
+        "zh-Hans": "配备电梯",
+        "zh-Hant": "配備電梯",
+        "ko": "엘리베이터 완비"
+      }
     }
   ],
   "edges": [

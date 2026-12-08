@@ -1,13 +1,13 @@
-package com.toeipass.navi
+package com.konju.toeipassnavi
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.toeipass.navi.ui.ToeiPassScreen
-import com.toeipass.navi.ui.theme.ToeiPassTheme
+import androidx.appcompat.app.AppCompatActivity
+import com.konju.toeipassnavi.ui.ToeiPassScreen
+import com.konju.toeipassnavi.ui.theme.ToeiPassTheme
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

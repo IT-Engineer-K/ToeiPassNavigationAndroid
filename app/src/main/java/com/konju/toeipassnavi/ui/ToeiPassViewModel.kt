@@ -1,0 +1,502 @@
+package com.konju.toeipassnavi.ui
+
+import android.app.Activity
+import android.app.Application
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.ConfigurationCompat
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.konju.toeipassnavi.BuildConfig
+import com.konju.toeipassnavi.R
+import com.konju.toeipassnavi.ads.AdConsentGateway
+import com.konju.toeipassnavi.ads.AdConsentManager
+import com.konju.toeipassnavi.ads.AdConsentState
+import com.konju.toeipassnavi.billing.BillingCatalog
+import com.konju.toeipassnavi.billing.BillingGateway
+import com.konju.toeipassnavi.billing.BillingOutcome
+import com.konju.toeipassnavi.billing.BillingStatusCode
+import com.konju.toeipassnavi.billing.EntitlementState
+import com.konju.toeipassnavi.billing.PlayBillingGateway
+import com.konju.toeipassnavi.billing.ProductOffer
+import com.konju.toeipassnavi.billing.ProductSpec
+import com.konju.toeipassnavi.engine.CommuterPass
+import com.konju.toeipassnavi.engine.CommuterPassStorage
+import com.konju.toeipassnavi.engine.CommuterPassStore
+import com.konju.toeipassnavi.engine.DefaultPresets
+import com.konju.toeipassnavi.engine.FareType
+import com.konju.toeipassnavi.engine.PassMode
+import com.konju.toeipassnavi.engine.PresetQuery
+import com.konju.toeipassnavi.engine.RouteResult
+import com.konju.toeipassnavi.engine.SearchOptions
+import com.konju.toeipassnavi.engine.Station
+import com.konju.toeipassnavi.engine.TimeMode
+import com.konju.toeipassnavi.engine.TransitDataParser
+import com.konju.toeipassnavi.engine.TransitDataset
+import com.konju.toeipassnavi.engine.TransitLocale
+import com.konju.toeipassnavi.engine.TransitRouter
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.Calendar
+import java.util.Locale
+import java.util.UUID
+
+data class ToeiPassUiState(
+    val isLoading: Boolean = true,
+    val isSearching: Boolean = false,
+    val dataset: TransitDataset? = null,
+    val fromStationId: String = DefaultPresets.HOME_STATION_ID,
+    val toStationId: String = DefaultPresets.DEFAULT_TO_STATION_ID,
+    val timeHour: Int = 9,
+    val timeMinute: Int = 0,
+    val timeMode: TimeMode = TimeMode.DEPARTURE,
+    val passMode: PassMode = PassMode.TOEI_FREE_PASS,
+    val useCommuterPass: Boolean = true,
+    val commuterPasses: List<CommuterPass> = emptyList(),
+    val accessibleTransfer: Boolean = true,
+    val includeToeiBus: Boolean = true,
+    val fareType: FareType = FareType.IC,
+    val routes: List<RouteResult> = emptyList(),
+    val activeRouteIndex: Int = 0,
+    val statusMessage: String? = null,
+    val entitlement: EntitlementState = EntitlementState.EMPTY,
+    val removeAdsOffer: ProductOffer? = null,
+    val isBillingBusy: Boolean = false,
+    val consentState: AdConsentState = AdConsentState()
+) {
+    val useToeiFreePass: Boolean
+        get() = passMode == PassMode.TOEI_FREE_PASS
+
+    val fromStationName: String
+        get() = dataset?.getStationName(fromStationId) ?: fromStationId
+
+    val toStationName: String
+        get() = dataset?.getStationName(toStationId) ?: toStationId
+
+    val formattedTime: String
+        get() = "%02d:%02d".format(timeHour, timeMinute)
+
+    val activeRoute: RouteResult?
+        get() = routes.getOrNull(activeRouteIndex) ?: routes.firstOrNull()
+
+    val activeCommuterPassCount: Int
+        get() = commuterPasses.count { it.enabled }
+
+    val shouldShowBannerAds: Boolean
+        get() = !entitlement.isAdFree && consentState.canRequestAds
+}
+
+class ToeiPassViewModel internal constructor(
+    application: Application,
+    private val commuterPassStore: CommuterPassStorage,
+    private val billingGateway: BillingGateway,
+    private val adConsentManager: AdConsentGateway,
+    loadDatasetOnInit: Boolean
+) : AndroidViewModel(application) {
+
+    constructor(application: Application) : this(
+        application = application,
+        commuterPassStore = CommuterPassStore(application),
+        billingGateway = PlayBillingGateway(
+            application,
+            BillingCatalog.of(
+                ProductSpec.oneTimeNonConsumable(
+                    productId = BuildConfig.REMOVE_ADS_PRODUCT_ID,
+                    grantsAdFree = true
+                )
+            )
+        ),
+        adConsentManager = AdConsentManager(application),
+        loadDatasetOnInit = true
+    )
+
+    private val _uiState: MutableStateFlow<ToeiPassUiState>
+    val uiState: StateFlow<ToeiPassUiState>
+
+    private var router: TransitRouter? = null
+    private var searchJob: Job? = null
+
+    private val purchaseEventListener: (BillingOutcome<EntitlementState>) -> Unit
+
+    init {
+        // キャッシュ済み課金権限を先に読み込み、同意済み・購入済みユーザーの初回描画で広告が発火しないようにする
+        billingGateway.initialize()
+        val initialLocale = resolveCurrentLocale()
+        _uiState = MutableStateFlow(
+            ToeiPassUiState(
+                fromStationId = DefaultPresets.defaultFromStationId(initialLocale),
+                toStationId = DefaultPresets.defaultToStationId(initialLocale),
+                useCommuterPass = commuterPassStore.loadUseCommuterPass(),
+                commuterPasses = commuterPassStore.loadPasses(),
+                entitlement = billingGateway.currentEntitlementState(),
+                consentState = adConsentManager.state.value
+            )
+        )
+        uiState = _uiState.asStateFlow()
+        purchaseEventListener = { outcome ->
+            val app = getApplication<Application>()
+            _uiState.update { it.copy(isBillingBusy = false) }
+            when (outcome) {
+                is BillingOutcome.Success -> {
+                    val msg = when {
+                        outcome.value.isAdFree -> app.getString(R.string.billing_status_purchased)
+                        outcome.value.isPending(BuildConfig.REMOVE_ADS_PRODUCT_ID) ->
+                            app.getString(R.string.billing_status_pending)
+                        else -> null
+                    }
+                    if (msg != null) {
+                        _uiState.update { it.copy(statusMessage = msg) }
+                    }
+                }
+                is BillingOutcome.Failure -> {
+                    val msg = if (outcome.error.code == BillingStatusCode.USER_CANCELED) {
+                        app.getString(R.string.billing_status_canceled)
+                    } else {
+                        app.getString(R.string.billing_status_failed, outcome.error.code.name)
+                    }
+                    _uiState.update { it.copy(statusMessage = msg) }
+                }
+            }
+        }
+        setCurrentTime(triggerSearch = false)
+        billingGateway.addPurchaseEventListener(purchaseEventListener)
+        observeBillingAndConsent()
+        queryBillingCatalog()
+        if (loadDatasetOnInit) {
+            loadDefaultDataset()
+        }
+    }
+
+    private fun observeBillingAndConsent() {
+        viewModelScope.launch {
+            billingGateway.entitlementState.collect { entitlement ->
+                _uiState.update { it.copy(entitlement = entitlement) }
+            }
+        }
+        viewModelScope.launch {
+            adConsentManager.state.collect { consent ->
+                _uiState.update { it.copy(consentState = consent) }
+            }
+        }
+    }
+
+    private fun queryBillingCatalog() {
+        billingGateway.queryCatalogAsync { outcome ->
+            if (outcome is BillingOutcome.Success) {
+                val offer = outcome.value.firstOrNull { it.productId == BuildConfig.REMOVE_ADS_PRODUCT_ID }
+                _uiState.update { it.copy(removeAdsOffer = offer) }
+            }
+        }
+    }
+
+    fun gatherConsentAndInitAds(activity: Activity) {
+        val isAdFree = billingGateway.currentEntitlementState().isAdFree
+        adConsentManager.gatherConsentIfNeeded(activity, isAdFree = isAdFree)
+    }
+
+    fun purchaseRemoveAds(activity: Activity) {
+        _uiState.update { it.copy(isBillingBusy = true) }
+        billingGateway.launchPurchase(activity, BuildConfig.REMOVE_ADS_PRODUCT_ID)
+    }
+
+    fun restorePurchases() {
+        val app = getApplication<Application>()
+        _uiState.update { it.copy(isBillingBusy = true) }
+        billingGateway.restorePurchasesAsync { outcome ->
+            val message = when (outcome) {
+                is BillingOutcome.Success -> when {
+                    outcome.value.isAdFree -> app.getString(R.string.billing_status_restored)
+                    outcome.value.isPending(BuildConfig.REMOVE_ADS_PRODUCT_ID) ->
+                        app.getString(R.string.billing_status_pending)
+                    else -> app.getString(R.string.billing_status_not_found)
+                }
+                is BillingOutcome.Failure ->
+                    app.getString(R.string.billing_status_failed, outcome.error.code.name)
+            }
+            _uiState.update { it.copy(isBillingBusy = false, statusMessage = message) }
+        }
+    }
+
+    fun showPrivacyOptions(activity: Activity) {
+        adConsentManager.showPrivacyOptionsForm(
+            activity = activity,
+            isAdFree = _uiState.value.entitlement.isAdFree
+        )
+    }
+
+    private fun loadDefaultDataset() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, statusMessage = null) }
+            try {
+                val jsonText = withContext(Dispatchers.IO) {
+                    getApplication<Application>().assets
+                        .open("transit-data.json")
+                        .bufferedReader(Charsets.UTF_8)
+                        .use { it.readText() }
+                }
+                val parsed = withContext(Dispatchers.Default) {
+                    TransitDataParser.parse(jsonText)
+                }
+                router = TransitRouter(parsed)
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        dataset = parsed
+                    )
+                }
+                runSearch()
+            } catch (e: Exception) {
+                val app = getApplication<Application>()
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        statusMessage = app.getString(R.string.error_load_data, e.localizedMessage ?: "")
+                    )
+                }
+            }
+        }
+    }
+
+    fun clearStatusMessage() {
+        _uiState.update { it.copy(statusMessage = null) }
+    }
+
+    fun selectFromStation(stationId: String) {
+        _uiState.update { it.copy(fromStationId = stationId) }
+        runSearch()
+    }
+
+    fun selectToStation(stationId: String) {
+        _uiState.update { it.copy(toStationId = stationId) }
+        runSearch()
+    }
+
+    private fun resolveCurrentLocale(): Locale {
+        val appLocales = runCatching { AppCompatDelegate.getApplicationLocales() }.getOrNull()
+        if (appLocales != null && !appLocales.isEmpty) {
+            appLocales[0]?.let { return it }
+        }
+        val resLocales = runCatching {
+            val res = getApplication<Application>().resources
+            if (res != null) ConfigurationCompat.getLocales(res.configuration)[0] else null
+        }.getOrNull()
+        return resLocales ?: Locale.getDefault()
+    }
+
+    fun syncDefaultStationsForLocale(locale: Locale) {
+        val state = _uiState.value
+        val isJa = TransitLocale.isJapanese(locale)
+        val shouldSwitchToInbound = !isJa &&
+            state.fromStationId == DefaultPresets.HOME_STATION_ID &&
+            state.toStationId == DefaultPresets.DEFAULT_TO_STATION_ID
+        val shouldSwitchToDomestic = isJa &&
+            state.fromStationId == DefaultPresets.INBOUND_DEFAULT_FROM_STATION_ID &&
+            state.toStationId == DefaultPresets.INBOUND_DEFAULT_TO_STATION_ID
+        if (shouldSwitchToInbound || shouldSwitchToDomestic) {
+            _uiState.update {
+                it.copy(
+                    fromStationId = DefaultPresets.defaultFromStationId(locale),
+                    toStationId = DefaultPresets.defaultToStationId(locale)
+                )
+            }
+            runSearch()
+        }
+    }
+
+    fun setHomeAsDeparture(locale: Locale = resolveCurrentLocale()) {
+        _uiState.update { it.copy(fromStationId = DefaultPresets.defaultFromStationId(locale)) }
+        runSearch()
+    }
+
+    fun swapStations() {
+        _uiState.update {
+            it.copy(
+                fromStationId = it.toStationId,
+                toStationId = it.fromStationId
+            )
+        }
+        runSearch()
+    }
+
+    fun applyPreset(preset: PresetQuery) {
+        _uiState.update {
+            it.copy(
+                fromStationId = preset.fromStationId,
+                toStationId = preset.toStationId
+            )
+        }
+        runSearch()
+    }
+
+    fun setTime(hour: Int, minute: Int) {
+        _uiState.update { it.copy(timeHour = hour, timeMinute = minute) }
+        runSearch()
+    }
+
+    fun setCurrentTime(triggerSearch: Boolean = true) {
+        val cal = Calendar.getInstance()
+        _uiState.update {
+            it.copy(
+                timeHour = cal.get(Calendar.HOUR_OF_DAY),
+                timeMinute = cal.get(Calendar.MINUTE)
+            )
+        }
+        if (triggerSearch) runSearch()
+    }
+
+    fun setTimeMode(mode: TimeMode) {
+        _uiState.update { it.copy(timeMode = mode) }
+        runSearch()
+    }
+
+    fun setPassMode(mode: PassMode) {
+        _uiState.update { it.copy(passMode = mode) }
+        runSearch()
+    }
+
+    fun toggleUseCommuterPass(enabled: Boolean) {
+        commuterPassStore.saveUseCommuterPass(enabled)
+        _uiState.update { it.copy(useCommuterPass = enabled) }
+        runSearch()
+    }
+
+    fun findCommuterPassCandidates(fromStationId: String, toStationId: String): List<RouteResult> {
+        val currentRouter = router ?: return emptyList()
+        if (fromStationId == toStationId) return emptyList()
+        return currentRouter.searchRoutes(
+            fromId = fromStationId,
+            toId = toStationId,
+            options = SearchOptions(
+                useToeiFreePass = false,
+                passMode = PassMode.NONE,
+                useCommuterPass = false,
+                includeToeiBus = true
+            )
+        )
+    }
+
+    fun addCommuterPass(fromStationId: String, toStationId: String, route: RouteResult) {
+        val edges = TransitRouter.extractCommuterPassEdges(route)
+        if (edges.isEmpty()) return
+        val locale = resolveCurrentLocale()
+        val dataset = _uiState.value.dataset
+        val lineSummary = route.segments.joinToString(" → ") {
+            dataset?.getLineName(it.lineId, locale) ?: it.lineName
+        }
+        val operators = route.segments.map {
+            dataset?.getOperatorName(it.operatorId, locale) ?: it.operatorName
+        }.distinct()
+        val newPass = CommuterPass(
+            id = UUID.randomUUID().toString(),
+            fromStationId = fromStationId,
+            toStationId = toStationId,
+            summary = lineSummary,
+            operatorNames = operators,
+            edges = edges,
+            enabled = true
+        )
+        val updated = _uiState.value.commuterPasses + newPass
+        commuterPassStore.savePasses(updated)
+        if (!_uiState.value.useCommuterPass) {
+            commuterPassStore.saveUseCommuterPass(true)
+        }
+        val fromName = dataset?.getStationName(fromStationId, locale) ?: fromStationId
+        val toName = dataset?.getStationName(toStationId, locale) ?: toStationId
+        val addedMsg = getApplication<Application>().getString(R.string.status_commuter_added, fromName, toName)
+        _uiState.update {
+            it.copy(
+                commuterPasses = updated,
+                useCommuterPass = true,
+                statusMessage = addedMsg
+            )
+        }
+        runSearch()
+    }
+
+    fun toggleCommuterPassEnabled(passId: String, enabled: Boolean) {
+        val updated = _uiState.value.commuterPasses.map {
+            if (it.id == passId) it.copy(enabled = enabled) else it
+        }
+        commuterPassStore.savePasses(updated)
+        _uiState.update { it.copy(commuterPasses = updated) }
+        runSearch()
+    }
+
+    fun removeCommuterPass(passId: String) {
+        val updated = _uiState.value.commuterPasses.filterNot { it.id == passId }
+        commuterPassStore.savePasses(updated)
+        val removedMsg = getApplication<Application>().getString(R.string.status_commuter_removed)
+        _uiState.update {
+            it.copy(
+                commuterPasses = updated,
+                statusMessage = removedMsg
+            )
+        }
+        runSearch()
+    }
+
+    fun toggleAccessibleTransfer(enabled: Boolean) {
+        _uiState.update { it.copy(accessibleTransfer = enabled) }
+        runSearch()
+    }
+
+    fun toggleIncludeToeiBus(enabled: Boolean) {
+        _uiState.update { it.copy(includeToeiBus = enabled) }
+        runSearch()
+    }
+
+    fun selectRouteTab(index: Int) {
+        _uiState.update { it.copy(activeRouteIndex = index) }
+    }
+
+    fun filterStations(query: String): List<Station> {
+        return _uiState.value.dataset?.filterStations(query) ?: emptyList()
+    }
+
+    fun runSearch() {
+        val currentRouter = router ?: return
+        val state = _uiState.value
+        if (state.fromStationId == state.toStationId) {
+            _uiState.update { it.copy(routes = emptyList(), activeRouteIndex = 0, isSearching = false) }
+            return
+        }
+
+        val options = SearchOptions(
+            useToeiFreePass = state.useToeiFreePass,
+            passMode = state.passMode,
+            useCommuterPass = state.useCommuterPass,
+            commuterPasses = state.commuterPasses,
+            accessibleTransfer = state.accessibleTransfer,
+            includeToeiBus = state.includeToeiBus,
+            fareType = state.fareType,
+            timeMode = state.timeMode,
+            baseTimeMinutes = state.timeHour * 60 + state.timeMinute
+        )
+
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            _uiState.update { it.copy(isSearching = true) }
+            val results = withContext(Dispatchers.Default) {
+                currentRouter.searchRoutes(state.fromStationId, state.toStationId, options)
+            }
+            _uiState.update {
+                it.copy(
+                    routes = results,
+                    activeRouteIndex = 0,
+                    isSearching = false
+                )
+            }
+        }
+    }
+
+    override fun onCleared() {
+        billingGateway.removePurchaseEventListener(purchaseEventListener)
+        billingGateway.destroy()
+        super.onCleared()
+    }
+}
