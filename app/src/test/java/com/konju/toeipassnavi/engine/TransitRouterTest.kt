@@ -1,5 +1,6 @@
 package com.konju.toeipassnavi.engine
 
+import com.konju.toeipassnavi.BuildConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -396,5 +397,117 @@ class TransitRouterTest {
             assertNotNull("Missing preset from ${preset.fromStationId}", dataset.getStation(preset.fromStationId))
             assertNotNull("Missing preset to ${preset.toStationId}", dataset.getStation(preset.toStationId))
         }
+    }
+
+    @Test
+    fun legalUrlsPointToFirebaseHosting() {
+        assertEquals(
+            "https://toei-pass-navi.web.app/privacypolicy.html",
+            BuildConfig.PRIVACY_POLICY_URL
+        )
+        assertEquals(
+            "https://toei-pass-navi.web.app/tokushoho.html",
+            BuildConfig.TOKUSHOHO_URL
+        )
+    }
+
+    @Test
+    fun searchRoutesSupportsMoreThan42Steps() {
+        val stationCount = 120
+        val op = Operator(
+            id = "OP_LONG",
+            name = "テスト鉄道",
+            isFreeWithToeiPass = false,
+            badgeColor = "#166534",
+            fareTable = listOf(
+                FareTier(10.0, 200, 200),
+                FareTier(100.0, 500, 500),
+                FareTier(500.0, 1200, 1200)
+            )
+        )
+        val line = TransitLine(
+            id = "LINE_LONG",
+            name = "長距離テスト線",
+            operatorId = "OP_LONG",
+            color = "#166534",
+            code = "TL"
+        )
+        val stations = (0 until stationCount).map { i ->
+            Station(id = "st_$i", name = "駅$i", kana = "えき$i")
+        }
+        val edges = (1 until stationCount).map { i ->
+            Edge(from = "st_${i - 1}", to = "st_$i", lineId = "LINE_LONG", minutes = 2, km = 1.5)
+        }
+        val longDataset = TransitDataset(
+            updatedAt = "2026-12-09T00:00:00Z",
+            operators = mapOf("OP_LONG" to op),
+            lines = mapOf("LINE_LONG" to line),
+            stations = stations,
+            edges = edges
+        )
+        val longRouter = TransitRouter(longDataset)
+        val routes = longRouter.searchRoutes("st_0", "st_${stationCount - 1}")
+        assertTrue("119-step route (>42 steps) should be found", routes.isNotEmpty())
+        assertEquals(stationCount, routes.first().segments.first().stops.size)
+        assertEquals(1200, routes.first().totalFare)
+        assertEquals((stationCount - 1) * 2, routes.first().rideMinutes)
+    }
+
+    @Test
+    fun searchRoutesScalesTo9000StationNetworkQuickly() {
+        val corridors = 100
+        val stationsPerLine = 90
+        val operators = mapOf(
+            "TOEI" to Operator(id = "TOEI", name = "都営", isFreeWithToeiPass = true, badgeColor = "#16A34A"),
+            "JR" to Operator(
+                id = "JR",
+                name = "JR",
+                isFreeWithToeiPass = false,
+                badgeColor = "#166534",
+                fareTable = listOf(
+                    FareTier(10.0, 200, 200),
+                    FareTier(50.0, 600, 600),
+                    FareTier(200.0, 1500, 1500)
+                )
+            )
+        )
+        val lines = LinkedHashMap<String, TransitLine>(corridors)
+        val stations = ArrayList<Station>(corridors * stationsPerLine)
+        val edges = ArrayList<Edge>(corridors * stationsPerLine)
+        for (c in 0 until corridors) {
+            val opId = if (c < 15) "TOEI" else "JR"
+            val lineId = "L_$c"
+            lines[lineId] = TransitLine(id = lineId, name = "Line $c", operatorId = opId, color = "#166534", code = "L$c")
+            for (s in 0 until stationsPerLine) {
+                val id = "st_${c}_$s"
+                stations.add(Station(id = id, name = id))
+                if (s > 0) {
+                    edges.add(Edge(from = "st_${c}_${s - 1}", to = id, lineId = lineId, minutes = 2, km = 1.4))
+                }
+            }
+            if (c > 0) {
+                edges.add(Edge(from = "st_${c - 1}_10", to = "st_${c}_10", lineId = lineId, minutes = 3, km = 0.5))
+                edges.add(Edge(from = "st_${c - 1}_45", to = "st_${c}_45", lineId = lineId, minutes = 3, km = 0.5))
+            }
+        }
+        val largeDataset = TransitDataset(
+            updatedAt = "2026-12-09T00:00:00Z",
+            operators = operators,
+            lines = lines,
+            stations = stations,
+            edges = edges
+        )
+        val largeRouter = TransitRouter(largeDataset)
+        val target = "st_${corridors / 2}_${stationsPerLine - 1}"
+        // Warmup graph compilation + JIT
+        largeRouter.searchRoutes("st_0_0", target)
+
+        val t0 = System.nanoTime()
+        val routes = largeRouter.searchRoutes("st_0_0", target)
+        val elapsedMs = (System.nanoTime() - t0) / 1_000_000.0
+        assertTrue(routes.isNotEmpty())
+        val maxSteps = routes.maxOf { r -> r.segments.sumOf { it.stops.size - 1 } }
+        assertTrue("Expected >42 steps, got $maxSteps", maxSteps > 42)
+        assertTrue("9000-station search took too long: ${elapsedMs}ms", elapsedMs < 350.0)
     }
 }
