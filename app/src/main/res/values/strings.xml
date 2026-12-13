@@ -123,4 +123,5 @@
     <string name="btn_privacy_policy">プライバシーポリシー</string>
     <string name="btn_tokushoho">特定商取引法に基づく表記</string>
     <string name="btn_ad_privacy_options">広告のプライバシー設定</string>
+    <string name="data_source_attribution">データ出典：国土交通省「国土数値情報（鉄道データ N02）」を加工して作成（CC BY 4.0）・ODPT</string>
 </resources>

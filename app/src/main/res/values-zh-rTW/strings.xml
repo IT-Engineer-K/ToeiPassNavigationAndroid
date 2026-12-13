@@ -123,4 +123,5 @@
     <string name="btn_privacy_policy">隱私權政策</string>
     <string name="btn_tokushoho">特定商業交易法聲明</string>
     <string name="btn_ad_privacy_options">廣告隱私設定</string>
+    <string name="data_source_attribution">資料來源：基於日本國土交通省《國土數值資訊（鐵路資料 N02）》（CC BY 4.0）及 ODPT 加工製作</string>
 </resources>

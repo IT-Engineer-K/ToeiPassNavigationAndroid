@@ -123,4 +123,5 @@
     <string name="btn_privacy_policy">개인정보처리방침</string>
     <string name="btn_tokushoho">특정상거래법 표기</string>
     <string name="btn_ad_privacy_options">광고 개인정보 설정</string>
+    <string name="data_source_attribution">데이터 출처: 일본 국토교통성 「국토수치정보(철도 데이터 N02)」(CC BY 4.0) 및 ODPT 가공 제작</string>
 </resources>

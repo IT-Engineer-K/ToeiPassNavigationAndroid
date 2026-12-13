@@ -28,10 +28,32 @@ class TransitRouterTest {
 
     @Test
     fun datasetLoadsExpectedCounts() {
-        assertEquals(200, dataset.stations.size)
-        assertEquals(377, dataset.edges.size)
-        assertEquals(34, dataset.lines.size)
-        assertEquals(13, dataset.operators.size)
+        assertTrue("Expected >= 1200 stations", dataset.stations.size >= 1200)
+        assertTrue("Expected >= 1500 edges", dataset.edges.size >= 1500)
+        assertTrue("Expected >= 100 lines", dataset.lines.size >= 100)
+        assertTrue("Expected >= 30 operators", dataset.operators.size >= 30)
+    }
+
+    @Test
+    fun kandaAndKantoStationsSearchCorrectly() {
+        val kandaMatches = dataset.filterStations("神田")
+        assertTrue("Kanda station should exist", kandaMatches.any { it.id == "kanda" && it.name == "神田" })
+        assertEquals("Kanda", dataset.getStationName("kanda", Locale.ENGLISH))
+
+        val musashiToKanda = router.searchRoutes(
+            fromId = "musashi_koganei",
+            toId = "kanda",
+            options = SearchOptions(useToeiFreePass = true)
+        )
+        assertTrue("musashi_koganei -> kanda should return routes", musashiToKanda.isNotEmpty())
+
+        val kandaToRoppongi = router.searchRoutes(
+            fromId = "kanda",
+            toId = "roppongi",
+            options = SearchOptions(useToeiFreePass = true)
+        )
+        assertTrue("kanda -> roppongi should return routes", kandaToRoppongi.isNotEmpty())
+        assertTrue("kanda -> roppongi with Toei pass should be < 300 yen", kandaToRoppongi.first().totalFare < 300)
     }
 
     @Test

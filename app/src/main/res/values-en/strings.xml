@@ -123,4 +123,5 @@
     <string name="btn_privacy_policy">Privacy Policy</string>
     <string name="btn_tokushoho">Specified Commercial Transactions Act</string>
     <string name="btn_ad_privacy_options">Ad Privacy Settings</string>
+    <string name="data_source_attribution">Data source: MLIT National Land Numerical Information (Railway N02), processed under CC BY 4.0, and ODPT.</string>
 </resources>

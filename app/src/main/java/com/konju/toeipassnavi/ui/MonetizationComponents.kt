@@ -394,6 +394,13 @@ fun SettingsAndBillingSheetContent(
             label = stringResource(R.string.btn_tokushoho),
             onClick = { openExternalUrl(context, BuildConfig.TOKUSHOHO_URL) }
         )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = stringResource(R.string.data_source_attribution),
+            fontSize = 11.sp,
+            color = SlateMuted,
+            lineHeight = 16.sp
+        )
     }
 }
 
