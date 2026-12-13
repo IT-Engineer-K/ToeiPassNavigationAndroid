@@ -12,3 +12,6 @@ captures/
 *.apk
 *.aab
 store-assets/
+.kotlin/
+.env
+.env.*
