@@ -124,4 +124,13 @@
     <string name="btn_tokushoho">特定商取引法に基づく表記</string>
     <string name="btn_ad_privacy_options">広告のプライバシー設定</string>
     <string name="data_source_attribution">データ出典：国土交通省「国土数値情報（鉄道データ N02）」を加工して作成（CC BY 4.0）・ODPT</string>
+
+    <string name="delay_report_badge">遅延の報告あり（直近30分 %1$d件・ユーザー投稿）</string>
+    <string name="delay_vote_btn_delay">遅延を報告</string>
+    <string name="delay_vote_btn_normal">通常運行</string>
+    <string name="delay_vote_cooldown">投票済み（あと約%1$d分で再投稿可）</string>
+    <string name="delay_vote_disclaimer">利用者投稿による参考情報であり、公式の運行情報ではありません</string>
+    <string name="delay_vote_status_submitted">運行状況の投稿を受け付けました（同一路線は%1$d分間再投稿できません）</string>
+    <string name="delay_vote_status_cooldown">この路線は投票済みです（あと約%1$d分で再投稿できます）</string>
+    <string name="delay_vote_status_failed">投稿を送信できませんでした。通信環境をご確認のうえ再度お試しください。</string>
 </resources>

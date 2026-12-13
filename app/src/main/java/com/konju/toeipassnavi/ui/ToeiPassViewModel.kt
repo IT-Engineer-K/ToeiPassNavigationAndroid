@@ -19,6 +19,11 @@ import com.konju.toeipassnavi.billing.EntitlementState
 import com.konju.toeipassnavi.billing.PlayBillingGateway
 import com.konju.toeipassnavi.billing.ProductOffer
 import com.konju.toeipassnavi.billing.ProductSpec
+import com.konju.toeipassnavi.delay.DelayLineInfo
+import com.konju.toeipassnavi.delay.DelayVoteGateway
+import com.konju.toeipassnavi.delay.DelayVoteRepository
+import com.konju.toeipassnavi.delay.DelayVoteStatus
+import com.konju.toeipassnavi.delay.DelayVoteSubmitResult
 import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.CommuterPassStorage
 import com.konju.toeipassnavi.engine.CommuterPassStore
@@ -67,7 +72,11 @@ data class ToeiPassUiState(
     val entitlement: EntitlementState = EntitlementState.EMPTY,
     val removeAdsOffer: ProductOffer? = null,
     val isBillingBusy: Boolean = false,
-    val consentState: AdConsentState = AdConsentState()
+    val consentState: AdConsentState = AdConsentState(),
+    val isDelayVoteConfigured: Boolean = false,
+    val delayStatusByLine: Map<String, DelayLineInfo> = emptyMap(),
+    val delayCooldownMinutesByLine: Map<String, Int> = emptyMap(),
+    val votingLineIds: Set<String> = emptySet()
 ) {
     val useToeiFreePass: Boolean
         get() = passMode == PassMode.TOEI_FREE_PASS
@@ -96,7 +105,11 @@ class ToeiPassViewModel internal constructor(
     private val commuterPassStore: CommuterPassStorage,
     private val billingGateway: BillingGateway,
     private val adConsentManager: AdConsentGateway,
-    loadDatasetOnInit: Boolean
+    loadDatasetOnInit: Boolean,
+    private val delayVoteGateway: DelayVoteGateway = DelayVoteRepository(
+        application,
+        BuildConfig.DELAY_VOTE_API_BASE_URL
+    )
 ) : AndroidViewModel(application) {
 
     constructor(application: Application) : this(
@@ -120,6 +133,7 @@ class ToeiPassViewModel internal constructor(
 
     private var router: TransitRouter? = null
     private var searchJob: Job? = null
+    private var delayStatusJob: Job? = null
 
     private val purchaseEventListener: (BillingOutcome<EntitlementState>) -> Unit
 
@@ -134,7 +148,10 @@ class ToeiPassViewModel internal constructor(
                 useCommuterPass = commuterPassStore.loadUseCommuterPass(),
                 commuterPasses = commuterPassStore.loadPasses(),
                 entitlement = billingGateway.currentEntitlementState(),
-                consentState = adConsentManager.state.value
+                consentState = adConsentManager.state.value,
+                isDelayVoteConfigured = delayVoteGateway.isConfigured,
+                delayStatusByLine = delayVoteGateway.getCachedStatusMap(),
+                delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes()
             )
         )
         uiState = _uiState.asStateFlow()
@@ -488,10 +505,62 @@ class ToeiPassViewModel internal constructor(
                 it.copy(
                     routes = results,
                     activeRouteIndex = 0,
-                    isSearching = false
+                    isSearching = false,
+                    delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes()
+                )
+            }
+            if (results.isNotEmpty() && delayVoteGateway.isConfigured) {
+                refreshDelayStatus()
+            }
+        }
+    }
+
+    fun refreshDelayStatus(force: Boolean = false) {
+        if (!delayVoteGateway.isConfigured) return
+        delayStatusJob?.cancel()
+        delayStatusJob = viewModelScope.launch {
+            val snapshot = delayVoteGateway.fetchDelayStatus(force = force)
+            _uiState.update {
+                it.copy(
+                    delayStatusByLine = snapshot.lines,
+                    delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes()
                 )
             }
         }
+    }
+
+    fun submitDelayVote(lineId: String, status: DelayVoteStatus) {
+        if (!delayVoteGateway.isConfigured) return
+        if (lineId in _uiState.value.votingLineIds) return
+        _uiState.update { it.copy(votingLineIds = it.votingLineIds + lineId) }
+        viewModelScope.launch {
+            try {
+                val result = delayVoteGateway.submitVote(lineId, status)
+                val message = when (result) {
+                    is DelayVoteSubmitResult.Success ->
+                        safeGetString(R.string.delay_vote_status_submitted, result.cooldownMinutes)
+                    is DelayVoteSubmitResult.RateLimited ->
+                        safeGetString(R.string.delay_vote_status_cooldown, result.cooldownMinutes)
+                    is DelayVoteSubmitResult.Error ->
+                        safeGetString(R.string.delay_vote_status_failed)
+                }
+                _uiState.update {
+                    it.copy(
+                        votingLineIds = it.votingLineIds - lineId,
+                        delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes(),
+                        statusMessage = message
+                    )
+                }
+            } finally {
+                _uiState.update { it.copy(votingLineIds = it.votingLineIds - lineId) }
+            }
+        }
+    }
+
+    private fun safeGetString(resId: Int, vararg formatArgs: Any): String? {
+        val app = getApplication<Application>()
+        if (app.resources == null) return null
+        return runCatching { app.getString(resId, *formatArgs) }.getOrNull()
     }
 
     override fun onCleared() {

@@ -182,7 +182,12 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
                         RouteDetailCard(
                             route = activeRoute,
                             dataset = dataset,
-                            locale = locale
+                            locale = locale,
+                            isDelayVoteConfigured = state.isDelayVoteConfigured,
+                            delayStatusByLine = state.delayStatusByLine,
+                            delayCooldownMinutesByLine = state.delayCooldownMinutesByLine,
+                            votingLineIds = state.votingLineIds,
+                            onSubmitDelayVote = { lineId, status -> viewModel.submitDelayVote(lineId, status) }
                         )
                     }
                 }
