@@ -321,4 +321,12 @@ class ToeiPassViewModelTest {
         assertEquals(30, viewModel.uiState.value.delayCooldownMinutesByLine["TOEI_OEDO"])
         assertTrue(viewModel.uiState.value.votingLineIds.isEmpty())
     }
+
+    @Test
+    fun defaultBuildConfigDelayVoteApiUrlPointsToProductionWorkers() {
+        assertEquals(
+            "https://toei-navi-delay-vote.mind-map-worker.workers.dev",
+            BuildConfig.DELAY_VOTE_API_BASE_URL
+        )
+    }
 }

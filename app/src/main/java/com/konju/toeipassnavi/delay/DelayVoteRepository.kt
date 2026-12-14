@@ -1,6 +1,7 @@
 package com.konju.toeipassnavi.delay
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.core.content.edit
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -111,24 +112,25 @@ interface DelayVoteStorage {
 }
 
 class SharedPreferencesDelayVoteStorage(context: Context) : DelayVoteStorage {
-    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val prefs: SharedPreferences? =
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     override fun loadStatusCache(): CachedDelayStatus? {
-        val raw = prefs.getString(KEY_STATUS_CACHE, null) ?: return null
+        val raw = prefs?.getString(KEY_STATUS_CACHE, null) ?: return null
         return DelayVoteCodec.decodeStatusCache(raw)
     }
 
     override fun saveStatusCache(entry: CachedDelayStatus) {
-        prefs.edit { putString(KEY_STATUS_CACHE, DelayVoteCodec.encodeStatusCache(entry)) }
+        prefs?.edit { putString(KEY_STATUS_CACHE, DelayVoteCodec.encodeStatusCache(entry)) }
     }
 
     override fun loadCooldowns(): Map<String, Long> {
-        val raw = prefs.getString(KEY_COOLDOWNS, null) ?: return emptyMap()
+        val raw = prefs?.getString(KEY_COOLDOWNS, null) ?: return emptyMap()
         return DelayVoteCodec.decodeCooldowns(raw)
     }
 
     override fun saveCooldowns(cooldowns: Map<String, Long>) {
-        prefs.edit { putString(KEY_COOLDOWNS, DelayVoteCodec.encodeCooldowns(cooldowns)) }
+        prefs?.edit { putString(KEY_COOLDOWNS, DelayVoteCodec.encodeCooldowns(cooldowns)) }
     }
 
     companion object {

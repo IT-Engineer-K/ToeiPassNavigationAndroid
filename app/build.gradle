@@ -11,7 +11,7 @@ android {
     def admobAppId = (project.findProperty('ADMOB_APP_ID') ?: 'ca-app-pub-3940256099942544~3347511713').toString()
     def admobBannerUnitId = (project.findProperty('ADMOB_BANNER_AD_UNIT_ID') ?: 'ca-app-pub-3940256099942544/9214589741').toString()
     def removeAdsProductId = (project.findProperty('REMOVE_ADS_PRODUCT_ID') ?: 'toeipass_remove_ads').toString()
-    def delayVoteApiBaseUrl = (project.findProperty('DELAY_VOTE_API_BASE_URL') ?: '').toString()
+    def delayVoteApiBaseUrl = (project.findProperty('DELAY_VOTE_API_BASE_URL') ?: 'https://toei-navi-delay-vote.mind-map-worker.workers.dev').toString()
 
     defaultConfig {
         applicationId "com.konju.toeipassnavi"

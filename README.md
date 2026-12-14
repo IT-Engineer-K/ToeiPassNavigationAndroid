@@ -19,7 +19,7 @@
 ```bash
 ./gradlew testDebugUnitTest assembleDebug
 ```
-- `ADMOB_APP_ID` / `ADMOB_BANNER_AD_UNIT_ID` / `REMOVE_ADS_PRODUCT_ID` / `DELAY_VOTE_API_BASE_URL` は Gradle プロパティで上書き可能です（未指定時は Google 公式テスト用 AdMob ID・遅延投票 URL 空文字〔無効〕を使用）。
+- `ADMOB_APP_ID` / `ADMOB_BANNER_AD_UNIT_ID` / `REMOVE_ADS_PRODUCT_ID` / `DELAY_VOTE_API_BASE_URL` は Gradle プロパティで上書き可能です（未指定時は Google 公式テスト用 AdMob ID・遅延投票本番 Workers URL `https://toei-navi-delay-vote.mind-map-worker.workers.dev` を使用）。
 
 ## データ出典・ライセンス
 - 国土交通省「国土数値情報（鉄道データ N02）」を加工して作成（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）
