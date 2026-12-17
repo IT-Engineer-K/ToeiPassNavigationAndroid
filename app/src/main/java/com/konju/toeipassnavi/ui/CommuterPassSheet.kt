@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Search
@@ -26,6 +27,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
@@ -59,8 +61,48 @@ import com.konju.toeipassnavi.ui.theme.SlateText
 import com.konju.toeipassnavi.ui.theme.ToeiGreen
 import java.util.Locale
 
-private enum class PassStationTarget {
-    FROM, TO
+private sealed interface PassStationTarget {
+    data object From : PassStationTarget
+    data object To : PassStationTarget
+    data class Via(val index: Int) : PassStationTarget
+    data object AddVia : PassStationTarget
+}
+
+private const val MAX_VIA_STATIONS = 3
+
+/**
+ * 候補ルート上の主要な経由駅（乗換駅＋ユーザー指定の通過駅）を通過順で抽出する。
+ */
+internal fun extractRouteHighlightViaStationIds(
+    route: RouteResult,
+    explicitViaIds: List<String> = emptyList()
+): List<String> {
+    if (route.segments.isEmpty()) return emptyList()
+    val startId = route.segments.first().fromStationId
+    val endId = route.segments.last().toStationId
+    val targetSet = LinkedHashSet<String>()
+    for (i in 1 until route.segments.size) {
+        targetSet.add(route.segments[i].fromStationId)
+    }
+    for (viaId in explicitViaIds) {
+        if (viaId.isNotBlank()) targetSet.add(viaId)
+    }
+    targetSet.remove(startId)
+    targetSet.remove(endId)
+    if (targetSet.isEmpty()) return emptyList()
+
+    val ordered = LinkedHashSet<String>()
+    for (seg in route.segments) {
+        for (stop in seg.stops) {
+            if (stop.stationId in targetSet) {
+                ordered.add(stop.stationId)
+            }
+        }
+    }
+    for (id in targetSet) {
+        ordered.add(id)
+    }
+    return ordered.toList()
 }
 
 @Composable
@@ -70,8 +112,8 @@ fun CommuterPassSheetContent(
     passes: List<CommuterPass>,
     defaultFromStationId: String,
     filterStations: (String) -> List<Station>,
-    findCandidates: (String, String) -> List<RouteResult>,
-    onAddPass: (String, String, RouteResult) -> Unit,
+    findCandidates: (String, String, List<String>) -> List<RouteResult>,
+    onAddPass: (String, String, RouteResult, List<String>) -> Unit,
     onTogglePass: (String, Boolean) -> Unit,
     onRemovePass: (String) -> Unit,
     onClose: () -> Unit
@@ -79,6 +121,7 @@ fun CommuterPassSheetContent(
     var pickingTarget by remember { mutableStateOf<PassStationTarget?>(null) }
     var newFromId by remember { mutableStateOf(defaultFromStationId) }
     var newToId by remember { mutableStateOf<String?>(null) }
+    var viaStationIds by remember { mutableStateOf<List<String>>(emptyList()) }
     var selectedCandidateIdx by remember { mutableIntStateOf(0) }
 
     val activePicker = pickingTarget
@@ -103,19 +146,31 @@ fun CommuterPassSheetContent(
             }
             StationPickerSheetContent(
                 title = stringResource(
-                    if (activePicker == PassStationTarget.FROM) {
-                        R.string.commuter_pick_from
-                    } else {
-                        R.string.commuter_pick_to
+                    when (activePicker) {
+                        PassStationTarget.From -> R.string.commuter_pick_from
+                        PassStationTarget.To -> R.string.commuter_pick_to
+                        is PassStationTarget.Via, PassStationTarget.AddVia -> R.string.commuter_pick_via
                     }
                 ),
                 locale = locale,
                 filterStations = filterStations,
                 onSelect = { station ->
-                    if (activePicker == PassStationTarget.FROM) {
-                        newFromId = station.id
-                    } else {
-                        newToId = station.id
+                    when (activePicker) {
+                        PassStationTarget.From -> newFromId = station.id
+                        PassStationTarget.To -> newToId = station.id
+                        PassStationTarget.AddVia -> {
+                            if (station.id !in viaStationIds && viaStationIds.size < MAX_VIA_STATIONS) {
+                                viaStationIds = viaStationIds + station.id
+                            }
+                        }
+                        is PassStationTarget.Via -> {
+                            val idx = activePicker.index
+                            if (idx in viaStationIds.indices) {
+                                viaStationIds = viaStationIds.toMutableList().apply {
+                                    set(idx, station.id)
+                                }.distinct()
+                            }
+                        }
                     }
                     selectedCandidateIdx = 0
                     pickingTarget = null
@@ -125,10 +180,10 @@ fun CommuterPassSheetContent(
         return
     }
 
-    val candidates = remember(newFromId, newToId) {
+    val candidates = remember(newFromId, newToId, viaStationIds) {
         val toId = newToId
         if (toId != null && toId != newFromId) {
-            findCandidates(newFromId, toId)
+            findCandidates(newFromId, toId, viaStationIds)
         } else {
             emptyList()
         }
@@ -224,21 +279,73 @@ fun CommuterPassSheetContent(
         PassStationPickerField(
             label = stringResource(R.string.commuter_from_label),
             value = dataset.getStationName(newFromId, locale),
-            onClick = { pickingTarget = PassStationTarget.FROM }
+            onClick = { pickingTarget = PassStationTarget.From }
         )
+
+        viaStationIds.forEachIndexed { idx, viaId ->
+            Spacer(Modifier.height(8.dp))
+            PassStationPickerField(
+                label = stringResource(R.string.commuter_via_label, idx + 1),
+                value = dataset.getStationName(viaId, locale),
+                onClick = { pickingTarget = PassStationTarget.Via(idx) },
+                onRemove = {
+                    viaStationIds = viaStationIds.filterIndexed { i, _ -> i != idx }
+                    selectedCandidateIdx = 0
+                }
+            )
+        }
+
+        if (viaStationIds.size < MAX_VIA_STATIONS) {
+            Spacer(Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Start
+            ) {
+                Spacer(Modifier.width(52.dp))
+                OutlinedButton(
+                    onClick = { pickingTarget = PassStationTarget.AddVia },
+                    shape = RoundedCornerShape(8.dp),
+                    border = BorderStroke(1.dp, AccentBlue.copy(alpha = 0.5f)),
+                    modifier = Modifier.height(34.dp),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+                ) {
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = null,
+                        tint = AccentBlue,
+                        modifier = Modifier.size(15.dp)
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Text(
+                        text = stringResource(R.string.commuter_add_via),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = AccentBlue
+                    )
+                }
+            }
+        }
+
         Spacer(Modifier.height(8.dp))
         PassStationPickerField(
             label = stringResource(R.string.commuter_to_label),
             value = newToId?.let { dataset.getStationName(it, locale) }
                 ?: stringResource(R.string.commuter_select_station),
             isPlaceholder = newToId == null,
-            onClick = { pickingTarget = PassStationTarget.TO }
+            onClick = { pickingTarget = PassStationTarget.To }
         )
 
         if (newToId != null && newToId == newFromId) {
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.commuter_same_station_error),
+                fontSize = 12.sp,
+                color = Color(0xFFDC2626)
+            )
+        } else if (newToId != null && candidates.isEmpty()) {
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = stringResource(R.string.commuter_no_candidates),
                 fontSize = 12.sp,
                 color = Color(0xFFDC2626)
             )
@@ -254,6 +361,7 @@ fun CommuterPassSheetContent(
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 candidates.forEachIndexed { idx, route ->
                     val selected = idx == selectedCandidateIdx
+                    val highlightViaIds = extractRouteHighlightViaStationIds(route, viaStationIds)
                     Surface(
                         shape = RoundedCornerShape(10.dp),
                         color = if (selected) Color(0xFFE0F2FE) else Color(0xFFF8FAFC),
@@ -276,11 +384,22 @@ fun CommuterPassSheetContent(
                             )
                             Spacer(Modifier.width(4.dp))
                             Column(modifier = Modifier.weight(1f)) {
+                                if (highlightViaIds.isNotEmpty()) {
+                                    val viaNames = highlightViaIds.joinToString("・") { id ->
+                                        dataset.getStationName(id, locale)
+                                    }
+                                    Text(
+                                        text = stringResource(R.string.commuter_via_summary, viaNames),
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = AccentBlue
+                                    )
+                                }
                                 Text(
                                     text = route.segments.joinToString(" → ") {
                                         dataset.getLineName(it.lineId, locale)
                                     },
-                                    fontSize = 13.sp,
+                                    fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = SlateText
                                 )
@@ -308,8 +427,9 @@ fun CommuterPassSheetContent(
             Button(
                 onClick = {
                     if (chosenRoute != null && toStation != null) {
-                        onAddPass(newFromId, toStation, chosenRoute)
+                        onAddPass(newFromId, toStation, chosenRoute, viaStationIds)
                         newToId = null
+                        viaStationIds = emptyList()
                         selectedCandidateIdx = 0
                     }
                 },
@@ -399,7 +519,8 @@ private fun PassStationPickerField(
     label: String,
     value: String,
     isPlaceholder: Boolean = false,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onRemove: (() -> Unit)? = null
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -440,6 +561,19 @@ private fun PassStationPickerField(
                     contentDescription = null,
                     tint = SlateMuted,
                     modifier = Modifier.size(16.dp)
+                )
+            }
+        }
+        if (onRemove != null) {
+            IconButton(
+                onClick = onRemove,
+                modifier = Modifier.size(32.dp)
+            ) {
+                Icon(
+                    Icons.Default.Close,
+                    contentDescription = stringResource(R.string.cd_delete),
+                    tint = SlateMuted,
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }

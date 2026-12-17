@@ -83,6 +83,7 @@
     <string name="commuter_back_label">Back to Commuter Passes</string>
     <string name="commuter_pick_from">Pass: Select Departure</string>
     <string name="commuter_pick_to">Pass: Select Arrival</string>
+    <string name="commuter_pick_via">Pass: Select Via Station</string>
     <string name="commuter_sheet_title">Commuter Passes</string>
     <string name="btn_close">Close</string>
     <string name="commuter_sheet_desc">Covered sections are calculated as ¥0 (only segments outside the pass are charged).</string>
@@ -91,6 +92,10 @@
     <string name="commuter_add_title">Add New Commuter Pass</string>
     <string name="commuter_from_label">From</string>
     <string name="commuter_to_label">To</string>
+    <string name="commuter_via_label">Via %1$d</string>
+    <string name="commuter_add_via">Add via station (optional)</string>
+    <string name="commuter_via_summary">Via: %1$s</string>
+    <string name="commuter_no_candidates">No route found passing through the selected via stations.</string>
     <string name="commuter_select_station">Select a station</string>
     <string name="commuter_same_station_error">Please select different stations.</string>
     <string name="commuter_select_route">Select Pass Route</string>

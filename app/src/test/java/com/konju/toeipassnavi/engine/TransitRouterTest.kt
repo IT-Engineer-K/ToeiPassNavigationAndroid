@@ -299,6 +299,75 @@ class TransitRouterTest {
     }
 
     @Test
+    fun musashiKoganeiToKitaSenjuViaKandaDoesNotPassTabataAndCoversIntermediateStations() {
+        val candidates = router.searchRoutesThrough(
+            fromId = "musashi_koganei",
+            toId = "kita_senju",
+            viaStationIds = listOf("kanda"),
+            options = SearchOptions(
+                useToeiFreePass = false,
+                passMode = PassMode.NONE,
+                useCommuterPass = false
+            )
+        )
+        assertTrue("Via-Kanda candidates should not be empty", candidates.isNotEmpty())
+
+        val jrOnly = candidates.firstOrNull { route ->
+            route.segments.all { it.operatorId == "JR" }
+        }
+        assertNotNull("Expected a JR-only route via Kanda", jrOnly)
+
+        val allStops = jrOnly!!.segments.flatMap { seg -> seg.stops.map { it.stationId } }
+        assertTrue("Route should pass through kanda", "kanda" in allStops)
+        assertTrue("Route via Kanda should not pass through tabata", "tabata" !in allStops)
+
+        val pass = CommuterPass(
+            id = "pass-musashi-kanda-kitasenju",
+            fromStationId = "musashi_koganei",
+            toStationId = "kita_senju",
+            summary = "JR経由：神田",
+            edges = TransitRouter.extractCommuterPassEdges(jrOnly, dataset)
+        )
+
+        val toKanda = router.searchRoutes(
+            fromId = "musashi_koganei",
+            toId = "kanda",
+            options = SearchOptions(useToeiFreePass = false, passMode = PassMode.NONE, commuterPasses = listOf(pass))
+        ).first()
+        assertEquals(0, toKanda.totalFare)
+
+        val toAkihabara = router.searchRoutes(
+            fromId = "musashi_koganei",
+            toId = "akihabara",
+            options = SearchOptions(useToeiFreePass = false, passMode = PassMode.NONE, commuterPasses = listOf(pass))
+        ).first()
+        assertEquals(0, toAkihabara.totalFare)
+
+        val toKitaSenjuViaKanda = router.searchRoutesThrough(
+            fromId = "musashi_koganei",
+            toId = "kita_senju",
+            viaStationIds = listOf("kanda"),
+            options = SearchOptions(useToeiFreePass = false, passMode = PassMode.NONE, commuterPasses = listOf(pass))
+        ).first()
+        assertEquals(0, toKitaSenjuViaKanda.totalFare)
+    }
+
+    @Test
+    fun yamanoteEastSideAndChuoTokyoAreConnected() {
+        val yamanoteEdges = dataset.edges.filter { it.lineId == "JR_YAMANOTE" }
+        fun hasYamanote(a: String, b: String): Boolean =
+            yamanoteEdges.any { (it.from == a && it.to == b) || (it.from == b && it.to == a) }
+
+        assertTrue(hasYamanote("kanda", "akihabara"))
+        assertTrue(hasYamanote("ueno", "uguisudani"))
+        assertTrue(hasYamanote("nippori", "nishi_nippori"))
+        assertTrue(hasYamanote("tokyo", "yurakucho"))
+
+        val chuoEdges = dataset.edges.filter { it.lineId == "JR_CHUO" }
+        assertTrue(chuoEdges.any { (it.from == "tokyo" && it.to == "kanda") || (it.from == "kanda" && it.to == "tokyo") })
+    }
+
+    @Test
     fun tokyoSubwayTicketMakesMetroAndToeiSubwayFreeButNotToeiBusOrToneri() {
         // 渋谷 -> 六本木（東京メトロ等）が Tokyo Subway Ticket で 0円
         val metroRoute = router.searchRoutes(

@@ -382,12 +382,17 @@ class ToeiPassViewModel internal constructor(
         runSearch()
     }
 
-    fun findCommuterPassCandidates(fromStationId: String, toStationId: String): List<RouteResult> {
+    fun findCommuterPassCandidates(
+        fromStationId: String,
+        toStationId: String,
+        viaStationIds: List<String> = emptyList()
+    ): List<RouteResult> {
         val currentRouter = router ?: return emptyList()
         if (fromStationId == toStationId) return emptyList()
-        return currentRouter.searchRoutes(
+        return currentRouter.searchRoutesThrough(
             fromId = fromStationId,
             toId = toStationId,
+            viaStationIds = viaStationIds,
             options = SearchOptions(
                 useToeiFreePass = false,
                 passMode = PassMode.NONE,
@@ -397,13 +402,32 @@ class ToeiPassViewModel internal constructor(
         )
     }
 
-    fun addCommuterPass(fromStationId: String, toStationId: String, route: RouteResult) {
-        val edges = TransitRouter.extractCommuterPassEdges(route)
+    fun addCommuterPass(
+        fromStationId: String,
+        toStationId: String,
+        route: RouteResult,
+        viaStationIds: List<String> = emptyList()
+    ) {
+        val dataset = _uiState.value.dataset
+        val edges = if (dataset != null) {
+            TransitRouter.extractCommuterPassEdges(route, dataset)
+        } else {
+            TransitRouter.extractCommuterPassEdges(route)
+        }
         if (edges.isEmpty()) return
         val locale = resolveCurrentLocale()
-        val dataset = _uiState.value.dataset
         val lineSummary = route.segments.joinToString(" → ") {
             dataset?.getLineName(it.lineId, locale) ?: it.lineName
+        }
+        val highlightViaIds = extractRouteHighlightViaStationIds(route, viaStationIds)
+        val fullSummary = if (highlightViaIds.isNotEmpty()) {
+            val viaNames = highlightViaIds.joinToString("・") { id ->
+                dataset?.getStationName(id, locale) ?: id
+            }
+            val viaText = safeGetString(R.string.commuter_via_summary, viaNames) ?: "経由：$viaNames"
+            "$lineSummary（$viaText）"
+        } else {
+            lineSummary
         }
         val operators = route.segments.map {
             dataset?.getOperatorName(it.operatorId, locale) ?: it.operatorName
@@ -412,7 +436,7 @@ class ToeiPassViewModel internal constructor(
             id = UUID.randomUUID().toString(),
             fromStationId = fromStationId,
             toStationId = toStationId,
-            summary = lineSummary,
+            summary = fullSummary,
             operatorNames = operators,
             edges = edges,
             enabled = true

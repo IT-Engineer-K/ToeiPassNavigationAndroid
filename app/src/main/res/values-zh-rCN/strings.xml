@@ -83,6 +83,7 @@
     <string name="commuter_back_label">返回定期券设置</string>
     <string name="commuter_pick_from">定期区间：选择上车站</string>
     <string name="commuter_pick_to">定期区间：选择下车站</string>
+    <string name="commuter_pick_via">定期区间：选择途经站</string>
     <string name="commuter_sheet_title">定期券管理</string>
     <string name="btn_close">关闭</string>
     <string name="commuter_sheet_desc">已登记的定期区间车费按0日元计算（超出区间时仅计超出部分）。</string>
@@ -91,6 +92,10 @@
     <string name="commuter_add_title">添加新定期券</string>
     <string name="commuter_from_label">上车站</string>
     <string name="commuter_to_label">下车站</string>
+    <string name="commuter_via_label">途经%1$d</string>
+    <string name="commuter_add_via">添加途经站（可选）</string>
+    <string name="commuter_via_summary">途经：%1$s</string>
+    <string name="commuter_no_candidates">未找到经过所选途经站的路线。</string>
     <string name="commuter_select_station">请选择车站</string>
     <string name="commuter_same_station_error">请选择不同的上车站和下车站。</string>
     <string name="commuter_select_route">选择定期区间路线</string>

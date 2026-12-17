@@ -83,6 +83,7 @@
     <string name="commuter_back_label">정기권 설정으로 돌아가기</string>
     <string name="commuter_pick_from">정기 구간: 승차역 선택</string>
     <string name="commuter_pick_to">정기 구간: 하차역 선택</string>
+    <string name="commuter_pick_via">정기 구간: 경유역 선택</string>
     <string name="commuter_sheet_title">정기권 관리</string>
     <string name="btn_close">닫기</string>
     <string name="commuter_sheet_desc">등록한 정기 구간의 요금은 0엔으로 계산됩니다(구간 외 이용 시 초과 구간만 합산).</string>
@@ -91,6 +92,10 @@
     <string name="commuter_add_title">새 정기권 등록</string>
     <string name="commuter_from_label">승차역</string>
     <string name="commuter_to_label">하차역</string>
+    <string name="commuter_via_label">경유%1$d</string>
+    <string name="commuter_add_via">경유역(통과역) 추가</string>
+    <string name="commuter_via_summary">경유: %1$s</string>
+    <string name="commuter_no_candidates">지정한 경유역을 지나는 경로를 찾을 수 없습니다.</string>
     <string name="commuter_select_station">역을 선택해 주세요</string>
     <string name="commuter_same_station_error">승차역과 하차역은 서로 다른 역을 선택해 주세요.</string>
     <string name="commuter_select_route">정기 구간 경로 선택</string>

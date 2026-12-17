@@ -239,8 +239,12 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
                 passes = state.commuterPasses,
                 defaultFromStationId = state.fromStationId,
                 filterStations = { query -> viewModel.filterStations(query) },
-                findCandidates = { fromId, toId -> viewModel.findCommuterPassCandidates(fromId, toId) },
-                onAddPass = { fromId, toId, route -> viewModel.addCommuterPass(fromId, toId, route) },
+                findCandidates = { fromId, toId, viaIds ->
+                    viewModel.findCommuterPassCandidates(fromId, toId, viaIds)
+                },
+                onAddPass = { fromId, toId, route, viaIds ->
+                    viewModel.addCommuterPass(fromId, toId, route, viaIds)
+                },
                 onTogglePass = { passId, enabled -> viewModel.toggleCommuterPassEnabled(passId, enabled) },
                 onRemovePass = { passId -> viewModel.removeCommuterPass(passId) },
                 onClose = { showCommuterPassSheet = false }

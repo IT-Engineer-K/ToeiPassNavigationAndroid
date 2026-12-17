@@ -83,6 +83,7 @@
     <string name="commuter_back_label">定期券設定に戻る</string>
     <string name="commuter_pick_from">定期区間：乗車駅を選択</string>
     <string name="commuter_pick_to">定期区間：降車駅を選択</string>
+    <string name="commuter_pick_via">定期区間：通過駅（経由駅）を選択</string>
     <string name="commuter_sheet_title">定期券の管理</string>
     <string name="btn_close">閉じる</string>
     <string name="commuter_sheet_desc">登録した定期区間の運賃を0円として計算します（区間外に乗り越した場合は区間外分のみ加算）。</string>
@@ -91,6 +92,10 @@
     <string name="commuter_add_title">新しい定期券を登録</string>
     <string name="commuter_from_label">乗車駅</string>
     <string name="commuter_to_label">降車駅</string>
+    <string name="commuter_via_label">経由%1$d</string>
+    <string name="commuter_add_via">通過駅（経由駅）を追加</string>
+    <string name="commuter_via_summary">経由：%1$s</string>
+    <string name="commuter_no_candidates">指定した通過駅を通る経路が見つかりませんでした。</string>
     <string name="commuter_select_station">駅を選択してください</string>
     <string name="commuter_same_station_error">乗車駅と降車駅には異なる駅を選択してください。</string>
     <string name="commuter_select_route">定期区間の経路を選択</string>
