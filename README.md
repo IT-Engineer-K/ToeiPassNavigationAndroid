@@ -13,7 +13,7 @@
 - **Kotlin** `2.1.21` + **Jetpack Compose (Material 3)** (`androidx.compose:compose-bom:2026.04.01`)
 - **AGP** `8.13.2` / **Gradle** `8.13`
 - **compileSdk / targetSdk** `37` / **minSdk** `26` (Android 8.0 以上)
-- **同梱データ＋広告/課金 SDK**: `app/src/main/assets/transit-data.json`（1,568駅・1,996区間・123路線・34事業者）を同梱し、経路探索・運賃計算は端末内で完結します（アプリ内からの JSON 手動読み込み機能は廃止済み）。広告配信に **Google AdMob** (`play-services-ads:25.0.0`) / **UMP** (`user-messaging-platform:3.2.0`)、広告解除購入・復元に **Google Play Billing** (`billing-ktx:7.1.1`) を使用します。
+- **同梱データ＋広告/課金 SDK**: `app/src/main/assets/transit-data.json`（1,568駅・1,996区間・123路線・34事業者）を同梱し、経路探索・運賃計算は端末内で完結します（アプリ内からの JSON 手動読み込み機能は廃止済み）。広告配信に **Google AdMob** (`play-services-ads:25.0.0`) / **UMP** (`user-messaging-platform:3.2.0`)、広告解除購入・復元に **Google Play Billing** (`billing-ktx:8.3.0`) を使用します。
 
 ## ビルド・テスト
 ```bash

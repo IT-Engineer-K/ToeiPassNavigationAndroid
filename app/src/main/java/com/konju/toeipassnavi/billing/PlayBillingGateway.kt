@@ -27,7 +27,7 @@ private data class PendingConnectRequest(
 )
 
 /**
- * Google Play Billing Library 7.x を用いた本番用 [BillingGateway] 実装。
+ * Google Play Billing Library 8.x を用いた本番用 [BillingGateway] 実装。
  */
 class PlayBillingGateway(
     context: Context,
@@ -120,9 +120,9 @@ class PlayBillingGateway(
                 val params = QueryProductDetailsParams.newBuilder()
                     .setProductList(products)
                     .build()
-                billingClient.queryProductDetailsAsync(params) { result, detailsList ->
+                billingClient.queryProductDetailsAsync(params) { result, productDetailsResult ->
                     val outcome = if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                        val offers = detailsList.mapNotNull { pd ->
+                        val offers = productDetailsResult.productDetailsList.mapNotNull { pd ->
                             cachedDetails[pd.productId] = pd
                             val oneTime = pd.oneTimePurchaseOfferDetails ?: return@mapNotNull null
                             ProductOffer(
