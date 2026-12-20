@@ -2,6 +2,7 @@ package com.konju.toeipassnavi.engine
 
 import com.konju.toeipassnavi.BuildConfig
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -28,10 +29,10 @@ class TransitRouterTest {
 
     @Test
     fun datasetLoadsExpectedCounts() {
-        assertTrue("Expected >= 1200 stations", dataset.stations.size >= 1200)
-        assertTrue("Expected >= 1500 edges", dataset.edges.size >= 1500)
-        assertTrue("Expected >= 100 lines", dataset.lines.size >= 100)
-        assertTrue("Expected >= 30 operators", dataset.operators.size >= 30)
+        assertTrue("Expected >= 9000 stations", dataset.stations.size >= 9000)
+        assertTrue("Expected >= 10000 edges", dataset.edges.size >= 10000)
+        assertTrue("Expected >= 590 lines", dataset.lines.size >= 590)
+        assertTrue("Expected >= 170 operators", dataset.operators.size >= 170)
     }
 
     @Test
@@ -368,6 +369,28 @@ class TransitRouterTest {
     }
 
     @Test
+    fun toeiMitaAsakusaArakawaAndFukutoshinAreFixedAndConnected() {
+        fun hasEdge(lineId: String, a: String, b: String): Boolean =
+            dataset.edges.any { it.lineId == lineId && ((it.from == a && it.to == b) || (it.from == b && it.to == a)) }
+
+        assertEquals("新高島平", dataset.getStation("shin_takashimadaira")?.name)
+        assertTrue(hasEdge("TOEI_MITA", "takashimadaira", "shin_takashimadaira"))
+        assertTrue(hasEdge("TOEI_MITA", "shin_takashimadaira", "nishi_takashimadaira"))
+
+        assertEquals("西馬込", dataset.getStation("nishi_magome")?.name)
+        assertEquals("馬込", dataset.getStation("magome")?.name)
+        assertTrue(hasEdge("TOEI_ASAKUSA", "nishi_magome", "magome"))
+        assertTrue(hasEdge("TOEI_ASAKUSA", "magome", "nakanobu"))
+
+        assertTrue(!hasEdge("TOEI_ARAKAWA", "nishi_sugamo", "shin_koshinzuka"))
+        assertTrue(hasEdge("METRO_FUKUTOSHIN", "chikatetsu_akatsuka", "heiwadai_2"))
+        assertTrue(hasEdge("METRO_FUKUTOSHIN", "heiwadai_2", "hikawadai"))
+
+        val connectedIds = dataset.edges.flatMap { listOf(it.from, it.to) }.toSet()
+        assertEquals(dataset.stations.size, connectedIds.size)
+    }
+
+    @Test
     fun tokyoSubwayTicketMakesMetroAndToeiSubwayFreeButNotToeiBusOrToneri() {
         // 渋谷 -> 六本木（東京メトロ等）が Tokyo Subway Ticket で 0円
         val metroRoute = router.searchRoutes(
@@ -600,5 +623,69 @@ class TransitRouterTest {
         val maxSteps = routes.maxOf { r -> r.segments.sumOf { it.stops.size - 1 } }
         assertTrue("Expected >42 steps, got $maxSteps", maxSteps > 42)
         assertTrue("9000-station search took too long: ${elapsedMs}ms", elapsedMs < 350.0)
+    }
+
+    @Test
+    fun nationwideRoutesExposeApproxFareAndShinkansenSurchargeFlags() {
+        val kantoRoutes = router.searchRoutes(
+            fromId = "musashi_koganei",
+            toId = "roppongi",
+            options = SearchOptions(useToeiFreePass = true)
+        )
+        assertTrue(kantoRoutes.isNotEmpty())
+        assertFalse(kantoRoutes.first().hasApproxFare)
+        assertFalse(kantoRoutes.first().hasExpressSurcharge)
+
+        val takadaToTokyo = router.searchRoutes(
+            fromId = "takada_2",
+            toId = "tokyo",
+            options = SearchOptions(useToeiFreePass = true, includeToeiBus = false)
+        )
+        assertTrue("takada_2 -> tokyo should return routes", takadaToTokyo.isNotEmpty())
+        assertTrue(
+            "Expected at least one route with Shinkansen surcharge flag",
+            takadaToTokyo.any { it.hasExpressSurcharge }
+        )
+        assertTrue(
+            "Expected estimated fare flag from Echigo Tokimeki Railway",
+            takadaToTokyo.any { it.hasApproxFare }
+        )
+
+        val okinawaRoutes = router.searchRoutes(
+            fromId = "naha_airport",
+            toId = "shuri",
+            options = SearchOptions(useToeiFreePass = false, includeToeiBus = false)
+        )
+        assertTrue("naha_airport -> shuri should return routes", okinawaRoutes.isNotEmpty())
+        assertFalse(okinawaRoutes.first().hasExpressSurcharge)
+    }
+
+    @Test
+    fun fareCalculatorFallsBackForEstimatedAndFlatFareOperators() {
+        val estimatedOp = Operator(
+            id = "OP_EST_EMPTY",
+            name = "テスト地方私鉄",
+            isFreeWithToeiPass = false,
+            badgeColor = "#475569",
+            fareAccuracy = "estimated"
+        )
+        val flatOp = Operator(
+            id = "OP_FLAT",
+            name = "テスト均一運賃",
+            isFreeWithToeiPass = false,
+            badgeColor = "#475569",
+            flatFare = 240
+        )
+        val calcDataset = TransitDataset(
+            updatedAt = "2026-12-20T00:00:00Z",
+            operators = mapOf("OP_EST_EMPTY" to estimatedOp, "OP_FLAT" to flatOp),
+            lines = emptyMap(),
+            stations = emptyList(),
+            edges = emptyList()
+        )
+        val calc = TransitFareCalculator(calcDataset)
+        assertEquals(180, calc.calculateOperatorFare("OP_EST_EMPTY", 2.5, SearchOptions()))
+        assertEquals(290, calc.calculateOperatorFare("OP_EST_EMPTY", 8.0, SearchOptions()))
+        assertEquals(240, calc.calculateOperatorFare("OP_FLAT", 5.0, SearchOptions()))
     }
 }

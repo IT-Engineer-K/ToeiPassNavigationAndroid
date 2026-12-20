@@ -62,8 +62,12 @@ data class Operator(
     val badgeColor: String,
     val flatFare: Int? = null,
     val fareTable: List<FareTier> = emptyList(),
-    val names: Map<String, String> = emptyMap()
+    val names: Map<String, String> = emptyMap(),
+    val fareAccuracy: String = ""
 ) {
+    val isEstimatedFare: Boolean
+        get() = fareAccuracy == "estimated"
+
     fun localizedName(locale: Locale = Locale.getDefault()): String =
         resolveLocalizedText(names, name, locale)
 }
@@ -76,8 +80,13 @@ data class TransitLine(
     val code: String,
     val dirHint: String = "",
     val names: Map<String, String> = emptyMap(),
-    val dirHints: Map<String, String> = emptyMap()
+    val dirHints: Map<String, String> = emptyMap(),
+    val isShinkansen: Boolean = false,
+    val requiresExpressSurcharge: Boolean = false
 ) {
+    val needsExpressSurcharge: Boolean
+        get() = isShinkansen || requiresExpressSurcharge
+
     fun localizedName(locale: Locale = Locale.getDefault()): String =
         resolveLocalizedText(names, name, locale)
 
@@ -263,7 +272,9 @@ data class RouteSegment(
     val isCommuterPassApplied: Boolean = false,
     val fareLabelType: FareLabelType = FareLabelType.OPERATOR_DISTANCE,
     val fareLabelKm: Double = km,
-    val isPassCoveredFree: Boolean = false
+    val isPassCoveredFree: Boolean = false,
+    val isApproxFare: Boolean = false,
+    val requiresExpressSurcharge: Boolean = false
 )
 
 data class RouteBadge(
@@ -285,7 +296,9 @@ data class RouteResult(
     val signature: String,
     val label: String,
     val badges: List<RouteBadge>,
-    val primaryMode: SearchMode = SearchMode.BALANCED
+    val primaryMode: SearchMode = SearchMode.BALANCED,
+    val hasApproxFare: Boolean = segments.any { it.isApproxFare },
+    val hasExpressSurcharge: Boolean = segments.any { it.requiresExpressSurcharge }
 )
 
 data class PresetQuery(

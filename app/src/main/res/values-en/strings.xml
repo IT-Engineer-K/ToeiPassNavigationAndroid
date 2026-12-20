@@ -49,6 +49,17 @@
 
     <string name="route_tab_title">Route %1$d</string>
     <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Est.</string>
+    <string name="tab_express_surcharge_suffix"> · Ltd. Exp. extra</string>
+    <string name="fare_headline_approx_and_surcharge">Includes est. fare · Shinkansen surcharge extra</string>
+    <string name="fare_headline_approx_only">Estimated fare included</string>
+    <string name="fare_headline_surcharge_only">Base fare only (Shinkansen surcharge extra)</string>
+    <string name="fare_notice_approx">Regional private and third-sector lines show estimated fares calculated from operating distance. Actual fares may differ.</string>
+    <string name="fare_notice_shinkansen">Shinkansen amounts show the base fare only. Express surcharges (reserved or non-reserved seat) are required separately.</string>
+    <string name="route_time_notice">Departure/arrival times and travel durations are standard estimates and may differ from actual timetables.</string>
+    <string name="segment_badge_approx">Est. Fare</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Surcharge extra</string>
     <string name="fare_free">¥0</string>
     <string name="fare_through">Through</string>
     <string name="route_summary_short">%1$d min · %2$d xfer</string>
@@ -128,7 +139,7 @@
     <string name="btn_privacy_policy">Privacy Policy</string>
     <string name="btn_tokushoho">Specified Commercial Transactions Act</string>
     <string name="btn_ad_privacy_options">Ad Privacy Settings</string>
-    <string name="data_source_attribution">Data source: MLIT National Land Numerical Information (Railway N02), processed under CC BY 4.0, and ODPT.</string>
+    <string name="data_source_attribution">Data source: MLIT National Land Numerical Information (Railway N02 &amp; Administrative Areas N03), processed under CC BY 4.0, ODPT, and Wikidata (CC0).</string>
 
     <string name="delay_report_badge">Delay reports (%1$d in last 30 min · user-submitted)</string>
     <string name="delay_vote_btn_delay">Report Delay</string>

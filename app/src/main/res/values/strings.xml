@@ -49,6 +49,17 @@
 
     <string name="route_tab_title">ルート%1$d</string>
     <string name="fare_yen">%1$d円</string>
+    <string name="fare_yen_approx">約%1$d円</string>
+    <string name="tab_approx_tag">概算</string>
+    <string name="tab_express_surcharge_suffix">・特急別</string>
+    <string name="fare_headline_approx_and_surcharge">概算運賃含む・新幹線特急料金別</string>
+    <string name="fare_headline_approx_only">概算運賃を含む目安です</string>
+    <string name="fare_headline_surcharge_only">乗車券のみ（新幹線特急料金別）</string>
+    <string name="fare_notice_approx">地方私鉄・第三セクター等の区間は、営業キロに基づく標準距離制の概算運賃を表示しています。実際の運賃とは異なる場合があります。</string>
+    <string name="fare_notice_shinkansen">新幹線区間の表示金額は乗車券（運賃）のみです。特急料金（指定席・自由席等）は別途必要です。</string>
+    <string name="route_time_notice">発着時刻・所要時間は標準目安であり実ダイヤとは異なります</string>
+    <string name="segment_badge_approx">概算運賃</string>
+    <string name="segment_badge_shinkansen_surcharge">新幹線・特急料金別</string>
     <string name="fare_free">0円</string>
     <string name="fare_through">乗継通算</string>
     <string name="route_summary_short">%1$d分・乗換%2$d回</string>
@@ -128,7 +139,7 @@
     <string name="btn_privacy_policy">プライバシーポリシー</string>
     <string name="btn_tokushoho">特定商取引法に基づく表記</string>
     <string name="btn_ad_privacy_options">広告のプライバシー設定</string>
-    <string name="data_source_attribution">データ出典：国土交通省「国土数値情報（鉄道データ N02）」を加工して作成（CC BY 4.0）・ODPT</string>
+    <string name="data_source_attribution">データ出典：国土交通省「国土数値情報（鉄道データ N02・行政区域データ N03）」を加工して作成（CC BY 4.0）・ODPT・Wikidata（CC0）</string>
 
     <string name="delay_report_badge">遅延の報告あり（直近30分 %1$d件・ユーザー投稿）</string>
     <string name="delay_vote_btn_delay">遅延を報告</string>

@@ -197,8 +197,7 @@ fun SegmentBarRow(
                 }
 
                 if (isDelayVoteConfigured &&
-                    segment.lineId.isNotEmpty() &&
-                    segment.lineId != DelayVoteCodec.TRANSFER_WALK_LINE_ID
+                    DelayVoteCodec.isLineSupported(segment.lineId)
                 ) {
                     Spacer(Modifier.height(6.dp))
                     SegmentDelayVotePanel(
@@ -278,6 +277,46 @@ private fun SegmentFareColumn(
             fontSize = 10.sp,
             fontWeight = FontWeight.SemiBold,
             color = if (segment.isCommuterPassApplied) AccentBlue else SlateMuted
+        )
+        if (segment.isApproxFare) {
+            Spacer(Modifier.height(3.dp))
+            SegmentFareNoticeBadge(
+                text = stringResource(R.string.segment_badge_approx),
+                containerColor = Color(0xFFFFEDD5),
+                borderColor = Color(0xFFFDBA74),
+                textColor = Color(0xFF9A3412)
+            )
+        }
+        if (segment.requiresExpressSurcharge) {
+            Spacer(Modifier.height(3.dp))
+            SegmentFareNoticeBadge(
+                text = stringResource(R.string.segment_badge_shinkansen_surcharge),
+                containerColor = Color(0xFFE0F2FE),
+                borderColor = Color(0xFF7DD3FC),
+                textColor = Color(0xFF075985)
+            )
+        }
+    }
+}
+
+@Composable
+private fun SegmentFareNoticeBadge(
+    text: String,
+    containerColor: Color,
+    borderColor: Color,
+    textColor: Color
+) {
+    Surface(
+        color = containerColor,
+        shape = RoundedCornerShape(4.dp),
+        border = BorderStroke(1.dp, borderColor)
+    ) {
+        Text(
+            text = text,
+            fontSize = 9.sp,
+            fontWeight = FontWeight.Bold,
+            color = textColor,
+            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
         )
     }
 }

@@ -72,7 +72,9 @@ internal class TransitPathEvaluator(
         var isCommuterPassApplied: Boolean = false,
         var fareLabelType: FareLabelType = FareLabelType.OPERATOR_DISTANCE,
         var fareLabelKm: Double = km,
-        var isPassCoveredFree: Boolean = false
+        var isPassCoveredFree: Boolean = false,
+        var isApproxFare: Boolean = false,
+        val requiresExpressSurcharge: Boolean = false
     )
 
     fun evaluatePath(
@@ -139,7 +141,9 @@ internal class TransitPathEvaluator(
                 isCommuterPassApplied = s.isCommuterPassApplied,
                 fareLabelType = s.fareLabelType,
                 fareLabelKm = s.fareLabelKm,
-                isPassCoveredFree = s.isPassCoveredFree
+                isPassCoveredFree = s.isPassCoveredFree,
+                isApproxFare = s.isApproxFare,
+                requiresExpressSurcharge = s.requiresExpressSurcharge
             )
         }
 
@@ -187,7 +191,8 @@ internal class TransitPathEvaluator(
                             StopPoint(step.from, 0),
                             StopPoint(step.to, step.minutes)
                         ),
-                        steps = mutableListOf(step)
+                        steps = mutableListOf(step),
+                        requiresExpressSurcharge = lineObj.needsExpressSurcharge
                     )
                 )
             }
@@ -214,6 +219,8 @@ internal class TransitPathEvaluator(
         seg.fare = fare
         seg.isCommuterPassApplied = isPassCovered
         seg.isPassCoveredFree = isFreePassApplied
+        seg.isApproxFare = !isFreePassApplied && !isPassCovered &&
+            fare > 0 && (dataset.operators[currentOp]?.isEstimatedFare == true)
         seg.fareLabelType = when {
             isFreePassApplied && passMode == PassMode.TOKYO_SUBWAY_TICKET -> FareLabelType.TOKYO_SUBWAY_TICKET
             isFreePassApplied -> FareLabelType.TOEI_FREE_PASS
@@ -307,6 +314,8 @@ internal class TransitPathEvaluator(
         headSeg.fareLabel = primaryLabel
         headSeg.fareLabelType = primaryLabelType
         headSeg.fareLabelKm = primaryLabelKm
+        val isEstimatedOp = dataset.operators[currentOp]?.isEstimatedFare == true
+        headSeg.isApproxFare = isEstimatedOp && fare > 0 && !allPassFree && !allCommuterCovered
 
         for (k in (startIdx + 1) until endIdx) {
             val segK = segments[k]
@@ -324,6 +333,7 @@ internal class TransitPathEvaluator(
             segK.isThroughFare = true
             segK.isCommuterPassApplied = segAnyCommuter
             segK.isPassCoveredFree = segPassFree
+            segK.isApproxFare = isEstimatedOp && fare > 0 && !segPassFree && !segAllCommuter
             segK.fareLabelType = when {
                 segPassFree && passMode == PassMode.TOKYO_SUBWAY_TICKET -> FareLabelType.TOKYO_SUBWAY_TICKET
                 segPassFree -> FareLabelType.TOEI_FREE_PASS

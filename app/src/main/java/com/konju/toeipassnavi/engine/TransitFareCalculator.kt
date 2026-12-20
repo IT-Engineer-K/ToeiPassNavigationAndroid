@@ -44,6 +44,10 @@ internal class TransitFareCalculator(private val dataset: TransitDataset) {
             return 0
         }
 
+        if (op.id == "TRANSFER_WALK") {
+            return 0
+        }
+
         if (op.id == "TOEI") {
             return when {
                 km <= 4.0 -> 180
@@ -58,12 +62,38 @@ internal class TransitFareCalculator(private val dataset: TransitDataset) {
             return op.flatFare ?: 210
         }
 
-        if (op.fareTable.isNotEmpty()) {
-            val row = op.fareTable.firstOrNull { km <= it.maxKm } ?: op.fareTable.last()
+        if (op.flatFare != null && op.fareTable.isEmpty()) {
+            return op.flatFare
+        }
+
+        val effectiveTable = when {
+            op.fareTable.isNotEmpty() -> op.fareTable
+            op.isEstimatedFare -> STANDARD_LOCAL_RAIL_FARE_TABLE
+            else -> emptyList()
+        }
+        if (effectiveTable.isNotEmpty()) {
+            val roundedKm = round1(km)
+            val row = effectiveTable.firstOrNull { roundedKm <= it.maxKm } ?: effectiveTable.last()
             return if (options.fareType == FareType.TICKET) row.ticket else row.ic
         }
 
         return 0
+    }
+
+    companion object {
+        // Web版 scripts/nationwide-fare-tables.js の STANDARD_LOCAL_RAIL_FARE と同一フォールバック表
+        val STANDARD_LOCAL_RAIL_FARE_TABLE: List<FareTier> = listOf(
+            FareTier(3.0, 180, 180),
+            FareTier(6.0, 230, 230),
+            FareTier(10.0, 290, 290),
+            FareTier(15.0, 360, 360),
+            FareTier(20.0, 440, 440),
+            FareTier(30.0, 580, 580),
+            FareTier(45.0, 790, 790),
+            FareTier(65.0, 1080, 1080),
+            FareTier(90.0, 1420, 1420),
+            FareTier(130.0, 1880, 1880)
+        )
     }
 
     fun formatMinutesToTime(totalMins: Int): String {

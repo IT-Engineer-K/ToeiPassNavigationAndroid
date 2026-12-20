@@ -222,4 +222,16 @@ class DelayVoteRepositoryTest {
         assertEquals(DelayVoteSubmitResult.RateLimited(20), result)
         assertEquals(20, repo.getCooldownRemainingMinutes("JR_CHUO"))
     }
+
+    @Test
+    fun delayVoteAllowlistMatchesKanto122LinesOnly() {
+        assertEquals(122, DelayVoteCodec.ALLOWED_LINE_IDS.size)
+        assertTrue(DelayVoteCodec.isLineSupported("TOEI_OEDO"))
+        assertTrue(DelayVoteCodec.isLineSupported("JR_CHUO"))
+        assertTrue(DelayVoteCodec.isLineSupported("METRO_GINZA"))
+        assertFalse(DelayVoteCodec.isLineSupported("JR_HOKURIKUSHINKANSEN"))
+        assertFalse(DelayVoteCodec.isLineSupported("OKINAWA_MONORAIL_OKINAWATOSHIMONORERUSEN"))
+        assertFalse(DelayVoteCodec.isLineSupported("TRANSFER_WALK_LINE"))
+        assertFalse(DelayVoteCodec.isLineSupported(""))
+    }
 }

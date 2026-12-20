@@ -50,7 +50,8 @@ object TransitDataParser {
                 badgeColor = obj.optString("badgeColor", "#475569"),
                 flatFare = if (obj.has("flatFare") && !obj.isNull("flatFare")) obj.getInt("flatFare") else null,
                 fareTable = tiers,
-                names = parseLocaleMap(obj, "names")
+                names = parseLocaleMap(obj, "names"),
+                fareAccuracy = obj.optString("fareAccuracy", "")
             )
         }
 
@@ -68,7 +69,9 @@ object TransitDataParser {
                 code = obj.optString("code", ""),
                 dirHint = obj.optString("dirHint", ""),
                 names = parseLocaleMap(obj, "names"),
-                dirHints = parseLocaleMap(obj, "dirHints")
+                dirHints = parseLocaleMap(obj, "dirHints"),
+                isShinkansen = obj.optBoolean("isShinkansen", false),
+                requiresExpressSurcharge = obj.optBoolean("requiresExpressSurcharge", false)
             )
         }
 

@@ -452,7 +452,9 @@ class TransitRouter(private val dataset: TransitDataset) {
                         signature = signature,
                         label = mode.label,
                         badges = listOf(RouteBadge(mode.badgeText, mode.badgeColorHex, mode)),
-                        primaryMode = mode
+                        primaryMode = mode,
+                        hasApproxFare = evaluated.segments.any { it.isApproxFare },
+                        hasExpressSurcharge = evaluated.segments.any { it.requiresExpressSurcharge }
                     )
                 )
             }

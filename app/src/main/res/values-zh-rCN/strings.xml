@@ -49,6 +49,17 @@
 
     <string name="route_tab_title">路线 %1$d</string>
     <string name="fare_yen">%1$d日元</string>
+    <string name="fare_yen_approx">约%1$d日元</string>
+    <string name="tab_approx_tag">估算</string>
+    <string name="tab_express_surcharge_suffix"> · 另收特急费</string>
+    <string name="fare_headline_approx_and_surcharge">含估算票价 · 不含新干线特急费</string>
+    <string name="fare_headline_approx_only">包含估算票价（仅供参考）</string>
+    <string name="fare_headline_surcharge_only">仅基础车票（不含新干线特急费）</string>
+    <string name="fare_notice_approx">地方私铁及第三部门铁路区间显示按营业里程估算的标准票价，实际票价可能有所不同。</string>
+    <string name="fare_notice_shinkansen">新干线区间所示金额仅为基本乘车券票价，特急费（指定席、自由席等）需另行支付。</string>
+    <string name="route_time_notice">发车/到达时间及所需时间仅为标准参考估算，与实际时刻表有所不同。</string>
+    <string name="segment_badge_approx">估算票价</string>
+    <string name="segment_badge_shinkansen_surcharge">新干线 · 另收特急费</string>
     <string name="fare_free">0日元</string>
     <string name="fare_through">联程通算</string>
     <string name="route_summary_short">%1$d分钟·换乘%2$d次</string>
@@ -128,7 +139,7 @@
     <string name="btn_privacy_policy">隐私政策</string>
     <string name="btn_tokushoho">特定商业交易法声明</string>
     <string name="btn_ad_privacy_options">广告隐私设置</string>
-    <string name="data_source_attribution">数据来源：基于日本国土交通省《国土数值信息（铁路数据 N02）》（CC BY 4.0）及 ODPT 加工制作</string>
+    <string name="data_source_attribution">数据来源：基于日本国土交通省《国土数值信息（铁路数据 N02·行政区域数据 N03）》（CC BY 4.0）、ODPT 及 Wikidata（CC0）加工制作</string>
 
     <string name="delay_report_badge">有延误报告（最近30分钟 %1$d条·用户投稿）</string>
     <string name="delay_vote_btn_delay">报告延误</string>

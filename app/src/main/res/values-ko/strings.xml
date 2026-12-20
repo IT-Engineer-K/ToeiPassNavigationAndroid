@@ -49,6 +49,17 @@
 
     <string name="route_tab_title">경로 %1$d</string>
     <string name="fare_yen">%1$d엔</string>
+    <string name="fare_yen_approx">약 %1$d엔</string>
+    <string name="tab_approx_tag">추정</string>
+    <string name="tab_express_surcharge_suffix"> · 특급 별도</string>
+    <string name="fare_headline_approx_and_surcharge">추정 운임 포함 · 신칸센 특급요금 별도</string>
+    <string name="fare_headline_approx_only">추정 운임이 포함된 예상 요금입니다</string>
+    <string name="fare_headline_surcharge_only">승차권 운임만 표시 (신칸센 특급요금 별도)</string>
+    <string name="fare_notice_approx">지방 사철 및 제3섹터 구간은 영업 킬로미터 기반 표준 거리제 추정 운임을 표시하며 실제 운임과 다를 수 있습니다.</string>
+    <string name="fare_notice_shinkansen">신칸센 구간 표시 금액은 승차권(기본 운임) 기준이며, 특급요금(지정석·자유석 등)은 별도입니다.</string>
+    <string name="route_time_notice">출발·도착 시각과 소요 시간은 표준 기준 예상치이며 실제 시간표와 다를 수 있습니다.</string>
+    <string name="segment_badge_approx">추정 운임</string>
+    <string name="segment_badge_shinkansen_surcharge">신칸센 · 특급요금 별도</string>
     <string name="fare_free">0엔</string>
     <string name="fare_through">환승통산</string>
     <string name="route_summary_short">%1$d분·환승 %2$d회</string>
@@ -128,7 +139,7 @@
     <string name="btn_privacy_policy">개인정보처리방침</string>
     <string name="btn_tokushoho">특정상거래법 표기</string>
     <string name="btn_ad_privacy_options">광고 개인정보 설정</string>
-    <string name="data_source_attribution">데이터 출처: 일본 국토교통성 「국토수치정보(철도 데이터 N02)」(CC BY 4.0) 및 ODPT 가공 제작</string>
+    <string name="data_source_attribution">데이터 출처: 일본 국토교통성 「국토수치정보(철도 데이터 N02·행정구역 데이터 N03)」(CC BY 4.0), ODPT 및 Wikidata(CC0) 가공 제작</string>
 
     <string name="delay_report_badge">지연 제보 있음(최근 30분 %1$d건·사용자 제보)</string>
     <string name="delay_vote_btn_delay">지연 제보</string>

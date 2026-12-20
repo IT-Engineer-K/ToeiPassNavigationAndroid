@@ -20,6 +20,7 @@ import com.konju.toeipassnavi.billing.PlayBillingGateway
 import com.konju.toeipassnavi.billing.ProductOffer
 import com.konju.toeipassnavi.billing.ProductSpec
 import com.konju.toeipassnavi.delay.DelayLineInfo
+import com.konju.toeipassnavi.delay.DelayVoteCodec
 import com.konju.toeipassnavi.delay.DelayVoteGateway
 import com.konju.toeipassnavi.delay.DelayVoteRepository
 import com.konju.toeipassnavi.delay.DelayVoteStatus
@@ -533,7 +534,9 @@ class ToeiPassViewModel internal constructor(
                     delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes()
                 )
             }
-            if (results.isNotEmpty() && delayVoteGateway.isConfigured) {
+            if (results.any { route -> route.segments.any { DelayVoteCodec.isLineSupported(it.lineId) } } &&
+                delayVoteGateway.isConfigured
+            ) {
                 refreshDelayStatus()
             }
         }
@@ -555,6 +558,7 @@ class ToeiPassViewModel internal constructor(
 
     fun submitDelayVote(lineId: String, status: DelayVoteStatus) {
         if (!delayVoteGateway.isConfigured) return
+        if (!DelayVoteCodec.isLineSupported(lineId)) return
         if (lineId in _uiState.value.votingLineIds) return
         _uiState.update { it.copy(votingLineIds = it.votingLineIds + lineId) }
         viewModelScope.launch {

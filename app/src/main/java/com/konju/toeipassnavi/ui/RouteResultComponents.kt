@@ -15,11 +15,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Elevator
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -75,7 +78,7 @@ fun RouteTabsRow(
                     color = if (isSelected) ToeiGreen else SlateBorder
                 ),
                 modifier = Modifier
-                    .width(140.dp)
+                    .widthIn(min = 140.dp)
                     .clickable { onSelectTab(idx) }
             ) {
                 Column(modifier = Modifier.padding(10.dp)) {
@@ -94,18 +97,43 @@ fun RouteTabsRow(
                         }
                     }
                     Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.fare_yen, route.totalFare),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Black,
-                        color = if (route.totalFare == 0) ToeiGreen else SlateText
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.fare_yen, route.totalFare),
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Black,
+                            color = if (route.totalFare == 0) ToeiGreen else SlateText
+                        )
+                        if (route.hasApproxFare) {
+                            Surface(
+                                color = Color(0xFFFFEDD5),
+                                shape = RoundedCornerShape(4.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.tab_approx_tag),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color(0xFF9A3412),
+                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                                )
+                            }
+                        }
+                    }
+                    val summaryBase = stringResource(
+                        R.string.route_summary_short,
+                        route.totalMinutes,
+                        route.transferCount
                     )
+                    val summaryText = if (route.hasExpressSurcharge) {
+                        summaryBase + stringResource(R.string.tab_express_surcharge_suffix)
+                    } else {
+                        summaryBase
+                    }
                     Text(
-                        text = stringResource(
-                            R.string.route_summary_short,
-                            route.totalMinutes,
-                            route.transferCount
-                        ),
+                        text = summaryText,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = SlateMuted
@@ -217,12 +245,32 @@ fun RouteDetailCard(
                         }
                     }
                 }
-                Text(
-                    text = stringResource(R.string.fare_yen, route.totalFare),
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Black,
-                    color = ToeiGreen
-                )
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        text = stringResource(
+                            if (route.hasApproxFare) R.string.fare_yen_approx else R.string.fare_yen,
+                            route.totalFare
+                        ),
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Black,
+                        color = ToeiGreen
+                    )
+                    val headlineNoteRes = when {
+                        route.hasApproxFare && route.hasExpressSurcharge ->
+                            R.string.fare_headline_approx_and_surcharge
+                        route.hasApproxFare -> R.string.fare_headline_approx_only
+                        route.hasExpressSurcharge -> R.string.fare_headline_surcharge_only
+                        else -> null
+                    }
+                    if (headlineNoteRes != null) {
+                        Text(
+                            text = stringResource(headlineNoteRes),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF9A3412)
+                        )
+                    }
+                }
             }
 
             HorizontalDivider(color = SlateBorder)
@@ -255,6 +303,15 @@ fun RouteDetailCard(
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = SlateMuted
+                )
+            }
+
+            RouteTimeNoticeBanner()
+
+            if (route.hasApproxFare || route.hasExpressSurcharge) {
+                RouteFareNoticeBanner(
+                    hasApproxFare = route.hasApproxFare,
+                    hasExpressSurcharge = route.hasExpressSurcharge
                 )
             }
 
@@ -370,6 +427,88 @@ private fun StationNodeRow(
                     fontWeight = FontWeight.SemiBold,
                     color = SlateMuted
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RouteTimeNoticeBanner() {
+    Surface(
+        color = Color(0xFFF8FAFC),
+        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Default.AccessTime,
+                contentDescription = null,
+                tint = SlateMuted,
+                modifier = Modifier.size(14.dp)
+            )
+            Text(
+                text = stringResource(R.string.route_time_notice),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = SlateMuted,
+                lineHeight = 15.sp
+            )
+        }
+    }
+}
+
+@Composable
+private fun RouteFareNoticeBanner(
+    hasApproxFare: Boolean,
+    hasExpressSurcharge: Boolean
+) {
+    Surface(
+        color = Color(0xFFFFFBEB),
+        border = BorderStroke(1.dp, Color(0xFFFDE68A)),
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            Icon(
+                imageVector = Icons.Default.Info,
+                contentDescription = null,
+                tint = Color(0xFFB45309),
+                modifier = Modifier
+                    .padding(top = 1.dp)
+                    .size(15.dp)
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                if (hasApproxFare) {
+                    Text(
+                        text = stringResource(R.string.fare_notice_approx),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF92400E),
+                        lineHeight = 15.sp
+                    )
+                }
+                if (hasExpressSurcharge) {
+                    Text(
+                        text = stringResource(R.string.fare_notice_shinkansen),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF075985),
+                        lineHeight = 15.sp
+                    )
+                }
             }
         }
     }
