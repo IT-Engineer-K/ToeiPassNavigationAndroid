@@ -19,6 +19,12 @@ import com.konju.toeipassnavi.delay.DelayVoteSubmitResult
 import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.CommuterPassStorage
 import com.konju.toeipassnavi.engine.DefaultPresets
+import com.konju.toeipassnavi.engine.Edge
+import com.konju.toeipassnavi.engine.InMemoryRouteHistoryStorage
+import com.konju.toeipassnavi.engine.Operator
+import com.konju.toeipassnavi.engine.Station
+import com.konju.toeipassnavi.engine.TransitDataset
+import com.konju.toeipassnavi.engine.TransitLine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -328,5 +334,59 @@ class ToeiPassViewModelTest {
             "https://toei-navi-delay-vote.mind-map-worker.workers.dev",
             BuildConfig.DELAY_VOTE_API_BASE_URL
         )
+    }
+
+    @Test
+    fun searchHistoryRecordsOnlyExplicitUserSearchesAndClearsCleanly() = runTest(testDispatcher) {
+        val dataset = TransitDataset(
+            updatedAt = "2026-12-21",
+            operators = mapOf(
+                "JR" to Operator(id = "JR", name = "JR東日本", isFreeWithToeiPass = false, badgeColor = "#16A34A", flatFare = 200)
+            ),
+            lines = mapOf(
+                "JR_CHUO" to TransitLine(id = "JR_CHUO", name = "JR中央線", operatorId = "JR", color = "#F97316", code = "JC")
+            ),
+            stations = listOf(
+                Station(id = "musashi_koganei", name = "武蔵小金井"),
+                Station(id = "shinjuku", name = "新宿"),
+                Station(id = "roppongi", name = "六本木")
+            ),
+            edges = listOf(
+                Edge("musashi_koganei", "shinjuku", "JR_CHUO", 22, 16.0),
+                Edge("shinjuku", "roppongi", "JR_CHUO", 10, 5.0)
+            )
+        )
+        val historyStore = InMemoryRouteHistoryStorage()
+        val viewModel = ToeiPassViewModel(
+            application = Application(),
+            commuterPassStore = FakeCommuterPassStorage(),
+            billingGateway = FakeBillingGateway(catalog = catalog, store = InMemoryEntitlementStore()),
+            adConsentManager = FakeAdConsentGateway(AdConsentState()),
+            loadDatasetOnInit = false,
+            routeHistoryStore = historyStore,
+            initialDataset = dataset,
+            computeDispatcher = testDispatcher
+        )
+
+        // オプション切替や通常 runSearch() では履歴へ追加されない
+        viewModel.runSearch(recordHistory = false)
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.searchHistory.isEmpty())
+
+        // 明示的な検索実行およびクイック検索で履歴へ記録・重複排除・先頭昇格される
+        viewModel.applyQuickQuery("musashi_koganei", "roppongi")
+        advanceUntilIdle()
+        assertEquals(1, viewModel.uiState.value.searchHistory.size)
+        assertEquals("musashi_koganei" to "roppongi", viewModel.uiState.value.searchHistory[0].fromStationId to viewModel.uiState.value.searchHistory[0].toStationId)
+
+        viewModel.selectToStation("shinjuku")
+        advanceUntilIdle()
+        assertEquals(2, viewModel.uiState.value.searchHistory.size)
+        assertEquals("musashi_koganei" to "shinjuku", viewModel.uiState.value.searchHistory[0].fromStationId to viewModel.uiState.value.searchHistory[0].toStationId)
+
+        // クリアで UI 状態とストレージ双方が空になる
+        viewModel.clearSearchHistory()
+        assertTrue(viewModel.uiState.value.searchHistory.isEmpty())
+        assertTrue(historyStore.loadHistory().isEmpty())
     }
 }

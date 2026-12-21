@@ -39,7 +39,8 @@
     <string name="commuter_register">登録する</string>
     <string name="commuter_settings">設定</string>
 
-    <string name="presets_title">よく使う区間（タップで即検索）</string>
+    <string name="presets_title">よく使う区間・履歴（タップで即検索）</string>
+    <string name="btn_clear_history">履歴クリア</string>
     <string name="picker_from_title">出発駅を選択</string>
     <string name="picker_to_title">到着駅を選択</string>
 

@@ -39,7 +39,8 @@
     <string name="commuter_register">등록</string>
     <string name="commuter_settings">설정</string>
 
-    <string name="presets_title">자주 쓰는 구간(탭하여 바로 검색)</string>
+    <string name="presets_title">자주 쓰는 구간·기록(탭하여 바로 검색)</string>
+    <string name="btn_clear_history">기록 삭제</string>
     <string name="picker_from_title">출발역 선택</string>
     <string name="picker_to_title">도착역 선택</string>
 

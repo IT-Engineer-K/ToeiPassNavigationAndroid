@@ -148,13 +148,15 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
                     onOpenCommuterPassSheet = { showCommuterPassSheet = true },
                     onToggleAccessible = { viewModel.toggleAccessibleTransfer(it) },
                     onToggleBus = { viewModel.toggleIncludeToeiBus(it) },
-                    onSearchClick = { viewModel.runSearch() }
+                    onSearchClick = { viewModel.runSearch(recordHistory = true) }
                 )
 
                 PresetSection(
                     dataset = state.dataset,
+                    searchHistory = state.searchHistory,
                     locale = locale,
-                    onSelectPreset = { viewModel.applyPreset(it) }
+                    onSelectQuery = { fromId, toId -> viewModel.applyQuickQuery(fromId, toId) },
+                    onClearHistory = { viewModel.clearSearchHistory() }
                 )
 
                 if (state.isSearching) {

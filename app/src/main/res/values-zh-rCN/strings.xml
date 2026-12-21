@@ -39,7 +39,8 @@
     <string name="commuter_register">添加</string>
     <string name="commuter_settings">设置</string>
 
-    <string name="presets_title">常用区间（点击即刻查询）</string>
+    <string name="presets_title">常用区间与历史（点击即刻查询）</string>
+    <string name="btn_clear_history">清除历史</string>
     <string name="picker_from_title">选择出发站</string>
     <string name="picker_to_title">选择到达站</string>
 

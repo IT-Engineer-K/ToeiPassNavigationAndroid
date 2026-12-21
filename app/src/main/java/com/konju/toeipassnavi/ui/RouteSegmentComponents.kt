@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -35,6 +33,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -80,18 +82,20 @@ fun SegmentBarRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(IntrinsicSize.Min)
             .padding(vertical = 4.dp)
+            .drawBehind {
+                val barX = 51.dp.toPx()
+                val barWidth = 5.dp.toPx()
+                val radius = 3.dp.toPx()
+                drawRoundRect(
+                    color = lineColor,
+                    topLeft = Offset(barX, 0f),
+                    size = Size(barWidth, size.height),
+                    cornerRadius = CornerRadius(radius, radius)
+                )
+            }
     ) {
-        Spacer(Modifier.width(51.dp))
-        Box(
-            modifier = Modifier
-                .width(5.dp)
-                .fillMaxHeight()
-                .clip(RoundedCornerShape(3.dp))
-                .background(lineColor)
-        )
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(70.dp))
         Row(
             modifier = Modifier
                 .weight(1f)

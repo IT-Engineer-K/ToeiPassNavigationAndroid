@@ -39,7 +39,8 @@
     <string name="commuter_register">登錄</string>
     <string name="commuter_settings">設定</string>
 
-    <string name="presets_title">常用區間（點擊立即查詢）</string>
+    <string name="presets_title">常用區間與紀錄（點擊立即查詢）</string>
+    <string name="btn_clear_history">清除紀錄</string>
     <string name="picker_from_title">選擇出發站</string>
     <string name="picker_to_title">選擇抵達站</string>
 

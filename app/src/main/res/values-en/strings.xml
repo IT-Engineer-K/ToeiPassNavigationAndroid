@@ -39,7 +39,8 @@
     <string name="commuter_register">Add</string>
     <string name="commuter_settings">Edit</string>
 
-    <string name="presets_title">Popular Routes (Tap to Search)</string>
+    <string name="presets_title">Popular &amp; Recent Routes (Tap to Search)</string>
+    <string name="btn_clear_history">Clear</string>
     <string name="picker_from_title">Select Departure Station</string>
     <string name="picker_to_title">Select Arrival Station</string>
 

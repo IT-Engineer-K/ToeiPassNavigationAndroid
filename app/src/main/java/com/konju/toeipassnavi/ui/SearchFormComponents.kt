@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.Elevator
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -53,7 +54,8 @@ import androidx.compose.ui.unit.sp
 import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.engine.DefaultPresets
 import com.konju.toeipassnavi.engine.PassMode
-import com.konju.toeipassnavi.engine.PresetQuery
+import com.konju.toeipassnavi.engine.RouteHistoryCodec
+import com.konju.toeipassnavi.engine.RouteHistoryEntry
 import com.konju.toeipassnavi.engine.TimeMode
 import com.konju.toeipassnavi.engine.TransitDataset
 import com.konju.toeipassnavi.ui.theme.AccentBlue
@@ -649,43 +651,92 @@ private fun OptionToggleRow(
 @Composable
 fun PresetSection(
     dataset: TransitDataset?,
+    searchHistory: List<RouteHistoryEntry> = emptyList(),
     locale: Locale = Locale.getDefault(),
-    onSelectPreset: (PresetQuery) -> Unit
+    onSelectQuery: (fromStationId: String, toStationId: String) -> Unit,
+    onClearHistory: () -> Unit = {}
 ) {
     val presets = DefaultPresets.presetsFor(locale)
+    val quickQueries = RouteHistoryCodec.buildQuickQueries(
+        history = searchHistory,
+        presets = presets,
+        getStationName = { id -> dataset?.getStationName(id, locale) ?: id }
+    )
+    val hasHistory = quickQueries.any { it.isHistory }
+
     Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
-        Text(
-            text = stringResource(R.string.presets_title),
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            color = SlateMuted,
-            modifier = Modifier.padding(start = 4.dp, bottom = 6.dp)
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 4.dp, end = 4.dp, bottom = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.presets_title),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = SlateMuted,
+                modifier = Modifier.weight(1f)
+            )
+            if (hasHistory) {
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = Color.White,
+                    border = BorderStroke(1.dp, SlateBorder),
+                    modifier = Modifier
+                        .padding(start = 8.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .clickable(onClick = onClearHistory)
+                ) {
+                    Text(
+                        text = stringResource(R.string.btn_clear_history),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = SlateMuted,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    )
+                }
+            }
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            presets.forEach { preset ->
-                val displayLabel = if (dataset != null) {
-                    "${dataset.getStationName(preset.fromStationId, locale)} → ${dataset.getStationName(preset.toStationId, locale)}"
-                } else {
-                    preset.label
-                }
+            quickQueries.forEach { query ->
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    color = Color.White,
-                    border = BorderStroke(1.dp, SlateBorder),
-                    modifier = Modifier.clickable { onSelectPreset(preset) }
+                    color = if (query.isHistory) Color(0xFFF0FDF4) else Color.White,
+                    border = BorderStroke(
+                        1.dp,
+                        if (query.isHistory) ToeiGreenBorder else SlateBorder
+                    ),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(20.dp))
+                        .clickable { onSelectQuery(query.fromStationId, query.toStationId) }
                 ) {
-                    Text(
-                        text = displayLabel,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = SlateText,
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
-                    )
+                    ) {
+                        if (query.isHistory) {
+                            Icon(
+                                imageVector = Icons.Default.History,
+                                contentDescription = null,
+                                tint = ToeiGreenDark,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                        Text(
+                            text = query.label,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (query.isHistory) ToeiGreenDark else SlateText
+                        )
+                    }
                 }
             }
         }
