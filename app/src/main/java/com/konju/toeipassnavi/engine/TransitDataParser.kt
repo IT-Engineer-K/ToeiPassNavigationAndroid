@@ -19,6 +19,58 @@ object TransitDataParser {
         return result
     }
 
+    private fun parseFareTable(obj: JSONObject, key: String): List<FareTier> {
+        val fareArray: JSONArray = obj.optJSONArray(key) ?: return emptyList()
+        val tiers = ArrayList<FareTier>(fareArray.length())
+        for (i in 0 until fareArray.length()) {
+            val row = fareArray.getJSONObject(i)
+            tiers.add(
+                FareTier(
+                    maxKm = row.getDouble("maxKm"),
+                    ic = row.getInt("ic"),
+                    ticket = row.getInt("ticket")
+                )
+            )
+        }
+        return tiers
+    }
+
+    private fun parseSpecialFares(obj: JSONObject): List<SpecialFare> {
+        val arr = obj.optJSONArray("specialFares") ?: return emptyList()
+        val list = ArrayList<SpecialFare>(arr.length())
+        for (i in 0 until arr.length()) {
+            val row = arr.getJSONObject(i)
+            val linesArr = row.optJSONArray("lines")
+            val lines = if (linesArr != null) {
+                List(linesArr.length()) { idx -> linesArr.getString(idx) }
+            } else {
+                null
+            }
+            list.add(
+                SpecialFare(
+                    from = row.getString("from"),
+                    to = row.getString("to"),
+                    ic = row.getInt("ic"),
+                    ticket = row.getInt("ticket"),
+                    lines = lines
+                )
+            )
+        }
+        return list
+    }
+
+    private fun parseBfZoneAddOn(obj: JSONObject): BfZoneAddOn? {
+        val bfObj = obj.optJSONObject("bfZoneAddOn") ?: return null
+        val fare = bfObj.optInt("fare", 0)
+        val arr = bfObj.optJSONArray("stations") ?: return null
+        val stations = HashSet<String>(arr.length() * 2)
+        for (i in 0 until arr.length()) {
+            stations.add(arr.getString(i))
+        }
+        if (fare <= 0 || stations.isEmpty()) return null
+        return BfZoneAddOn(fare = fare, stations = stations)
+    }
+
     fun parse(jsonText: String): TransitDataset {
         val root = JSONObject(jsonText)
         val updatedAt = root.optString("updatedAt", "")
@@ -29,27 +81,17 @@ object TransitDataParser {
         while (opKeys.hasNext()) {
             val key = opKeys.next()
             val obj = operatorsObj.getJSONObject(key)
-            val tiers = mutableListOf<FareTier>()
-            val fareArray: JSONArray? = obj.optJSONArray("fareTable")
-            if (fareArray != null) {
-                for (i in 0 until fareArray.length()) {
-                    val row = fareArray.getJSONObject(i)
-                    tiers.add(
-                        FareTier(
-                            maxKm = row.getDouble("maxKm"),
-                            ic = row.getInt("ic"),
-                            ticket = row.getInt("ticket")
-                        )
-                    )
-                }
-            }
             operators[key] = Operator(
                 id = obj.optString("id", key),
                 name = obj.getString("name"),
                 isFreeWithToeiPass = obj.optBoolean("isFreeWithToeiPass", false),
                 badgeColor = obj.optString("badgeColor", "#475569"),
                 flatFare = if (obj.has("flatFare") && !obj.isNull("flatFare")) obj.getInt("flatFare") else null,
-                fareTable = tiers,
+                fareTable = parseFareTable(obj, "fareTable"),
+                localFareTable = parseFareTable(obj, "localFareTable"),
+                urbanFareTable = parseFareTable(obj, "urbanFareTable"),
+                specialFares = parseSpecialFares(obj),
+                bfZoneAddOn = parseBfZoneAddOn(obj),
                 names = parseLocaleMap(obj, "names"),
                 fareAccuracy = obj.optString("fareAccuracy", "")
             )
@@ -71,7 +113,12 @@ object TransitDataParser {
                 names = parseLocaleMap(obj, "names"),
                 dirHints = parseLocaleMap(obj, "dirHints"),
                 isShinkansen = obj.optBoolean("isShinkansen", false),
-                requiresExpressSurcharge = obj.optBoolean("requiresExpressSurcharge", false)
+                requiresExpressSurcharge = obj.optBoolean("requiresExpressSurcharge", false),
+                fareClass = obj.optString("fareClass", "").takeIf { it.isNotEmpty() },
+                fareTable = parseFareTable(obj, "fareTable"),
+                addOnTable = parseFareTable(obj, "addOnTable"),
+                separateFareGroup = obj.optBoolean("separateFareGroup", false),
+                fareAccuracy = obj.optString("fareAccuracy", "")
             )
         }
 
@@ -103,7 +150,11 @@ object TransitDataParser {
                     to = obj.getString("to"),
                     lineId = obj.getString("line"),
                     minutes = obj.getInt("minutes"),
-                    km = obj.getDouble("km")
+                    km = obj.getDouble("km"),
+                    addOnIc = obj.optInt("addOnIc", 0),
+                    addOnTicket = obj.optInt("addOnTicket", 0),
+                    addOnGroup = obj.optString("addOnGroup", ""),
+                    addOnMax = obj.optInt("addOnMax", 0)
                 )
             )
         }

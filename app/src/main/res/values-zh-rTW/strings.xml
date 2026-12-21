@@ -56,7 +56,7 @@
     <string name="fare_headline_approx_and_surcharge">含估算票價 · 不含新幹線特急費</string>
     <string name="fare_headline_approx_only">包含估算票價（僅供參考）</string>
     <string name="fare_headline_surcharge_only">僅基礎車票（不含新幹線特急費）</string>
-    <string name="fare_notice_approx">地方私鐵及第三部門鐵路區間顯示依營業里程估算的標準票價，實際票價可能有所不同。</string>
+    <string name="fare_notice_approx">標註「估算票價」的區間顯示依標準里程制或暫未支援的加收、特例計算的參考票價，實際票價可能有所不同。</string>
     <string name="fare_notice_shinkansen">新幹線區間所示金額僅為基本乘車券票價，特急費（指定席、自由席等）需另行支付。</string>
     <string name="route_time_notice">發車/抵達時間及所需時間僅為標準參考估算，與實際時刻表有所不同。</string>
     <string name="segment_badge_approx">估算票價</string>

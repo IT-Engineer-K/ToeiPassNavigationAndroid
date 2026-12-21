@@ -17,15 +17,24 @@ internal data class IndexedEdge(
     val lineId: String,
     val opIdx: Int,
     val fareGroupIdx: Int,
+    val fareClassCode: Int,
+    val addOnIc: Int,
+    val addOnTicket: Int,
+    val addOnGroup: String,
+    val addOnMax: Int,
+    val addOnTable: List<FareTier>?,
     val isBus: Boolean,
     val minutes: Int,
-    val km: Double
+    val km: Double,
+    val km100: Int
 )
 
 internal class CompiledGraph(
     val stationIdToIdx: Map<String, Int>,
     val lineIds: Array<String>,
     val operators: Array<Operator>,
+    val opSpecialFares: Array<Map<Long, List<SpecialFare>>?>,
+    val opBfZoneSets: Array<BooleanArray?>,
     val adj: Array<Array<IndexedEdge>>
 )
 
@@ -49,11 +58,19 @@ internal class TransitPathEvaluator(
     private val fareCalculator: TransitFareCalculator
 ) {
 
+    private data class AddOnStep(
+        val fare: Int,
+        val group: String,
+        val max: Int
+    )
+
     private data class MutableSegment(
         val lineId: String,
         val lineName: String,
         val lineColor: String,
         val lineCode: String,
+        val fareClass: String?,
+        val fareAccuracy: String,
         val dirHint: String,
         val operatorId: String,
         val operatorName: String,
@@ -61,7 +78,9 @@ internal class TransitPathEvaluator(
         val fromStationId: String,
         var toStationId: String,
         var minutes: Int,
+        var rawKm100: Int,
         var km: Double,
+        val addOnSteps: MutableList<AddOnStep>,
         val stops: MutableList<StopPoint>,
         val steps: MutableList<RouterStep>,
         var fare: Int = 0,
@@ -78,13 +97,27 @@ internal class TransitPathEvaluator(
         val requiresExpressSurcharge: Boolean = false
     )
 
+    private val edgeMetaMap: Map<String, Edge> by lazy {
+        val map = HashMap<String, Edge>()
+        for (e in dataset.edges) {
+            if (e.addOnIc > 0 || e.addOnTicket > 0) {
+                map[edgeMetaKey(e.from, e.to, e.lineId)] = e
+            }
+        }
+        map
+    }
+
+    private fun edgeMetaKey(from: String, to: String, lineId: String): String =
+        if (from <= to) "$from|$to|$lineId" else "$to|$from|$lineId"
+
     fun evaluatePath(
         steps: List<RouterStep>,
         options: SearchOptions,
         coveredEdges: Set<CommuterPassEdge> = fareCalculator.buildCoveredEdgeSet(options)
     ): EvaluatedPath? {
         if (steps.isEmpty()) return null
-        val segments = buildMutableSegments(steps) ?: return null
+        val isTicketEval = options.fareType == FareType.TICKET
+        val segments = buildMutableSegments(steps, isTicketEval) ?: return null
 
         val passMode = options.effectivePassMode()
         var totalFare = 0
@@ -161,29 +194,53 @@ internal class TransitPathEvaluator(
             totalMinutes = totalMinutes,
             departTime = fareCalculator.formatMinutesToTime(departTotalMins),
             arriveTime = fareCalculator.formatMinutesToTime(arriveTotalMins),
-            totalKm = fareCalculator.round1(segments.sumOf { it.km })
+            totalKm = fareCalculator.km100ToRound1(segments.sumOf { it.rawKm100 })
         )
     }
 
-    private fun buildMutableSegments(steps: List<RouterStep>): ArrayList<MutableSegment>? {
+    private fun buildMutableSegments(
+        steps: List<RouterStep>,
+        isTicketEval: Boolean
+    ): ArrayList<MutableSegment>? {
         val segments = ArrayList<MutableSegment>()
         for (step in steps) {
             val lineObj = dataset.lines[step.lineId] ?: return null
             val opObj = dataset.operators[lineObj.operatorId] ?: return null
+            val stepKm100 = fareCalculator.kmToKm100(step.km)
+
+            var stepAddOn = 0
+            var stepAddOnGroup = ""
+            var stepAddOnMax = 0
+            if (edgeMetaMap.isNotEmpty()) {
+                val meta = edgeMetaMap[edgeMetaKey(step.from, step.to, step.lineId)]
+                if (meta != null) {
+                    stepAddOn = if (isTicketEval) meta.addOnTicket else meta.addOnIc
+                    stepAddOnGroup = meta.addOnGroup
+                    stepAddOnMax = meta.addOnMax
+                }
+            }
+
             val lastSeg = segments.lastOrNull()
             if (lastSeg != null && lastSeg.lineId == step.lineId) {
                 lastSeg.toStationId = step.to
                 lastSeg.minutes += step.minutes
-                lastSeg.km = fareCalculator.round1(lastSeg.km + step.km)
+                lastSeg.rawKm100 += stepKm100
+                lastSeg.km = fareCalculator.km100ToRound1(lastSeg.rawKm100)
+                if (stepAddOn > 0) {
+                    lastSeg.addOnSteps.add(AddOnStep(stepAddOn, stepAddOnGroup, stepAddOnMax))
+                }
                 lastSeg.stops.add(StopPoint(step.to, lastSeg.minutes))
                 lastSeg.steps.add(step)
             } else {
+                val roundedKm = fareCalculator.km100ToRound1(stepKm100)
                 segments.add(
                     MutableSegment(
                         lineId = step.lineId,
                         lineName = lineObj.name,
                         lineColor = lineObj.color,
                         lineCode = lineObj.code,
+                        fareClass = lineObj.fareClass,
+                        fareAccuracy = fareCalculator.resolveLineFareAccuracy(opObj, lineObj),
                         dirHint = lineObj.dirHint,
                         operatorId = lineObj.operatorId,
                         operatorName = opObj.name,
@@ -191,7 +248,13 @@ internal class TransitPathEvaluator(
                         fromStationId = step.from,
                         toStationId = step.to,
                         minutes = step.minutes,
-                        km = fareCalculator.round1(step.km),
+                        rawKm100 = stepKm100,
+                        km = roundedKm,
+                        addOnSteps = if (stepAddOn > 0) {
+                            mutableListOf(AddOnStep(stepAddOn, stepAddOnGroup, stepAddOnMax))
+                        } else {
+                            mutableListOf()
+                        },
                         stops = mutableListOf(
                             StopPoint(step.from, 0),
                             StopPoint(step.to, step.minutes)
@@ -225,7 +288,7 @@ internal class TransitPathEvaluator(
         seg.isCommuterPassApplied = isPassCovered
         seg.isPassCoveredFree = isFreePassApplied
         seg.isApproxFare = !isFreePassApplied && !isPassCovered &&
-            fare > 0 && (dataset.operators[currentOp]?.isEstimatedFare == true)
+            fare > 0 && seg.fareAccuracy == "estimated"
         seg.fareLabelType = when {
             isFreePassApplied && passMode == PassMode.TOKYO_SUBWAY_TICKET -> FareLabelType.TOKYO_SUBWAY_TICKET
             isFreePassApplied -> FareLabelType.TOEI_FREE_PASS
@@ -241,6 +304,57 @@ internal class TransitPathEvaluator(
         return fare
     }
 
+    private fun calculateGroupAddOns(
+        segments: List<MutableSegment>,
+        startIdx: Int,
+        endIdx: Int,
+        opObj: Operator?,
+        isTicketEval: Boolean
+    ): Int {
+        var addOnTotal = 0
+        val groupSums = HashMap<String, Int>()
+        val groupMaxes = HashMap<String, Int>()
+        val lineAddOnKms100 = HashMap<String, Int>()
+
+        for (k in startIdx until endIdx) {
+            val seg = segments[k]
+            val segLine = dataset.lines[seg.lineId]
+            if (segLine != null && segLine.addOnTable.isNotEmpty()) {
+                lineAddOnKms100[seg.lineId] = (lineAddOnKms100[seg.lineId] ?: 0) + seg.rawKm100
+            }
+            for (ao in seg.addOnSteps) {
+                if (ao.group.isNotEmpty()) {
+                    groupSums[ao.group] = (groupSums[ao.group] ?: 0) + ao.fare
+                    if (ao.max > 0) groupMaxes[ao.group] = ao.max
+                } else {
+                    addOnTotal += ao.fare
+                }
+            }
+        }
+        for ((grp, gSum) in groupSums) {
+            val gMax = groupMaxes[grp] ?: 0
+            addOnTotal += if (gMax > 0) minOf(gMax, gSum) else gSum
+        }
+        for ((lid, lKm100) in lineAddOnKms100) {
+            val table = dataset.lines[lid]?.addOnTable ?: continue
+            if (table.isNotEmpty()) {
+                addOnTotal += fareCalculator.lookupFareTable(
+                    table,
+                    fareCalculator.km100ToRound1(lKm100),
+                    isTicketEval
+                )
+            }
+        }
+        val bf = opObj?.bfZoneAddOn
+        if (bf != null && bf.fare > 0 &&
+            segments[startIdx].fromStationId in bf.stations &&
+            segments[endIdx - 1].toStationId in bf.stations
+        ) {
+            addOnTotal += bf.fare
+        }
+        return addOnTotal
+    }
+
     private fun assignRailGroupFare(
         segments: List<MutableSegment>,
         startIdx: Int,
@@ -251,10 +365,19 @@ internal class TransitPathEvaluator(
         coveredEdges: Set<CommuterPassEdge>,
         passMode: PassMode
     ): Int {
-        var combinedKm = 0.0
+        var combinedKm100 = 0
+        var uniformClass = segments[startIdx].fareClass
+        var hasLocalClass = segments[startIdx].fareClass == "local"
+        var hasNonLocalClass = segments[startIdx].fareClass != "local"
         for (idx in startIdx until endIdx) {
-            combinedKm += segments[idx].km
+            combinedKm100 += segments[idx].rawKm100
+            if (idx > startIdx) {
+                val segClass = segments[idx].fareClass
+                if (segClass != uniformClass) uniformClass = null
+                if (segClass == "local") hasLocalClass = true else hasNonLocalClass = true
+            }
         }
+        val roundedCombinedKm = fareCalculator.km100ToRound1(combinedKm100)
         val groupSteps = segments.subList(startIdx, endIdx).flatMap { it.steps }
         val allPassFree = groupSteps.all { fareCalculator.isLineFreeWithPass(currentOp, it.lineId, passMode) }
         val anyPassFree = groupSteps.any { fareCalculator.isLineFreeWithPass(currentOp, it.lineId, passMode) }
@@ -268,11 +391,17 @@ internal class TransitPathEvaluator(
                 fareCalculator.isStepCovered(it, currentOp, coveredEdges)
         }
 
+        val opObj = dataset.operators[currentOp]
         val headSeg = segments[startIdx]
+        val singleLineId = if (endIdx == startIdx + 1) headSeg.lineId else null
+        val isTicketEval = options.fareType == FareType.TICKET
+
         val fare: Int
         val primaryLabel: String
         val primaryLabelType: FareLabelType
-        var primaryLabelKm = fareCalculator.round1(combinedKm)
+        var primaryLabelKm = roundedCombinedKm
+        var appliedSpecialFare: SpecialFare? = null
+
         when {
             allPassFree -> {
                 fare = 0
@@ -310,17 +439,49 @@ internal class TransitPathEvaluator(
                 headSeg.isPassCoveredFree = fareCalculator.isLineFreeWithPass(currentOp, headSeg.lineId, passMode)
             }
             else -> {
-                fare = fareCalculator.calculateOperatorFare(currentOp, combinedKm, options, headSeg.lineId)
+                appliedSpecialFare = fareCalculator.findSpecialFare(
+                    opObj,
+                    headSeg.fromStationId,
+                    segments[endIdx - 1].toStationId,
+                    singleLineId
+                )
+                fare = if (appliedSpecialFare != null) {
+                    if (isTicketEval) appliedSpecialFare.ticket else appliedSpecialFare.ic
+                } else {
+                    val baseFare = if (opObj != null) {
+                        fareCalculator.calculateOperatorFare(
+                            opObj,
+                            roundedCombinedKm,
+                            options,
+                            passMode,
+                            headSeg.lineId,
+                            uniformClass
+                        )
+                    } else {
+                        fareCalculator.calculateOperatorFare(
+                            currentOp,
+                            roundedCombinedKm,
+                            options,
+                            headSeg.lineId,
+                            uniformClass
+                        )
+                    }
+                    baseFare + calculateGroupAddOns(segments, startIdx, endIdx, opObj, isTicketEval)
+                }
                 primaryLabelType = FareLabelType.OPERATOR_DISTANCE
-                primaryLabel = String.format(Locale.US, "%s (%.1fkm)", opName, combinedKm)
+                primaryLabel = String.format(Locale.US, "%s (%.1fkm)", opName, roundedCombinedKm)
             }
         }
         headSeg.fare = fare
         headSeg.fareLabel = primaryLabel
         headSeg.fareLabelType = primaryLabelType
         headSeg.fareLabelKm = primaryLabelKm
-        val isEstimatedOp = dataset.operators[currentOp]?.isEstimatedFare == true
-        headSeg.isApproxFare = isEstimatedOp && fare > 0 && !allPassFree && !allCommuterCovered
+
+        val isMixedJr = !allPassFree && !allCommuterCovered &&
+            appliedSpecialFare == null &&
+            currentOp == "JR" && hasLocalClass && hasNonLocalClass
+        headSeg.isApproxFare = !allPassFree && !allCommuterCovered && fare > 0 &&
+            (headSeg.fareAccuracy == "estimated" || isMixedJr)
 
         for (k in (startIdx + 1) until endIdx) {
             val segK = segments[k]
@@ -338,7 +499,8 @@ internal class TransitPathEvaluator(
             segK.isThroughFare = true
             segK.isCommuterPassApplied = segAnyCommuter
             segK.isPassCoveredFree = segPassFree
-            segK.isApproxFare = isEstimatedOp && fare > 0 && !segPassFree && !segAllCommuter
+            segK.isApproxFare = !segPassFree && !segAllCommuter && fare > 0 &&
+                (segK.fareAccuracy == "estimated" || isMixedJr)
             segK.fareLabelType = when {
                 segPassFree && passMode == PassMode.TOKYO_SUBWAY_TICKET -> FareLabelType.TOKYO_SUBWAY_TICKET
                 segPassFree -> FareLabelType.TOEI_FREE_PASS

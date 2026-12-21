@@ -17,10 +17,19 @@ class TransitRouter(private val dataset: TransitDataset) {
         val committedFare: Int,
         val currentOpFare: Int,
         val opPriorUncoveredFare: Int,
-        val opCurrUncoveredKm: Double,
+        val opCurrUncoveredKm100: Int,
         val opAnyCovered: Boolean,
-        val opPriorSegsKm: Double,
-        val currSegKm: Double,
+        val opPriorSegsKm100: Int,
+        val currSegKm100: Int,
+        val opStartStationIdx: Int,
+        val opSingleLineIdx: Int,
+        val opClassCode: Int,
+        val opAddOnFare: Int,
+        val lastAddOnGroup: String,
+        val groupAddOnFare: Int,
+        val addOnTableRef: List<FareTier>?,
+        val addOnTableKm100: Int,
+        val addOnTableFare: Int,
         val busSegAllCovered: Boolean,
         val rideMinutes: Int,
         val transferCount: Int,
@@ -35,8 +44,13 @@ class TransitRouter(private val dataset: TransitDataset) {
     private var cachedGraphWithBus: CompiledGraph? = null
     private var cachedGraphWithoutBus: CompiledGraph? = null
 
-    fun calculateOperatorFare(operatorId: String, km: Double, options: SearchOptions): Int =
-        fareCalculator.calculateOperatorFare(operatorId, km, options)
+    fun calculateOperatorFare(
+        operatorId: String,
+        km: Double,
+        options: SearchOptions,
+        lineId: String? = null,
+        fareClass: String? = TransitFareCalculator.FARE_CLASS_INHERIT
+    ): Int = fareCalculator.calculateOperatorFare(operatorId, km, options, lineId, fareClass)
 
     fun formatMinutesToTime(totalMins: Int): String =
         fareCalculator.formatMinutesToTime(totalMins)
@@ -58,6 +72,38 @@ class TransitRouter(private val dataset: TransitDataset) {
             dataset.operators.getValue(opIds[idx])
         }
 
+        val opSpecialFares = Array<Map<Long, List<SpecialFare>>?>(opIds.size) { idx ->
+            val sfList = operators[idx].specialFares
+            if (sfList.isEmpty()) {
+                null
+            } else {
+                val sfMap = HashMap<Long, MutableList<SpecialFare>>()
+                for (sf in sfList) {
+                    val idxA = stationIdToIdx[sf.from] ?: continue
+                    val idxB = stationIdToIdx[sf.to] ?: continue
+                    val a = minOf(idxA, idxB)
+                    val b = maxOf(idxA, idxB)
+                    val key = (a.toLong() shl 20) or b.toLong()
+                    sfMap.getOrPut(key) { ArrayList(2) }.add(sf)
+                }
+                sfMap
+            }
+        }
+
+        val opBfZoneSets = Array<BooleanArray?>(opIds.size) { idx ->
+            val bf = operators[idx].bfZoneAddOn
+            if (bf == null || bf.fare <= 0 || bf.stations.isEmpty()) {
+                null
+            } else {
+                val flags = BooleanArray(stationCount)
+                for (sid in bf.stations) {
+                    val sIdx = stationIdToIdx[sid]
+                    if (sIdx != null) flags[sIdx] = true
+                }
+                flags
+            }
+        }
+
         val lineIds = dataset.lines.keys.toTypedArray()
         val lineIdToIdx = HashMap<String, Int>(lineIds.size * 2)
         for (i in lineIds.indices) {
@@ -76,16 +122,57 @@ class TransitRouter(private val dataset: TransitDataset) {
             val fareGroupId = fareCalculator.fareGroupId(line.operatorId, edge.lineId)
             val fareGroupIdx = fareGroupIdToIdx.getOrPut(fareGroupId) { fareGroupIdToIdx.size }
             val isBus = fareCalculator.isFlatPerSegmentGroup(fareGroupId)
+            val km100 = fareCalculator.kmToKm100(edge.km)
+            val fareClassCode = when (line.fareClass) {
+                "local" -> 1
+                "urban" -> 2
+                else -> 0
+            }
+            val addOnTable = if (line.addOnTable.isNotEmpty()) line.addOnTable else null
             tempAdj[fromIdx].add(
-                IndexedEdge(toIdx, edge.to, lineIdx, edge.lineId, opIdx, fareGroupIdx, isBus, edge.minutes, edge.km)
+                IndexedEdge(
+                    toIdx = toIdx,
+                    toId = edge.to,
+                    lineIdx = lineIdx,
+                    lineId = edge.lineId,
+                    opIdx = opIdx,
+                    fareGroupIdx = fareGroupIdx,
+                    fareClassCode = fareClassCode,
+                    addOnIc = edge.addOnIc,
+                    addOnTicket = edge.addOnTicket,
+                    addOnGroup = edge.addOnGroup,
+                    addOnMax = edge.addOnMax,
+                    addOnTable = addOnTable,
+                    isBus = isBus,
+                    minutes = edge.minutes,
+                    km = edge.km,
+                    km100 = km100
+                )
             )
             tempAdj[toIdx].add(
-                IndexedEdge(fromIdx, edge.from, lineIdx, edge.lineId, opIdx, fareGroupIdx, isBus, edge.minutes, edge.km)
+                IndexedEdge(
+                    toIdx = fromIdx,
+                    toId = edge.from,
+                    lineIdx = lineIdx,
+                    lineId = edge.lineId,
+                    opIdx = opIdx,
+                    fareGroupIdx = fareGroupIdx,
+                    fareClassCode = fareClassCode,
+                    addOnIc = edge.addOnIc,
+                    addOnTicket = edge.addOnTicket,
+                    addOnGroup = edge.addOnGroup,
+                    addOnMax = edge.addOnMax,
+                    addOnTable = addOnTable,
+                    isBus = isBus,
+                    minutes = edge.minutes,
+                    km = edge.km,
+                    km100 = km100
+                )
             )
         }
 
         val adj = Array(stationCount) { idx -> tempAdj[idx].toTypedArray() }
-        val built = CompiledGraph(stationIdToIdx, lineIds, operators, adj)
+        val built = CompiledGraph(stationIdToIdx, lineIds, operators, opSpecialFares, opBfZoneSets, adj)
         if (includeToeiBus) {
             cachedGraphWithBus = built
         } else {
@@ -135,6 +222,7 @@ class TransitRouter(private val dataset: TransitDataset) {
         passMode: PassMode
     ): List<RouterStep>? {
         val transferMargin = if (options.accessibleTransfer) 9 else 5
+        val isTicket = options.fareType == FareType.TICKET
         val hasCommuterPass = coveredEdges.isNotEmpty()
         val stationIdByIdx = Array(graph.adj.size) { "" }
         for ((id, idx) in graph.stationIdToIdx) {
@@ -152,10 +240,19 @@ class TransitRouter(private val dataset: TransitDataset) {
                 committedFare = 0,
                 currentOpFare = 0,
                 opPriorUncoveredFare = 0,
-                opCurrUncoveredKm = 0.0,
+                opCurrUncoveredKm100 = 0,
                 opAnyCovered = false,
-                opPriorSegsKm = 0.0,
-                currSegKm = 0.0,
+                opPriorSegsKm100 = 0,
+                currSegKm100 = 0,
+                opStartStationIdx = fromIdx,
+                opSingleLineIdx = -1,
+                opClassCode = 0,
+                opAddOnFare = 0,
+                lastAddOnGroup = "",
+                groupAddOnFare = 0,
+                addOnTableRef = null,
+                addOnTableKm100 = 0,
+                addOnTableFare = 0,
                 busSegAllCovered = false,
                 rideMinutes = 0,
                 transferCount = 0,
@@ -206,10 +303,19 @@ class TransitRouter(private val dataset: TransitDataset) {
                 var nextCommittedFare = current.committedFare
                 var nextCurrentOpFare = 0
                 var nextPriorUncoveredFare = 0
-                var nextCurrUncoveredKm = 0.0
+                var nextCurrUncoveredKm100 = 0
                 var nextAnyCovered = false
-                var nextPriorSegsKm = 0.0
-                var nextCurrSegKm = 0.0
+                var nextPriorSegsKm100 = 0
+                var nextCurrSegKm100 = 0
+                var nextOpStartStationIdx = current.opStartStationIdx
+                var nextOpSingleLineIdx = current.opSingleLineIdx
+                var nextOpClassCode = current.opClassCode
+                var nextOpAddOnFare = 0
+                var nextLastAddOnGroup = ""
+                var nextGroupAddOnFare = 0
+                var nextAddOnTableRef: List<FareTier>? = null
+                var nextAddOnTableKm100 = 0
+                var nextAddOnTableFare = 0
                 var nextBusAllCovered = false
 
                 if (edge.isBus) {
@@ -217,47 +323,98 @@ class TransitRouter(private val dataset: TransitDataset) {
                         nextBusAllCovered = current.busSegAllCovered && stepCovered
                     } else {
                         nextCommittedFare += current.currentOpFare
+                        nextOpStartStationIdx = current.stationIdx
                         nextBusAllCovered = stepCovered
                     }
-                    nextCurrSegKm = if (sameLine) {
-                        fareCalculator.round1(current.currSegKm + edge.km)
-                    } else {
-                        fareCalculator.round1(edge.km)
-                    }
+                    nextOpSingleLineIdx = edge.lineIdx
+                    nextOpClassCode = 0
+                    nextCurrSegKm100 = if (sameLine) current.currSegKm100 + edge.km100 else edge.km100
                     nextCurrentOpFare = if (nextBusAllCovered) {
                         0
                     } else {
                         fareCalculator.calculateOperatorFare(
                             graph.operators[edge.opIdx],
-                            nextCurrSegKm,
+                            fareCalculator.km100ToRound1(nextCurrSegKm100),
                             options,
                             passMode,
-                            edge.lineId
+                            edge.lineId,
+                            null
                         )
                     }
                 } else {
                     val sameOp = current.currentFareGroupIdx == edge.fareGroupIdx
+                    val edgeAddOn = if (isTicket) edge.addOnTicket else edge.addOnIc
                     if (!sameOp) {
                         nextCommittedFare += current.currentOpFare
-                        nextPriorSegsKm = 0.0
-                        nextCurrSegKm = fareCalculator.round1(edge.km)
+                        nextPriorSegsKm100 = 0
+                        nextCurrSegKm100 = edge.km100
+                        nextOpStartStationIdx = current.stationIdx
+                        nextOpSingleLineIdx = edge.lineIdx
+                        nextOpClassCode = edge.fareClassCode
+                        nextOpAddOnFare = edgeAddOn
+                        nextLastAddOnGroup = edge.addOnGroup
+                        nextGroupAddOnFare = if (edge.addOnGroup.isNotEmpty()) edgeAddOn else 0
+                        nextAddOnTableRef = edge.addOnTable
+                        nextAddOnTableKm100 = if (edge.addOnTable != null) edge.km100 else 0
+                        nextAddOnTableFare = if (edge.addOnTable != null) {
+                            fareCalculator.lookupFareTable(
+                                edge.addOnTable,
+                                fareCalculator.km100ToRound1(edge.km100),
+                                isTicket
+                            )
+                        } else {
+                            0
+                        }
                         nextPriorUncoveredFare = 0
                         nextAnyCovered = stepCovered
-                        nextCurrUncoveredKm = if (stepCovered) 0.0 else edge.km
+                        nextCurrUncoveredKm100 = if (stepCovered) 0 else edge.km100
                     } else {
                         if (sameLine) {
-                            nextPriorSegsKm = current.opPriorSegsKm
-                            nextCurrSegKm = fareCalculator.round1(current.currSegKm + edge.km)
+                            nextPriorSegsKm100 = current.opPriorSegsKm100
+                            nextCurrSegKm100 = current.currSegKm100 + edge.km100
                         } else {
-                            nextPriorSegsKm = current.opPriorSegsKm + current.currSegKm
-                            nextCurrSegKm = fareCalculator.round1(edge.km)
+                            nextPriorSegsKm100 = current.opPriorSegsKm100 + current.currSegKm100
+                            nextCurrSegKm100 = edge.km100
                         }
+                        nextOpSingleLineIdx = if (current.opSingleLineIdx == edge.lineIdx) edge.lineIdx else -1
+                        nextOpClassCode = if (current.opClassCode == edge.fareClassCode) current.opClassCode else 0
+                        if (edgeAddOn > 0) {
+                            if (edge.addOnGroup.isNotEmpty() && current.lastAddOnGroup == edge.addOnGroup) {
+                                val rawGroup = current.groupAddOnFare + edgeAddOn
+                                val cappedGroup = if (edge.addOnMax > 0) minOf(edge.addOnMax, rawGroup) else rawGroup
+                                nextOpAddOnFare = current.opAddOnFare - current.groupAddOnFare + cappedGroup
+                                nextLastAddOnGroup = edge.addOnGroup
+                                nextGroupAddOnFare = cappedGroup
+                            } else {
+                                nextOpAddOnFare = current.opAddOnFare + edgeAddOn
+                                nextLastAddOnGroup = edge.addOnGroup
+                                nextGroupAddOnFare = if (edge.addOnGroup.isNotEmpty()) edgeAddOn else 0
+                            }
+                        } else {
+                            nextOpAddOnFare = current.opAddOnFare
+                            nextLastAddOnGroup = current.lastAddOnGroup
+                            nextGroupAddOnFare = current.groupAddOnFare
+                        }
+                        if (edge.addOnTable != null) {
+                            nextAddOnTableRef = edge.addOnTable
+                            nextAddOnTableKm100 = (if (current.addOnTableRef === edge.addOnTable) current.addOnTableKm100 else 0) + edge.km100
+                            nextAddOnTableFare = fareCalculator.lookupFareTable(
+                                edge.addOnTable,
+                                fareCalculator.km100ToRound1(nextAddOnTableKm100),
+                                isTicket
+                            )
+                        } else {
+                            nextAddOnTableRef = current.addOnTableRef
+                            nextAddOnTableKm100 = current.addOnTableKm100
+                            nextAddOnTableFare = current.addOnTableFare
+                        }
+
                         nextAnyCovered = current.opAnyCovered || stepCovered
                         if (stepCovered) {
-                            nextPriorUncoveredFare = if (current.opCurrUncoveredKm > 0.0) {
+                            nextPriorUncoveredFare = if (current.opCurrUncoveredKm100 > 0) {
                                 current.opPriorUncoveredFare + fareCalculator.calculateOperatorFare(
                                     graph.operators[edge.opIdx],
-                                    fareCalculator.round1(current.opCurrUncoveredKm),
+                                    fareCalculator.km100ToRound1(current.opCurrUncoveredKm100),
                                     options,
                                     passMode,
                                     current.step?.lineId ?: edge.lineId
@@ -265,26 +422,18 @@ class TransitRouter(private val dataset: TransitDataset) {
                             } else {
                                 current.opPriorUncoveredFare
                             }
-                            nextCurrUncoveredKm = 0.0
+                            nextCurrUncoveredKm100 = 0
                         } else {
                             nextPriorUncoveredFare = current.opPriorUncoveredFare
-                            nextCurrUncoveredKm = current.opCurrUncoveredKm + edge.km
+                            nextCurrUncoveredKm100 = current.opCurrUncoveredKm100 + edge.km100
                         }
                     }
 
-                    nextCurrentOpFare = if (!nextAnyCovered) {
-                        fareCalculator.calculateOperatorFare(
-                            graph.operators[edge.opIdx],
-                            nextPriorSegsKm + nextCurrSegKm,
-                            options,
-                            passMode,
-                            edge.lineId
-                        )
-                    } else {
-                        val openRunFare = if (nextCurrUncoveredKm > 0.0) {
+                    if (nextAnyCovered) {
+                        val openRunFare = if (nextCurrUncoveredKm100 > 0) {
                             fareCalculator.calculateOperatorFare(
                                 graph.operators[edge.opIdx],
-                                fareCalculator.round1(nextCurrUncoveredKm),
+                                fareCalculator.km100ToRound1(nextCurrUncoveredKm100),
                                 options,
                                 passMode,
                                 edge.lineId
@@ -292,7 +441,49 @@ class TransitRouter(private val dataset: TransitDataset) {
                         } else {
                             0
                         }
-                        nextPriorUncoveredFare + openRunFare
+                        nextCurrentOpFare = nextPriorUncoveredFare + openRunFare
+                    } else {
+                        val sfMap = graph.opSpecialFares[edge.opIdx]
+                        var matchedSpecialFare: SpecialFare? = null
+                        if (sfMap != null) {
+                            val sa = minOf(nextOpStartStationIdx, edge.toIdx)
+                            val sb = maxOf(nextOpStartStationIdx, edge.toIdx)
+                            val candidates = sfMap[(sa.toLong() shl 20) or sb.toLong()]
+                            if (candidates != null) {
+                                val singleLineId = if (nextOpSingleLineIdx >= 0) graph.lineIds[nextOpSingleLineIdx] else null
+                                for (sf in candidates) {
+                                    if (sf.lines == null || (singleLineId != null && singleLineId in sf.lines)) {
+                                        matchedSpecialFare = sf
+                                        break
+                                    }
+                                }
+                            }
+                        }
+
+                        if (matchedSpecialFare != null) {
+                            nextCurrentOpFare = if (isTicket) matchedSpecialFare.ticket else matchedSpecialFare.ic
+                        } else {
+                            val combinedKm100 = nextPriorSegsKm100 + nextCurrSegKm100
+                            val fareClassArg = when (nextOpClassCode) {
+                                1 -> "local"
+                                2 -> "urban"
+                                else -> null
+                            }
+                            val bfSet = graph.opBfZoneSets[edge.opIdx]
+                            val bfAddOn = if (bfSet != null && bfSet[nextOpStartStationIdx] && bfSet[edge.toIdx]) {
+                                graph.operators[edge.opIdx].bfZoneAddOn?.fare ?: 0
+                            } else {
+                                0
+                            }
+                            nextCurrentOpFare = fareCalculator.calculateOperatorFare(
+                                graph.operators[edge.opIdx],
+                                fareCalculator.km100ToRound1(combinedKm100),
+                                options,
+                                passMode,
+                                edge.lineId,
+                                fareClassArg
+                            ) + nextOpAddOnFare + nextAddOnTableFare + bfAddOn
+                        }
                     }
                 }
 
@@ -327,10 +518,19 @@ class TransitRouter(private val dataset: TransitDataset) {
                         committedFare = nextCommittedFare,
                         currentOpFare = nextCurrentOpFare,
                         opPriorUncoveredFare = nextPriorUncoveredFare,
-                        opCurrUncoveredKm = nextCurrUncoveredKm,
+                        opCurrUncoveredKm100 = nextCurrUncoveredKm100,
                         opAnyCovered = nextAnyCovered,
-                        opPriorSegsKm = nextPriorSegsKm,
-                        currSegKm = nextCurrSegKm,
+                        opPriorSegsKm100 = nextPriorSegsKm100,
+                        currSegKm100 = nextCurrSegKm100,
+                        opStartStationIdx = nextOpStartStationIdx,
+                        opSingleLineIdx = nextOpSingleLineIdx,
+                        opClassCode = nextOpClassCode,
+                        opAddOnFare = nextOpAddOnFare,
+                        lastAddOnGroup = nextLastAddOnGroup,
+                        groupAddOnFare = nextGroupAddOnFare,
+                        addOnTableRef = nextAddOnTableRef,
+                        addOnTableKm100 = nextAddOnTableKm100,
+                        addOnTableFare = nextAddOnTableFare,
                         busSegAllCovered = nextBusAllCovered,
                         rideMinutes = nextRideMinutes,
                         transferCount = nextTransferCount,

@@ -55,6 +55,19 @@ data class FareTier(
     val ticket: Int
 )
 
+data class SpecialFare(
+    val from: String,
+    val to: String,
+    val ic: Int,
+    val ticket: Int,
+    val lines: List<String>? = null
+)
+
+data class BfZoneAddOn(
+    val fare: Int,
+    val stations: Set<String>
+)
+
 data class Operator(
     val id: String,
     val name: String,
@@ -62,6 +75,10 @@ data class Operator(
     val badgeColor: String,
     val flatFare: Int? = null,
     val fareTable: List<FareTier> = emptyList(),
+    val localFareTable: List<FareTier> = emptyList(),
+    val urbanFareTable: List<FareTier> = emptyList(),
+    val specialFares: List<SpecialFare> = emptyList(),
+    val bfZoneAddOn: BfZoneAddOn? = null,
     val names: Map<String, String> = emptyMap(),
     val fareAccuracy: String = ""
 ) {
@@ -82,7 +99,12 @@ data class TransitLine(
     val names: Map<String, String> = emptyMap(),
     val dirHints: Map<String, String> = emptyMap(),
     val isShinkansen: Boolean = false,
-    val requiresExpressSurcharge: Boolean = false
+    val requiresExpressSurcharge: Boolean = false,
+    val fareClass: String? = null,
+    val fareTable: List<FareTier> = emptyList(),
+    val addOnTable: List<FareTier> = emptyList(),
+    val separateFareGroup: Boolean = false,
+    val fareAccuracy: String = ""
 ) {
     val needsExpressSurcharge: Boolean
         get() = isShinkansen || requiresExpressSurcharge
@@ -119,7 +141,11 @@ data class Edge(
     val to: String,
     val lineId: String,
     val minutes: Int,
-    val km: Double
+    val km: Double,
+    val addOnIc: Int = 0,
+    val addOnTicket: Int = 0,
+    val addOnGroup: String = "",
+    val addOnMax: Int = 0
 )
 
 data class TransitDataset(

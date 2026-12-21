@@ -56,7 +56,7 @@
     <string name="fare_headline_approx_and_surcharge">含估算票价 · 不含新干线特急费</string>
     <string name="fare_headline_approx_only">包含估算票价（仅供参考）</string>
     <string name="fare_headline_surcharge_only">仅基础车票（不含新干线特急费）</string>
-    <string name="fare_notice_approx">地方私铁及第三部门铁路区间显示按营业里程估算的标准票价，实际票价可能有所不同。</string>
+    <string name="fare_notice_approx">标注“估算票价”的区间显示基于标准里程制或暂未支持的加收、特例计算的参考票价，实际票价可能有所不同。</string>
     <string name="fare_notice_shinkansen">新干线区间所示金额仅为基本乘车券票价，特急费（指定席、自由席等）需另行支付。</string>
     <string name="route_time_notice">发车/到达时间及所需时间仅为标准参考估算，与实际时刻表有所不同。</string>
     <string name="segment_badge_approx">估算票价</string>

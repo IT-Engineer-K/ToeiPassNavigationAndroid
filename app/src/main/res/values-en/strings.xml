@@ -56,7 +56,7 @@
     <string name="fare_headline_approx_and_surcharge">Includes est. fare · Shinkansen surcharge extra</string>
     <string name="fare_headline_approx_only">Estimated fare included</string>
     <string name="fare_headline_surcharge_only">Base fare only (Shinkansen surcharge extra)</string>
-    <string name="fare_notice_approx">Regional private and third-sector lines show estimated fares calculated from operating distance. Actual fares may differ.</string>
+    <string name="fare_notice_approx">Segments marked \"Est. Fare\" show reference fares based on standard distance tables or unsupported surcharges/exceptions. Actual fares may differ.</string>
     <string name="fare_notice_shinkansen">Shinkansen amounts show the base fare only. Express surcharges (reserved or non-reserved seat) are required separately.</string>
     <string name="route_time_notice">Departure/arrival times and travel durations are standard estimates and may differ from actual timetables.</string>
     <string name="segment_badge_approx">Est. Fare</string>
