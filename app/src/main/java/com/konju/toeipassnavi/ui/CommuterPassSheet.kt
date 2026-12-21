@@ -39,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,6 +59,8 @@ import com.konju.toeipassnavi.ui.theme.AccentBlue
 import com.konju.toeipassnavi.ui.theme.SlateBorder
 import com.konju.toeipassnavi.ui.theme.SlateMuted
 import com.konju.toeipassnavi.ui.theme.SlateText
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.konju.toeipassnavi.ui.theme.ToeiGreen
 import java.util.Locale
 
@@ -180,10 +183,15 @@ fun CommuterPassSheetContent(
         return
     }
 
-    val candidates = remember(newFromId, newToId, viaStationIds) {
+    val candidates by produceState<List<RouteResult>>(
+        initialValue = emptyList(),
+        key1 = newFromId,
+        key2 = newToId,
+        key3 = viaStationIds
+    ) {
         val toId = newToId
-        if (toId != null && toId != newFromId) {
-            findCandidates(newFromId, toId, viaStationIds)
+        value = if (toId != null && toId != newFromId) {
+            withContext(Dispatchers.Default) { findCandidates(newFromId, toId, viaStationIds) }
         } else {
             emptyList()
         }

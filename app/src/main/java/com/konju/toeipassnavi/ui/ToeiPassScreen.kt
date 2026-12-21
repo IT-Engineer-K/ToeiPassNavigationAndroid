@@ -29,6 +29,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,7 +66,7 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
 
     var pickerTarget by remember { mutableStateOf<StationPickerTarget?>(null) }
     var showCommuterPassSheet by remember { mutableStateOf(false) }
-    var showSettingsSheet by remember { mutableStateOf(false) }
+    var showSettingsSheet by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(locale) {
         viewModel.syncDefaultStationsForLocale(locale)

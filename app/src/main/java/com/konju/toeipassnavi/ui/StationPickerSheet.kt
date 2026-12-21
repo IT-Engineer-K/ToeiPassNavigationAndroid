@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -26,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,6 +43,8 @@ import com.konju.toeipassnavi.ui.theme.SlateMuted
 import com.konju.toeipassnavi.ui.theme.SlateText
 import com.konju.toeipassnavi.ui.theme.ToeiGreen
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun StationPickerSheetContent(
@@ -50,12 +54,14 @@ fun StationPickerSheetContent(
     onSelect: (Station) -> Unit
 ) {
     var query by remember { mutableStateOf("") }
-    val filtered = remember(query) { filterStations(query) }
+    val filtered by produceState<List<Station>>(initialValue = emptyList(), key1 = query) {
+        value = withContext(Dispatchers.Default) { filterStations(query) }
+    }
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(520.dp)
+            .heightIn(min = 240.dp, max = 520.dp)
             .padding(horizontal = 16.dp)
     ) {
         Text(
@@ -93,7 +99,7 @@ fun StationPickerSheetContent(
             }
         } else {
             LazyColumn(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f, fill = false),
                 contentPadding = PaddingValues(bottom = 24.dp)
             ) {
                 items(filtered, key = { it.id }) { station ->

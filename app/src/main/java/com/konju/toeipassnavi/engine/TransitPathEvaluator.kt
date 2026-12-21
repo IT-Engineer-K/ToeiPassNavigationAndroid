@@ -16,6 +16,7 @@ internal data class IndexedEdge(
     val lineIdx: Int,
     val lineId: String,
     val opIdx: Int,
+    val fareGroupIdx: Int,
     val isBus: Boolean,
     val minutes: Int,
     val km: Double
@@ -90,14 +91,18 @@ internal class TransitPathEvaluator(
         var i = 0
         while (i < segments.size) {
             val currentOp = segments[i].operatorId
+            val currentFareGroup = fareCalculator.fareGroupId(currentOp, segments[i].lineId)
             val opName = dataset.operators[currentOp]?.name ?: currentOp
 
-            if (currentOp == "TOEI_BUS" || currentOp == "KEIO_BUS") {
+            if (fareCalculator.isFlatPerSegmentGroup(currentFareGroup)) {
                 totalFare += assignBusSegmentFare(segments[i], currentOp, opName, options, coveredEdges, passMode)
                 i++
             } else {
                 var j = i + 1
-                while (j < segments.size && segments[j].operatorId == currentOp) {
+                while (
+                    j < segments.size &&
+                    fareCalculator.fareGroupId(segments[j].operatorId, segments[j].lineId) == currentFareGroup
+                ) {
                     j++
                 }
                 totalFare += assignRailGroupFare(segments, i, j, currentOp, opName, options, coveredEdges, passMode)
@@ -214,7 +219,7 @@ internal class TransitPathEvaluator(
         val fare = if (isFreePassApplied || isPassCovered) {
             0
         } else {
-            fareCalculator.calculateOperatorFare(currentOp, seg.km, options)
+            fareCalculator.calculateOperatorFare(currentOp, seg.km, options, seg.lineId)
         }
         seg.fare = fare
         seg.isCommuterPassApplied = isPassCovered
@@ -231,7 +236,7 @@ internal class TransitPathEvaluator(
             FareLabelType.TOKYO_SUBWAY_TICKET -> "Tokyo Subway Ticket"
             FareLabelType.TOEI_FREE_PASS -> "都営無料乗車券"
             FareLabelType.COMMUTER_PASS -> "定期券適用"
-            else -> opName
+            else -> if (seg.lineId == "TOEI_ARAKAWA") seg.lineName else opName
         }
         return fare
     }
@@ -305,7 +310,7 @@ internal class TransitPathEvaluator(
                 headSeg.isPassCoveredFree = fareCalculator.isLineFreeWithPass(currentOp, headSeg.lineId, passMode)
             }
             else -> {
-                fare = fareCalculator.calculateOperatorFare(currentOp, combinedKm, options)
+                fare = fareCalculator.calculateOperatorFare(currentOp, combinedKm, options, headSeg.lineId)
                 primaryLabelType = FareLabelType.OPERATOR_DISTANCE
                 primaryLabel = String.format(Locale.US, "%s (%.1fkm)", opName, combinedKm)
             }

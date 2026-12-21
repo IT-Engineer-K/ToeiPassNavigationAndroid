@@ -13,7 +13,7 @@ class TransitRouter(private val dataset: TransitDataset) {
         val step: RouterStep?,
         val stationIdx: Int,
         val lastLineIdx: Int,
-        val currentOpIdx: Int,
+        val currentFareGroupIdx: Int,
         val committedFare: Int,
         val currentOpFare: Int,
         val opPriorUncoveredFare: Int,
@@ -64,6 +64,7 @@ class TransitRouter(private val dataset: TransitDataset) {
             lineIdToIdx[lineIds[i]] = i
         }
 
+        val fareGroupIdToIdx = HashMap<String, Int>()
         val tempAdj = Array(stationCount) { ArrayList<IndexedEdge>(4) }
         for (edge in dataset.edges) {
             val line = dataset.lines[edge.lineId] ?: continue
@@ -72,12 +73,14 @@ class TransitRouter(private val dataset: TransitDataset) {
             val lineIdx = lineIdToIdx[edge.lineId] ?: continue
             val fromIdx = stationIdToIdx[edge.from] ?: continue
             val toIdx = stationIdToIdx[edge.to] ?: continue
-            val isBus = line.operatorId == "TOEI_BUS" || line.operatorId == "KEIO_BUS"
+            val fareGroupId = fareCalculator.fareGroupId(line.operatorId, edge.lineId)
+            val fareGroupIdx = fareGroupIdToIdx.getOrPut(fareGroupId) { fareGroupIdToIdx.size }
+            val isBus = fareCalculator.isFlatPerSegmentGroup(fareGroupId)
             tempAdj[fromIdx].add(
-                IndexedEdge(toIdx, edge.to, lineIdx, edge.lineId, opIdx, isBus, edge.minutes, edge.km)
+                IndexedEdge(toIdx, edge.to, lineIdx, edge.lineId, opIdx, fareGroupIdx, isBus, edge.minutes, edge.km)
             )
             tempAdj[toIdx].add(
-                IndexedEdge(fromIdx, edge.from, lineIdx, edge.lineId, opIdx, isBus, edge.minutes, edge.km)
+                IndexedEdge(fromIdx, edge.from, lineIdx, edge.lineId, opIdx, fareGroupIdx, isBus, edge.minutes, edge.km)
             )
         }
 
@@ -145,7 +148,7 @@ class TransitRouter(private val dataset: TransitDataset) {
                 step = null,
                 stationIdx = fromIdx,
                 lastLineIdx = -1,
-                currentOpIdx = -1,
+                currentFareGroupIdx = -1,
                 committedFare = 0,
                 currentOpFare = 0,
                 opPriorUncoveredFare = 0,
@@ -224,10 +227,16 @@ class TransitRouter(private val dataset: TransitDataset) {
                     nextCurrentOpFare = if (nextBusAllCovered) {
                         0
                     } else {
-                        fareCalculator.calculateOperatorFare(graph.operators[edge.opIdx], nextCurrSegKm, options, passMode)
+                        fareCalculator.calculateOperatorFare(
+                            graph.operators[edge.opIdx],
+                            nextCurrSegKm,
+                            options,
+                            passMode,
+                            edge.lineId
+                        )
                     }
                 } else {
-                    val sameOp = current.currentOpIdx == edge.opIdx
+                    val sameOp = current.currentFareGroupIdx == edge.fareGroupIdx
                     if (!sameOp) {
                         nextCommittedFare += current.currentOpFare
                         nextPriorSegsKm = 0.0
@@ -250,7 +259,8 @@ class TransitRouter(private val dataset: TransitDataset) {
                                     graph.operators[edge.opIdx],
                                     fareCalculator.round1(current.opCurrUncoveredKm),
                                     options,
-                                    passMode
+                                    passMode,
+                                    current.step?.lineId ?: edge.lineId
                                 )
                             } else {
                                 current.opPriorUncoveredFare
@@ -267,7 +277,8 @@ class TransitRouter(private val dataset: TransitDataset) {
                             graph.operators[edge.opIdx],
                             nextPriorSegsKm + nextCurrSegKm,
                             options,
-                            passMode
+                            passMode,
+                            edge.lineId
                         )
                     } else {
                         val openRunFare = if (nextCurrUncoveredKm > 0.0) {
@@ -275,7 +286,8 @@ class TransitRouter(private val dataset: TransitDataset) {
                                 graph.operators[edge.opIdx],
                                 fareCalculator.round1(nextCurrUncoveredKm),
                                 options,
-                                passMode
+                                passMode,
+                                edge.lineId
                             )
                         } else {
                             0
@@ -311,7 +323,7 @@ class TransitRouter(private val dataset: TransitDataset) {
                         step = RouterStep(fromStationId, edge.toId, edge.lineId, edge.minutes, edge.km),
                         stationIdx = edge.toIdx,
                         lastLineIdx = edge.lineIdx,
-                        currentOpIdx = edge.opIdx,
+                        currentFareGroupIdx = edge.fareGroupIdx,
                         committedFare = nextCommittedFare,
                         currentOpFare = nextCurrentOpFare,
                         opPriorUncoveredFare = nextPriorUncoveredFare,
@@ -420,12 +432,51 @@ class TransitRouter(private val dataset: TransitDataset) {
             fareCalculator.isLineFreeWithPass(line.operatorId, lineId, passMode)
         }
 
+    private fun pickBestEvaluatedForMode(
+        mode: SearchMode,
+        candidates: List<EvaluatedPath>,
+        fallback: EvaluatedPath?
+    ): EvaluatedPath? {
+        if (candidates.isEmpty() || mode == SearchMode.BALANCED) return fallback
+        var best = fallback ?: candidates.first()
+        for (c in candidates) {
+            val better = when (mode) {
+                SearchMode.CHEAPEST ->
+                    c.totalFare < best.totalFare ||
+                        (c.totalFare == best.totalFare &&
+                            (c.totalMinutes < best.totalMinutes ||
+                                (c.totalMinutes == best.totalMinutes && c.transferCount < best.transferCount)))
+                SearchMode.FASTEST ->
+                    c.totalMinutes < best.totalMinutes ||
+                        (c.totalMinutes == best.totalMinutes &&
+                            (c.totalFare < best.totalFare ||
+                                (c.totalFare == best.totalFare && c.transferCount < best.transferCount)))
+                SearchMode.EASIEST ->
+                    c.transferCount < best.transferCount ||
+                        (c.transferCount == best.transferCount &&
+                            (c.totalMinutes < best.totalMinutes ||
+                                (c.totalMinutes == best.totalMinutes && c.totalFare < best.totalFare)))
+                SearchMode.BALANCED -> false
+            }
+            if (better) best = c
+        }
+        return best
+    }
+
     private inline fun buildUniqueResults(
         evaluateForMode: (SearchMode) -> EvaluatedPath?
     ): List<RouteResult> {
-        val results = ArrayList<RouteResult>()
+        val rawByMode = HashMap<SearchMode, EvaluatedPath>()
+        val candidates = ArrayList<EvaluatedPath>(SearchMode.values().size)
         for (mode in SearchMode.values()) {
             val evaluated = evaluateForMode(mode) ?: continue
+            rawByMode[mode] = evaluated
+            candidates.add(evaluated)
+        }
+
+        val results = ArrayList<RouteResult>()
+        for (mode in SearchMode.values()) {
+            val evaluated = pickBestEvaluatedForMode(mode, candidates, rawByMode[mode]) ?: continue
             val signature = evaluated.segments.joinToString("|") {
                 "${it.lineId}:${it.fromStationId}->${it.toStationId}"
             }

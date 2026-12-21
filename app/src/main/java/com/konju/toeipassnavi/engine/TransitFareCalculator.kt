@@ -20,6 +20,20 @@ internal class TransitFareCalculator(private val dataset: TransitDataset) {
         return set
     }
 
+    fun fareGroupId(operatorId: String, lineId: String): String =
+        if (operatorId == "TOEI") {
+            when (lineId) {
+                "TOEI_ARAKAWA" -> "TOEI_ARAKAWA"
+                "TOEI_TONERI" -> "TOEI_TONERI"
+                else -> "TOEI"
+            }
+        } else {
+            operatorId
+        }
+
+    fun isFlatPerSegmentGroup(fareGroupId: String): Boolean =
+        fareGroupId == "TOEI_BUS" || fareGroupId == "KEIO_BUS" || fareGroupId == "TOEI_ARAKAWA"
+
     fun isLineFreeWithPass(operatorId: String, lineId: String, passMode: PassMode): Boolean {
         return when (passMode) {
             PassMode.TOEI_FREE_PASS -> dataset.operators[operatorId]?.isFreeWithToeiPass == true
@@ -29,18 +43,29 @@ internal class TransitFareCalculator(private val dataset: TransitDataset) {
         }
     }
 
-    fun calculateOperatorFare(operatorId: String, km: Double, options: SearchOptions): Int {
+    fun calculateOperatorFare(
+        operatorId: String,
+        km: Double,
+        options: SearchOptions,
+        lineId: String? = null
+    ): Int {
         val op = dataset.operators[operatorId] ?: return 0
-        return calculateOperatorFare(op, km, options, options.effectivePassMode())
+        return calculateOperatorFare(op, km, options, options.effectivePassMode(), lineId)
     }
 
     fun calculateOperatorFare(
         op: Operator,
         km: Double,
         options: SearchOptions,
-        passMode: PassMode
+        passMode: PassMode,
+        lineId: String? = null
     ): Int {
-        if (op.isFreeWithToeiPass && passMode == PassMode.TOEI_FREE_PASS) {
+        val isFree = if (lineId != null) {
+            isLineFreeWithPass(op.id, lineId, passMode)
+        } else {
+            op.isFreeWithToeiPass && passMode == PassMode.TOEI_FREE_PASS
+        }
+        if (isFree) {
             return 0
         }
 
@@ -48,13 +73,28 @@ internal class TransitFareCalculator(private val dataset: TransitDataset) {
             return 0
         }
 
+        val isTicket = options.fareType == FareType.TICKET
+        val roundedKm = round1(km)
+
         if (op.id == "TOEI") {
+            if (lineId == "TOEI_ARAKAWA") {
+                return if (isTicket) 170 else 168
+            }
+            if (lineId == "TOEI_TONERI") {
+                return when {
+                    roundedKm <= 2.0 -> if (isTicket) 170 else 168
+                    roundedKm <= 4.0 -> if (isTicket) 240 else 231
+                    roundedKm <= 7.0 -> if (isTicket) 290 else 283
+                    else -> if (isTicket) 340 else 335
+                }
+            }
             return when {
-                km <= 4.0 -> 180
-                km <= 9.0 -> 220
-                km <= 15.0 -> 270
-                km <= 21.0 -> 320
-                else -> 380
+                roundedKm <= 4.0 -> if (isTicket) 180 else 178
+                roundedKm <= 9.0 -> 220
+                roundedKm <= 15.0 -> if (isTicket) 280 else 272
+                roundedKm <= 21.0 -> if (isTicket) 330 else 325
+                roundedKm <= 27.0 -> if (isTicket) 380 else 377
+                else -> 430
             }
         }
 
@@ -124,19 +164,31 @@ internal class TransitFareCalculator(private val dataset: TransitDataset) {
         var fareSum = 0
         var uncoveredKmTotal = 0.0
         var runKm = 0.0
+        var runLineId: String? = null
+        val op = dataset.operators[operatorId]
         for (step in steps) {
             val isCovered = isLineFreeWithPass(operatorId, step.lineId, passMode) ||
                 isStepCovered(step, operatorId, coveredEdges)
             if (!isCovered) {
+                if (runLineId == null) runLineId = step.lineId
                 runKm += step.km
                 uncoveredKmTotal += step.km
             } else if (runKm > 0.0) {
-                fareSum += calculateOperatorFare(operatorId, round1(runKm), options)
+                fareSum += if (op != null) {
+                    calculateOperatorFare(op, round1(runKm), options, passMode, runLineId)
+                } else {
+                    calculateOperatorFare(operatorId, round1(runKm), options, runLineId)
+                }
                 runKm = 0.0
+                runLineId = null
             }
         }
         if (runKm > 0.0) {
-            fareSum += calculateOperatorFare(operatorId, round1(runKm), options)
+            fareSum += if (op != null) {
+                calculateOperatorFare(op, round1(runKm), options, passMode, runLineId)
+            } else {
+                calculateOperatorFare(operatorId, round1(runKm), options, runLineId)
+            }
         }
         return fareSum to round1(uncoveredKmTotal)
     }
