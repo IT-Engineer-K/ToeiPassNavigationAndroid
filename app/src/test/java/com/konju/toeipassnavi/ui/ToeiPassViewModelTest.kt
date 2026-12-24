@@ -27,6 +27,7 @@ import com.konju.toeipassnavi.engine.Operator
 import com.konju.toeipassnavi.engine.PassMode
 import com.konju.toeipassnavi.engine.RouteHistoryEntry
 import com.konju.toeipassnavi.engine.SavedSearchState
+import com.konju.toeipassnavi.engine.SearchStateCodec
 import com.konju.toeipassnavi.engine.Station
 import com.konju.toeipassnavi.engine.TransitDataset
 import com.konju.toeipassnavi.engine.TransitLine
@@ -440,7 +441,7 @@ class ToeiPassViewModelTest {
             SavedSearchState(
                 fromStationId = "tokyo",
                 toStationId = "shinjuku",
-                passMode = PassMode.TOKYO_SUBWAY_TICKET,
+                passMode = PassMode.NONE,
                 accessibleTransfer = false,
                 includeToeiBus = false
             )
@@ -457,7 +458,7 @@ class ToeiPassViewModelTest {
         )
         assertEquals("tokyo", restoredVm.uiState.value.fromStationId)
         assertEquals("shinjuku", restoredVm.uiState.value.toStationId)
-        assertEquals(PassMode.TOKYO_SUBWAY_TICKET, restoredVm.uiState.value.passMode)
+        assertEquals(PassMode.NONE, restoredVm.uiState.value.passMode)
         assertFalse(restoredVm.uiState.value.accessibleTransfer)
         assertFalse(restoredVm.uiState.value.includeToeiBus)
         val nowHour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
@@ -505,6 +506,25 @@ class ToeiPassViewModelTest {
         )
         assertEquals(DefaultPresets.HOME_STATION_ID, fallbackVm.uiState.value.fromStationId)
         assertEquals("tokyo", fallbackVm.uiState.value.toStationId)
+
+        // 4) 旧TOKYO_SUBWAY_TICKET保存状態からの起動時はTOEI_FREE_PASSへ安全フォールバックする
+        val legacyTstState = SearchStateCodec.decode(
+            """{"from":"tokyo","to":"shinjuku","passMode":"TOKYO_SUBWAY_TICKET","accessibleTransfer":false}"""
+        )
+        val legacyTstVm = ToeiPassViewModel(
+            application = Application(),
+            commuterPassStore = FakeCommuterPassStorage(),
+            billingGateway = FakeBillingGateway(catalog = catalog, store = InMemoryEntitlementStore()),
+            adConsentManager = FakeAdConsentGateway(AdConsentState()),
+            loadDatasetOnInit = false,
+            initialDataset = dataset,
+            computeDispatcher = testDispatcher,
+            searchStateStore = InMemorySearchStateStorage(legacyTstState)
+        )
+        assertEquals("tokyo", legacyTstVm.uiState.value.fromStationId)
+        assertEquals("shinjuku", legacyTstVm.uiState.value.toStationId)
+        assertEquals(PassMode.TOEI_FREE_PASS, legacyTstVm.uiState.value.passMode)
+        assertFalse(legacyTstVm.uiState.value.accessibleTransfer)
     }
 
     @Test

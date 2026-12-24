@@ -124,7 +124,6 @@ fun ResultsBackBar(
     val passLabel = stringResource(
         when (state.passMode) {
             PassMode.TOEI_FREE_PASS -> R.string.pass_mode_toei
-            PassMode.TOKYO_SUBWAY_TICKET -> R.string.pass_mode_tst
             PassMode.NONE -> R.string.pass_mode_none
         }
     )

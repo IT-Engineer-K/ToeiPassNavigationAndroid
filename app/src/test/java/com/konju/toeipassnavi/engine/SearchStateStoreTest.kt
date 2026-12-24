@@ -11,13 +11,21 @@ class SearchStateStoreTest {
         val state = SavedSearchState(
             fromStationId = "tokyo",
             toStationId = "roppongi",
-            passMode = PassMode.TOKYO_SUBWAY_TICKET,
+            passMode = PassMode.NONE,
             accessibleTransfer = false,
             includeToeiBus = false,
             viaStationIds = listOf("kanda", "otemachi")
         )
         val decoded = SearchStateCodec.decode(SearchStateCodec.encode(state))
         assertEquals(state, decoded)
+    }
+
+    @Test
+    fun decodeHandlesLegacyTokyoSubwayTicketPassModeSafely() {
+        val legacy = SearchStateCodec.decode("""{"from":"tokyo","to":"roppongi","passMode":"TOKYO_SUBWAY_TICKET"}""")
+        assertEquals("tokyo", legacy.fromStationId)
+        assertEquals("roppongi", legacy.toStationId)
+        assertNull(legacy.passMode)
     }
 
     @Test

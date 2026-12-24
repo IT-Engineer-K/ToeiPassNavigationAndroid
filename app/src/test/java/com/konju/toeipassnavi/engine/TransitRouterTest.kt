@@ -391,22 +391,22 @@ class TransitRouterTest {
     }
 
     @Test
-    fun tokyoSubwayTicketMakesMetroAndToeiSubwayFreeButNotToeiBusOrToneri() {
-        // 渋谷 -> 六本木（東京メトロ等）が Tokyo Subway Ticket で 0円
-        val metroRoute = router.searchRoutes(
+    fun toeiFreePassMakesToneriFreeWhileNoPassChargesStandardFares() {
+        // 渋谷 -> 六本木（東京メトロ等）はパスなし時有料
+        val metroRouteNoPass = router.searchRoutes(
             fromId = "shibuya",
             toId = "roppongi",
-            options = SearchOptions(passMode = PassMode.TOKYO_SUBWAY_TICKET, includeToeiBus = false)
+            options = SearchOptions(passMode = PassMode.NONE, includeToeiBus = false)
         ).first()
-        assertEquals(0, metroRoute.totalFare)
+        assertTrue(metroRouteNoPass.totalFare > 0)
 
-        // 日暮里 -> 舎人（日暮里・舎人ライナー）は Tokyo Subway Ticket 対象外のため有料
-        val toneriWithTst = router.searchRoutes(
+        // 日暮里 -> 舎人（日暮里・舎人ライナー）はパスなし時有料、都営無料乗車券で 0円
+        val toneriNoPass = router.searchRoutes(
             fromId = "nippori",
             toId = "toneri",
-            options = SearchOptions(passMode = PassMode.TOKYO_SUBWAY_TICKET, includeToeiBus = false)
+            options = SearchOptions(passMode = PassMode.NONE, includeToeiBus = false)
         ).first()
-        assertTrue(toneriWithTst.totalFare > 0)
+        assertTrue(toneriNoPass.totalFare > 0)
 
         val toneriWithToeiPass = router.searchRoutes(
             fromId = "nippori",
@@ -715,30 +715,30 @@ class TransitRouterTest {
         val calc = TransitFareCalculator(dataset)
         val noPassIc = SearchOptions(useToeiFreePass = false, fareType = FareType.IC)
         val noPassTicket = SearchOptions(useToeiFreePass = false, fareType = FareType.TICKET)
-        val subwayTicketIc = SearchOptions(
-            useToeiFreePass = false,
-            passMode = PassMode.TOKYO_SUBWAY_TICKET,
+        val toeiPassIc = SearchOptions(
+            useToeiFreePass = true,
+            passMode = PassMode.TOEI_FREE_PASS,
             fareType = FareType.IC
         )
 
-        // Tokyo Sakura Tram (Toden Arakawa Line): flat 168 IC / 170 ticket, NOT free with Tokyo Subway Ticket
+        // Tokyo Sakura Tram (Toden Arakawa Line): flat 168 IC / 170 ticket, free with Toei Free Pass
         assertEquals(168, calc.calculateOperatorFare("TOEI", 5.1, noPassIc, "TOEI_ARAKAWA"))
         assertEquals(170, calc.calculateOperatorFare("TOEI", 5.1, noPassTicket, "TOEI_ARAKAWA"))
-        assertEquals(168, calc.calculateOperatorFare("TOEI", 5.1, subwayTicketIc, "TOEI_ARAKAWA"))
+        assertEquals(0, calc.calculateOperatorFare("TOEI", 5.1, toeiPassIc, "TOEI_ARAKAWA"))
 
         // Nippori-Toneri Liner
         assertEquals(168, calc.calculateOperatorFare("TOEI", 1.8, noPassIc, "TOEI_TONERI"))
         assertEquals(231, calc.calculateOperatorFare("TOEI", 3.5, noPassIc, "TOEI_TONERI"))
         assertEquals(290, calc.calculateOperatorFare("TOEI", 6.0, noPassTicket, "TOEI_TONERI"))
         assertEquals(335, calc.calculateOperatorFare("TOEI", 9.0, noPassIc, "TOEI_TONERI"))
-        assertEquals(335, calc.calculateOperatorFare("TOEI", 9.0, subwayTicketIc, "TOEI_TONERI"))
+        assertEquals(0, calc.calculateOperatorFare("TOEI", 9.0, toeiPassIc, "TOEI_TONERI"))
 
         // Toei Subway
         assertEquals(178, calc.calculateOperatorFare("TOEI", 3.0, noPassIc, "TOEI_OEDO"))
         assertEquals(272, calc.calculateOperatorFare("TOEI", 12.0, noPassIc, "TOEI_OEDO"))
         assertEquals(280, calc.calculateOperatorFare("TOEI", 12.0, noPassTicket, "TOEI_OEDO"))
         assertEquals(430, calc.calculateOperatorFare("TOEI", 30.0, noPassIc, "TOEI_OEDO"))
-        assertEquals(0, calc.calculateOperatorFare("TOEI", 12.0, subwayTicketIc, "TOEI_OEDO"))
+        assertEquals(0, calc.calculateOperatorFare("TOEI", 12.0, toeiPassIc, "TOEI_OEDO"))
     }
 
     private fun findLineRestrictedSteps(

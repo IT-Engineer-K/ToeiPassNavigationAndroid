@@ -42,11 +42,9 @@ internal class TransitFareCalculator(private val dataset: TransitDataset) {
         return "exact"
     }
 
-    fun isLineFreeWithPass(operatorId: String, lineId: String, passMode: PassMode): Boolean {
+    fun isLineFreeWithPass(operatorId: String, passMode: PassMode): Boolean {
         return when (passMode) {
             PassMode.TOEI_FREE_PASS -> dataset.operators[operatorId]?.isFreeWithToeiPass == true
-            PassMode.TOKYO_SUBWAY_TICKET ->
-                operatorId == "METRO" || (operatorId == "TOEI" && lineId in TransitRouter.TOKYO_SUBWAY_TOEI_LINE_IDS)
             PassMode.NONE -> false
         }
     }
@@ -94,7 +92,7 @@ internal class TransitFareCalculator(private val dataset: TransitDataset) {
         fareClass: String? = FARE_CLASS_INHERIT
     ): Int {
         val isFree = if (lineId != null) {
-            isLineFreeWithPass(op.id, lineId, passMode)
+            isLineFreeWithPass(op.id, passMode)
         } else {
             op.isFreeWithToeiPass && passMode == PassMode.TOEI_FREE_PASS
         }
@@ -218,7 +216,7 @@ internal class TransitFareCalculator(private val dataset: TransitDataset) {
         var hasRunClass = false
         val op = dataset.operators[operatorId]
         for (step in steps) {
-            val isCovered = isLineFreeWithPass(operatorId, step.lineId, passMode) ||
+            val isCovered = isLineFreeWithPass(operatorId, passMode) ||
                 isStepCovered(step, operatorId, coveredEdges)
             if (!isCovered) {
                 val stepClass = dataset.lines[step.lineId]?.fareClass

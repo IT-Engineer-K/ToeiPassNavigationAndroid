@@ -75,7 +75,6 @@ fun AppHeader(
 ) {
     val badgeRes = when (passMode) {
         PassMode.TOEI_FREE_PASS -> R.string.header_badge_toei
-        PassMode.TOKYO_SUBWAY_TICKET -> R.string.header_badge_tst
         PassMode.NONE -> R.string.header_badge_standard
     }
     Box(
@@ -397,7 +396,6 @@ private fun PassModeSelector(
 ) {
     val options = listOf(
         PassMode.TOEI_FREE_PASS to stringResource(R.string.pass_mode_toei),
-        PassMode.TOKYO_SUBWAY_TICKET to stringResource(R.string.pass_mode_tst),
         PassMode.NONE to stringResource(R.string.pass_mode_none)
     )
     Column {

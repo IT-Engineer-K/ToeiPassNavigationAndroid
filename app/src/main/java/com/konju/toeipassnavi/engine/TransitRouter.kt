@@ -635,7 +635,7 @@ class TransitRouter(private val dataset: TransitDataset) {
         BooleanArray(graph.lineIds.size) { idx ->
             val lineId = graph.lineIds[idx]
             val line = dataset.lines.getValue(lineId)
-            fareCalculator.isLineFreeWithPass(line.operatorId, lineId, passMode)
+            fareCalculator.isLineFreeWithPass(line.operatorId, passMode)
         }
 
     private fun pickBestEvaluatedForMode(
@@ -721,13 +721,6 @@ class TransitRouter(private val dataset: TransitDataset) {
 
     companion object {
         const val MAX_VIA_STATIONS = 3
-
-        val TOKYO_SUBWAY_TOEI_LINE_IDS = setOf(
-            "TOEI_ASAKUSA",
-            "TOEI_MITA",
-            "TOEI_SHINJUKU",
-            "TOEI_OEDO"
-        )
 
         /**
          * 選択されたルート結果から定期券区間として登録するエッジ一覧を抽出する。

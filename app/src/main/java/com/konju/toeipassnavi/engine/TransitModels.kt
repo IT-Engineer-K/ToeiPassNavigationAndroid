@@ -301,13 +301,11 @@ enum class TimeMode {
 
 enum class PassMode {
     TOEI_FREE_PASS,
-    TOKYO_SUBWAY_TICKET,
     NONE
 }
 
 enum class FareLabelType {
     TOEI_FREE_PASS,
-    TOKYO_SUBWAY_TICKET,
     COMMUTER_PASS,
     COMMUTER_OUT_OF_RANGE,
     THROUGH_FARE,

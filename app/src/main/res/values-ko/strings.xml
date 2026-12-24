@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">ToeiPassNavi</string>
     <string name="header_badge_toei">도에이 무료승차권</string>
-    <string name="header_badge_tst">Tokyo Subway Ticket</string>
     <string name="header_badge_standard">일반 요금 검색</string>
     <string name="header_title">ToeiPassNavi</string>
     <string name="header_subtitle">도에이 교통 무료승차권(0엔) + 정기권 + JR·도쿄메트로·사철 환승 안내</string>
@@ -40,7 +39,6 @@
 
     <string name="pass_mode_label">승차권 모드</string>
     <string name="pass_mode_toei">도에이 무료권(0엔)</string>
-    <string name="pass_mode_tst">Tokyo Subway</string>
     <string name="pass_mode_none">패스 없음</string>
     <string name="option_accessible_transfer">여유 환승</string>
     <string name="option_toei_bus">도에이 버스</string>
@@ -99,7 +97,6 @@
     <string name="mode_label_balanced">시간·요금 균형</string>
 
     <string name="fare_label_toei_free">도에이 무료승차권</string>
-    <string name="fare_label_tst">Tokyo Subway Ticket</string>
     <string name="fare_label_commuter">정기권 적용</string>
     <string name="fare_label_commuter_out">%1$s 구간 외 (%2$.1fkm)</string>
     <string name="fare_label_through">%1$s 환승통산</string>

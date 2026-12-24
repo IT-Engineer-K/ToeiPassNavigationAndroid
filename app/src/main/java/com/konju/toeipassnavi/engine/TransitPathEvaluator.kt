@@ -276,7 +276,7 @@ internal class TransitPathEvaluator(
         coveredEdges: Set<CommuterPassEdge>,
         passMode: PassMode
     ): Int {
-        val isFreePassApplied = fareCalculator.isLineFreeWithPass(currentOp, seg.lineId, passMode)
+        val isFreePassApplied = fareCalculator.isLineFreeWithPass(currentOp, passMode)
         val isPassCovered = !isFreePassApplied &&
             seg.steps.all { fareCalculator.isStepCovered(it, currentOp, coveredEdges) }
         val fare = if (isFreePassApplied || isPassCovered) {
@@ -290,13 +290,11 @@ internal class TransitPathEvaluator(
         seg.isApproxFare = !isFreePassApplied && !isPassCovered &&
             fare > 0 && seg.fareAccuracy == "estimated"
         seg.fareLabelType = when {
-            isFreePassApplied && passMode == PassMode.TOKYO_SUBWAY_TICKET -> FareLabelType.TOKYO_SUBWAY_TICKET
             isFreePassApplied -> FareLabelType.TOEI_FREE_PASS
             isPassCovered -> FareLabelType.COMMUTER_PASS
             else -> FareLabelType.OPERATOR_FLAT
         }
         seg.fareLabel = when (seg.fareLabelType) {
-            FareLabelType.TOKYO_SUBWAY_TICKET -> "Tokyo Subway Ticket"
             FareLabelType.TOEI_FREE_PASS -> "都営無料乗車券"
             FareLabelType.COMMUTER_PASS -> "定期券適用"
             else -> if (seg.lineId == "TOEI_ARAKAWA") seg.lineName else opName
@@ -379,15 +377,15 @@ internal class TransitPathEvaluator(
         }
         val roundedCombinedKm = fareCalculator.km100ToRound1(combinedKm100)
         val groupSteps = segments.subList(startIdx, endIdx).flatMap { it.steps }
-        val allPassFree = groupSteps.all { fareCalculator.isLineFreeWithPass(currentOp, it.lineId, passMode) }
-        val anyPassFree = groupSteps.any { fareCalculator.isLineFreeWithPass(currentOp, it.lineId, passMode) }
+        val allPassFree = groupSteps.all { fareCalculator.isLineFreeWithPass(currentOp, passMode) }
+        val anyPassFree = groupSteps.any { fareCalculator.isLineFreeWithPass(currentOp, passMode) }
         val allCommuterCovered = !allPassFree &&
             groupSteps.all {
-                fareCalculator.isLineFreeWithPass(currentOp, it.lineId, passMode) ||
+                fareCalculator.isLineFreeWithPass(currentOp, passMode) ||
                     fareCalculator.isStepCovered(it, currentOp, coveredEdges)
             }
         val anyCommuterCovered = groupSteps.any {
-            !fareCalculator.isLineFreeWithPass(currentOp, it.lineId, passMode) &&
+            !fareCalculator.isLineFreeWithPass(currentOp, passMode) &&
                 fareCalculator.isStepCovered(it, currentOp, coveredEdges)
         }
 
@@ -405,16 +403,8 @@ internal class TransitPathEvaluator(
         when {
             allPassFree -> {
                 fare = 0
-                primaryLabelType = if (passMode == PassMode.TOKYO_SUBWAY_TICKET) {
-                    FareLabelType.TOKYO_SUBWAY_TICKET
-                } else {
-                    FareLabelType.TOEI_FREE_PASS
-                }
-                primaryLabel = if (passMode == PassMode.TOKYO_SUBWAY_TICKET) {
-                    "Tokyo Subway Ticket"
-                } else {
-                    "都営無料乗車券"
-                }
+                primaryLabelType = FareLabelType.TOEI_FREE_PASS
+                primaryLabel = "都営無料乗車券"
                 headSeg.isPassCoveredFree = true
             }
             allCommuterCovered -> {
@@ -436,7 +426,7 @@ internal class TransitPathEvaluator(
                 primaryLabelType = FareLabelType.COMMUTER_OUT_OF_RANGE
                 primaryLabel = String.format(Locale.US, "%s 定期区間外 (%.1fkm)", opName, uncoveredKm)
                 headSeg.isCommuterPassApplied = anyCommuterCovered
-                headSeg.isPassCoveredFree = fareCalculator.isLineFreeWithPass(currentOp, headSeg.lineId, passMode)
+                headSeg.isPassCoveredFree = fareCalculator.isLineFreeWithPass(currentOp, passMode)
             }
             else -> {
                 appliedSpecialFare = fareCalculator.findSpecialFare(
@@ -485,14 +475,14 @@ internal class TransitPathEvaluator(
 
         for (k in (startIdx + 1) until endIdx) {
             val segK = segments[k]
-            val segPassFree = segK.steps.all { fareCalculator.isLineFreeWithPass(currentOp, it.lineId, passMode) }
+            val segPassFree = segK.steps.all { fareCalculator.isLineFreeWithPass(currentOp, passMode) }
             val segAllCommuter = !segPassFree &&
                 segK.steps.all {
-                    fareCalculator.isLineFreeWithPass(currentOp, it.lineId, passMode) ||
+                    fareCalculator.isLineFreeWithPass(currentOp, passMode) ||
                         fareCalculator.isStepCovered(it, currentOp, coveredEdges)
                 }
             val segAnyCommuter = segK.steps.any {
-                !fareCalculator.isLineFreeWithPass(currentOp, it.lineId, passMode) &&
+                !fareCalculator.isLineFreeWithPass(currentOp, passMode) &&
                     fareCalculator.isStepCovered(it, currentOp, coveredEdges)
             }
             segK.fare = 0
@@ -502,14 +492,12 @@ internal class TransitPathEvaluator(
             segK.isApproxFare = !segPassFree && !segAllCommuter && fare > 0 &&
                 (segK.fareAccuracy == "estimated" || isMixedJr)
             segK.fareLabelType = when {
-                segPassFree && passMode == PassMode.TOKYO_SUBWAY_TICKET -> FareLabelType.TOKYO_SUBWAY_TICKET
                 segPassFree -> FareLabelType.TOEI_FREE_PASS
                 segAllCommuter -> FareLabelType.COMMUTER_PASS
                 segAnyCommuter -> FareLabelType.COMMUTER_THROUGH_FARE
                 else -> FareLabelType.THROUGH_FARE
             }
             segK.fareLabel = when (segK.fareLabelType) {
-                FareLabelType.TOKYO_SUBWAY_TICKET -> "Tokyo Subway Ticket"
                 FareLabelType.TOEI_FREE_PASS -> "都営無料乗車券"
                 FareLabelType.COMMUTER_PASS -> "定期券適用"
                 FareLabelType.COMMUTER_THROUGH_FARE -> "$opName 乗継通算(定期適用)"

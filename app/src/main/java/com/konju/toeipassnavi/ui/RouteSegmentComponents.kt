@@ -334,7 +334,6 @@ private fun localizedFareLabel(
     val opName = dataset.getOperatorName(segment.operatorId, locale)
     return when (segment.fareLabelType) {
         FareLabelType.TOEI_FREE_PASS -> stringResource(R.string.fare_label_toei_free)
-        FareLabelType.TOKYO_SUBWAY_TICKET -> stringResource(R.string.fare_label_tst)
         FareLabelType.COMMUTER_PASS -> stringResource(R.string.fare_label_commuter)
         FareLabelType.COMMUTER_OUT_OF_RANGE -> stringResource(
             R.string.fare_label_commuter_out,

@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">ToeiPassNavi</string>
     <string name="header_badge_toei">都营免费乘车券</string>
-    <string name="header_badge_tst">Tokyo Subway Ticket</string>
     <string name="header_badge_standard">普通票价查询</string>
     <string name="header_title">ToeiPassNavi</string>
     <string name="header_subtitle">都营交通免费乘车券（都营0日元）+ 定期券 + JR·东京Metro·私铁换乘</string>
@@ -40,7 +39,6 @@
 
     <string name="pass_mode_label">乘车券模式</string>
     <string name="pass_mode_toei">都营免费券(0日元)</string>
-    <string name="pass_mode_tst">Tokyo Subway</string>
     <string name="pass_mode_none">不使用通票</string>
     <string name="option_accessible_transfer">宽裕换乘</string>
     <string name="option_toei_bus">都营巴士</string>
@@ -99,7 +97,6 @@
     <string name="mode_label_balanced">时间与票价均衡</string>
 
     <string name="fare_label_toei_free">都营免费乘车券</string>
-    <string name="fare_label_tst">Tokyo Subway Ticket</string>
     <string name="fare_label_commuter">已适用定期券</string>
     <string name="fare_label_commuter_out">%1$s 区间外 (%2$.1fkm)</string>
     <string name="fare_label_through">%1$s 联程通算</string>

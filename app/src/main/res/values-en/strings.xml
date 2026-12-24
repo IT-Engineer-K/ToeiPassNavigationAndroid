@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">ToeiPassNavi</string>
     <string name="header_badge_toei">Toei Free Pass</string>
-    <string name="header_badge_tst">Tokyo Subway Ticket</string>
     <string name="header_badge_standard">Standard Fare</string>
     <string name="header_title">ToeiPassNavi</string>
     <string name="header_subtitle">Toei Free Pass (¥0) + Commuter Pass + JR / Metro / Private Rail</string>
@@ -40,7 +39,6 @@
 
     <string name="pass_mode_label">Pass Mode</string>
     <string name="pass_mode_toei">Toei Pass (¥0)</string>
-    <string name="pass_mode_tst">Tokyo Subway</string>
     <string name="pass_mode_none">No Pass</string>
     <string name="option_accessible_transfer">Easy Transfer</string>
     <string name="option_toei_bus">Toei Bus</string>
@@ -99,7 +97,6 @@
     <string name="mode_label_balanced">Balanced Time &amp; Fare</string>
 
     <string name="fare_label_toei_free">Toei Free Pass</string>
-    <string name="fare_label_tst">Tokyo Subway Ticket</string>
     <string name="fare_label_commuter">Commuter Pass</string>
     <string name="fare_label_commuter_out">%1$s Extra (%2$.1f km)</string>
     <string name="fare_label_through">%1$s Through</string>
