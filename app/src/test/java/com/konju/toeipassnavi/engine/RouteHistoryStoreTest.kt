@@ -77,6 +77,59 @@ class RouteHistoryStoreTest {
     }
 
     @Test
+    fun recordsViaStationsDeduplicatesByRouteKeyAndMaintainsBackwardCompatibility() {
+        var history = emptyList<RouteHistoryEntry>()
+        // 同じ from->to でも経由が違えば別エントリとして保存される
+        history = RouteHistoryCodec.recordSearch(
+            current = history,
+            fromStationId = "musashi_koganei",
+            toStationId = "asakusa",
+            viaStationIds = emptyList(),
+            nowMs = 1000L,
+            isValidStationId = { it in validStations }
+        )
+        history = RouteHistoryCodec.recordSearch(
+            current = history,
+            fromStationId = "musashi_koganei",
+            toStationId = "asakusa",
+            viaStationIds = listOf("kanda", "otemachi", "kanda", "musashi_koganei", "roppongi", "daiba"),
+            nowMs = 2000L,
+            isValidStationId = { it in validStations }
+        )
+        assertEquals(2, history.size)
+        assertEquals(listOf("kanda", "otemachi", "roppongi"), history[0].viaStationIds)
+        assertTrue(history[1].viaStationIds.isEmpty())
+
+        // 同じ経由付きルートを再検索すると先頭へ昇格する
+        history = RouteHistoryCodec.recordSearch(
+            current = history,
+            fromStationId = "musashi_koganei",
+            toStationId = "asakusa",
+            viaStationIds = emptyList(),
+            nowMs = 3000L,
+            isValidStationId = { it in validStations }
+        )
+        assertEquals(2, history.size)
+        assertTrue(history[0].viaStationIds.isEmpty())
+
+        // via なしの旧JSON形式でも安全にデコードできる
+        val legacyDecoded = RouteHistoryCodec.decode("""[{"from":"shinjuku","to":"kanda","updatedAt":500}]""")
+        assertEquals(1, legacyDecoded.size)
+        assertTrue(legacyDecoded[0].viaStationIds.isEmpty())
+
+        // via ありのラベル生成
+        val merged = RouteHistoryCodec.buildQuickQueries(
+            history = history,
+            presets = emptyList(),
+            getStationName = { stationNames[it] ?: it },
+            viaPrefix = "経由"
+        )
+        assertEquals("武蔵小金井 → 浅草", merged[0].label)
+        assertEquals("武蔵小金井 → (経由: 神田・大手町・六本木) → 浅草", merged[1].label)
+        assertEquals(listOf("kanda", "otemachi", "roppongi"), merged[1].viaStationIds)
+    }
+
+    @Test
     fun buildQuickQueriesMergesHistoryBeforePresetsWithoutDuplicates() {
         val history = listOf(
             RouteHistoryEntry("asakusa", "otemachi", 3000L),
@@ -106,7 +159,7 @@ class RouteHistoryStoreTest {
         assertTrue(RouteHistoryCodec.decode("{broken json").isEmpty())
         val entries = listOf(
             RouteHistoryEntry("shinjuku", "kanda", 1234L),
-            RouteHistoryEntry("asakusa", "otemachi", 5678L)
+            RouteHistoryEntry("asakusa", "otemachi", 5678L, listOf("kanda"))
         )
         val decoded = RouteHistoryCodec.decode(RouteHistoryCodec.encode(entries))
         assertEquals(entries, decoded)

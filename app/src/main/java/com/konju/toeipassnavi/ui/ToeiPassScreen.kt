@@ -1,20 +1,15 @@
 package com.konju.toeipassnavi.ui
 
 import android.app.TimePickerDialog
-import androidx.compose.foundation.BorderStroke
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -42,14 +37,16 @@ import androidx.compose.ui.unit.sp
 import androidx.core.os.ConfigurationCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.konju.toeipassnavi.R
-import com.konju.toeipassnavi.ui.theme.SlateBg
-import com.konju.toeipassnavi.ui.theme.SlateBorder
 import com.konju.toeipassnavi.ui.theme.SlateMuted
+import com.konju.toeipassnavi.ui.theme.SlateBg
 import com.konju.toeipassnavi.ui.theme.ToeiGreen
 import java.util.Locale
 
-private enum class StationPickerTarget {
-    FROM, TO
+private sealed interface StationPickerTarget {
+    data object From : StationPickerTarget
+    data object To : StationPickerTarget
+    data class Via(val index: Int) : StationPickerTarget
+    data object AddVia : StationPickerTarget
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -63,13 +60,22 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
     }
     val activity = remember(context) { context.findActivity() }
     val snackbarHostState = remember { SnackbarHostState() }
+    val scrollState = rememberScrollState()
 
     var pickerTarget by remember { mutableStateOf<StationPickerTarget?>(null) }
     var showCommuterPassSheet by remember { mutableStateOf(false) }
     var showSettingsSheet by rememberSaveable { mutableStateOf(false) }
 
+    BackHandler(enabled = state.currentPage == SearchScreenPage.RESULTS) {
+        viewModel.navigateBackToInput()
+    }
+
     LaunchedEffect(locale) {
         viewModel.syncDefaultStationsForLocale(locale)
+    }
+
+    LaunchedEffect(state.currentPage) {
+        scrollState.scrollTo(0)
     }
 
     LaunchedEffect(activity, state.entitlement.isAdFree) {
@@ -117,7 +123,7 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(bottom = 24.dp)
             ) {
                 AppHeader(
@@ -125,74 +131,56 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
                     onOpenSettings = { showSettingsSheet = true }
                 )
 
-                SearchFormCard(
-                    state = state,
-                    locale = locale,
-                    onPickFrom = { pickerTarget = StationPickerTarget.FROM },
-                    onPickTo = { pickerTarget = StationPickerTarget.TO },
-                    onHomeClick = { viewModel.setHomeAsDeparture(locale) },
-                    onSwapClick = { viewModel.swapStations() },
-                    onPickTime = {
-                        TimePickerDialog(
-                            context,
-                            { _, hourOfDay, minute -> viewModel.setTime(hourOfDay, minute) },
-                            state.timeHour,
-                            state.timeMinute,
-                            true
-                        ).show()
-                    },
-                    onNowClick = { viewModel.setCurrentTime() },
-                    onTimeModeChange = { viewModel.setTimeMode(it) },
-                    onPassModeChange = { viewModel.setPassMode(it) },
-                    onToggleCommuterPass = { viewModel.toggleUseCommuterPass(it) },
-                    onOpenCommuterPassSheet = { showCommuterPassSheet = true },
-                    onToggleAccessible = { viewModel.toggleAccessibleTransfer(it) },
-                    onToggleBus = { viewModel.toggleIncludeToeiBus(it) },
-                    onSearchClick = { viewModel.runSearch(recordHistory = true) }
-                )
-
-                PresetSection(
-                    dataset = state.dataset,
-                    searchHistory = state.searchHistory,
-                    locale = locale,
-                    onSelectQuery = { fromId, toId -> viewModel.applyQuickQuery(fromId, toId) },
-                    onClearHistory = { viewModel.clearSearchHistory() }
-                )
-
-                if (state.isSearching) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(24.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator(color = ToeiGreen, modifier = Modifier.size(28.dp))
-                    }
-                } else if (state.fromStationId == state.toStationId) {
-                    EmptyMessageCard(stringResource(R.string.empty_same_station))
-                } else if (state.routes.isEmpty()) {
-                    EmptyMessageCard(stringResource(R.string.empty_no_routes))
-                } else {
-                    RouteTabsRow(
-                        routes = state.routes,
-                        activeIndex = state.activeRouteIndex,
-                        onSelectTab = { viewModel.selectRouteTab(it) }
+                if (state.currentPage == SearchScreenPage.INPUT) {
+                    SearchFormCard(
+                        state = state,
+                        locale = locale,
+                        onPickFrom = { pickerTarget = StationPickerTarget.From },
+                        onPickTo = { pickerTarget = StationPickerTarget.To },
+                        onPickVia = { idx -> pickerTarget = StationPickerTarget.Via(idx) },
+                        onAddVia = { pickerTarget = StationPickerTarget.AddVia },
+                        onRemoveVia = { idx -> viewModel.removeViaStation(idx) },
+                        onToggleFavoriteVia = { id -> viewModel.toggleFavoriteViaStation(id) },
+                        onApplyFavoriteVia = { id -> viewModel.applyFavoriteViaStation(id) },
+                        onRemoveFavoriteVia = { id -> viewModel.removeFavoriteViaStation(id) },
+                        onHomeClick = { viewModel.setHomeAsDeparture(locale) },
+                        onSwapClick = { viewModel.swapStations() },
+                        onPickTime = {
+                            TimePickerDialog(
+                                context,
+                                { _, hourOfDay, minute -> viewModel.setTime(hourOfDay, minute) },
+                                state.timeHour,
+                                state.timeMinute,
+                                true
+                            ).show()
+                        },
+                        onNowClick = { viewModel.setCurrentTime() },
+                        onTimeModeChange = { viewModel.setTimeMode(it) },
+                        onPassModeChange = { viewModel.setPassMode(it) },
+                        onToggleCommuterPass = { viewModel.toggleUseCommuterPass(it) },
+                        onOpenCommuterPassSheet = { showCommuterPassSheet = true },
+                        onToggleAccessible = { viewModel.toggleAccessibleTransfer(it) },
+                        onToggleBus = { viewModel.toggleIncludeToeiBus(it) },
+                        onSearchClick = { viewModel.submitSearch() }
                     )
 
-                    val activeRoute = state.activeRoute
-                    val dataset = state.dataset
-                    if (activeRoute != null && dataset != null) {
-                        RouteDetailCard(
-                            route = activeRoute,
-                            dataset = dataset,
-                            locale = locale,
-                            isDelayVoteConfigured = state.isDelayVoteConfigured,
-                            delayStatusByLine = state.delayStatusByLine,
-                            delayCooldownMinutesByLine = state.delayCooldownMinutesByLine,
-                            votingLineIds = state.votingLineIds,
-                            onSubmitDelayVote = { lineId, status -> viewModel.submitDelayVote(lineId, status) }
-                        )
-                    }
+                    PresetSection(
+                        dataset = state.dataset,
+                        searchHistory = state.searchHistory,
+                        locale = locale,
+                        onSelectQuery = { fromId, toId, viaIds ->
+                            viewModel.applyQuickQuery(fromId, toId, viaIds)
+                        },
+                        onClearHistory = { viewModel.clearSearchHistory() }
+                    )
+                } else {
+                    SearchResultPage(
+                        state = state,
+                        locale = locale,
+                        onBackToInput = { viewModel.navigateBackToInput() },
+                        onSelectRouteTab = { viewModel.selectRouteTab(it) },
+                        onSubmitDelayVote = { lineId, status -> viewModel.submitDelayVote(lineId, status) }
+                    )
                 }
             }
         }
@@ -208,19 +196,20 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
         ) {
             StationPickerSheetContent(
                 title = stringResource(
-                    if (currentTarget == StationPickerTarget.FROM) {
-                        R.string.picker_from_title
-                    } else {
-                        R.string.picker_to_title
+                    when (currentTarget) {
+                        StationPickerTarget.From -> R.string.picker_from_title
+                        StationPickerTarget.To -> R.string.picker_to_title
+                        is StationPickerTarget.Via, StationPickerTarget.AddVia -> R.string.picker_via_title
                     }
                 ),
                 locale = locale,
                 filterStations = { query -> viewModel.filterStations(query) },
                 onSelect = { station ->
-                    if (currentTarget == StationPickerTarget.FROM) {
-                        viewModel.selectFromStation(station.id)
-                    } else {
-                        viewModel.selectToStation(station.id)
+                    when (currentTarget) {
+                        StationPickerTarget.From -> viewModel.selectFromStation(station.id)
+                        StationPickerTarget.To -> viewModel.selectToStation(station.id)
+                        is StationPickerTarget.Via -> viewModel.updateViaStation(currentTarget.index, station.id)
+                        StationPickerTarget.AddVia -> viewModel.addViaStation(station.id)
                     }
                     pickerTarget = null
                 }
@@ -278,24 +267,5 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
                 onClose = { showSettingsSheet = false }
             )
         }
-    }
-}
-
-@Composable
-private fun EmptyMessageCard(message: String) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        border = BorderStroke(1.dp, SlateBorder)
-    ) {
-        Text(
-            text = message,
-            color = SlateMuted,
-            fontSize = 14.sp,
-            modifier = Modifier.padding(20.dp)
-        )
     }
 }

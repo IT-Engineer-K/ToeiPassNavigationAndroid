@@ -145,6 +145,12 @@ fun SearchFormCard(
     locale: Locale = Locale.getDefault(),
     onPickFrom: () -> Unit,
     onPickTo: () -> Unit,
+    onPickVia: (Int) -> Unit = {},
+    onAddVia: () -> Unit = {},
+    onRemoveVia: (Int) -> Unit = {},
+    onToggleFavoriteVia: (String) -> Unit = {},
+    onApplyFavoriteVia: (String) -> Unit = {},
+    onRemoveFavoriteVia: (String) -> Unit = {},
     onHomeClick: () -> Unit,
     onSwapClick: () -> Unit,
     onPickTime: () -> Unit,
@@ -202,6 +208,21 @@ fun SearchFormCard(
                     Text(stringResource(R.string.btn_home), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
+
+            Spacer(Modifier.height(10.dp))
+
+            ViaStationsSection(
+                viaStationIds = state.viaStationIds,
+                favoriteViaStationIds = state.favoriteViaStationIds,
+                dataset = state.dataset,
+                locale = locale,
+                onPickVia = onPickVia,
+                onAddVia = onAddVia,
+                onRemoveVia = onRemoveVia,
+                onToggleFavoriteVia = onToggleFavoriteVia,
+                onApplyFavoriteVia = onApplyFavoriteVia,
+                onRemoveFavoriteVia = onRemoveFavoriteVia
+            )
 
             Spacer(Modifier.height(10.dp))
 
@@ -542,7 +563,7 @@ private fun CommuterPassRow(
 }
 
 @Composable
-private fun StationSelectorBox(
+internal fun StationSelectorBox(
     stationName: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
@@ -653,14 +674,16 @@ fun PresetSection(
     dataset: TransitDataset?,
     searchHistory: List<RouteHistoryEntry> = emptyList(),
     locale: Locale = Locale.getDefault(),
-    onSelectQuery: (fromStationId: String, toStationId: String) -> Unit,
+    onSelectQuery: (fromStationId: String, toStationId: String, viaStationIds: List<String>) -> Unit,
     onClearHistory: () -> Unit = {}
 ) {
     val presets = DefaultPresets.presetsFor(locale)
+    val viaPrefix = stringResource(R.string.via_summary_prefix)
     val quickQueries = RouteHistoryCodec.buildQuickQueries(
         history = searchHistory,
         presets = presets,
-        getStationName = { id -> dataset?.getStationName(id, locale) ?: id }
+        getStationName = { id -> dataset?.getStationName(id, locale) ?: id },
+        viaPrefix = viaPrefix
     )
     val hasHistory = quickQueries.any { it.isHistory }
 
@@ -715,7 +738,13 @@ fun PresetSection(
                     ),
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .clickable { onSelectQuery(query.fromStationId, query.toStationId) }
+                        .clickable {
+                            onSelectQuery(
+                                query.fromStationId,
+                                query.toStationId,
+                                query.viaStationIds
+                            )
+                        }
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,

@@ -553,23 +553,29 @@ class TransitRouter(private val dataset: TransitDataset) {
         viaStationIds: List<String>,
         options: SearchOptions = SearchOptions()
     ): List<RouteResult> {
-        if (fromId.isBlank() || toId.isBlank() || fromId == toId) return emptyList()
+        val from = fromId.trim()
+        val to = toId.trim()
+        if (from.isEmpty() || to.isEmpty() || from == to) return emptyList()
         val cleanVias = viaStationIds
-            .filter { it.isNotBlank() && it != fromId && it != toId }
+            .asSequence()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() && it != from && it != to }
             .distinct()
+            .take(MAX_VIA_STATIONS)
+            .toList()
         if (cleanVias.isEmpty()) {
-            return searchRoutes(fromId, toId, options)
+            return searchRoutes(from, to, options)
         }
 
         val graph = getCompiledGraph(options.includeToeiBus)
         val waypoints = ArrayList<Int>(cleanVias.size + 2)
-        val fromIdx = graph.stationIdToIdx[fromId] ?: return emptyList()
+        val fromIdx = graph.stationIdToIdx[from] ?: return emptyList()
         waypoints.add(fromIdx)
         for (viaId in cleanVias) {
             val viaIdx = graph.stationIdToIdx[viaId] ?: return emptyList()
             waypoints.add(viaIdx)
         }
-        val toIdx = graph.stationIdToIdx[toId] ?: return emptyList()
+        val toIdx = graph.stationIdToIdx[to] ?: return emptyList()
         waypoints.add(toIdx)
 
         val coveredEdges = fareCalculator.buildCoveredEdgeSet(options)
@@ -714,6 +720,8 @@ class TransitRouter(private val dataset: TransitDataset) {
     }
 
     companion object {
+        const val MAX_VIA_STATIONS = 3
+
         val TOKYO_SUBWAY_TOEI_LINE_IDS = setOf(
             "TOEI_ASAKUSA",
             "TOEI_MITA",

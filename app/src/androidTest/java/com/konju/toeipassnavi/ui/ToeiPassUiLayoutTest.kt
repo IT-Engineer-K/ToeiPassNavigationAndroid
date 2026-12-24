@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -172,7 +173,7 @@ class ToeiPassUiLayoutTest {
                         RouteHistoryEntry("shinjuku", "asakusa", 1000L)
                     ),
                     locale = locale,
-                    onSelectQuery = { from, to -> selectedPair = from to to },
+                    onSelectQuery = { from, to, _ -> selectedPair = from to to },
                     onClearHistory = { cleared = true }
                 )
             }
@@ -243,5 +244,89 @@ class ToeiPassUiLayoutTest {
         }
         composeTestRule.onNodeWithText("東京").performClick()
         assertTrue("Expected Tokyo to be selected via Katakana search, got $pickedId", pickedId == "tokyo")
+    }
+
+    @Test
+    fun resultsBackBar_displaysBackButtonAndViaSummaryAt360dp() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val locale = Locale.JAPANESE
+        var backed = false
+        val uiState = ToeiPassUiState(
+            isLoading = false,
+            currentPage = SearchScreenPage.RESULTS,
+            dataset = sampleDataset,
+            searchedFromStationId = "musashi_koganei",
+            searchedToStationId = "asakusa",
+            searchedViaStationIds = listOf("shinjuku"),
+            timeHour = 9,
+            timeMinute = 5
+        )
+
+        composeTestRule.setContent {
+            ToeiPassTheme {
+                Box(modifier = Modifier.width(360.dp)) {
+                    ResultsBackBar(
+                        state = uiState,
+                        locale = locale,
+                        onBackToInput = { backed = true }
+                    )
+                }
+            }
+        }
+
+        val backLabel = context.getString(R.string.btn_back_to_search)
+        val expectedSummary = context.getString(
+            R.string.via_summary_format,
+            "武蔵小金井",
+            "新宿",
+            "浅草"
+        )
+        composeTestRule.onNodeWithText(backLabel).assertIsDisplayed().performClick()
+        assertTrue(backed)
+        composeTestRule.onNodeWithText(expectedSummary).assertIsDisplayed()
+    }
+
+    @Test
+    fun viaStationsSection_displaysRowsAddButtonAndFavoriteChipsAt360dp() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val locale = Locale.JAPANESE
+        var toggledFavId: String? = null
+        var appliedFavId: String? = null
+        var removedIndex: Int? = null
+        var addClicked = false
+
+        composeTestRule.setContent {
+            ToeiPassTheme {
+                Box(modifier = Modifier.width(360.dp)) {
+                    ViaStationsSection(
+                        viaStationIds = listOf("shinjuku"),
+                        favoriteViaStationIds = listOf("higashi_nakano"),
+                        dataset = sampleDataset,
+                        locale = locale,
+                        onPickVia = {},
+                        onAddVia = { addClicked = true },
+                        onRemoveVia = { removedIndex = it },
+                        onToggleFavoriteVia = { toggledFavId = it },
+                        onApplyFavoriteVia = { appliedFavId = it },
+                        onRemoveFavoriteVia = {}
+                    )
+                }
+            }
+        }
+
+        composeTestRule.onNodeWithText("経由1").assertIsDisplayed()
+        composeTestRule.onNodeWithText("新宿").assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.btn_add_via)).assertIsDisplayed().performClick()
+        assertTrue(addClicked)
+
+        composeTestRule.onNodeWithText(context.getString(R.string.favorite_via_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithText("東中野").assertIsDisplayed().performClick()
+        assertTrue(appliedFavId == "higashi_nakano")
+
+        composeTestRule.onNodeWithContentDescription(context.getString(R.string.cd_favorite_via_add)).performClick()
+        assertTrue(toggledFavId == "shinjuku")
+
+        composeTestRule.onNodeWithContentDescription(context.getString(R.string.cd_remove_via)).performClick()
+        assertTrue(removedIndex == 0)
     }
 }

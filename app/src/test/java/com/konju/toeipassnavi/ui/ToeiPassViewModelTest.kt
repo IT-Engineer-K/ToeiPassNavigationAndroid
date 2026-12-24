@@ -20,6 +20,7 @@ import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.CommuterPassStorage
 import com.konju.toeipassnavi.engine.DefaultPresets
 import com.konju.toeipassnavi.engine.Edge
+import com.konju.toeipassnavi.engine.InMemoryFavoriteViaStorage
 import com.konju.toeipassnavi.engine.InMemoryRouteHistoryStorage
 import com.konju.toeipassnavi.engine.InMemorySearchStateStorage
 import com.konju.toeipassnavi.engine.Operator
@@ -504,5 +505,107 @@ class ToeiPassViewModelTest {
         )
         assertEquals(DefaultPresets.HOME_STATION_ID, fallbackVm.uiState.value.fromStationId)
         assertEquals("tokyo", fallbackVm.uiState.value.toStationId)
+    }
+
+    @Test
+    fun phase2TwoViewTransitionAndViaAndFavoriteOperationsWorkWithoutAutoSearch() = runTest(testDispatcher) {
+        val dataset = TransitDataset(
+            updatedAt = "2026-12-24",
+            operators = mapOf(
+                "JR" to Operator(id = "JR", name = "JR東日本", isFreeWithToeiPass = false, badgeColor = "#16A34A", flatFare = 200),
+                "TOEI" to Operator(id = "TOEI", name = "都営交通", isFreeWithToeiPass = true, badgeColor = "#15803D")
+            ),
+            lines = mapOf(
+                "JR_CHUO" to TransitLine(id = "JR_CHUO", name = "JR中央線", operatorId = "JR", color = "#F97316", code = "JC"),
+                "TOEI_OEDO" to TransitLine(id = "TOEI_OEDO", name = "都営大江戸線", operatorId = "TOEI", color = "#B6007A", code = "E")
+            ),
+            stations = listOf(
+                Station(id = "musashi_koganei", name = "武蔵小金井"),
+                Station(id = "shinjuku", name = "新宿"),
+                Station(id = "kanda", name = "神田"),
+                Station(id = "tokyo", name = "東京"),
+                Station(id = "roppongi", name = "六本木"),
+                Station(id = "otemachi", name = "大手町"),
+                Station(id = "asakusa", name = "浅草")
+            ),
+            edges = listOf(
+                Edge("musashi_koganei", "shinjuku", "JR_CHUO", 22, 16.0),
+                Edge("shinjuku", "kanda", "JR_CHUO", 12, 8.0),
+                Edge("kanda", "tokyo", "JR_CHUO", 2, 1.3),
+                Edge("shinjuku", "roppongi", "TOEI_OEDO", 9, 4.5),
+                Edge("roppongi", "otemachi", "TOEI_OEDO", 12, 6.0),
+                Edge("otemachi", "asakusa", "TOEI_OEDO", 14, 7.0)
+            )
+        )
+        val historyStore = InMemoryRouteHistoryStorage()
+        val stateStore = InMemorySearchStateStorage()
+        val favStore = InMemoryFavoriteViaStorage()
+
+        val vm = ToeiPassViewModel(
+            application = Application(),
+            commuterPassStore = FakeCommuterPassStorage(),
+            billingGateway = FakeBillingGateway(catalog = catalog, store = InMemoryEntitlementStore()),
+            adConsentManager = FakeAdConsentGateway(AdConsentState()),
+            loadDatasetOnInit = false,
+            routeHistoryStore = historyStore,
+            initialDataset = dataset,
+            computeDispatcher = testDispatcher,
+            searchStateStore = stateStore,
+            favoriteViaStore = favStore
+        )
+
+        // 起動直後は View 1 (INPUT) で自動検索されない
+        assertEquals(SearchScreenPage.INPUT, vm.uiState.value.currentPage)
+        assertTrue(vm.uiState.value.routes.isEmpty())
+
+        // 駅・自宅・入替・モード・オプション変更のみでは自動検索・遷移・履歴記録されない
+        vm.selectFromStation("shinjuku")
+        vm.selectToStation("asakusa")
+        vm.addViaStation("roppongi")
+        vm.addViaStation("otemachi")
+        vm.swapStations()
+        assertEquals("asakusa", vm.uiState.value.fromStationId)
+        assertEquals("shinjuku", vm.uiState.value.toStationId)
+        assertEquals(listOf("otemachi", "roppongi"), vm.uiState.value.viaStationIds)
+        vm.swapStations()
+        vm.setPassMode(PassMode.NONE)
+        vm.toggleAccessibleTransfer(false)
+        vm.toggleIncludeToeiBus(false)
+        advanceUntilIdle()
+        assertEquals(SearchScreenPage.INPUT, vm.uiState.value.currentPage)
+        assertTrue(vm.uiState.value.routes.isEmpty())
+        assertTrue(vm.uiState.value.searchHistory.isEmpty())
+
+        // お気に入り途中駅トグル・永続化・ワンタップ適用
+        vm.toggleFavoriteViaStation("roppongi")
+        assertEquals(listOf("roppongi"), vm.uiState.value.favoriteViaStationIds)
+        assertEquals(listOf("roppongi"), favStore.loadFavorites())
+        // すでに viaStationIds に入っている roppongi をチップタップすると削除トグル
+        vm.applyFavoriteViaStation("roppongi")
+        assertEquals(listOf("otemachi"), vm.uiState.value.viaStationIds)
+        // もう一度タップで再挿入
+        vm.applyFavoriteViaStation("roppongi")
+        assertEquals(listOf("otemachi", "roppongi"), vm.uiState.value.viaStationIds)
+
+        // 検索実行ボタンで View 2 (RESULTS) へ遷移し履歴に記録される
+        vm.submitSearch()
+        advanceUntilIdle()
+        assertEquals(SearchScreenPage.RESULTS, vm.uiState.value.currentPage)
+        assertTrue(vm.uiState.value.routes.isNotEmpty())
+        assertEquals(1, vm.uiState.value.searchHistory.size)
+        assertEquals(listOf("otemachi", "roppongi"), vm.uiState.value.searchHistory[0].viaStationIds)
+
+        // 戻る操作で INPUT へ復帰
+        vm.navigateBackToInput()
+        assertEquals(SearchScreenPage.INPUT, vm.uiState.value.currentPage)
+
+        // 履歴・クイッククエリタップで via 込み即検索＋RESULTS 遷移
+        vm.applyQuickQuery("musashi_koganei", "tokyo", listOf("shinjuku", "kanda"))
+        advanceUntilIdle()
+        assertEquals(SearchScreenPage.RESULTS, vm.uiState.value.currentPage)
+        assertEquals("musashi_koganei", vm.uiState.value.searchedFromStationId)
+        assertEquals("tokyo", vm.uiState.value.searchedToStationId)
+        assertEquals(listOf("shinjuku", "kanda"), vm.uiState.value.searchedViaStationIds)
+        assertEquals(listOf("shinjuku", "kanda"), stateStore.loadState().viaStationIds)
     }
 }

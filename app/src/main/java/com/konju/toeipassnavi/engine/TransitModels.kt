@@ -431,7 +431,8 @@ data class RouteResult(
 data class PresetQuery(
     val fromStationId: String,
     val toStationId: String,
-    val label: String
+    val label: String,
+    val viaStationIds: List<String> = emptyList()
 )
 
 object DefaultPresets {

@@ -15,6 +15,21 @@
 
     <string name="label_from">From</string>
     <string name="label_to">To</string>
+    <string name="label_via">Via %1$d</string>
+    <string name="via_summary_prefix">Via</string>
+    <string name="via_summary_format">%1$s → (Via: %2$s) → %3$s</string>
+    <string name="btn_add_via">Add stopover</string>
+    <string name="favorite_via_title">Saved stopovers</string>
+    <string name="picker_via_title">Select Stopover Station</string>
+    <string name="cd_favorite_via_add">Save stopover station</string>
+    <string name="cd_favorite_via_remove">Remove saved stopover</string>
+    <string name="cd_remove_via">Remove stopover</string>
+    <string name="via_error_max_limit">You can add up to %1$d stopovers.</string>
+    <string name="via_error_same_endpoint">Departure or arrival station cannot be added as a stopover.</string>
+    <string name="btn_back_to_search">Back to search</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Dep</string>
+    <string name="results_meta_time_arr_suffix">Arr</string>
     <string name="btn_home">Shinjuku</string>
     <string name="btn_swap">Swap</string>
     <string name="cd_search_station">Search station</string>

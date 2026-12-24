@@ -7,20 +7,21 @@ import org.junit.Test
 class SearchStateStoreTest {
 
     @Test
-    fun encodeAndDecodeRoundTripsAllFields() {
+    fun encodeAndDecodeRoundTripsAllFieldsIncludingViaStations() {
         val state = SavedSearchState(
             fromStationId = "tokyo",
             toStationId = "roppongi",
             passMode = PassMode.TOKYO_SUBWAY_TICKET,
             accessibleTransfer = false,
-            includeToeiBus = false
+            includeToeiBus = false,
+            viaStationIds = listOf("kanda", "otemachi")
         )
         val decoded = SearchStateCodec.decode(SearchStateCodec.encode(state))
         assertEquals(state, decoded)
     }
 
     @Test
-    fun decodeHandlesCorruptedJsonAndUnknownPassModeSafely() {
+    fun decodeHandlesCorruptedJsonUnknownPassModeAndLegacyNoViaSafely() {
         assertEquals(SavedSearchState(), SearchStateCodec.decode("{broken"))
         val partial = SearchStateCodec.decode("""{"from":"shinjuku","passMode":"UNKNOWN_MODE","includeToeiBus":false}""")
         assertEquals("shinjuku", partial.fromStationId)
@@ -28,5 +29,6 @@ class SearchStateStoreTest {
         assertNull(partial.passMode)
         assertNull(partial.accessibleTransfer)
         assertEquals(false, partial.includeToeiBus)
+        assertEquals(emptyList<String>(), partial.viaStationIds)
     }
 }
