@@ -314,7 +314,7 @@ class ToeiPassUiLayoutTest {
             }
         }
 
-        composeTestRule.onNodeWithText("経由1").assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.label_via, 1)).assertIsDisplayed()
         composeTestRule.onNodeWithText("新宿").assertIsDisplayed()
         composeTestRule.onNodeWithText(context.getString(R.string.btn_add_via)).assertIsDisplayed().performClick()
         assertTrue(addClicked)
