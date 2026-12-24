@@ -1,6 +1,7 @@
 package com.konju.toeipassnavi.engine
 
 import android.content.Context
+import org.json.JSONArray
 import org.json.JSONObject
 
 data class SavedSearchState(
@@ -8,18 +9,29 @@ data class SavedSearchState(
     val toStationId: String? = null,
     val passMode: PassMode? = null,
     val accessibleTransfer: Boolean? = null,
-    val includeToeiBus: Boolean? = null
+    val includeToeiBus: Boolean? = null,
+    val viaStationIds: List<String> = emptyList()
 )
 
 object SearchStateCodec {
 
     fun encode(state: SavedSearchState): String {
         val obj = JSONObject()
-        if (!state.fromStationId.isNullOrBlank()) {
-            obj.put("from", state.fromStationId.trim())
+        val from = state.fromStationId?.trim()?.takeIf { it.isNotEmpty() }
+        val to = state.toStationId?.trim()?.takeIf { it.isNotEmpty() }
+        if (from != null) {
+            obj.put("from", from)
         }
-        if (!state.toStationId.isNullOrBlank()) {
-            obj.put("to", state.toStationId.trim())
+        if (to != null) {
+            obj.put("to", to)
+        }
+        val cleanVia = RouteHistoryCodec.normalizeViaList(
+            viaList = state.viaStationIds,
+            fromId = from.orEmpty(),
+            toId = to.orEmpty()
+        )
+        if (cleanVia.isNotEmpty()) {
+            obj.put("via", JSONArray(cleanVia))
         }
         if (state.passMode != null) {
             obj.put("passMode", state.passMode.name)
@@ -39,6 +51,17 @@ object SearchStateCodec {
             val obj = JSONObject(jsonText)
             val from = obj.optString("from", "").trim().takeIf { it.isNotEmpty() }
             val to = obj.optString("to", "").trim().takeIf { it.isNotEmpty() }
+            val viaArray = obj.optJSONArray("via")
+            val rawVia = if (viaArray != null) {
+                List(viaArray.length()) { idx -> viaArray.optString(idx, "") }
+            } else {
+                emptyList()
+            }
+            val via = RouteHistoryCodec.normalizeViaList(
+                viaList = rawVia,
+                fromId = from.orEmpty(),
+                toId = to.orEmpty()
+            )
             val passModeRaw = obj.optString("passMode", "").trim()
             val passMode = PassMode.entries.firstOrNull { it.name == passModeRaw }
             val accessibleTransfer = if (obj.has("accessibleTransfer")) {
@@ -56,7 +79,8 @@ object SearchStateCodec {
                 toStationId = to,
                 passMode = passMode,
                 accessibleTransfer = accessibleTransfer,
-                includeToeiBus = includeToeiBus
+                includeToeiBus = includeToeiBus,
+                viaStationIds = via
             )
         } catch (_: Exception) {
             SavedSearchState()
@@ -87,7 +111,7 @@ class InMemorySearchStateStorage(
 }
 
 /**
- * 前回の検索条件（駅・乗車券モード・検索オプション）を端末ローカルの SharedPreferences へ永続化するストア。
+ * 前回の検索条件（駅・途中駅・乗車券モード・検索オプション）を端末ローカルの SharedPreferences へ永続化するストア。
  */
 class SearchStateStore(context: Context) : SearchStateStorage {
 

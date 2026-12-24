@@ -15,6 +15,21 @@
 
     <string name="label_from">출발</string>
     <string name="label_to">도착</string>
+    <string name="label_via">경유 %1$d</string>
+    <string name="via_summary_prefix">경유</string>
+    <string name="via_summary_format">%1$s → (경유: %2$s) → %3$s</string>
+    <string name="btn_add_via">경유역 추가</string>
+    <string name="favorite_via_title">자주 쓰는 경유역</string>
+    <string name="picker_via_title">경유역 선택</string>
+    <string name="cd_favorite_via_add">자주 쓰는 경유역에 등록</string>
+    <string name="cd_favorite_via_remove">자주 쓰는 경유역에서 해제</string>
+    <string name="cd_remove_via">경유역 삭제</string>
+    <string name="via_error_max_limit">경유역은 최대 %1$d개까지 지정할 수 있습니다.</string>
+    <string name="via_error_same_endpoint">출발역 또는 도착역과 같은 역은 경유역으로 추가할 수 없습니다.</string>
+    <string name="btn_back_to_search">검색 조건으로</string>
+    <string name="results_condition_meta_time">%1$s %2$s</string>
+    <string name="results_meta_time_dep_suffix">출발</string>
+    <string name="results_meta_time_arr_suffix">도착</string>
     <string name="btn_home">신주쿠</string>
     <string name="btn_swap">전환</string>
     <string name="cd_search_station">역 검색</string>

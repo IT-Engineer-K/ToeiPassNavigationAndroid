@@ -15,6 +15,21 @@
 
     <string name="label_from">出發</string>
     <string name="label_to">抵達</string>
+    <string name="label_via">途經%1$d</string>
+    <string name="via_summary_prefix">途經</string>
+    <string name="via_summary_format">%1$s → (途經: %2$s) → %3$s</string>
+    <string name="btn_add_via">新增途經站</string>
+    <string name="favorite_via_title">常用途經站</string>
+    <string name="picker_via_title">選擇途經站</string>
+    <string name="cd_favorite_via_add">收藏為常用途經站</string>
+    <string name="cd_favorite_via_remove">取消常用途經站</string>
+    <string name="cd_remove_via">刪除途經站</string>
+    <string name="via_error_max_limit">最多可指定%1$d個途經站。</string>
+    <string name="via_error_same_endpoint">無法將與出發站或抵達站相同的車站設為途經站。</string>
+    <string name="btn_back_to_search">返回條件</string>
+    <string name="results_condition_meta_time">%1$s%2$s</string>
+    <string name="results_meta_time_dep_suffix">發</string>
+    <string name="results_meta_time_arr_suffix">抵</string>
     <string name="btn_home">新宿</string>
     <string name="btn_swap">互換</string>
     <string name="cd_search_station">搜尋車站</string>
