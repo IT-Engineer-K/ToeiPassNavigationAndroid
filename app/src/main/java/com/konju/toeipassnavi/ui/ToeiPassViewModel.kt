@@ -31,6 +31,7 @@ import com.konju.toeipassnavi.engine.CommuterPassStore
 import com.konju.toeipassnavi.engine.DefaultPresets
 import com.konju.toeipassnavi.engine.FareType
 import com.konju.toeipassnavi.engine.InMemoryRouteHistoryStorage
+import com.konju.toeipassnavi.engine.InMemorySearchStateStorage
 import com.konju.toeipassnavi.engine.PassMode
 import com.konju.toeipassnavi.engine.PresetQuery
 import com.konju.toeipassnavi.engine.RouteHistoryCodec
@@ -38,7 +39,10 @@ import com.konju.toeipassnavi.engine.RouteHistoryEntry
 import com.konju.toeipassnavi.engine.RouteHistoryStorage
 import com.konju.toeipassnavi.engine.RouteHistoryStore
 import com.konju.toeipassnavi.engine.RouteResult
+import com.konju.toeipassnavi.engine.SavedSearchState
 import com.konju.toeipassnavi.engine.SearchOptions
+import com.konju.toeipassnavi.engine.SearchStateStorage
+import com.konju.toeipassnavi.engine.SearchStateStore
 import com.konju.toeipassnavi.engine.Station
 import com.konju.toeipassnavi.engine.TimeMode
 import com.konju.toeipassnavi.engine.TransitDataParser
@@ -120,7 +124,8 @@ class ToeiPassViewModel internal constructor(
     ),
     private val routeHistoryStore: RouteHistoryStorage = InMemoryRouteHistoryStorage(),
     initialDataset: TransitDataset? = null,
-    private val computeDispatcher: CoroutineDispatcher = Dispatchers.Default
+    private val computeDispatcher: CoroutineDispatcher = Dispatchers.Default,
+    private val searchStateStore: SearchStateStorage = InMemorySearchStateStorage()
 ) : AndroidViewModel(application) {
 
     constructor(application: Application) : this(
@@ -137,7 +142,8 @@ class ToeiPassViewModel internal constructor(
         ),
         adConsentManager = AdConsentManager(application),
         loadDatasetOnInit = true,
-        routeHistoryStore = RouteHistoryStore(application)
+        routeHistoryStore = RouteHistoryStore(application),
+        searchStateStore = SearchStateStore(application)
     )
 
     private val _uiState: MutableStateFlow<ToeiPassUiState>
@@ -146,6 +152,7 @@ class ToeiPassViewModel internal constructor(
     private var router: TransitRouter? = null
     private var searchJob: Job? = null
     private var delayStatusJob: Job? = null
+    private var hasRestoredOrCustomizedStations: Boolean = false
 
     private val purchaseEventListener: (BillingOutcome<EntitlementState>) -> Unit
 
@@ -153,18 +160,25 @@ class ToeiPassViewModel internal constructor(
         // キャッシュ済み課金権限を先に読み込み、同意済み・購入済みユーザーの初回描画で広告が発火しないようにする
         billingGateway.initialize()
         val initialLocale = resolveCurrentLocale()
+        val loadedHistory = routeHistoryStore.loadHistory()
+        val savedState = searchStateStore.loadState()
+        val initialStations = resolveInitialStations(savedState, loadedHistory, initialLocale)
+        hasRestoredOrCustomizedStations = initialStations.restoredFromStorage
         _uiState = MutableStateFlow(
             ToeiPassUiState(
-                fromStationId = DefaultPresets.defaultFromStationId(initialLocale),
-                toStationId = DefaultPresets.defaultToStationId(initialLocale),
+                fromStationId = initialStations.fromStationId,
+                toStationId = initialStations.toStationId,
+                passMode = savedState.passMode ?: PassMode.TOEI_FREE_PASS,
                 useCommuterPass = commuterPassStore.loadUseCommuterPass(),
                 commuterPasses = commuterPassStore.loadPasses(),
+                accessibleTransfer = savedState.accessibleTransfer ?: true,
+                includeToeiBus = savedState.includeToeiBus ?: true,
                 entitlement = billingGateway.currentEntitlementState(),
                 consentState = adConsentManager.state.value,
                 isDelayVoteConfigured = delayVoteGateway.isConfigured,
                 delayStatusByLine = delayVoteGateway.getCachedStatusMap(),
                 delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes(),
-                searchHistory = routeHistoryStore.loadHistory()
+                searchHistory = loadedHistory
             )
         )
         uiState = _uiState.asStateFlow()
@@ -203,16 +217,103 @@ class ToeiPassViewModel internal constructor(
                 entries = _uiState.value.searchHistory,
                 isValidStationId = { initialDataset.getStation(it) != null }
             )
+            val validatedStations = validateStationsAgainstDataset(initialDataset, normalizedHistory)
             _uiState.update {
                 it.copy(
                     isLoading = false,
                     dataset = initialDataset,
+                    fromStationId = validatedStations.fromStationId,
+                    toStationId = validatedStations.toStationId,
                     searchHistory = normalizedHistory
                 )
             }
         } else if (loadDatasetOnInit) {
             loadDefaultDataset()
         }
+    }
+
+    private data class InitialStationsResolution(
+        val fromStationId: String,
+        val toStationId: String,
+        val restoredFromStorage: Boolean
+    )
+
+    private fun resolveInitialStations(
+        savedState: SavedSearchState,
+        history: List<RouteHistoryEntry>,
+        locale: Locale
+    ): InitialStationsResolution {
+        val savedFrom = savedState.fromStationId?.trim().orEmpty()
+        val savedTo = savedState.toStationId?.trim().orEmpty()
+        if (savedFrom.isNotEmpty() && savedTo.isNotEmpty() && savedFrom != savedTo) {
+            return InitialStationsResolution(savedFrom, savedTo, restoredFromStorage = true)
+        }
+        val latest = history.firstOrNull()
+        if (latest != null && latest.fromStationId != latest.toStationId) {
+            return InitialStationsResolution(
+                latest.fromStationId,
+                latest.toStationId,
+                restoredFromStorage = true
+            )
+        }
+        return InitialStationsResolution(
+            DefaultPresets.defaultFromStationId(locale),
+            DefaultPresets.defaultToStationId(locale),
+            restoredFromStorage = false
+        )
+    }
+
+    private fun validateStationsAgainstDataset(
+        dataset: TransitDataset,
+        normalizedHistory: List<RouteHistoryEntry>
+    ): InitialStationsResolution {
+        val state = _uiState.value
+        val locale = resolveCurrentLocale()
+        val currentFromValid = dataset.getStation(state.fromStationId) != null
+        val currentToValid = dataset.getStation(state.toStationId) != null
+        if (currentFromValid && currentToValid && state.fromStationId != state.toStationId) {
+            return InitialStationsResolution(
+                state.fromStationId,
+                state.toStationId,
+                restoredFromStorage = hasRestoredOrCustomizedStations
+            )
+        }
+        val latest = normalizedHistory.firstOrNull()
+        if (latest != null &&
+            dataset.getStation(latest.fromStationId) != null &&
+            dataset.getStation(latest.toStationId) != null &&
+            latest.fromStationId != latest.toStationId
+        ) {
+            hasRestoredOrCustomizedStations = true
+            return InitialStationsResolution(latest.fromStationId, latest.toStationId, restoredFromStorage = true)
+        }
+        val defaultFrom = DefaultPresets.defaultFromStationId(locale)
+        val defaultTo = DefaultPresets.defaultToStationId(locale)
+        val resolvedFrom = if (currentFromValid) state.fromStationId else defaultFrom
+        val resolvedTo = if (currentToValid) state.toStationId else defaultTo
+        return if (resolvedFrom != resolvedTo) {
+            InitialStationsResolution(resolvedFrom, resolvedTo, restoredFromStorage = hasRestoredOrCustomizedStations)
+        } else {
+            hasRestoredOrCustomizedStations = false
+            InitialStationsResolution(defaultFrom, defaultTo, restoredFromStorage = false)
+        }
+    }
+
+    private fun persistSearchState() {
+        val state = _uiState.value
+        val previous = searchStateStore.loadState()
+        val hasValidPair = state.fromStationId.isNotBlank() &&
+            state.toStationId.isNotBlank() &&
+            state.fromStationId != state.toStationId
+        searchStateStore.saveState(
+            SavedSearchState(
+                fromStationId = if (hasValidPair) state.fromStationId else previous.fromStationId,
+                toStationId = if (hasValidPair) state.toStationId else previous.toStationId,
+                passMode = state.passMode,
+                accessibleTransfer = state.accessibleTransfer,
+                includeToeiBus = state.includeToeiBus
+            )
+        )
     }
 
     private fun observeBillingAndConsent() {
@@ -293,10 +394,13 @@ class ToeiPassViewModel internal constructor(
                 if (normalizedHistory != _uiState.value.searchHistory) {
                     routeHistoryStore.saveHistory(normalizedHistory)
                 }
+                val validatedStations = validateStationsAgainstDataset(parsed, normalizedHistory)
                 _uiState.update {
                     it.copy(
                         isLoading = false,
                         dataset = parsed,
+                        fromStationId = validatedStations.fromStationId,
+                        toStationId = validatedStations.toStationId,
                         searchHistory = normalizedHistory
                     )
                 }
@@ -319,12 +423,14 @@ class ToeiPassViewModel internal constructor(
 
     fun selectFromStation(stationId: String) {
         _uiState.update { it.copy(fromStationId = stationId) }
-        runSearch(recordHistory = true)
+        persistSearchState()
+        runSearch(recordHistory = false)
     }
 
     fun selectToStation(stationId: String) {
         _uiState.update { it.copy(toStationId = stationId) }
-        runSearch(recordHistory = true)
+        persistSearchState()
+        runSearch(recordHistory = false)
     }
 
     private fun resolveCurrentLocale(): Locale {
@@ -341,6 +447,9 @@ class ToeiPassViewModel internal constructor(
 
     fun syncDefaultStationsForLocale(locale: Locale) {
         val state = _uiState.value
+        if (hasRestoredOrCustomizedStations || state.searchHistory.isNotEmpty()) {
+            return
+        }
         val isJa = TransitLocale.isJapanese(locale)
         val shouldSwitchToInbound = !isJa &&
             state.fromStationId == DefaultPresets.HOME_STATION_ID &&
@@ -361,6 +470,7 @@ class ToeiPassViewModel internal constructor(
 
     fun setHomeAsDeparture(locale: Locale = resolveCurrentLocale()) {
         _uiState.update { it.copy(fromStationId = DefaultPresets.defaultFromStationId(locale)) }
+        persistSearchState()
         runSearch(recordHistory = true)
     }
 
@@ -371,16 +481,19 @@ class ToeiPassViewModel internal constructor(
                 toStationId = it.fromStationId
             )
         }
+        persistSearchState()
         runSearch(recordHistory = true)
     }
 
     fun applyQuickQuery(fromStationId: String, toStationId: String) {
+        hasRestoredOrCustomizedStations = true
         _uiState.update {
             it.copy(
                 fromStationId = fromStationId,
                 toStationId = toStationId
             )
         }
+        persistSearchState()
         runSearch(recordHistory = true)
     }
 
@@ -416,6 +529,7 @@ class ToeiPassViewModel internal constructor(
 
     fun setPassMode(mode: PassMode) {
         _uiState.update { it.copy(passMode = mode) }
+        persistSearchState()
         runSearch()
     }
 
@@ -526,11 +640,13 @@ class ToeiPassViewModel internal constructor(
 
     fun toggleAccessibleTransfer(enabled: Boolean) {
         _uiState.update { it.copy(accessibleTransfer = enabled) }
+        persistSearchState()
         runSearch()
     }
 
     fun toggleIncludeToeiBus(enabled: Boolean) {
         _uiState.update { it.copy(includeToeiBus = enabled) }
+        persistSearchState()
         runSearch()
     }
 
@@ -569,6 +685,8 @@ class ToeiPassViewModel internal constructor(
                 currentRouter.searchRoutes(state.fromStationId, state.toStationId, options)
             }
             val updatedHistory = if (recordHistory && results.isNotEmpty()) {
+                hasRestoredOrCustomizedStations = true
+                persistSearchState()
                 val ds = _uiState.value.dataset
                 val next = RouteHistoryCodec.recordSearch(
                     current = _uiState.value.searchHistory,

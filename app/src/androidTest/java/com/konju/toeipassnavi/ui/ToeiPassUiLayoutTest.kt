@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -188,5 +189,59 @@ class ToeiPassUiLayoutTest {
 
         composeTestRule.onNodeWithText(clearText).performClick()
         assertTrue(cleared)
+    }
+
+    @Test
+    fun stationPicker_showsTokyoAtTop_forKanjiAndKatakana() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val locale = Locale.JAPANESE
+        val stations = List(80) { idx ->
+            Station(
+                id = "area_tokyo_$idx",
+                name = "駅$idx",
+                kana = "えき$idx",
+                area = "東京23区"
+            )
+        } + listOf(
+            Station(
+                id = "tokyo",
+                name = "東京",
+                kana = "とうきょう toukyou",
+                area = "東京23区",
+                names = mapOf("en" to "Tokyo")
+            )
+        )
+        val pickerDataset = TransitDataset(
+            updatedAt = "2026-12-24",
+            operators = emptyMap(),
+            lines = emptyMap(),
+            stations = stations,
+            edges = emptyList()
+        )
+        var pickedId: String? = null
+
+        composeTestRule.setContent {
+            ToeiPassTheme {
+                Box(modifier = Modifier.width(360.dp)) {
+                    StationPickerSheetContent(
+                        title = context.getString(R.string.picker_from_title),
+                        locale = locale,
+                        filterStations = { q -> pickerDataset.filterStations(q) },
+                        onSelect = { pickedId = it.id }
+                    )
+                }
+            }
+        }
+
+        val placeholder = context.getString(R.string.station_search_placeholder)
+        composeTestRule.onNodeWithText(placeholder).performTextInput("トウキョウ")
+        composeTestRule.waitUntil(timeoutMillis = 3_000) {
+            runCatching {
+                composeTestRule.onNodeWithText("東京").assertIsDisplayed()
+                true
+            }.getOrDefault(false)
+        }
+        composeTestRule.onNodeWithText("東京").performClick()
+        assertTrue("Expected Tokyo to be selected via Katakana search, got $pickedId", pickedId == "tokyo")
     }
 }

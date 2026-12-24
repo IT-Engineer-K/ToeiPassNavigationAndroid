@@ -21,10 +21,15 @@ import com.konju.toeipassnavi.engine.CommuterPassStorage
 import com.konju.toeipassnavi.engine.DefaultPresets
 import com.konju.toeipassnavi.engine.Edge
 import com.konju.toeipassnavi.engine.InMemoryRouteHistoryStorage
+import com.konju.toeipassnavi.engine.InMemorySearchStateStorage
 import com.konju.toeipassnavi.engine.Operator
+import com.konju.toeipassnavi.engine.PassMode
+import com.konju.toeipassnavi.engine.RouteHistoryEntry
+import com.konju.toeipassnavi.engine.SavedSearchState
 import com.konju.toeipassnavi.engine.Station
 import com.konju.toeipassnavi.engine.TransitDataset
 import com.konju.toeipassnavi.engine.TransitLine
+import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -357,6 +362,7 @@ class ToeiPassViewModelTest {
             )
         )
         val historyStore = InMemoryRouteHistoryStorage()
+        val searchStateStore = InMemorySearchStateStorage()
         val viewModel = ToeiPassViewModel(
             application = Application(),
             commuterPassStore = FakeCommuterPassStorage(),
@@ -365,28 +371,138 @@ class ToeiPassViewModelTest {
             loadDatasetOnInit = false,
             routeHistoryStore = historyStore,
             initialDataset = dataset,
-            computeDispatcher = testDispatcher
+            computeDispatcher = testDispatcher,
+            searchStateStore = searchStateStore
         )
 
-        // オプション切替や通常 runSearch() では履歴へ追加されない
+        // オプション切替や駅選択途中（出発駅・到着駅変更直後）では履歴へ追加されない
         viewModel.runSearch(recordHistory = false)
         advanceUntilIdle()
         assertTrue(viewModel.uiState.value.searchHistory.isEmpty())
 
-        // 明示的な検索実行およびクイック検索で履歴へ記録・重複排除・先頭昇格される
-        viewModel.applyQuickQuery("musashi_koganei", "roppongi")
+        viewModel.selectFromStation("shinjuku")
+        advanceUntilIdle()
+        assertTrue("selectFromStation must not pollute searchHistory", viewModel.uiState.value.searchHistory.isEmpty())
+
+        viewModel.selectToStation("roppongi")
+        advanceUntilIdle()
+        assertTrue("selectToStation must not pollute searchHistory", viewModel.uiState.value.searchHistory.isEmpty())
+
+        // 確定検索（ルートを検索ボタン押下）で初めて履歴に記録される
+        viewModel.runSearch(recordHistory = true)
         advanceUntilIdle()
         assertEquals(1, viewModel.uiState.value.searchHistory.size)
-        assertEquals("musashi_koganei" to "roppongi", viewModel.uiState.value.searchHistory[0].fromStationId to viewModel.uiState.value.searchHistory[0].toStationId)
+        assertEquals("shinjuku" to "roppongi", viewModel.uiState.value.searchHistory[0].fromStationId to viewModel.uiState.value.searchHistory[0].toStationId)
 
-        viewModel.selectToStation("shinjuku")
+        // クイック検索でも履歴へ記録・重複排除・先頭昇格される
+        viewModel.applyQuickQuery("musashi_koganei", "roppongi")
         advanceUntilIdle()
         assertEquals(2, viewModel.uiState.value.searchHistory.size)
-        assertEquals("musashi_koganei" to "shinjuku", viewModel.uiState.value.searchHistory[0].fromStationId to viewModel.uiState.value.searchHistory[0].toStationId)
+        assertEquals("musashi_koganei" to "roppongi", viewModel.uiState.value.searchHistory[0].fromStationId to viewModel.uiState.value.searchHistory[0].toStationId)
+
+        // 状態ストアにも最新選択が保存される
+        val saved = searchStateStore.loadState()
+        assertEquals("musashi_koganei", saved.fromStationId)
+        assertEquals("roppongi", saved.toStationId)
 
         // クリアで UI 状態とストレージ双方が空になる
         viewModel.clearSearchHistory()
         assertTrue(viewModel.uiState.value.searchHistory.isEmpty())
         assertTrue(historyStore.loadHistory().isEmpty())
+    }
+
+    @Test
+    fun restoresSavedSearchStateOrHistoryOnBootAndProtectsLocaleSync() = runTest(testDispatcher) {
+        val dataset = TransitDataset(
+            updatedAt = "2026-12-24",
+            operators = mapOf(
+                "JR" to Operator(id = "JR", name = "JR東日本", isFreeWithToeiPass = false, badgeColor = "#16A34A", flatFare = 200)
+            ),
+            lines = mapOf(
+                "JR_CHUO" to TransitLine(id = "JR_CHUO", name = "JR中央線", operatorId = "JR", color = "#F97316", code = "JC")
+            ),
+            stations = listOf(
+                Station(id = "musashi_koganei", name = "武蔵小金井"),
+                Station(id = "shinjuku", name = "新宿"),
+                Station(id = "roppongi", name = "六本木"),
+                Station(id = "tokyo", name = "東京")
+            ),
+            edges = listOf(
+                Edge("musashi_koganei", "shinjuku", "JR_CHUO", 22, 16.0),
+                Edge("shinjuku", "roppongi", "JR_CHUO", 10, 5.0),
+                Edge("shinjuku", "tokyo", "JR_CHUO", 14, 10.0)
+            )
+        )
+
+        // 1) 保存された駅・乗車券モード・オプションを起動時に復元し、時刻は現在時刻へ設定する
+        val savedStore = InMemorySearchStateStorage(
+            SavedSearchState(
+                fromStationId = "tokyo",
+                toStationId = "shinjuku",
+                passMode = PassMode.TOKYO_SUBWAY_TICKET,
+                accessibleTransfer = false,
+                includeToeiBus = false
+            )
+        )
+        val restoredVm = ToeiPassViewModel(
+            application = Application(),
+            commuterPassStore = FakeCommuterPassStorage(),
+            billingGateway = FakeBillingGateway(catalog = catalog, store = InMemoryEntitlementStore()),
+            adConsentManager = FakeAdConsentGateway(AdConsentState()),
+            loadDatasetOnInit = false,
+            initialDataset = dataset,
+            computeDispatcher = testDispatcher,
+            searchStateStore = savedStore
+        )
+        assertEquals("tokyo", restoredVm.uiState.value.fromStationId)
+        assertEquals("shinjuku", restoredVm.uiState.value.toStationId)
+        assertEquals(PassMode.TOKYO_SUBWAY_TICKET, restoredVm.uiState.value.passMode)
+        assertFalse(restoredVm.uiState.value.accessibleTransfer)
+        assertFalse(restoredVm.uiState.value.includeToeiBus)
+        val nowHour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        assertTrue(
+            "Boot time must reflect current hour ($nowHour), got ${restoredVm.uiState.value.timeHour}",
+            kotlin.math.abs(restoredVm.uiState.value.timeHour - nowHour) <= 1 ||
+                (nowHour == 0 && restoredVm.uiState.value.timeHour == 23) ||
+                (nowHour == 23 && restoredVm.uiState.value.timeHour == 0)
+        )
+
+        // 2) 保存状態が空でも履歴があれば履歴先頭を復元し、英語切替ガードを維持する
+        val historyOnlyStore = InMemoryRouteHistoryStorage(
+            listOf(RouteHistoryEntry(DefaultPresets.HOME_STATION_ID, DefaultPresets.DEFAULT_TO_STATION_ID, 5000L))
+        )
+        val historyVm = ToeiPassViewModel(
+            application = Application(),
+            commuterPassStore = FakeCommuterPassStorage(),
+            billingGateway = FakeBillingGateway(catalog = catalog, store = InMemoryEntitlementStore()),
+            adConsentManager = FakeAdConsentGateway(AdConsentState()),
+            loadDatasetOnInit = false,
+            routeHistoryStore = historyOnlyStore,
+            initialDataset = dataset,
+            computeDispatcher = testDispatcher,
+            searchStateStore = InMemorySearchStateStorage()
+        )
+        assertEquals(DefaultPresets.HOME_STATION_ID, historyVm.uiState.value.fromStationId)
+        assertEquals(DefaultPresets.DEFAULT_TO_STATION_ID, historyVm.uiState.value.toStationId)
+        historyVm.syncDefaultStationsForLocale(Locale.ENGLISH)
+        assertEquals(DefaultPresets.HOME_STATION_ID, historyVm.uiState.value.fromStationId)
+        assertEquals(DefaultPresets.DEFAULT_TO_STATION_ID, historyVm.uiState.value.toStationId)
+
+        // 3) 保存状態に無効駅IDが含まれていても安全にフォールバックする
+        val invalidSavedStore = InMemorySearchStateStorage(
+            SavedSearchState(fromStationId = "deleted_station", toStationId = "tokyo")
+        )
+        val fallbackVm = ToeiPassViewModel(
+            application = Application(),
+            commuterPassStore = FakeCommuterPassStorage(),
+            billingGateway = FakeBillingGateway(catalog = catalog, store = InMemoryEntitlementStore()),
+            adConsentManager = FakeAdConsentGateway(AdConsentState()),
+            loadDatasetOnInit = false,
+            initialDataset = dataset,
+            computeDispatcher = testDispatcher,
+            searchStateStore = invalidSavedStore
+        )
+        assertEquals(DefaultPresets.HOME_STATION_ID, fallbackVm.uiState.value.fromStationId)
+        assertEquals("tokyo", fallbackVm.uiState.value.toStationId)
     }
 }

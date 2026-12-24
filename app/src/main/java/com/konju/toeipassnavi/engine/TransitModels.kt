@@ -1,5 +1,6 @@
 package com.konju.toeipassnavi.engine
 
+import java.text.Normalizer
 import java.util.Locale
 
 object TransitLocale {
@@ -157,6 +158,12 @@ data class TransitDataset(
 ) {
     private val stationMap: Map<String, Station> = stations.associateBy { it.id }
 
+    private val searchIndex: List<IndexedStation> by lazy {
+        stations.mapIndexed { index, station ->
+            IndexedStation.from(station, index)
+        }
+    }
+
     fun getStation(id: String): Station? = stationMap[id]
 
     fun getStationName(id: String, locale: Locale = Locale.getDefault()): String =
@@ -178,15 +185,109 @@ data class TransitDataset(
         operators[id]?.localizedName(locale) ?: id
 
     fun filterStations(query: String): List<Station> {
-        val q = query.trim().lowercase(Locale.ROOT)
+        val q = StationSearchMatcher.normalize(query)
         if (q.isEmpty()) return stations
-        return stations.filter { st ->
-            st.name.lowercase(Locale.ROOT).contains(q) ||
-                st.kana.lowercase(Locale.ROOT).contains(q) ||
-                st.area.lowercase(Locale.ROOT).contains(q) ||
-                st.names.values.any { it.lowercase(Locale.ROOT).contains(q) } ||
-                st.areas.values.any { it.lowercase(Locale.ROOT).contains(q) }
+        val scored = ArrayList<ScoredStation>(64)
+        for (entry in searchIndex) {
+            val score = StationSearchMatcher.score(entry, q)
+            if (score >= 0) {
+                scored.add(ScoredStation(entry, score))
+            }
         }
+        scored.sortWith(
+            compareBy<ScoredStation>(
+                { it.score },
+                { it.entry.nameLength },
+                { it.entry.originalIndex }
+            )
+        )
+        return scored.map { it.entry.station }
+    }
+}
+
+private data class IndexedStation(
+    val station: Station,
+    val originalIndex: Int,
+    val nameLength: Int,
+    val normName: String,
+    val baseName: String,
+    val normNames: List<String>,
+    val baseNames: List<String>,
+    val kanaTokens: List<String>,
+    val normKana: String,
+    val normArea: String,
+    val normAreas: List<String>
+) {
+    companion object {
+        fun from(station: Station, originalIndex: Int): IndexedStation {
+            val normName = StationSearchMatcher.normalize(station.name)
+            val baseName = StationSearchMatcher.normalize(StationSearchMatcher.stripParen(station.name))
+            val normNames = station.names.values.map { StationSearchMatcher.normalize(it) }.filter { it.isNotEmpty() }
+            val baseNames = station.names.values
+                .map { StationSearchMatcher.normalize(StationSearchMatcher.stripParen(it)) }
+                .filter { it.isNotEmpty() }
+            val normKana = StationSearchMatcher.normalize(station.kana)
+            val kanaTokens = if (normKana.isEmpty()) emptyList() else normKana.split(Regex("\\s+")).filter { it.isNotEmpty() }
+            val normArea = StationSearchMatcher.normalize(station.area)
+            val normAreas = station.areas.values.map { StationSearchMatcher.normalize(it) }.filter { it.isNotEmpty() }
+            return IndexedStation(
+                station = station,
+                originalIndex = originalIndex,
+                nameLength = station.name.length,
+                normName = normName,
+                baseName = baseName,
+                normNames = normNames,
+                baseNames = baseNames,
+                kanaTokens = kanaTokens,
+                normKana = normKana,
+                normArea = normArea,
+                normAreas = normAreas
+            )
+        }
+    }
+}
+
+private data class ScoredStation(
+    val entry: IndexedStation,
+    val score: Int
+)
+
+private object StationSearchMatcher {
+    private val parenPattern = Regex("[（(].*?[)）]")
+
+    fun stripParen(text: String): String =
+        parenPattern.replace(text, "").trim()
+
+    fun normalize(text: String): String {
+        if (text.isBlank()) return ""
+        val nfkc = Normalizer.normalize(text, Normalizer.Form.NFKC)
+        val sb = StringBuilder(nfkc.length)
+        for (ch in nfkc) {
+            val mapped = if (ch in '\u30A1'..'\u30F6') {
+                (ch.code - 0x60).toChar()
+            } else {
+                ch
+            }
+            sb.append(mapped)
+        }
+        return sb.toString().trim().lowercase(Locale.ROOT)
+    }
+
+    fun score(entry: IndexedStation, q: String): Int {
+        if (entry.normName == q) return 0
+        if (entry.baseName == q) return 1
+        if (q in entry.normNames || q in entry.baseNames) return 2
+        if (entry.kanaTokens.firstOrNull() == q) return 3
+        if (q in entry.kanaTokens) return 4
+        if (entry.normName.startsWith(q)) return 5
+        if (entry.normNames.any { it.startsWith(q) }) return 6
+        if (entry.kanaTokens.firstOrNull()?.startsWith(q) == true) return 7
+        if (entry.kanaTokens.any { it.startsWith(q) }) return 8
+        if (entry.normName.contains(q)) return 9
+        if (entry.normNames.any { it.contains(q) }) return 10
+        if (entry.normKana.contains(q)) return 11
+        if (entry.normArea.contains(q) || entry.normAreas.any { it.contains(q) }) return 12
+        return -1
     }
 }
 
