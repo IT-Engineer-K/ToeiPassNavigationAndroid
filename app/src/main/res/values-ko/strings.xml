@@ -162,4 +162,18 @@
     <string name="delay_vote_status_submitted">운행 제보가 등록되었습니다(같은 노선은 %1$d분간 재제보할 수 없습니다).</string>
     <string name="delay_vote_status_cooldown">이 노선은 이미 제보했습니다(약 %1$d분 후 다시 제보 가능).</string>
     <string name="delay_vote_status_failed">제보를 전송하지 못했습니다. 네트워크 상태를 확인한 후 다시 시도해 주세요.</string>
+
+    <string name="sort_tab_cheapest">요금순</string>
+    <string name="sort_tab_fastest">시간순</string>
+    <string name="sort_tab_easiest">환승순</string>
+    <string name="btn_back_to_route_list">경로 목록으로</string>
+    <string name="results_candidate_count">경로 %1$d건</string>
+    <string name="results_time_estimate_short">표준 예상 시각</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">환승 %1$d회</string>
+    <string name="route_list_delay_label">지연 제보</string>
+    <string name="route_list_walk_short">도보</string>
+    <string name="route_list_surcharge_tag">특급 별도</string>
+    <string name="cd_sort_by">%1$s 정렬</string>
+    <string name="cd_route_list_item">경로 %1$d, %2$s~%3$s, %4$d분, %5$s, 환승 %6$d회, 상세 보기</string>
 </resources>

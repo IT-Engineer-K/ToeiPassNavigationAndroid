@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -68,9 +69,14 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
     var pickerTarget by remember { mutableStateOf<StationPickerTarget?>(null) }
     var showCommuterPassSheet by remember { mutableStateOf(false) }
     var showSettingsSheet by rememberSaveable { mutableStateOf(false) }
+    var savedListScroll by rememberSaveable { mutableIntStateOf(0) }
 
     BackHandler(enabled = state.currentPage == SearchScreenPage.RESULTS) {
-        viewModel.navigateBackToInput()
+        if (state.resultViewMode == ResultViewMode.DETAIL) {
+            viewModel.navigateBackToRouteList()
+        } else {
+            viewModel.navigateBackToInput()
+        }
     }
 
     LaunchedEffect(locale) {
@@ -78,7 +84,19 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
     }
 
     LaunchedEffect(state.currentPage) {
+        savedListScroll = 0
         scrollState.scrollTo(0)
+    }
+
+    LaunchedEffect(state.resultViewMode) {
+        if (state.currentPage == SearchScreenPage.RESULTS) {
+            if (state.resultViewMode == ResultViewMode.DETAIL) {
+                savedListScroll = scrollState.value
+                scrollState.scrollTo(0)
+            } else {
+                scrollState.scrollTo(savedListScroll)
+            }
+        }
     }
 
     LaunchedEffect(activity, effectiveIsAdFree) {
@@ -187,7 +205,9 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
                         state = state,
                         locale = locale,
                         onBackToInput = { viewModel.navigateBackToInput() },
-                        onSelectRouteTab = { viewModel.selectRouteTab(it) },
+                        onBackToList = { viewModel.navigateBackToRouteList() },
+                        onSelectSortOption = { viewModel.selectSortOption(it) },
+                        onSelectRouteTab = { viewModel.openRouteDetail(it) },
                         onSubmitDelayVote = { lineId, status -> viewModel.submitDelayVote(lineId, status) }
                     )
                 }

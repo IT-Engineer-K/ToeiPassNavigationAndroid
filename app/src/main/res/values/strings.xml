@@ -162,4 +162,18 @@
     <string name="delay_vote_status_submitted">運行状況の投稿を受け付けました（同一路線は%1$d分間再投稿できません）</string>
     <string name="delay_vote_status_cooldown">この路線は投票済みです（あと約%1$d分で再投稿できます）</string>
     <string name="delay_vote_status_failed">投稿を送信できませんでした。通信環境をご確認のうえ再度お試しください。</string>
+
+    <string name="sort_tab_cheapest">料金順</string>
+    <string name="sort_tab_fastest">時間順</string>
+    <string name="sort_tab_easiest">乗換順</string>
+    <string name="btn_back_to_route_list">候補一覧に戻る</string>
+    <string name="results_candidate_count">候補 %1$d件</string>
+    <string name="results_time_estimate_short">標準目安時刻</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">乗換%1$d回</string>
+    <string name="route_list_delay_label">遅延報告</string>
+    <string name="route_list_walk_short">徒歩</string>
+    <string name="route_list_surcharge_tag">特急別</string>
+    <string name="cd_sort_by">%1$sで並び替え</string>
+    <string name="cd_route_list_item">候補%1$d、%2$sから%3$s、%4$d分、%5$s、乗換%6$d回、詳細を表示</string>
 </resources>

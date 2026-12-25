@@ -162,4 +162,18 @@
     <string name="delay_vote_status_submitted">Report submitted (you can vote on this line again in %1$d min).</string>
     <string name="delay_vote_status_cooldown">Already voted on this line (try again in ~%1$d min).</string>
     <string name="delay_vote_status_failed">Could not submit report. Please check your connection and try again.</string>
+
+    <string name="sort_tab_cheapest">Cheapest</string>
+    <string name="sort_tab_fastest">Fastest</string>
+    <string name="sort_tab_easiest">Transfers</string>
+    <string name="btn_back_to_route_list">Back to routes</string>
+    <string name="results_candidate_count">%1$d routes</string>
+    <string name="results_time_estimate_short">Est. times</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d xfer</string>
+    <string name="route_list_delay_label">Delay</string>
+    <string name="route_list_walk_short">Walk</string>
+    <string name="route_list_surcharge_tag">Exp. fee</string>
+    <string name="cd_sort_by">Sort by %1$s</string>
+    <string name="cd_route_list_item">Option %1$d, %2$s to %3$s, %4$d min, %5$s, %6$d transfers, view details</string>
 </resources>

@@ -33,13 +33,14 @@ class TransitRouter(private val dataset: TransitDataset) {
         val busSegAllCovered: Boolean,
         val rideMinutes: Int,
         val transferCount: Int,
+        val cumPenalty: Long = 0L,
         val score: Long
     ) : Comparable<SearchNode> {
         override fun compareTo(other: SearchNode): Int = score.compareTo(other.score)
     }
 
-    private val fareCalculator = TransitFareCalculator(dataset)
-    private val pathEvaluator = TransitPathEvaluator(dataset, fareCalculator)
+    internal val fareCalculator = TransitFareCalculator(dataset)
+    internal val pathEvaluator = TransitPathEvaluator(dataset, fareCalculator)
 
     private var cachedGraphWithBus: CompiledGraph? = null
     private var cachedGraphWithoutBus: CompiledGraph? = null
@@ -55,7 +56,7 @@ class TransitRouter(private val dataset: TransitDataset) {
     fun formatMinutesToTime(totalMins: Int): String =
         fareCalculator.formatMinutesToTime(totalMins)
 
-    private fun getCompiledGraph(includeToeiBus: Boolean): CompiledGraph {
+    internal fun getCompiledGraph(includeToeiBus: Boolean): CompiledGraph {
         val cached = if (includeToeiBus) cachedGraphWithBus else cachedGraphWithoutBus
         if (cached != null) return cached
 
@@ -181,22 +182,11 @@ class TransitRouter(private val dataset: TransitDataset) {
         return built
     }
 
-    private fun computeModeScore(
-        mode: SearchMode,
-        totalFare: Int,
-        totalMinutes: Int,
-        transferCount: Int
-    ): Long {
-        return when (mode) {
-            SearchMode.CHEAPEST ->
-                totalFare * 1000L + totalMinutes * 10L + transferCount * 20L
-            SearchMode.FASTEST ->
-                totalMinutes * 1000L + totalFare * 2L + transferCount * 40L
-            SearchMode.EASIEST ->
-                transferCount * 15000L + totalMinutes * 80L + totalFare * 5L
-            SearchMode.BALANCED ->
-                totalFare.toLong() + totalMinutes * 10L + transferCount * 45L
-        }
+    private fun modeWeights(mode: SearchMode): Triple<Long, Long, Long> = when (mode) {
+        SearchMode.CHEAPEST -> Triple(1000L, 10L, 20L)
+        SearchMode.FASTEST -> Triple(2L, 1000L, 40L)
+        SearchMode.EASIEST -> Triple(5L, 80L, 15000L)
+        SearchMode.BALANCED -> Triple(1L, 10L, 45L)
     }
 
     private fun reconstructSteps(node: SearchNode): List<RouterStep> {
@@ -211,7 +201,7 @@ class TransitRouter(private val dataset: TransitDataset) {
         return steps
     }
 
-    private fun findBestStepsByMode(
+    internal fun findBestStepsByMode(
         fromIdx: Int,
         toIdx: Int,
         options: SearchOptions,
@@ -221,6 +211,36 @@ class TransitRouter(private val dataset: TransitDataset) {
         lineFree: BooleanArray,
         passMode: PassMode
     ): List<RouterStep>? {
+        val (fareW, timeW, transferW) = modeWeights(mode)
+        return findWeightedSteps(
+            fromIdx = fromIdx,
+            toIdx = toIdx,
+            options = options,
+            fareW = fareW,
+            timeW = timeW,
+            transferW = transferW,
+            graph = graph,
+            coveredEdges = coveredEdges,
+            lineFree = lineFree,
+            passMode = passMode
+        )
+    }
+
+    internal fun findWeightedSteps(
+        fromIdx: Int,
+        toIdx: Int,
+        options: SearchOptions,
+        fareW: Long,
+        timeW: Long,
+        transferW: Long,
+        graph: CompiledGraph,
+        coveredEdges: Set<CommuterPassEdge>,
+        lineFree: BooleanArray,
+        passMode: PassMode,
+        linePenalties: IntArray? = null,
+        deadlineNanos: Long = 0L
+    ): List<RouterStep>? {
+        if (fromIdx == toIdx) return emptyList()
         val transferMargin = if (options.accessibleTransfer) 9 else 5
         val isTicket = options.fareType == FareType.TICKET
         val hasCommuterPass = coveredEdges.isNotEmpty()
@@ -263,8 +283,10 @@ class TransitRouter(private val dataset: TransitDataset) {
         val bestScoreAtState = HashMap<Long, Long>(256)
         var bestSteps: List<RouterStep>? = null
         var bestFinalScore = Long.MAX_VALUE
+        var popCount = 0
 
         while (queue.isNotEmpty()) {
+            if ((++popCount and 511) == 0 && deadlineNanos > 0L && System.nanoTime() >= deadlineNanos) break
             val current = queue.poll() ?: break
             if (current.score >= bestFinalScore) break
 
@@ -488,7 +510,9 @@ class TransitRouter(private val dataset: TransitDataset) {
                 }
 
                 val nextTotalFare = nextCommittedFare + nextCurrentOpFare
-                val score = computeModeScore(mode, nextTotalFare, nextTotalMinutes, nextTransferCount)
+                val stepPenalty = if (!sameLine && linePenalties != null) linePenalties[edge.lineIdx].toLong() else 0L
+                val nextCumPenalty = current.cumPenalty + stepPenalty
+                val score = nextTotalFare * fareW + nextTotalMinutes * timeW + nextTransferCount * transferW + nextCumPenalty
                 if (score >= bestFinalScore) continue
 
                 val stateKey = (edge.toIdx.toLong() shl 20) or edge.lineIdx.toLong()
@@ -534,6 +558,7 @@ class TransitRouter(private val dataset: TransitDataset) {
                         busSegAllCovered = nextBusAllCovered,
                         rideMinutes = nextRideMinutes,
                         transferCount = nextTransferCount,
+                        cumPenalty = nextCumPenalty,
                         score = score
                     )
                 )
@@ -631,14 +656,14 @@ class TransitRouter(private val dataset: TransitDataset) {
         }
     }
 
-    private fun buildLineFreeFlags(graph: CompiledGraph, passMode: PassMode): BooleanArray =
+    internal fun buildLineFreeFlags(graph: CompiledGraph, passMode: PassMode): BooleanArray =
         BooleanArray(graph.lineIds.size) { idx ->
             val lineId = graph.lineIds[idx]
             val line = dataset.lines.getValue(lineId)
             fareCalculator.isLineFreeWithPass(line.operatorId, passMode)
         }
 
-    private fun pickBestEvaluatedForMode(
+    internal fun pickBestEvaluatedForMode(
         mode: SearchMode,
         candidates: List<EvaluatedPath>,
         fallback: EvaluatedPath?

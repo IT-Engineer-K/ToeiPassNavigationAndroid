@@ -10,12 +10,18 @@ import com.konju.toeipassnavi.engine.FareType
 import com.konju.toeipassnavi.engine.PassMode
 import com.konju.toeipassnavi.engine.RouteHistoryEntry
 import com.konju.toeipassnavi.engine.RouteResult
+import com.konju.toeipassnavi.engine.RouteSortOption
 import com.konju.toeipassnavi.engine.TimeMode
 import com.konju.toeipassnavi.engine.TransitDataset
 
 enum class SearchScreenPage {
     INPUT,
     RESULTS
+}
+
+enum class ResultViewMode {
+    LIST,
+    DETAIL
 }
 
 data class ToeiPassUiState(
@@ -41,6 +47,8 @@ data class ToeiPassUiState(
     val fareType: FareType = FareType.IC,
     val routes: List<RouteResult> = emptyList(),
     val activeRouteIndex: Int = 0,
+    val resultViewMode: ResultViewMode = ResultViewMode.LIST,
+    val sortOption: RouteSortOption = RouteSortOption.CHEAPEST,
     val statusMessage: String? = null,
     val entitlement: EntitlementState = EntitlementState.EMPTY,
     val removeAdsOffer: ProductOffer? = null,

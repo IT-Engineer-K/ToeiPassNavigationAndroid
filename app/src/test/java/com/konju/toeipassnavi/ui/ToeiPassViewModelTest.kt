@@ -27,6 +27,7 @@ import com.konju.toeipassnavi.engine.InMemorySearchStateStorage
 import com.konju.toeipassnavi.engine.Operator
 import com.konju.toeipassnavi.engine.PassMode
 import com.konju.toeipassnavi.engine.RouteHistoryEntry
+import com.konju.toeipassnavi.engine.RouteSortOption
 import com.konju.toeipassnavi.engine.SavedSearchState
 import com.konju.toeipassnavi.engine.SearchStateCodec
 import com.konju.toeipassnavi.engine.Station
@@ -628,5 +629,105 @@ class ToeiPassViewModelTest {
         assertEquals("tokyo", vm.uiState.value.searchedToStationId)
         assertEquals(listOf("shinjuku", "kanda"), vm.uiState.value.searchedViaStationIds)
         assertEquals(listOf("shinjuku", "kanda"), stateStore.loadState().viaStationIds)
+    }
+
+    @Test
+    fun routeListSortDetailAndThreeStageBackNavigationWorkCorrectly() = runTest(testDispatcher) {
+        val dataset = TransitDataset(
+            updatedAt = "2026-12-25",
+            operators = mapOf(
+                "JR" to Operator(id = "JR", name = "JR東日本", isFreeWithToeiPass = false, badgeColor = "#16A34A", flatFare = 200),
+                "METRO" to Operator(id = "METRO", name = "東京メトロ", isFreeWithToeiPass = false, badgeColor = "#0284C7", flatFare = 180),
+                "TOEI" to Operator(id = "TOEI", name = "都営交通", isFreeWithToeiPass = true, badgeColor = "#15803D")
+            ),
+            lines = mapOf(
+                "JR_CHUO" to TransitLine(id = "JR_CHUO", name = "JR中央線", operatorId = "JR", color = "#F97316", code = "JC"),
+                "METRO_GINZA" to TransitLine(id = "METRO_GINZA", name = "銀座線", operatorId = "METRO", color = "#F59E0B", code = "G"),
+                "TOEI_SHINJUKU" to TransitLine(id = "TOEI_SHINJUKU", name = "都営新宿線", operatorId = "TOEI", color = "#65A30D", code = "S"),
+                "TOEI_ASAKUSA" to TransitLine(id = "TOEI_ASAKUSA", name = "都営浅草線", operatorId = "TOEI", color = "#E11D48", code = "A")
+            ),
+            stations = listOf(
+                Station(id = "shinjuku", name = "新宿"),
+                Station(id = "kanda", name = "神田"),
+                Station(id = "bakuro_yokoyama", name = "馬喰横山"),
+                Station(id = "asakusa", name = "浅草")
+            ),
+            edges = listOf(
+                // 0円だが時間がかかる都営ルート
+                Edge("shinjuku", "bakuro_yokoyama", "TOEI_SHINJUKU", 18, 8.0),
+                Edge("bakuro_yokoyama", "asakusa", "TOEI_ASAKUSA", 12, 5.0),
+                // 課金ありだが早いJR+メトロルート
+                Edge("shinjuku", "kanda", "JR_CHUO", 10, 7.0),
+                Edge("kanda", "asakusa", "METRO_GINZA", 9, 4.5),
+                // 直通風の別経路
+                Edge("shinjuku", "asakusa", "METRO_GINZA", 24, 11.0)
+            )
+        )
+
+        val vm = ToeiPassViewModel(
+            application = Application(),
+            commuterPassStore = FakeCommuterPassStorage(),
+            billingGateway = FakeBillingGateway(catalog = catalog, store = InMemoryEntitlementStore()),
+            adConsentManager = FakeAdConsentGateway(AdConsentState()),
+            loadDatasetOnInit = false,
+            initialDataset = dataset,
+            computeDispatcher = testDispatcher
+        )
+
+        vm.selectFromStation("shinjuku")
+        vm.selectToStation("asakusa")
+        vm.submitSearch()
+        advanceUntilIdle()
+
+        // 検索直後は RESULTS + LIST + CHEAPEST
+        assertEquals(SearchScreenPage.RESULTS, vm.uiState.value.currentPage)
+        assertEquals(ResultViewMode.LIST, vm.uiState.value.resultViewMode)
+        assertEquals(RouteSortOption.CHEAPEST, vm.uiState.value.sortOption)
+        assertTrue("Expected >= 2 candidate routes, got ${vm.uiState.value.routes.size}", vm.uiState.value.routes.size >= 2)
+        val cheapestFirst = vm.uiState.value.routes
+        for (i in 1 until cheapestFirst.size) {
+            assertTrue(cheapestFirst[i - 1].totalFare <= cheapestFirst[i].totalFare)
+        }
+
+        // 時間順ソート切替
+        vm.selectSortOption(RouteSortOption.FASTEST)
+        assertEquals(RouteSortOption.FASTEST, vm.uiState.value.sortOption)
+        assertEquals(ResultViewMode.LIST, vm.uiState.value.resultViewMode)
+        val fastestFirst = vm.uiState.value.routes
+        for (i in 1 until fastestFirst.size) {
+            assertTrue(fastestFirst[i - 1].totalMinutes <= fastestFirst[i].totalMinutes)
+        }
+
+        // 乗換順ソート切替
+        vm.selectSortOption(RouteSortOption.EASIEST)
+        assertEquals(RouteSortOption.EASIEST, vm.uiState.value.sortOption)
+        val easiestFirst = vm.uiState.value.routes
+        for (i in 1 until easiestFirst.size) {
+            assertTrue(easiestFirst[i - 1].transferCount <= easiestFirst[i].transferCount)
+        }
+
+        // 候補カードタップで DETAIL へ遷移
+        vm.openRouteDetail(1)
+        assertEquals(ResultViewMode.DETAIL, vm.uiState.value.resultViewMode)
+        assertEquals(1, vm.uiState.value.activeRouteIndex)
+        assertEquals(easiestFirst[1].signature, vm.uiState.value.activeRoute?.signature)
+
+        // 1段戻り: DETAIL -> LIST
+        vm.navigateBackToRouteList()
+        assertEquals(SearchScreenPage.RESULTS, vm.uiState.value.currentPage)
+        assertEquals(ResultViewMode.LIST, vm.uiState.value.resultViewMode)
+
+        // 2段戻り: LIST -> INPUT
+        vm.navigateBackToInput()
+        assertEquals(SearchScreenPage.INPUT, vm.uiState.value.currentPage)
+        assertEquals(ResultViewMode.LIST, vm.uiState.value.resultViewMode)
+
+        // 再検索時は LIST + CHEAPEST にリセットされる
+        vm.openRouteDetail(1)
+        vm.applyQuickQuery("shinjuku", "asakusa")
+        advanceUntilIdle()
+        assertEquals(SearchScreenPage.RESULTS, vm.uiState.value.currentPage)
+        assertEquals(ResultViewMode.LIST, vm.uiState.value.resultViewMode)
+        assertEquals(RouteSortOption.CHEAPEST, vm.uiState.value.sortOption)
     }
 }

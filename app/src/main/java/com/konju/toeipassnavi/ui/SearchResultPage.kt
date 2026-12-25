@@ -3,15 +3,18 @@ package com.konju.toeipassnavi.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -34,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.delay.DelayVoteStatus
 import com.konju.toeipassnavi.engine.PassMode
+import com.konju.toeipassnavi.engine.RouteSortOption
 import com.konju.toeipassnavi.engine.TimeMode
 import com.konju.toeipassnavi.ui.theme.SlateBorder
 import com.konju.toeipassnavi.ui.theme.SlateMuted
@@ -49,13 +53,16 @@ fun SearchResultPage(
     state: ToeiPassUiState,
     locale: Locale,
     onBackToInput: () -> Unit,
+    onBackToList: () -> Unit = {},
+    onSelectSortOption: (RouteSortOption) -> Unit = {},
     onSelectRouteTab: (Int) -> Unit,
     onSubmitDelayVote: (String, DelayVoteStatus) -> Unit
 ) {
     ResultsBackBar(
         state = state,
         locale = locale,
-        onBackToInput = onBackToInput
+        onBackToInput = onBackToInput,
+        onBackToList = onBackToList
     )
 
     if (state.isSearching) {
@@ -72,25 +79,34 @@ fun SearchResultPage(
     } else if (state.routes.isEmpty()) {
         EmptyMessageCard(stringResource(R.string.empty_no_routes))
     } else {
-        RouteTabsRow(
-            routes = state.routes,
-            activeIndex = state.activeRouteIndex,
-            onSelectTab = onSelectRouteTab
-        )
-
-        val activeRoute = state.activeRoute
         val dataset = state.dataset
-        if (activeRoute != null && dataset != null) {
-            RouteDetailCard(
-                route = activeRoute,
-                dataset = dataset,
-                locale = locale,
-                isDelayVoteConfigured = state.isDelayVoteConfigured,
-                delayStatusByLine = state.delayStatusByLine,
-                delayCooldownMinutesByLine = state.delayCooldownMinutesByLine,
-                votingLineIds = state.votingLineIds,
-                onSubmitDelayVote = onSubmitDelayVote
-            )
+        if (state.resultViewMode == ResultViewMode.LIST) {
+            if (dataset != null) {
+                RouteListSection(
+                    routes = state.routes,
+                    dataset = dataset,
+                    locale = locale,
+                    sortOption = state.sortOption,
+                    isDelayVoteConfigured = state.isDelayVoteConfigured,
+                    delayStatusByLine = state.delayStatusByLine,
+                    onSelectSortOption = onSelectSortOption,
+                    onSelectRoute = onSelectRouteTab
+                )
+            }
+        } else {
+            val activeRoute = state.activeRoute
+            if (activeRoute != null && dataset != null) {
+                RouteDetailCard(
+                    route = activeRoute,
+                    dataset = dataset,
+                    locale = locale,
+                    isDelayVoteConfigured = state.isDelayVoteConfigured,
+                    delayStatusByLine = state.delayStatusByLine,
+                    delayCooldownMinutesByLine = state.delayCooldownMinutesByLine,
+                    votingLineIds = state.votingLineIds,
+                    onSubmitDelayVote = onSubmitDelayVote
+                )
+            }
         }
     }
 }
@@ -99,7 +115,8 @@ fun SearchResultPage(
 fun ResultsBackBar(
     state: ToeiPassUiState,
     locale: Locale,
-    onBackToInput: () -> Unit
+    onBackToInput: () -> Unit,
+    onBackToList: () -> Unit = {}
 ) {
     val dataset = state.dataset
     val fromName = dataset?.getStationName(state.searchedFromStationId, locale) ?: state.searchedFromStationId
@@ -134,6 +151,12 @@ fun ResultsBackBar(
         if (state.includeToeiBus) add(stringResource(R.string.option_toei_bus))
     }
 
+    val isDetailBack = state.resultViewMode == ResultViewMode.DETAIL && state.routes.isNotEmpty()
+    val backLabel = stringResource(
+        if (isDetailBack) R.string.btn_back_to_route_list else R.string.btn_back_to_search
+    )
+    val onBackAction = if (isDetailBack) onBackToList else onBackToInput
+
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -143,56 +166,101 @@ fun ResultsBackBar(
         border = BorderStroke(1.dp, SlateBorder),
         shadowElevation = 1.dp
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)
-        ) {
-            OutlinedButton(
-                onClick = onBackToInput,
-                shape = RoundedCornerShape(10.dp),
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-                modifier = Modifier.height(38.dp),
-                border = BorderStroke(1.dp, ToeiGreenBorder),
-                colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
-                    containerColor = ToeiGreenLight,
-                    contentColor = ToeiGreenDark
-                )
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    text = stringResource(R.string.btn_back_to_search),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    maxLines = 1
-                )
-            }
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = summaryText,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = SlateText,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = metaParts.joinToString(" ・ "),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = SlateMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val isVeryNarrow = maxWidth < 336.dp
+            if (isVeryNarrow) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)
+                ) {
+                    ResultsBackButton(
+                        label = backLabel,
+                        onClick = onBackAction
+                    )
+                    ResultsConditionSummary(
+                        summaryText = summaryText,
+                        metaText = metaParts.joinToString(" ・ ")
+                    )
+                }
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)
+                ) {
+                    ResultsBackButton(
+                        label = backLabel,
+                        onClick = onBackAction,
+                        modifier = Modifier.widthIn(max = 160.dp)
+                    )
+                    ResultsConditionSummary(
+                        summaryText = summaryText,
+                        metaText = metaParts.joinToString(" ・ "),
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun ResultsBackButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    OutlinedButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(10.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+        modifier = modifier.heightIn(min = 48.dp),
+        border = BorderStroke(1.dp, ToeiGreenBorder),
+        colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
+            containerColor = ToeiGreenLight,
+            contentColor = ToeiGreenDark
+        )
+    ) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = null,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.ExtraBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
+private fun ResultsConditionSummary(
+    summaryText: String,
+    metaText: String,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier) {
+        Text(
+            text = summaryText,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = SlateText,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = metaText,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = SlateMuted,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
