@@ -2,12 +2,10 @@ package com.konju.toeipassnavi.engine
 
 import com.konju.toeipassnavi.BuildConfig
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import java.io.File
 import java.util.Locale
 
 class TransitRouterTest {
@@ -17,13 +15,7 @@ class TransitRouterTest {
 
     @Before
     fun setUp() {
-        val assetFile = listOf(
-            File("src/main/assets/transit-data.json"),
-            File("app/src/main/assets/transit-data.json")
-        ).firstOrNull { it.exists() }
-        assertNotNull("transit-data.json should exist in assets", assetFile)
-        val jsonText = assetFile!!.readText(Charsets.UTF_8)
-        dataset = TransitDataParser.parse(jsonText)
+        dataset = TransitTestDatasetLoader.loadAssetsDataset()
         router = TransitRouter(dataset)
     }
 
@@ -148,215 +140,6 @@ class TransitRouterTest {
     }
 
     @Test
-    fun commuterPassMakesCoveredSectionFreeInBothDirections() {
-        val passRoute = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "shinjuku",
-            options = SearchOptions(useToeiFreePass = false)
-        ).first()
-        val pass = CommuterPass(
-            id = "pass-jr",
-            fromStationId = "musashi_koganei",
-            toStationId = "shinjuku",
-            summary = "JR中央線・総武線",
-            edges = TransitRouter.extractCommuterPassEdges(passRoute)
-        )
-
-        val forward = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "shinjuku",
-            options = SearchOptions(useToeiFreePass = false, commuterPasses = listOf(pass))
-        ).first()
-        assertEquals(0, forward.totalFare)
-        assertTrue(forward.segments.all { it.isCommuterPassApplied })
-
-        val reverse = router.searchRoutes(
-            fromId = "shinjuku",
-            toId = "musashi_koganei",
-            options = SearchOptions(useToeiFreePass = false, commuterPasses = listOf(pass))
-        ).first()
-        assertEquals(0, reverse.totalFare)
-    }
-
-    @Test
-    fun commuterPassOverridesOnlyUncoveredBeyondPassPortion() {
-        val passRoute = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "shinjuku",
-            options = SearchOptions(useToeiFreePass = false)
-        ).first()
-        val pass = CommuterPass(
-            id = "pass-jr",
-            fromStationId = "musashi_koganei",
-            toStationId = "shinjuku",
-            summary = "JR中央線・総武線",
-            edges = TransitRouter.extractCommuterPassEdges(passRoute)
-        )
-
-        val shinjukuToKinshicho = router.searchRoutes(
-            fromId = "shinjuku",
-            toId = "kinshicho",
-            options = SearchOptions(useToeiFreePass = false, includeToeiBus = false)
-        ).first()
-
-        val musashiToKinshichoWithPass = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "kinshicho",
-            options = SearchOptions(useToeiFreePass = false, includeToeiBus = false, commuterPasses = listOf(pass))
-        ).first()
-
-        val musashiToKinshichoRegular = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "kinshicho",
-            options = SearchOptions(useToeiFreePass = false, includeToeiBus = false)
-        ).first()
-
-        assertEquals(shinjukuToKinshicho.totalFare, musashiToKinshichoWithPass.totalFare)
-        assertTrue(musashiToKinshichoWithPass.totalFare < musashiToKinshichoRegular.totalFare)
-
-        // 手前駅から定期区間内に乗るケース（立川 -> 荻窪）
-        val tachikawaToMusashi = router.searchRoutes(
-            fromId = "tachikawa",
-            toId = "musashi_koganei",
-            options = SearchOptions(useToeiFreePass = false)
-        ).first()
-        val tachikawaToOgikuboWithPass = router.searchRoutes(
-            fromId = "tachikawa",
-            toId = "ogikubo",
-            options = SearchOptions(useToeiFreePass = false, commuterPasses = listOf(pass))
-        ).first()
-        assertEquals(tachikawaToMusashi.totalFare, tachikawaToOgikuboWithPass.totalFare)
-    }
-
-    @Test
-    fun commuterPassCoversParallelLineOfSameOperator() {
-        val pass = CommuterPass(
-            id = "pass-metro",
-            fromStationId = "shibuya",
-            toStationId = "aoyama_itchome",
-            summary = "東京メトロ銀座線",
-            edges = listOf(
-                CommuterPassEdge.normalized("shibuya", "omotesando", "METRO"),
-                CommuterPassEdge.normalized("omotesando", "aoyama_itchome", "METRO")
-            )
-        )
-        val routes = router.searchRoutes(
-            fromId = "shibuya",
-            toId = "aoyama_itchome",
-            options = SearchOptions(useToeiFreePass = false, commuterPasses = listOf(pass))
-        )
-        assertTrue(routes.isNotEmpty())
-        assertEquals(0, routes.first().totalFare)
-    }
-
-    @Test
-    fun commuterPassCombinedWithToeiFreePassYieldsZeroYenToRoppongi() {
-        val passRoute = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "shinjuku",
-            options = SearchOptions(useToeiFreePass = false)
-        ).first()
-        val pass = CommuterPass(
-            id = "pass-jr",
-            fromStationId = "musashi_koganei",
-            toStationId = "shinjuku",
-            summary = "JR中央線・総武線",
-            edges = TransitRouter.extractCommuterPassEdges(passRoute)
-        )
-
-        val toRoppongi = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "roppongi",
-            options = SearchOptions(useToeiFreePass = true, commuterPasses = listOf(pass))
-        ).first()
-        assertEquals(0, toRoppongi.totalFare)
-
-        val disabled = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "roppongi",
-            options = SearchOptions(
-                useToeiFreePass = true,
-                useCommuterPass = false,
-                commuterPasses = listOf(pass)
-            )
-        ).first()
-        assertTrue(disabled.totalFare > 0)
-    }
-
-    @Test
-    fun commuterPassCodecRoundTripsPasses() {
-        val pass = CommuterPass(
-            id = "p1",
-            fromStationId = "shinjuku",
-            toStationId = "tokyo",
-            summary = "JR中央線・総武線",
-            operatorNames = listOf("JR東日本"),
-            edges = listOf(
-                CommuterPassEdge.normalized("shinjuku", "yotsuya", "JR"),
-                CommuterPassEdge.normalized("yotsuya", "tokyo", "JR")
-            ),
-            enabled = true
-        )
-        val encoded = CommuterPassCodec.encode(listOf(pass))
-        val decoded = CommuterPassCodec.decode(encoded)
-        assertEquals(listOf(pass), decoded)
-    }
-
-    @Test
-    fun musashiKoganeiToKitaSenjuViaKandaDoesNotPassTabataAndCoversIntermediateStations() {
-        val candidates = router.searchRoutesThrough(
-            fromId = "musashi_koganei",
-            toId = "kita_senju",
-            viaStationIds = listOf("kanda"),
-            options = SearchOptions(
-                useToeiFreePass = false,
-                passMode = PassMode.NONE,
-                useCommuterPass = false
-            )
-        )
-        assertTrue("Via-Kanda candidates should not be empty", candidates.isNotEmpty())
-
-        val jrOnly = candidates.firstOrNull { route ->
-            route.segments.all { it.operatorId == "JR" }
-        }
-        assertNotNull("Expected a JR-only route via Kanda", jrOnly)
-
-        val allStops = jrOnly!!.segments.flatMap { seg -> seg.stops.map { it.stationId } }
-        assertTrue("Route should pass through kanda", "kanda" in allStops)
-        assertTrue("Route via Kanda should not pass through tabata", "tabata" !in allStops)
-
-        val pass = CommuterPass(
-            id = "pass-musashi-kanda-kitasenju",
-            fromStationId = "musashi_koganei",
-            toStationId = "kita_senju",
-            summary = "JR経由：神田",
-            edges = TransitRouter.extractCommuterPassEdges(jrOnly, dataset)
-        )
-
-        val toKanda = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "kanda",
-            options = SearchOptions(useToeiFreePass = false, passMode = PassMode.NONE, commuterPasses = listOf(pass))
-        ).first()
-        assertEquals(0, toKanda.totalFare)
-
-        val toAkihabara = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "akihabara",
-            options = SearchOptions(useToeiFreePass = false, passMode = PassMode.NONE, commuterPasses = listOf(pass))
-        ).first()
-        assertEquals(0, toAkihabara.totalFare)
-
-        val toKitaSenjuViaKanda = router.searchRoutesThrough(
-            fromId = "musashi_koganei",
-            toId = "kita_senju",
-            viaStationIds = listOf("kanda"),
-            options = SearchOptions(useToeiFreePass = false, passMode = PassMode.NONE, commuterPasses = listOf(pass))
-        ).first()
-        assertEquals(0, toKitaSenjuViaKanda.totalFare)
-    }
-
-    @Test
     fun yamanoteEastSideAndChuoTokyoAreConnected() {
         val yamanoteEdges = dataset.edges.filter { it.lineId == "JR_YAMANOTE" }
         fun hasYamanote(a: String, b: String): Boolean =
@@ -395,7 +178,6 @@ class TransitRouterTest {
 
     @Test
     fun toeiFreePassMakesToneriFreeWhileNoPassChargesStandardFares() {
-        // 渋谷 -> 六本木（東京メトロ等）はパスなし時有料
         val metroRouteNoPass = router.searchRoutes(
             fromId = "shibuya",
             toId = "roppongi",
@@ -403,7 +185,6 @@ class TransitRouterTest {
         ).first()
         assertTrue(metroRouteNoPass.totalFare > 0)
 
-        // 日暮里 -> 舎人（日暮里・舎人ライナー）はパスなし時有料、都営無料乗車券で 0円
         val toneriNoPass = router.searchRoutes(
             fromId = "nippori",
             toId = "toneri",
@@ -426,45 +207,25 @@ class TransitRouterTest {
 
         for (op in dataset.operators.values) {
             for (lang in requiredKeys) {
-                assertTrue(
-                    "Operator ${op.id} missing name for $lang",
-                    !op.names[lang].isNullOrBlank()
-                )
+                assertTrue("Operator ${op.id} missing name for $lang", !op.names[lang].isNullOrBlank())
             }
         }
-
         for (line in dataset.lines.values) {
             for (lang in requiredKeys) {
-                assertTrue(
-                    "Line ${line.id} missing name for $lang",
-                    !line.names[lang].isNullOrBlank()
-                )
+                assertTrue("Line ${line.id} missing name for $lang", !line.names[lang].isNullOrBlank())
                 if (line.dirHint.isNotBlank()) {
-                    assertTrue(
-                        "Line ${line.id} missing dirHint for $lang",
-                        !line.dirHints[lang].isNullOrBlank()
-                    )
+                    assertTrue("Line ${line.id} missing dirHint for $lang", !line.dirHints[lang].isNullOrBlank())
                 }
             }
         }
-
         for (station in dataset.stations) {
             for (lang in requiredKeys) {
-                assertTrue(
-                    "Station ${station.id} missing name for $lang",
-                    !station.names[lang].isNullOrBlank()
-                )
+                assertTrue("Station ${station.id} missing name for $lang", !station.names[lang].isNullOrBlank())
                 if (station.area.isNotBlank()) {
-                    assertTrue(
-                        "Station ${station.id} missing area for $lang",
-                        !station.areas[lang].isNullOrBlank()
-                    )
+                    assertTrue("Station ${station.id} missing area for $lang", !station.areas[lang].isNullOrBlank())
                 }
                 if (station.barrierFree.isNotBlank()) {
-                    assertTrue(
-                        "Station ${station.id} missing barrierFree for $lang",
-                        !station.barrierFrees[lang].isNullOrBlank()
-                    )
+                    assertTrue("Station ${station.id} missing barrierFree for $lang", !station.barrierFrees[lang].isNullOrBlank())
                 }
             }
         }
@@ -480,7 +241,6 @@ class TransitRouterTest {
         assertEquals("롯폰기", dataset.getStationName("roppongi", Locale.KOREAN))
         assertEquals("涩谷", dataset.getStationName("shibuya", zhCn))
         assertEquals("澀谷", dataset.getStationName("shibuya", zhTw))
-        // 非対応ロケールは英語フォールバック
         assertEquals("Roppongi", dataset.getStationName("roppongi", Locale.FRENCH))
 
         assertEquals("Toei Oedo Line", dataset.getLineName("TOEI_OEDO", Locale.ENGLISH))
@@ -518,14 +278,8 @@ class TransitRouterTest {
 
     @Test
     fun legalUrlsPointToFirebaseHosting() {
-        assertEquals(
-            "https://toei-pass-navi.web.app/privacypolicy.html",
-            BuildConfig.PRIVACY_POLICY_URL
-        )
-        assertEquals(
-            "https://toei-pass-navi.web.app/tokushoho.html",
-            BuildConfig.TOKUSHOHO_URL
-        )
+        assertEquals("https://toei-pass-navi.web.app/privacypolicy.html", BuildConfig.PRIVACY_POLICY_URL)
+        assertEquals("https://toei-pass-navi.web.app/tokushoho.html", BuildConfig.TOKUSHOHO_URL)
     }
 
     @Test
@@ -542,28 +296,11 @@ class TransitRouterTest {
                 FareTier(500.0, 1200, 1200)
             )
         )
-        val line = TransitLine(
-            id = "LINE_LONG",
-            name = "長距離テスト線",
-            operatorId = "OP_LONG",
-            color = "#166534",
-            code = "TL"
-        )
-        val stations = (0 until stationCount).map { i ->
-            Station(id = "st_$i", name = "駅$i", kana = "えき$i")
-        }
-        val edges = (1 until stationCount).map { i ->
-            Edge(from = "st_${i - 1}", to = "st_$i", lineId = "LINE_LONG", minutes = 2, km = 1.5)
-        }
-        val longDataset = TransitDataset(
-            updatedAt = "2026-12-09T00:00:00Z",
-            operators = mapOf("OP_LONG" to op),
-            lines = mapOf("LINE_LONG" to line),
-            stations = stations,
-            edges = edges
-        )
-        val longRouter = TransitRouter(longDataset)
-        val routes = longRouter.searchRoutes("st_0", "st_${stationCount - 1}")
+        val line = TransitLine(id = "LINE_LONG", name = "長距離テスト線", operatorId = "OP_LONG", color = "#166534", code = "TL")
+        val stations = (0 until stationCount).map { i -> Station(id = "st_$i", name = "駅$i", kana = "えき$i") }
+        val edges = (1 until stationCount).map { i -> Edge(from = "st_${i - 1}", to = "st_$i", lineId = "LINE_LONG", minutes = 2, km = 1.5) }
+        val longDataset = TransitDataset("2026-12-09T00:00:00Z", mapOf("OP_LONG" to op), mapOf("LINE_LONG" to line), stations, edges)
+        val routes = TransitRouter(longDataset).searchRoutes("st_0", "st_${stationCount - 1}")
         assertTrue("119-step route (>42 steps) should be found", routes.isNotEmpty())
         assertEquals(stationCount, routes.first().segments.first().stops.size)
         assertEquals(1200, routes.first().totalFare)
@@ -598,25 +335,16 @@ class TransitRouterTest {
             for (s in 0 until stationsPerLine) {
                 val id = "st_${c}_$s"
                 stations.add(Station(id = id, name = id))
-                if (s > 0) {
-                    edges.add(Edge(from = "st_${c}_${s - 1}", to = id, lineId = lineId, minutes = 2, km = 1.4))
-                }
+                if (s > 0) edges.add(Edge(from = "st_${c}_${s - 1}", to = id, lineId = lineId, minutes = 2, km = 1.4))
             }
             if (c > 0) {
                 edges.add(Edge(from = "st_${c - 1}_10", to = "st_${c}_10", lineId = lineId, minutes = 3, km = 0.5))
                 edges.add(Edge(from = "st_${c - 1}_45", to = "st_${c}_45", lineId = lineId, minutes = 3, km = 0.5))
             }
         }
-        val largeDataset = TransitDataset(
-            updatedAt = "2026-12-09T00:00:00Z",
-            operators = operators,
-            lines = lines,
-            stations = stations,
-            edges = edges
-        )
+        val largeDataset = TransitDataset("2026-12-09T00:00:00Z", operators, lines, stations, edges)
         val largeRouter = TransitRouter(largeDataset)
         val target = "st_${corridors / 2}_${stationsPerLine - 1}"
-        // Warmup graph compilation + JIT
         largeRouter.searchRoutes("st_0_0", target)
 
         val t0 = System.nanoTime()
@@ -626,308 +354,5 @@ class TransitRouterTest {
         val maxSteps = routes.maxOf { r -> r.segments.sumOf { it.stops.size - 1 } }
         assertTrue("Expected >42 steps, got $maxSteps", maxSteps > 42)
         assertTrue("9000-station search took too long: ${elapsedMs}ms", elapsedMs < 350.0)
-    }
-
-    @Test
-    fun kantoRegionalRoutesExposeApproxFareAndShinkansenSurchargeFlags() {
-        val kantoRoutes = router.searchRoutes(
-            fromId = "musashi_koganei",
-            toId = "roppongi",
-            options = SearchOptions(useToeiFreePass = true)
-        )
-        assertTrue(kantoRoutes.isNotEmpty())
-        assertFalse(kantoRoutes.first().hasApproxFare)
-        assertFalse(kantoRoutes.first().hasExpressSurcharge)
-
-        val utsunomiyaLrtToTokyo = router.searchRoutes(
-            fromId = "utsunomiyadaigakuyoutoukyampasu",
-            toId = "tokyo",
-            options = SearchOptions(useToeiFreePass = true, includeToeiBus = false)
-        )
-        assertTrue("utsunomiyadaigakuyoutoukyampasu -> tokyo should return routes", utsunomiyaLrtToTokyo.isNotEmpty())
-        assertTrue(
-            "Expected at least one route with Shinkansen surcharge flag",
-            utsunomiyaLrtToTokyo.any { it.hasExpressSurcharge }
-        )
-        assertTrue(
-            "Expected estimated fare flag from Utsunomiya Light Rail",
-            utsunomiyaLrtToTokyo.any { it.hasApproxFare }
-        )
-
-        val chichibuToShinjuku = router.searchRoutes(
-            fromId = "chichibu",
-            toId = "shinjuku",
-            options = SearchOptions(useToeiFreePass = false, includeToeiBus = false)
-        )
-        assertTrue("chichibu -> shinjuku should return routes", chichibuToShinjuku.isNotEmpty())
-        assertTrue(chichibuToShinjuku.any { it.hasApproxFare })
-    }
-
-    @Test
-    fun fareCalculatorFallsBackForEstimatedAndFlatFareOperators() {
-        val estimatedOp = Operator(
-            id = "OP_EST_EMPTY",
-            name = "テスト地方私鉄",
-            isFreeWithToeiPass = false,
-            badgeColor = "#475569",
-            fareAccuracy = "estimated"
-        )
-        val flatOp = Operator(
-            id = "OP_FLAT",
-            name = "テスト均一運賃",
-            isFreeWithToeiPass = false,
-            badgeColor = "#475569",
-            flatFare = 240
-        )
-        val calcDataset = TransitDataset(
-            updatedAt = "2026-12-20T00:00:00Z",
-            operators = mapOf("OP_EST_EMPTY" to estimatedOp, "OP_FLAT" to flatOp),
-            lines = emptyMap(),
-            stations = emptyList(),
-            edges = emptyList()
-        )
-        val calc = TransitFareCalculator(calcDataset)
-        assertEquals(180, calc.calculateOperatorFare("OP_EST_EMPTY", 2.5, SearchOptions()))
-        assertEquals(290, calc.calculateOperatorFare("OP_EST_EMPTY", 8.0, SearchOptions()))
-        assertEquals(240, calc.calculateOperatorFare("OP_FLAT", 5.0, SearchOptions()))
-    }
-
-    @Test
-    fun cheapestModeNeverCostsMoreThanOtherModes() {
-        val pairs = listOf(
-            Triple("tokyo", "takasaki", false),
-            Triple("tokyo", "utsunomiya", true),
-            Triple("chichibu", "shinjuku", false)
-        )
-        for ((fromId, toId, pass) in pairs) {
-            val routes = router.searchRoutes(
-                fromId = fromId,
-                toId = toId,
-                options = SearchOptions(useToeiFreePass = pass)
-            )
-            assertTrue("Routes required for $fromId -> $toId", routes.isNotEmpty())
-            val minFare = routes.minOf { it.totalFare }
-            val cheapRoute = routes.firstOrNull { r -> r.badges.any { it.mode == SearchMode.CHEAPEST } }
-            assertNotNull("Cheapest badge missing for $fromId -> $toId", cheapRoute)
-            assertEquals("Cheapest fare exceeded minFare for $fromId -> $toId", minFare, cheapRoute!!.totalFare)
-        }
-    }
-
-    @Test
-    fun toeiArakawaToneriAndSubwayFaresMatchOfficialTables() {
-        val calc = TransitFareCalculator(dataset)
-        val noPassIc = SearchOptions(useToeiFreePass = false, fareType = FareType.IC)
-        val noPassTicket = SearchOptions(useToeiFreePass = false, fareType = FareType.TICKET)
-        val toeiPassIc = SearchOptions(
-            useToeiFreePass = true,
-            passMode = PassMode.TOEI_FREE_PASS,
-            fareType = FareType.IC
-        )
-
-        // Tokyo Sakura Tram (Toden Arakawa Line): flat 168 IC / 170 ticket, free with Toei Free Pass
-        assertEquals(168, calc.calculateOperatorFare("TOEI", 5.1, noPassIc, "TOEI_ARAKAWA"))
-        assertEquals(170, calc.calculateOperatorFare("TOEI", 5.1, noPassTicket, "TOEI_ARAKAWA"))
-        assertEquals(0, calc.calculateOperatorFare("TOEI", 5.1, toeiPassIc, "TOEI_ARAKAWA"))
-
-        // Nippori-Toneri Liner
-        assertEquals(168, calc.calculateOperatorFare("TOEI", 1.8, noPassIc, "TOEI_TONERI"))
-        assertEquals(231, calc.calculateOperatorFare("TOEI", 3.5, noPassIc, "TOEI_TONERI"))
-        assertEquals(290, calc.calculateOperatorFare("TOEI", 6.0, noPassTicket, "TOEI_TONERI"))
-        assertEquals(335, calc.calculateOperatorFare("TOEI", 9.0, noPassIc, "TOEI_TONERI"))
-        assertEquals(0, calc.calculateOperatorFare("TOEI", 9.0, toeiPassIc, "TOEI_TONERI"))
-
-        // Toei Subway
-        assertEquals(178, calc.calculateOperatorFare("TOEI", 3.0, noPassIc, "TOEI_OEDO"))
-        assertEquals(272, calc.calculateOperatorFare("TOEI", 12.0, noPassIc, "TOEI_OEDO"))
-        assertEquals(280, calc.calculateOperatorFare("TOEI", 12.0, noPassTicket, "TOEI_OEDO"))
-        assertEquals(430, calc.calculateOperatorFare("TOEI", 30.0, noPassIc, "TOEI_OEDO"))
-        assertEquals(0, calc.calculateOperatorFare("TOEI", 12.0, toeiPassIc, "TOEI_OEDO"))
-    }
-
-    private fun findLineRestrictedSteps(
-        fromId: String,
-        toId: String,
-        allowedLineIds: Set<String>
-    ): List<RouterStep> {
-        val adj = HashMap<String, MutableList<Edge>>()
-        for (edge in dataset.edges) {
-            if (edge.lineId !in allowedLineIds) continue
-            adj.getOrPut(edge.from) { ArrayList() }.add(edge)
-            adj.getOrPut(edge.to) { ArrayList() }.add(
-                Edge(edge.to, edge.from, edge.lineId, edge.minutes, edge.km, edge.addOnIc, edge.addOnTicket, edge.addOnGroup, edge.addOnMax)
-            )
-        }
-        val dist = HashMap<String, Double>()
-        val prev = HashMap<String, Edge>()
-        dist[fromId] = 0.0
-        val pq = java.util.PriorityQueue<Pair<Double, String>>(compareBy { it.first })
-        pq.add(0.0 to fromId)
-        while (pq.isNotEmpty()) {
-            val (d, u) = pq.poll()!!
-            if (u == toId) break
-            if (d > (dist[u] ?: Double.POSITIVE_INFINITY)) continue
-            for (e in adj[u].orEmpty()) {
-                val nd = d + e.km
-                if (nd < (dist[e.to] ?: Double.POSITIVE_INFINITY)) {
-                    dist[e.to] = nd
-                    prev[e.to] = e
-                    pq.add(nd to e.to)
-                }
-            }
-        }
-        val steps = ArrayList<RouterStep>()
-        var cur = toId
-        while (cur != fromId) {
-            val e = prev[cur] ?: error("Path not found for $fromId -> $toId on $allowedLineIds")
-            steps.add(RouterStep(e.from, e.to, e.lineId, e.minutes, e.km))
-            cur = e.from
-        }
-        steps.reverse()
-        return steps
-    }
-
-    private fun evaluateSteps(steps: List<RouterStep>, options: SearchOptions): EvaluatedPath {
-        val calc = TransitFareCalculator(dataset)
-        val evaluator = TransitPathEvaluator(dataset, calc)
-        return evaluator.evaluatePath(steps, options) ?: error("Failed to evaluate path")
-    }
-
-    @Test
-    fun musashiKoganeiToKitaSenjuFiveRoutesMatchOfficialFares() {
-        val passIc = SearchOptions(useToeiFreePass = true, fareType = FareType.IC)
-        val passTicket = SearchOptions(useToeiFreePass = true, fareType = FareType.TICKET)
-        val noPassIc = SearchOptions(useToeiFreePass = false, fareType = FareType.IC)
-        val noPassTicket = SearchOptions(useToeiFreePass = false, fareType = FareType.TICKET)
-
-        // Route 1: 武蔵小金井 -> 東中野(JR中央) -> 上野御徒町(大江戸) -> 仲御徒町(徒歩) -> 北千住(日比谷)
-        val path1 = findLineRestrictedSteps("musashi_koganei", "higashi_nakano", setOf("JR_CHUO")) +
-            findLineRestrictedSteps("higashi_nakano", "ueno_okachimachi", setOf("TOEI_OEDO")) +
-            findLineRestrictedSteps("ueno_okachimachi", "naka_okachimachi", setOf("TRANSFER_WALK_LINE")) +
-            findLineRestrictedSteps("naka_okachimachi", "kita_senju", setOf("METRO_HIBIYA"))
-        assertEquals(519, evaluateSteps(path1, passIc).totalFare)
-        assertEquals(530, evaluateSteps(path1, passTicket).totalFare)
-
-        // Route 2: 武蔵小金井 -> 御茶ノ水(JR中央) -> 秋葉原(JR総武) -> 北千住(TX)
-        val path2 = findLineRestrictedSteps("musashi_koganei", "ochanomizu", setOf("JR_CHUO")) +
-            findLineRestrictedSteps("ochanomizu", "akihabara", setOf("JR_SOBU")) +
-            findLineRestrictedSteps("akihabara", "kita_senju", setOf("MIR_TX"))
-        assertEquals(848, evaluateSteps(path2, passIc).totalFare)
-        assertEquals(850, evaluateSteps(path2, passTicket).totalFare)
-
-        val listFinder = TransitMultiRouteFinder(dataset, router)
-        val searchedIc = listFinder.searchRoutesList(
-            fromId = "musashi_koganei",
-            toId = "kita_senju",
-            options = SearchOptions(useToeiFreePass = true, fareType = FareType.IC, includeToeiBus = true, accessibleTransfer = true)
-        )
-        val txRoute = searchedIc.firstOrNull { r -> r.segments.any { it.lineId == "MIR_TX" } }
-        assertNotNull("searchRoutesList(musashi_koganei -> kita_senju) must include TX route", txRoute)
-        assertEquals(848, txRoute!!.totalFare)
-
-        // Route 3: 武蔵小金井 -> 新宿(JR中央) -> 日暮里(JR山手) -> 北千住(JR常磐) (公式35.3km)
-        val path3 = findLineRestrictedSteps("musashi_koganei", "shinjuku", setOf("JR_CHUO")) +
-            findLineRestrictedSteps("shinjuku", "nippori", setOf("JR_YAMANOTE")) +
-            findLineRestrictedSteps("nippori", "kita_senju", setOf("JR_JOBAN"))
-        val r3Ic = evaluateSteps(path3, noPassIc)
-        assertEquals(35.3, r3Ic.totalKm, 0.001)
-        assertEquals(715, r3Ic.totalFare)
-        assertEquals(720, evaluateSteps(path3, noPassTicket).totalFare)
-
-        // Route 4: 武蔵小金井 -> 荻窪(JR中央) -> 国会議事堂前(丸ノ内) -> 北千住(千代田)
-        val path4 = findLineRestrictedSteps("musashi_koganei", "ogikubo", setOf("JR_CHUO")) +
-            findLineRestrictedSteps("ogikubo", "kokkai_gijidomae", setOf("METRO_MARUNOUCHI")) +
-            findLineRestrictedSteps("kokkai_gijidomae", "kita_senju", setOf("METRO_CHIYODA"))
-        val r4Ic = evaluateSteps(path4, noPassIc)
-        assertEquals(253, r4Ic.segments[0].fare)
-        assertEquals(546, r4Ic.totalFare)
-
-        // Route 5: 武蔵小金井 -> 中野(JR中央) -> 大手町(東西) -> 北千住(千代田)
-        val path5 = findLineRestrictedSteps("musashi_koganei", "nakano", setOf("JR_CHUO")) +
-            findLineRestrictedSteps("nakano", "otemachi", setOf("METRO_TOZAI")) +
-            findLineRestrictedSteps("otemachi", "kita_senju", setOf("METRO_CHIYODA"))
-        val r5Ic = evaluateSteps(path5, noPassIc)
-        assertEquals(253, r5Ic.segments[0].fare)
-        assertEquals(546, r5Ic.totalFare)
-        assertEquals(560, evaluateSteps(path5, noPassTicket).totalFare)
-    }
-
-    @Test
-    fun keiseiMatsudoAndHakoneCableSeparateFareGroupsAndTables() {
-        val noPassIc = SearchOptions(useToeiFreePass = false, fareType = FareType.IC)
-        val noPassTicket = SearchOptions(useToeiFreePass = false, fareType = FareType.TICKET)
-
-        val matsudShinKamagaya = evaluateSteps(
-            findLineRestrictedSteps("matsudo", "shin_kamagaya", setOf("KEISEI_MATSUDO")),
-            noPassIc
-        )
-        assertEquals(209, matsudShinKamagaya.totalFare)
-        assertFalse(matsudShinKamagaya.segments.first().isApproxFare)
-
-        val matsudTsudanumaIc = evaluateSteps(
-            findLineRestrictedSteps("matsudo", "keisei_tsudanuma", setOf("KEISEI_MATSUDO")),
-            noPassIc
-        )
-        val matsudTsudanumaTicket = evaluateSteps(
-            findLineRestrictedSteps("matsudo", "keisei_tsudanuma", setOf("KEISEI_MATSUDO")),
-            noPassTicket
-        )
-        assertEquals(272, matsudTsudanumaIc.totalFare)
-        assertEquals(280, matsudTsudanumaTicket.totalFare)
-
-        val matsudFunabashi = evaluateSteps(
-            findLineRestrictedSteps("matsudo", "keisei_funabashi", setOf("KEISEI_MATSUDO", "KEISEI_MAIN")),
-            noPassIc
-        )
-        assertEquals(439, matsudFunabashi.totalFare)
-
-        val hakoneCable = evaluateSteps(
-            findLineRestrictedSteps("g_ra", "s_unzan", setOf("HAKONE_CABLE")),
-            noPassIc
-        )
-        assertEquals(430, hakoneCable.totalFare)
-        assertTrue(hakoneCable.segments.first().isApproxFare)
-
-        val hakoneThrough = evaluateSteps(
-            findLineRestrictedSteps("odawara", "s_unzan", setOf("HAKONE_TOZAN_RAIL", "HAKONE_CABLE")),
-            noPassIc
-        )
-        assertEquals(1200, hakoneThrough.totalFare)
-    }
-
-    @Test
-    fun keiseiAndKantoSpecialFaresMatchOfficialTables() {
-        val noPassIc = SearchOptions(useToeiFreePass = false, fareType = FareType.IC)
-        val noPassTicket = SearchOptions(useToeiFreePass = false, fareType = FareType.TICKET)
-
-        assertEquals(272, evaluateSteps(findLineRestrictedSteps("keisei_narita", "narita_airport_terminal_2_3", setOf("KEISEI_MAIN")), noPassIc).totalFare)
-        assertEquals(280, evaluateSteps(findLineRestrictedSteps("keisei_narita", "narita_airport_terminal_2_3", setOf("KEISEI_MAIN")), noPassTicket).totalFare)
-        assertEquals(1052, evaluateSteps(findLineRestrictedSteps("keisei_ueno", "narita_airport_terminal_1", setOf("KEISEI_MAIN")), noPassIc).totalFare)
-        assertEquals(1060, evaluateSteps(findLineRestrictedSteps("keisei_ueno", "narita_airport_terminal_1", setOf("KEISEI_MAIN")), noPassTicket).totalFare)
-        assertEquals(155, evaluateSteps(findLineRestrictedSteps("ayase", "kita_senju", setOf("METRO_CHIYODA")), noPassIc).totalFare)
-        assertEquals(160, evaluateSteps(findLineRestrictedSteps("ayase", "kita_senju", setOf("METRO_CHIYODA")), noPassTicket).totalFare)
-        assertEquals(616, evaluateSteps(findLineRestrictedSteps("shinjuku", "hachioji", setOf("JR_CHUO")), noPassIc).totalFare)
-    }
-
-    @Test
-    fun jrMixedClassAndLineFareAccuracyStrictness() {
-        val noPassIc = SearchOptions(useToeiFreePass = false, fareType = FareType.IC)
-        assertEquals(220, TransitFareCalculator(dataset).calculateOperatorFare("JR", 8.0, noPassIc, "JR_HACHIKO"))
-
-        val omeSteps = findLineRestrictedSteps("tachikawa", "haijima", setOf("JR_OME"))
-        val hachikoSteps = findLineRestrictedSteps("haijima", "komagawa", setOf("JR_HACHIKO"))
-        val omeRoute = evaluateSteps(omeSteps, noPassIc)
-        val hachikoRoute = evaluateSteps(hachikoSteps, noPassIc)
-        val straddleRoute = evaluateSteps(omeSteps + hachikoSteps, noPassIc)
-
-        assertFalse("JR_OME alone must not be approx", omeRoute.segments.first().isApproxFare)
-        assertFalse("JR_HACHIKO alone must not be approx", hachikoRoute.segments.first().isApproxFare)
-        assertTrue(
-            "JR trunk + local straddle must mark segments as approx",
-            straddleRoute.segments.all { it.isApproxFare }
-        )
-
-        assertEquals("estimated", dataset.operators["HAKONE_TOZAN"]?.fareAccuracy)
-        assertEquals("exact", dataset.operators["KEISEI"]?.fareAccuracy)
-        assertTrue(dataset.lines["KEISEI_MATSUDO"]?.separateFareGroup == true)
     }
 }

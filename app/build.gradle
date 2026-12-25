@@ -32,6 +32,9 @@ android {
         vectorDrawables {
             useSupportLibrary true
         }
+        ndk {
+            debugSymbolLevel = 'SYMBOL_TABLE'
+        }
     }
 
     buildTypes {
@@ -79,10 +82,10 @@ dependencies {
     implementation 'androidx.activity:activity-compose:1.10.1'
 
     implementation 'com.google.android.gms:play-services-ads:25.0.0'
-    implementation 'io.github.itengineerk.ads:ads-core:0.3.0'
-    implementation 'io.github.itengineerk.ads:ads-compose:0.3.0'
-    implementation 'io.github.itengineerk.ads:ads-house:0.3.0'
-    implementation 'io.github.itengineerk.ads:ads-house-catalog:0.3.0'
+    implementation 'io.github.itengineerk.ads:ads-core:0.3.1'
+    implementation 'io.github.itengineerk.ads:ads-compose:0.3.1'
+    implementation 'io.github.itengineerk.ads:ads-house:0.3.1'
+    implementation 'io.github.itengineerk.ads:ads-house-catalog:0.3.1'
     implementation 'io.github.itengineerk.billing:billing-core:0.2.0'
     implementation 'io.github.itengineerk.billing:billing-compose:0.2.0'
 
