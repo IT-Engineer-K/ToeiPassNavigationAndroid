@@ -29,10 +29,13 @@ class TransitRouterTest {
 
     @Test
     fun datasetLoadsExpectedCounts() {
-        assertTrue("Expected >= 8980 stations", dataset.stations.size >= 8980)
-        assertTrue("Expected >= 10000 edges", dataset.edges.size >= 10000)
-        assertTrue("Expected >= 580 lines", dataset.lines.size >= 580)
-        assertTrue("Expected >= 165 operators", dataset.operators.size >= 165)
+        assertTrue("Expected Kanto 1都6県 stations (1900..2100)", dataset.stations.size in 1900..2100)
+        assertTrue("Expected >= 2300 edges", dataset.edges.size >= 2300)
+        assertTrue("Expected >= 145 lines", dataset.lines.size >= 145)
+        assertTrue("Expected >= 45 operators", dataset.operators.size >= 45)
+        for (excluded in listOf("osaka", "hakata", "sapporo_2", "nagoya", "atami", "tsuki")) {
+            assertTrue("Out-of-area station must be excluded: $excluded", dataset.getStation(excluded) == null)
+        }
     }
 
     @Test
@@ -626,7 +629,7 @@ class TransitRouterTest {
     }
 
     @Test
-    fun nationwideRoutesExposeApproxFareAndShinkansenSurchargeFlags() {
+    fun kantoRegionalRoutesExposeApproxFareAndShinkansenSurchargeFlags() {
         val kantoRoutes = router.searchRoutes(
             fromId = "musashi_koganei",
             toId = "roppongi",
@@ -636,28 +639,28 @@ class TransitRouterTest {
         assertFalse(kantoRoutes.first().hasApproxFare)
         assertFalse(kantoRoutes.first().hasExpressSurcharge)
 
-        val takadaToTokyo = router.searchRoutes(
-            fromId = "takada_2",
+        val utsunomiyaLrtToTokyo = router.searchRoutes(
+            fromId = "utsunomiyadaigakuyoutoukyampasu",
             toId = "tokyo",
             options = SearchOptions(useToeiFreePass = true, includeToeiBus = false)
         )
-        assertTrue("takada_2 -> tokyo should return routes", takadaToTokyo.isNotEmpty())
+        assertTrue("utsunomiyadaigakuyoutoukyampasu -> tokyo should return routes", utsunomiyaLrtToTokyo.isNotEmpty())
         assertTrue(
             "Expected at least one route with Shinkansen surcharge flag",
-            takadaToTokyo.any { it.hasExpressSurcharge }
+            utsunomiyaLrtToTokyo.any { it.hasExpressSurcharge }
         )
         assertTrue(
-            "Expected estimated fare flag from Echigo Tokimeki Railway",
-            takadaToTokyo.any { it.hasApproxFare }
+            "Expected estimated fare flag from Utsunomiya Light Rail",
+            utsunomiyaLrtToTokyo.any { it.hasApproxFare }
         )
 
-        val hakataToTenjin = router.searchRoutes(
-            fromId = "hakata",
-            toId = "tenjin",
+        val chichibuToShinjuku = router.searchRoutes(
+            fromId = "chichibu",
+            toId = "shinjuku",
             options = SearchOptions(useToeiFreePass = false, includeToeiBus = false)
         )
-        assertTrue("hakata -> tenjin should return routes", hakataToTenjin.isNotEmpty())
-        assertFalse(hakataToTenjin.first().hasExpressSurcharge)
+        assertTrue("chichibu -> shinjuku should return routes", chichibuToShinjuku.isNotEmpty())
+        assertTrue(chichibuToShinjuku.any { it.hasApproxFare })
     }
 
     @Test
@@ -692,9 +695,9 @@ class TransitRouterTest {
     @Test
     fun cheapestModeNeverCostsMoreThanOtherModes() {
         val pairs = listOf(
-            Triple("tokyo", "hakata", false),
-            Triple("tokyo", "sapporo", true),
-            Triple("etchuunakajima", "kaizaki", false)
+            Triple("tokyo", "takasaki", false),
+            Triple("tokyo", "utsunomiya", true),
+            Triple("chichibu", "shinjuku", false)
         )
         for ((fromId, toId, pass) in pairs) {
             val routes = router.searchRoutes(
@@ -892,56 +895,10 @@ class TransitRouterTest {
     }
 
     @Test
-    fun jrWestUrbanAndJrCentralNagoyaBfAndSpecialFares() {
-        val noPassIc = SearchOptions(useToeiFreePass = false, fareType = FareType.IC)
-
-        val osakaSannomiya = evaluateSteps(
-            findLineRestrictedSteps("osaka", "sannomiya_2", setOf("JR_WEST_TOUKAIDOUSEN")),
-            noPassIc
-        )
-        assertEquals(590, osakaSannomiya.totalFare)
-        assertTrue(osakaSannomiya.segments.first().isApproxFare)
-
-        val osakaKyoto = evaluateSteps(
-            findLineRestrictedSteps("osaka", "kyoto", setOf("JR_WEST_TOUKAIDOUSEN")),
-            noPassIc
-        )
-        assertEquals(760, osakaKyoto.totalFare)
-
-        assertEquals(180, evaluateSteps(findLineRestrictedSteps("nagoya", "kanayama", setOf("JR_CENTRAL_TOUKAIDOUSEN")), noPassIc).totalFare)
-        assertEquals(480, evaluateSteps(findLineRestrictedSteps("nagoya", "gifu", setOf("JR_CENTRAL_TOUKAIDOUSEN")), noPassIc).totalFare)
-        assertEquals(690, evaluateSteps(findLineRestrictedSteps("nagoya", "tajimi", setOf("JR_CENTRAL_CHUUOUSEN")), noPassIc).totalFare)
-        assertEquals(340, evaluateSteps(findLineRestrictedSteps("obu", "taketoyo", setOf("JR_CENTRAL_TAKETOYOSEN")), noPassIc).totalFare)
-        assertEquals(1340, evaluateSteps(findLineRestrictedSteps("shizuoka", "hamamatsu", setOf("JR_CENTRAL_TOUKAIDOUSEN")), noPassIc).totalFare)
-
-        val jrcSearch = router.searchRoutes("nagoya", "tajimi", noPassIc)
-        assertTrue("searchRoutes(名古屋->多治見) must include 690", jrcSearch.any { it.totalFare == 690 })
-    }
-
-    @Test
-    fun keihanKintetsuKeihannaNankaiKixAndKeiseiAddOns() {
+    fun keiseiAndKantoSpecialFaresMatchOfficialTables() {
         val noPassIc = SearchOptions(useToeiFreePass = false, fareType = FareType.IC)
         val noPassTicket = SearchOptions(useToeiFreePass = false, fareType = FareType.TICKET)
 
-        // 京阪 +60円加算 & 通し上限60円
-        assertEquals(550, evaluateSteps(findLineRestrictedSteps("yodoyabashi", "demachiyanagi", setOf("KEIHAN_KEIHANHONSEN", "KEIHAN_OUTOUSEN")), noPassIc).totalFare)
-        assertEquals(300, evaluateSteps(findLineRestrictedSteps("kyobashi_2", "nakanoshima_3", setOf("KEIHAN_KEIHANHONSEN", "KEIHAN_NAKANOSHIMASEN")), noPassIc).totalFare)
-        val keihanThrough = findLineRestrictedSteps("demachiyanagi", "sanjo", setOf("KEIHAN_OUTOUSEN")) +
-            findLineRestrictedSteps("sanjo", "temmabashi", setOf("KEIHAN_KEIHANHONSEN")) +
-            findLineRestrictedSteps("temmabashi", "nakanoshima_3", setOf("KEIHAN_NAKANOSHIMASEN"))
-        assertEquals(560, evaluateSteps(keihanThrough, noPassIc).totalFare)
-
-        // 近鉄けいはんな線 addOnTable
-        assertEquals(220, evaluateSteps(findLineRestrictedSteps("nagata_2", "aramoto", setOf("KINTETSU_KEIHANNASEN")), noPassIc).totalFare)
-        assertEquals(540, evaluateSteps(findLineRestrictedSteps("aramoto", "gakken_nara_tomigaoka", setOf("KINTETSU_KEIHANNASEN")), noPassIc).totalFare)
-        assertEquals(620, evaluateSteps(findLineRestrictedSteps("nagata_2", "gakken_nara_tomigaoka", setOf("KINTETSU_KEIHANNASEN")), noPassIc).totalFare)
-        val keihannaSearch = router.searchRoutes("nagata_2", "gakken_nara_tomigaoka", noPassIc)
-        assertTrue("searchRoutes(長田->学研奈良登美ヶ丘) must include 620", keihannaSearch.any { it.totalFare == 620 })
-
-        // 南海関空 & 京成成田 & 東京メトロ綾瀬-北千住 & JR新宿-八王子
-        assertEquals(370, evaluateSteps(findLineRestrictedSteps("rinku_town", "kansai_airport", setOf("NANKAI_KUUKOUSEN")), noPassIc).totalFare)
-        assertEquals(520, evaluateSteps(findLineRestrictedSteps("izumisano", "kansai_airport", setOf("NANKAI_KUUKOUSEN")), noPassIc).totalFare)
-        assertEquals(970, evaluateSteps(findLineRestrictedSteps("namba_2", "kansai_airport", setOf("NANKAI_NANKAIHONSEN", "NANKAI_KUUKOUSEN")), noPassIc).totalFare)
         assertEquals(272, evaluateSteps(findLineRestrictedSteps("keisei_narita", "narita_airport_terminal_2_3", setOf("KEISEI_MAIN")), noPassIc).totalFare)
         assertEquals(280, evaluateSteps(findLineRestrictedSteps("keisei_narita", "narita_airport_terminal_2_3", setOf("KEISEI_MAIN")), noPassTicket).totalFare)
         assertEquals(1052, evaluateSteps(findLineRestrictedSteps("keisei_ueno", "narita_airport_terminal_1", setOf("KEISEI_MAIN")), noPassIc).totalFare)
@@ -969,8 +926,8 @@ class TransitRouterTest {
             straddleRoute.segments.all { it.isApproxFare }
         )
 
-        assertEquals("estimated", dataset.lines["NANKAI_SEMBOKUSEN"]?.fareAccuracy)
-        assertEquals("exact", dataset.operators["NANKAI"]?.fareAccuracy)
+        assertEquals("estimated", dataset.operators["HAKONE_TOZAN"]?.fareAccuracy)
+        assertEquals("exact", dataset.operators["KEISEI"]?.fareAccuracy)
         assertTrue(dataset.lines["KEISEI_MATSUDO"]?.separateFareGroup == true)
     }
 }

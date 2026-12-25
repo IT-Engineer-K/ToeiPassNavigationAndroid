@@ -12,11 +12,6 @@ import io.github.itengineerk.billing.core.InMemoryEntitlementStore
 import io.github.itengineerk.billing.core.ProductSpec
 import io.github.itengineerk.billing.core.PurchaseEventListener
 import io.github.itengineerk.billing.core.StateFlowBillingGateway
-import com.konju.toeipassnavi.delay.DelayLineInfo
-import com.konju.toeipassnavi.delay.DelayStatusSnapshot
-import com.konju.toeipassnavi.delay.DelayVoteGateway
-import com.konju.toeipassnavi.delay.DelayVoteStatus
-import com.konju.toeipassnavi.delay.DelayVoteSubmitResult
 import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.CommuterPassStorage
 import com.konju.toeipassnavi.engine.DefaultPresets
@@ -115,42 +110,6 @@ class ToeiPassViewModelTest {
                 events.add("observeEntitlementState")
                 return delegate.entitlementState
             }
-    }
-
-    private class FakeDelayVoteGateway(
-        override val isConfigured: Boolean
-    ) : DelayVoteGateway {
-        var fetchCount = 0
-        var submitCount = 0
-        var statusMap: Map<String, DelayLineInfo> = emptyMap()
-        var cooldownMap: MutableMap<String, Int> = mutableMapOf()
-
-        override fun getCachedStatusMap(): Map<String, DelayLineInfo> =
-            if (isConfigured) statusMap else emptyMap()
-
-        override fun getDelayInfo(lineId: String): DelayLineInfo? =
-            if (isConfigured) statusMap[lineId] else null
-
-        override fun getCooldownRemainingMinutes(lineId: String): Int =
-            if (isConfigured) (cooldownMap[lineId] ?: 0) else 0
-
-        override fun getActiveCooldownMinutes(): Map<String, Int> =
-            if (isConfigured) cooldownMap.toMap() else emptyMap()
-
-        override suspend fun fetchDelayStatus(force: Boolean): DelayStatusSnapshot {
-            fetchCount++
-            return DelayStatusSnapshot(
-                configured = isConfigured,
-                lines = statusMap,
-                fromCache = false
-            )
-        }
-
-        override suspend fun submitVote(lineId: String, status: DelayVoteStatus): DelayVoteSubmitResult {
-            submitCount++
-            cooldownMap[lineId] = 30
-            return DelayVoteSubmitResult.Success(lineId, status, 30)
-        }
     }
 
     @Before
@@ -278,64 +237,6 @@ class ToeiPassViewModelTest {
         viewModel.syncDefaultStationsForLocale(Locale.ENGLISH)
         assertEquals("shibuya", viewModel.uiState.value.fromStationId)
         assertEquals("haneda_airport", viewModel.uiState.value.toStationId)
-    }
-
-    @Test
-    fun delayVoteUnconfiguredDisablesUiAndSkipsGatewayCalls() = runTest(testDispatcher) {
-        val delayGateway = FakeDelayVoteGateway(isConfigured = false)
-        val viewModel = ToeiPassViewModel(
-            application = Application(),
-            commuterPassStore = FakeCommuterPassStorage(),
-            billingGateway = FakeBillingGateway(catalog = catalog, store = InMemoryEntitlementStore()),
-            adConsentManager = FakeAdConsentGateway(AdConsentState()),
-            loadDatasetOnInit = false,
-            delayVoteGateway = delayGateway
-        )
-
-        assertFalse(viewModel.uiState.value.isDelayVoteConfigured)
-        viewModel.refreshDelayStatus()
-        viewModel.submitDelayVote("TOEI_OEDO", DelayVoteStatus.DELAY)
-        advanceUntilIdle()
-
-        assertEquals(0, delayGateway.fetchCount)
-        assertEquals(0, delayGateway.submitCount)
-        assertTrue(viewModel.uiState.value.delayStatusByLine.isEmpty())
-    }
-
-    @Test
-    fun delayVoteRefreshAndSubmitUpdatesUiState() = runTest(testDispatcher) {
-        val delayGateway = FakeDelayVoteGateway(isConfigured = true).apply {
-            statusMap = mapOf("TOEI_OEDO" to DelayLineInfo(delay = 4, normal = 1))
-        }
-        val viewModel = ToeiPassViewModel(
-            application = Application(),
-            commuterPassStore = FakeCommuterPassStorage(),
-            billingGateway = FakeBillingGateway(catalog = catalog, store = InMemoryEntitlementStore()),
-            adConsentManager = FakeAdConsentGateway(AdConsentState()),
-            loadDatasetOnInit = false,
-            delayVoteGateway = delayGateway
-        )
-
-        assertTrue(viewModel.uiState.value.isDelayVoteConfigured)
-        assertEquals(DelayLineInfo(delay = 4, normal = 1), viewModel.uiState.value.delayStatusByLine["TOEI_OEDO"])
-
-        viewModel.refreshDelayStatus(force = true)
-        advanceUntilIdle()
-        assertEquals(1, delayGateway.fetchCount)
-
-        viewModel.submitDelayVote("TOEI_OEDO", DelayVoteStatus.DELAY)
-        advanceUntilIdle()
-        assertEquals(1, delayGateway.submitCount)
-        assertEquals(30, viewModel.uiState.value.delayCooldownMinutesByLine["TOEI_OEDO"])
-        assertTrue(viewModel.uiState.value.votingLineIds.isEmpty())
-    }
-
-    @Test
-    fun defaultBuildConfigDelayVoteApiUrlPointsToProductionWorkers() {
-        assertEquals(
-            "https://toei-navi-delay-vote.mind-map-worker.workers.dev",
-            BuildConfig.DELAY_VOTE_API_BASE_URL
-        )
     }
 
     @Test

@@ -50,7 +50,7 @@ class StationSearchTest {
         assertEquals("ogawamachi", dataset.filterStations("小川町").first().id)
         assertEquals("okubo", dataset.filterStations("大久保").first().id)
         assertEquals("otemachi", dataset.filterStations("おおてまち").first().id)
-        assertEquals("takada_2", dataset.filterStations("高田（新潟）").first().id)
+        assertEquals("ogawamachi_2", dataset.filterStations("小川町（埼玉）").first().id)
 
         // area（"東京23区"）のみ一致する駅は名前一致駅より後ろに配置される
         val bigSightIdx = tokyoResults.indexOfFirst { it.id == "tokyo_big_sight" }

@@ -150,15 +150,6 @@
     <string name="btn_ad_privacy_options">广告隐私设置</string>
     <string name="data_source_attribution">数据来源：基于日本国土交通省《国土数值信息（铁路数据 N02·行政区域数据 N03）》（CC BY 4.0）、ODPT 及 Wikidata（CC0）加工制作</string>
 
-    <string name="delay_report_badge">有延误报告（最近30分钟 %1$d条·用户投稿）</string>
-    <string name="delay_vote_btn_delay">报告延误</string>
-    <string name="delay_vote_btn_normal">正常运行</string>
-    <string name="delay_vote_cooldown">已投票（约%1$d分钟后可再次提交）</string>
-    <string name="delay_vote_disclaimer">仅供用户参考，非官方运营信息。</string>
-    <string name="delay_vote_status_submitted">已收到您的反馈（同一线路%1$d分钟内不可重复提交）。</string>
-    <string name="delay_vote_status_cooldown">该线路已投票（约%1$d分钟后可再次提交）。</string>
-    <string name="delay_vote_status_failed">无法提交反馈，请检查网络后重试。</string>
-
     <string name="sort_tab_cheapest">按票价</string>
     <string name="sort_tab_fastest">按时间</string>
     <string name="sort_tab_easiest">按换乘</string>
@@ -167,7 +158,6 @@
     <string name="results_time_estimate_short">标准参考时间</string>
     <string name="route_list_time_range">%1$s → %2$s</string>
     <string name="route_list_transfer_count">换乘%1$d次</string>
-    <string name="route_list_delay_label">延误报告</string>
     <string name="route_list_walk_short">步行</string>
     <string name="route_list_surcharge_tag">另需特急费</string>
     <string name="cd_sort_by">按%1$s排序</string>

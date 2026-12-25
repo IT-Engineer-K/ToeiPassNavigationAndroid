@@ -203,8 +203,7 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
                         onBackToInput = { viewModel.navigateBackToInput() },
                         onBackToList = { viewModel.navigateBackToRouteList() },
                         onSelectSortOption = { viewModel.selectSortOption(it) },
-                        onSelectRouteTab = { viewModel.openRouteDetail(it) },
-                        onSubmitDelayVote = { lineId, status -> viewModel.submitDelayVote(lineId, status) }
+                        onSelectRouteTab = { viewModel.openRouteDetail(it) }
                     )
                 }
             }

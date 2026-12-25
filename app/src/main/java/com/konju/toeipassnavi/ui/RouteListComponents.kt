@@ -22,7 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,8 +42,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.konju.toeipassnavi.R
-import com.konju.toeipassnavi.delay.DelayLineInfo
-import com.konju.toeipassnavi.delay.DelayVoteCodec
 import com.konju.toeipassnavi.engine.RouteResult
 import com.konju.toeipassnavi.engine.RouteSegment
 import com.konju.toeipassnavi.engine.RouteSortOption
@@ -66,8 +63,6 @@ fun RouteListSection(
     dataset: TransitDataset,
     locale: Locale,
     sortOption: RouteSortOption,
-    isDelayVoteConfigured: Boolean,
-    delayStatusByLine: Map<String, DelayLineInfo>,
     onSelectSortOption: (RouteSortOption) -> Unit,
     onSelectRoute: (Int) -> Unit
 ) {
@@ -104,17 +99,11 @@ fun RouteListSection(
         )
 
         routes.forEachIndexed { idx, route ->
-            val hasDelay = isDelayVoteConfigured && route.segments.any { seg ->
-                seg.lineId != TRANSFER_WALK_LINE_ID &&
-                    DelayVoteCodec.isLineSupported(seg.lineId) &&
-                    delayStatusByLine[seg.lineId] != null
-            }
             RouteListCard(
                 rank = idx + 1,
                 route = route,
                 dataset = dataset,
                 locale = locale,
-                hasDelay = hasDelay,
                 onClick = { onSelectRoute(idx) }
             )
         }
@@ -188,7 +177,6 @@ fun RouteListCard(
     route: RouteResult,
     dataset: TransitDataset,
     locale: Locale,
-    hasDelay: Boolean,
     onClick: () -> Unit
 ) {
     val fareText = stringResource(
@@ -273,33 +261,6 @@ fun RouteListCard(
                             color = Color(0xFF1E293B),
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
-                    }
-
-                    if (hasDelay) {
-                        Surface(
-                            color = Color(0xFFFEF3C7),
-                            shape = RoundedCornerShape(6.dp),
-                            border = BorderStroke(1.dp, Color(0xFFFCD34D))
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(3.dp),
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.WarningAmber,
-                                    contentDescription = null,
-                                    tint = Color(0xFFB45309),
-                                    modifier = Modifier.size(13.dp)
-                                )
-                                Text(
-                                    text = stringResource(R.string.route_list_delay_label),
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF92400E)
-                                )
-                            }
-                        }
                     }
                 }
 

@@ -40,8 +40,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.konju.toeipassnavi.R
-import com.konju.toeipassnavi.delay.DelayLineInfo
-import com.konju.toeipassnavi.delay.DelayVoteStatus
 import com.konju.toeipassnavi.engine.RouteBadge
 import com.konju.toeipassnavi.engine.RouteResult
 import com.konju.toeipassnavi.engine.SearchMode
@@ -170,12 +168,7 @@ fun RouteBadgeChip(badge: RouteBadge) {
 fun RouteDetailCard(
     route: RouteResult,
     dataset: TransitDataset,
-    locale: Locale = Locale.getDefault(),
-    isDelayVoteConfigured: Boolean = false,
-    delayStatusByLine: Map<String, DelayLineInfo> = emptyMap(),
-    delayCooldownMinutesByLine: Map<String, Int> = emptyMap(),
-    votingLineIds: Set<String> = emptySet(),
-    onSubmitDelayVote: ((String, DelayVoteStatus) -> Unit)? = null
+    locale: Locale = Locale.getDefault()
 ) {
     val modeLabelRes = when (route.primaryMode) {
         SearchMode.CHEAPEST -> R.string.mode_label_cheapest
@@ -334,12 +327,7 @@ fun RouteDetailCard(
                         segment = seg,
                         lineColor = lineColor,
                         dataset = dataset,
-                        locale = locale,
-                        isDelayVoteConfigured = isDelayVoteConfigured,
-                        delayInfo = delayStatusByLine[seg.lineId],
-                        cooldownMinutes = delayCooldownMinutesByLine[seg.lineId] ?: 0,
-                        isVoting = seg.lineId in votingLineIds,
-                        onSubmitDelayVote = onSubmitDelayVote
+                        locale = locale
                     )
 
                     StationNodeRow(

@@ -29,11 +29,6 @@ import io.github.itengineerk.billing.core.PlayBillingGateway
 import io.github.itengineerk.billing.core.ProductSpec
 import io.github.itengineerk.billing.core.PurchaseEventListener
 import io.github.itengineerk.billing.core.entitlementStateFlow
-import com.konju.toeipassnavi.delay.DelayVoteCodec
-import com.konju.toeipassnavi.delay.DelayVoteGateway
-import com.konju.toeipassnavi.delay.DelayVoteRepository
-import com.konju.toeipassnavi.delay.DelayVoteStatus
-import com.konju.toeipassnavi.delay.DelayVoteSubmitResult
 import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.CommuterPassStorage
 import com.konju.toeipassnavi.engine.CommuterPassStore
@@ -77,10 +72,6 @@ class ToeiPassViewModel internal constructor(
     internal val billingGateway: BillingGateway,
     private val adConsentManager: AdConsentGateway,
     loadDatasetOnInit: Boolean,
-    private val delayVoteGateway: DelayVoteGateway = DelayVoteRepository(
-        application,
-        BuildConfig.DELAY_VOTE_API_BASE_URL
-    ),
     private val routeHistoryStore: RouteHistoryStorage = InMemoryRouteHistoryStorage(),
     initialDataset: TransitDataset? = null,
     private val computeDispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -158,7 +149,6 @@ class ToeiPassViewModel internal constructor(
     private var router: TransitRouter? = null
     private var multiRouteFinder: TransitMultiRouteFinder? = null
     private var searchJob: Job? = null
-    private var delayStatusJob: Job? = null
     private var hasRestoredOrCustomizedStations: Boolean = false
 
     private val purchaseEventListener: PurchaseEventListener
@@ -198,9 +188,6 @@ class ToeiPassViewModel internal constructor(
                 includeToeiBus = savedState.includeToeiBus ?: true,
                 entitlement = initialEntitlement,
                 consentState = adConsentManager.state.value,
-                isDelayVoteConfigured = delayVoteGateway.isConfigured,
-                delayStatusByLine = delayVoteGateway.getCachedStatusMap(),
-                delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes(),
                 searchHistory = loadedHistory
             )
         )
@@ -842,57 +829,8 @@ class ToeiPassViewModel internal constructor(
                     routes = results,
                     activeRouteIndex = 0,
                     isSearching = false,
-                    delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes(),
                     searchHistory = updatedHistory
                 )
-            }
-            if (results.any { route -> route.segments.any { DelayVoteCodec.isLineSupported(it.lineId) } } &&
-                delayVoteGateway.isConfigured
-            ) {
-                refreshDelayStatus()
-            }
-        }
-    }
-
-    fun refreshDelayStatus(force: Boolean = false) {
-        if (!delayVoteGateway.isConfigured) return
-        delayStatusJob?.cancel()
-        delayStatusJob = viewModelScope.launch {
-            val snapshot = delayVoteGateway.fetchDelayStatus(force = force)
-            _uiState.update {
-                it.copy(
-                    delayStatusByLine = snapshot.lines,
-                    delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes()
-                )
-            }
-        }
-    }
-
-    fun submitDelayVote(lineId: String, status: DelayVoteStatus) {
-        if (!delayVoteGateway.isConfigured) return
-        if (!DelayVoteCodec.isLineSupported(lineId)) return
-        if (lineId in _uiState.value.votingLineIds) return
-        _uiState.update { it.copy(votingLineIds = it.votingLineIds + lineId) }
-        viewModelScope.launch {
-            try {
-                val result = delayVoteGateway.submitVote(lineId, status)
-                val message = when (result) {
-                    is DelayVoteSubmitResult.Success ->
-                        safeGetString(R.string.delay_vote_status_submitted, result.cooldownMinutes)
-                    is DelayVoteSubmitResult.RateLimited ->
-                        safeGetString(R.string.delay_vote_status_cooldown, result.cooldownMinutes)
-                    is DelayVoteSubmitResult.Error ->
-                        safeGetString(R.string.delay_vote_status_failed)
-                }
-                _uiState.update {
-                    it.copy(
-                        votingLineIds = it.votingLineIds - lineId,
-                        delayCooldownMinutesByLine = delayVoteGateway.getActiveCooldownMinutes(),
-                        statusMessage = message
-                    )
-                }
-            } finally {
-                _uiState.update { it.copy(votingLineIds = it.votingLineIds - lineId) }
             }
         }
     }

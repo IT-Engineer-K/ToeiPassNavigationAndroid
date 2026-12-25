@@ -3,7 +3,6 @@ package com.konju.toeipassnavi.ui
 import com.konju.toeipassnavi.ads.AdConsentState
 import io.github.itengineerk.billing.core.EntitlementState
 import io.github.itengineerk.billing.core.ProductOffer
-import com.konju.toeipassnavi.delay.DelayLineInfo
 import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.DefaultPresets
 import com.konju.toeipassnavi.engine.FareType
@@ -53,10 +52,6 @@ data class ToeiPassUiState(
     val removeAdsOffer: ProductOffer? = null,
     val isBillingBusy: Boolean = false,
     val consentState: AdConsentState = AdConsentState(),
-    val isDelayVoteConfigured: Boolean = false,
-    val delayStatusByLine: Map<String, DelayLineInfo> = emptyMap(),
-    val delayCooldownMinutesByLine: Map<String, Int> = emptyMap(),
-    val votingLineIds: Set<String> = emptySet(),
     val searchHistory: List<RouteHistoryEntry> = emptyList()
 ) {
     val useToeiFreePass: Boolean

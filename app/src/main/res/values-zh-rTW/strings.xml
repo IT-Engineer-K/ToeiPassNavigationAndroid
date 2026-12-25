@@ -150,15 +150,6 @@
     <string name="btn_ad_privacy_options">廣告隱私設定</string>
     <string name="data_source_attribution">資料來源：基於日本國土交通省《國土數值資訊（鐵路資料 N02·行政區域資料 N03）》（CC BY 4.0）、ODPT 及 Wikidata（CC0）加工製作</string>
 
-    <string name="delay_report_badge">有誤點回報（最近30分鐘 %1$d則·使用者回報）</string>
-    <string name="delay_vote_btn_delay">回報誤點</string>
-    <string name="delay_vote_btn_normal">正常行駛</string>
-    <string name="delay_vote_cooldown">已投票（約%1$d分鐘後可再次回報）</string>
-    <string name="delay_vote_disclaimer">僅供使用者參考，非官方營運資訊。</string>
-    <string name="delay_vote_status_submitted">已收到您的回報（同一路線%1$d分鐘內不可重複回報）。</string>
-    <string name="delay_vote_status_cooldown">此路線已投票（約%1$d分鐘後可再次回報）。</string>
-    <string name="delay_vote_status_failed">無法送出回報，請確認網路連線後再試。</string>
-
     <string name="sort_tab_cheapest">依票價</string>
     <string name="sort_tab_fastest">依時間</string>
     <string name="sort_tab_easiest">依轉乘</string>
@@ -167,7 +158,6 @@
     <string name="results_time_estimate_short">標準參考時間</string>
     <string name="route_list_time_range">%1$s → %2$s</string>
     <string name="route_list_transfer_count">轉乘%1$d次</string>
-    <string name="route_list_delay_label">誤點回報</string>
     <string name="route_list_walk_short">步行</string>
     <string name="route_list_surcharge_tag">另需特急費</string>
     <string name="cd_sort_by">依%1$s排序</string>

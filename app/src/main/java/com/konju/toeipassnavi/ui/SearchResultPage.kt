@@ -35,7 +35,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.konju.toeipassnavi.R
-import com.konju.toeipassnavi.delay.DelayVoteStatus
 import com.konju.toeipassnavi.engine.PassMode
 import com.konju.toeipassnavi.engine.RouteSortOption
 import com.konju.toeipassnavi.engine.TimeMode
@@ -55,8 +54,7 @@ fun SearchResultPage(
     onBackToInput: () -> Unit,
     onBackToList: () -> Unit = {},
     onSelectSortOption: (RouteSortOption) -> Unit = {},
-    onSelectRouteTab: (Int) -> Unit,
-    onSubmitDelayVote: (String, DelayVoteStatus) -> Unit
+    onSelectRouteTab: (Int) -> Unit
 ) {
     ResultsBackBar(
         state = state,
@@ -87,8 +85,6 @@ fun SearchResultPage(
                     dataset = dataset,
                     locale = locale,
                     sortOption = state.sortOption,
-                    isDelayVoteConfigured = state.isDelayVoteConfigured,
-                    delayStatusByLine = state.delayStatusByLine,
                     onSelectSortOption = onSelectSortOption,
                     onSelectRoute = onSelectRouteTab
                 )
@@ -99,12 +95,7 @@ fun SearchResultPage(
                 RouteDetailCard(
                     route = activeRoute,
                     dataset = dataset,
-                    locale = locale,
-                    isDelayVoteConfigured = state.isDelayVoteConfigured,
-                    delayStatusByLine = state.delayStatusByLine,
-                    delayCooldownMinutesByLine = state.delayCooldownMinutesByLine,
-                    votingLineIds = state.votingLineIds,
-                    onSubmitDelayVote = onSubmitDelayVote
+                    locale = locale
                 )
             }
         }

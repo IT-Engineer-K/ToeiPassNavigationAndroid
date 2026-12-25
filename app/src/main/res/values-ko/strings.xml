@@ -150,15 +150,6 @@
     <string name="btn_ad_privacy_options">광고 개인정보 설정</string>
     <string name="data_source_attribution">데이터 출처: 일본 국토교통성 「국토수치정보(철도 데이터 N02·행정구역 데이터 N03)」(CC BY 4.0), ODPT 및 Wikidata(CC0) 가공 제작</string>
 
-    <string name="delay_report_badge">지연 제보 있음(최근 30분 %1$d건·사용자 제보)</string>
-    <string name="delay_vote_btn_delay">지연 제보</string>
-    <string name="delay_vote_btn_normal">정상 운행</string>
-    <string name="delay_vote_cooldown">제보 완료(약 %1$d분 후 다시 제보 가능)</string>
-    <string name="delay_vote_disclaimer">이용자 제보 기반 참고 정보이며 공식 운행 정보가 아닙니다.</string>
-    <string name="delay_vote_status_submitted">운행 제보가 등록되었습니다(같은 노선은 %1$d분간 재제보할 수 없습니다).</string>
-    <string name="delay_vote_status_cooldown">이 노선은 이미 제보했습니다(약 %1$d분 후 다시 제보 가능).</string>
-    <string name="delay_vote_status_failed">제보를 전송하지 못했습니다. 네트워크 상태를 확인한 후 다시 시도해 주세요.</string>
-
     <string name="sort_tab_cheapest">요금순</string>
     <string name="sort_tab_fastest">시간순</string>
     <string name="sort_tab_easiest">환승순</string>
@@ -167,7 +158,6 @@
     <string name="results_time_estimate_short">표준 예상 시각</string>
     <string name="route_list_time_range">%1$s → %2$s</string>
     <string name="route_list_transfer_count">환승 %1$d회</string>
-    <string name="route_list_delay_label">지연 제보</string>
     <string name="route_list_walk_short">도보</string>
     <string name="route_list_surcharge_tag">특급 별도</string>
     <string name="cd_sort_by">%1$s 정렬</string>
