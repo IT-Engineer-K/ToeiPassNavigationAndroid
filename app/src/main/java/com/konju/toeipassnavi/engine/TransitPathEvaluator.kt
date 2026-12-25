@@ -24,6 +24,9 @@ internal data class IndexedEdge(
     val addOnMax: Int,
     val addOnTable: List<FareTier>?,
     val isBus: Boolean,
+    val isWalk: Boolean,
+    val isNonMergeable: Boolean,
+    val isExpressSurcharge: Boolean,
     val minutes: Int,
     val km: Double,
     val km100: Int
@@ -32,6 +35,7 @@ internal data class IndexedEdge(
 internal class CompiledGraph(
     val stationIdToIdx: Map<String, Int>,
     val lineIds: Array<String>,
+    val lineIdToIdx: Map<String, Int>,
     val operators: Array<Operator>,
     val opSpecialFares: Array<Map<Long, List<SpecialFare>>?>,
     val opBfZoneSets: Array<BooleanArray?>,
@@ -145,8 +149,17 @@ internal class TransitPathEvaluator(
 
         val transferMargin = if (options.accessibleTransfer) 9 else 5
         val rideMinutes = segments.sumOf { it.minutes }
-        val transferCount = maxOf(0, segments.size - 1)
-        val totalMinutes = rideMinutes + transferCount * transferMargin
+        val transitSegmentCount = segments.count { it.lineId != TRANSFER_WALK_LINE_ID }
+        val transferCount = maxOf(0, transitSegmentCount - 1)
+        var marginWaitCount = 0
+        for (idx in 0 until segments.lastIndex) {
+            if (segments[idx].lineId != TRANSFER_WALK_LINE_ID &&
+                segments[idx + 1].lineId != TRANSFER_WALK_LINE_ID
+            ) {
+                marginWaitCount++
+            }
+        }
+        val totalMinutes = rideMinutes + marginWaitCount * transferMargin
 
         val baseMins = options.baseTimeMinutes
         val isArrivalMode = options.timeMode == TimeMode.ARRIVAL
@@ -221,7 +234,11 @@ internal class TransitPathEvaluator(
             }
 
             val lastSeg = segments.lastOrNull()
-            if (lastSeg != null && lastSeg.lineId == step.lineId) {
+            val canMergeIntoLast = lastSeg != null &&
+                lastSeg.lineId == step.lineId &&
+                step.lineId !in NON_MERGEABLE_LINE_IDS &&
+                lastSeg.stops.none { it.stationId == step.to }
+            if (canMergeIntoLast) {
                 lastSeg.toStationId = step.to
                 lastSeg.minutes += step.minutes
                 lastSeg.rawKm100 += stepKm100
@@ -518,10 +535,20 @@ internal class TransitPathEvaluator(
             seg.depTime = fareCalculator.formatMinutesToTime(cursorMins)
             cursorMins += seg.minutes
             seg.arrTime = fareCalculator.formatMinutesToTime(cursorMins)
-            if (idx < segments.lastIndex) {
+            if (idx < segments.lastIndex &&
+                seg.lineId != TRANSFER_WALK_LINE_ID &&
+                segments[idx + 1].lineId != TRANSFER_WALK_LINE_ID
+            ) {
                 seg.transferWaitMinutes = transferMargin
                 cursorMins += transferMargin
             }
         }
+    }
+
+    companion object {
+        const val TRANSFER_WALK_LINE_ID = "TRANSFER_WALK_LINE"
+        const val TOEI_BUS_MAIN_LINE_ID = "TOEI_BUS_MAIN"
+        const val SHORT_SHINKANSEN_MAX_KM = 25.0
+        val NON_MERGEABLE_LINE_IDS = setOf(TOEI_BUS_MAIN_LINE_ID, TRANSFER_WALK_LINE_ID)
     }
 }

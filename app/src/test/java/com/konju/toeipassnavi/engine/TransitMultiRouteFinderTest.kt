@@ -188,4 +188,39 @@ class TransitMultiRouteFinderTest {
         assertFalse("detour_expensive" in sigs)
         assertFalse("detour_slow" in sigs)
     }
+
+    @Test
+    fun searchRoutesListPreventsViaSelfLoopsAndShortUrbanShinkansenHijack() {
+        val cases = listOf(
+            Triple("shinjuku", "asakusa", listOf("otemachi")),
+            Triple("shibuya", "roppongi", listOf("ebisu")),
+            Triple("shibuya", "tokyo", emptyList()),
+            Triple("musashi_koganei", "haneda_airport", emptyList()),
+            Triple("shinjuku", "asakusa", listOf("tokyo"))
+        )
+        for ((fromId, toId, vias) in cases) {
+            val list = finder.searchRoutesList(
+                fromId = fromId,
+                toId = toId,
+                viaStationIds = vias,
+                options = SearchOptions(useToeiFreePass = true, includeToeiBus = true)
+            )
+            assertTrue("Expected routes for $fromId -> $toId", list.isNotEmpty())
+            for (r in list) {
+                for (seg in r.segments) {
+                    assertTrue(
+                        "Self-loop segment in $fromId -> $toId: ${seg.lineId}:${seg.fromStationId}->${seg.toStationId}",
+                        seg.fromStationId != seg.toStationId
+                    )
+                }
+                val badgeModes = r.badges.map { it.mode }
+                if (SearchMode.FASTEST in badgeModes || SearchMode.EASIEST in badgeModes) {
+                    assertTrue(
+                        "Short urban Shinkansen hijacked FASTEST/EASIEST in list for $fromId->$toId",
+                        r.segments.none { dataset.lines[it.lineId]?.isShinkansen == true }
+                    )
+                }
+            }
+        }
+    }
 }

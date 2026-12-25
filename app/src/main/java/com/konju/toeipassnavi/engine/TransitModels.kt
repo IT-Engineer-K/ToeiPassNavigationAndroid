@@ -197,6 +197,7 @@ data class TransitDataset(
         scored.sortWith(
             compareBy<ScoredStation>(
                 { it.score },
+                { it.entry.regionTier },
                 { it.entry.nameLength },
                 { it.entry.originalIndex }
             )
@@ -208,6 +209,7 @@ data class TransitDataset(
 private data class IndexedStation(
     val station: Station,
     val originalIndex: Int,
+    val regionTier: Int,
     val nameLength: Int,
     val normName: String,
     val baseName: String,
@@ -233,6 +235,7 @@ private data class IndexedStation(
             return IndexedStation(
                 station = station,
                 originalIndex = originalIndex,
+                regionTier = StationSearchMatcher.regionTier(station.area),
                 nameLength = station.name.length,
                 normName = normName,
                 baseName = baseName,
@@ -254,6 +257,30 @@ private data class ScoredStation(
 
 private object StationSearchMatcher {
     private val parenPattern = Regex("[（(].*?[)）]")
+    private val toeiCoreAreas = setOf(
+        "東京・銀座・新橋",
+        "港・六本木・赤坂",
+        "千代田・文京・飯田橋",
+        "新宿・中野・杉並",
+        "世田谷・渋谷・目黒",
+        "品川・五反田・目黒",
+        "上野・浅草・押上・江東",
+        "湾岸・豊洲・お台場",
+        "池袋・板橋・練馬・北",
+        "多摩・中央線・京王線"
+    )
+    private val tokyoAreas = setOf("東京23区", "東京都", "東京・多摩")
+    private val kantoAreas = setOf(
+        "埼玉", "埼玉県", "神奈川", "神奈川県", "千葉", "千葉県",
+        "首都圏近郊", "神奈川・埼玉・千葉", "茨城県", "栃木県", "群馬県"
+    )
+
+    fun regionTier(area: String): Int = when (area.trim()) {
+        in toeiCoreAreas -> 0
+        in tokyoAreas -> 1
+        in kantoAreas -> 2
+        else -> 3
+    }
 
     fun stripParen(text: String): String =
         parenPattern.replace(text, "").trim()
@@ -424,7 +451,16 @@ data class RouteResult(
     val primaryMode: SearchMode = SearchMode.BALANCED,
     val hasApproxFare: Boolean = segments.any { it.isApproxFare },
     val hasExpressSurcharge: Boolean = segments.any { it.requiresExpressSurcharge }
-)
+) {
+    val isShortUrbanExpress: Boolean
+        get() {
+            if (!hasExpressSurcharge) return false
+            val expressKm = segments.asSequence()
+                .filter { it.requiresExpressSurcharge }
+                .sumOf { it.km }
+            return expressKm > 0.0 && expressKm <= 25.0
+        }
+}
 
 data class PresetQuery(
     val fromStationId: String,
@@ -434,18 +470,18 @@ data class PresetQuery(
 )
 
 object DefaultPresets {
-    const val HOME_STATION_ID = "musashi_koganei"
+    const val DEFAULT_FROM_STATION_ID = "shinjuku"
     const val DEFAULT_TO_STATION_ID = "roppongi"
     const val INBOUND_DEFAULT_FROM_STATION_ID = "shinjuku"
     const val INBOUND_DEFAULT_TO_STATION_ID = "asakusa"
 
     val list: List<PresetQuery> = listOf(
-        PresetQuery("musashi_koganei", "roppongi", "武蔵小金井 → 六本木"),
-        PresetQuery("musashi_koganei", "higashi_ginza", "武蔵小金井 → 東銀座"),
-        PresetQuery("musashi_koganei", "asakusa", "武蔵小金井 → 浅草"),
-        PresetQuery("musashi_koganei", "otemachi", "武蔵小金井 → 大手町"),
-        PresetQuery("musashi_koganei", "daiba", "武蔵小金井 → お台場"),
-        PresetQuery("musashi_koganei", "haneda_airport", "武蔵小金井 → 羽田空港")
+        PresetQuery("shinjuku", "asakusa", "新宿 → 浅草"),
+        PresetQuery("tokyo", "roppongi", "東京 → 六本木"),
+        PresetQuery("shibuya", "higashi_ginza", "渋谷 → 東銀座"),
+        PresetQuery("asakusa", "daiba", "浅草 → お台場"),
+        PresetQuery("shinjuku", "haneda_airport", "新宿 → 羽田空港"),
+        PresetQuery("ikebukuro", "otemachi", "池袋 → 大手町")
     )
 
     val inboundList: List<PresetQuery> = listOf(
@@ -463,7 +499,7 @@ object DefaultPresets {
         if (TransitLocale.isJapanese(locale)) list else inboundList
 
     fun defaultFromStationId(locale: Locale = Locale.getDefault()): String =
-        if (TransitLocale.isJapanese(locale)) HOME_STATION_ID else INBOUND_DEFAULT_FROM_STATION_ID
+        if (TransitLocale.isJapanese(locale)) DEFAULT_FROM_STATION_ID else INBOUND_DEFAULT_FROM_STATION_ID
 
     fun defaultToStationId(locale: Locale = Locale.getDefault()): String =
         if (TransitLocale.isJapanese(locale)) DEFAULT_TO_STATION_ID else INBOUND_DEFAULT_TO_STATION_ID

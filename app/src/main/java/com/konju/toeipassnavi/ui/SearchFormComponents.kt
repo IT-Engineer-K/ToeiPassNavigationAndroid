@@ -24,7 +24,6 @@ import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.Elevator
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SwapVert
@@ -147,10 +146,6 @@ fun SearchFormCard(
     onPickVia: (Int) -> Unit = {},
     onAddVia: () -> Unit = {},
     onRemoveVia: (Int) -> Unit = {},
-    onToggleFavoriteVia: (String) -> Unit = {},
-    onApplyFavoriteVia: (String) -> Unit = {},
-    onRemoveFavoriteVia: (String) -> Unit = {},
-    onHomeClick: () -> Unit,
     onSwapClick: () -> Unit,
     onPickTime: () -> Unit,
     onNowClick: () -> Unit,
@@ -191,36 +186,17 @@ fun SearchFormCard(
                     modifier = Modifier.weight(1f),
                     onClick = onPickFrom
                 )
-                OutlinedButton(
-                    onClick = onHomeClick,
-                    shape = RoundedCornerShape(10.dp),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-                    modifier = Modifier.height(44.dp),
-                    border = BorderStroke(1.dp, ToeiGreenBorder),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = ToeiGreenLight,
-                        contentColor = ToeiGreenDark
-                    )
-                ) {
-                    Icon(Icons.Default.Home, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.btn_home), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                }
             }
 
             Spacer(Modifier.height(10.dp))
 
             ViaStationsSection(
                 viaStationIds = state.viaStationIds,
-                favoriteViaStationIds = state.favoriteViaStationIds,
                 dataset = state.dataset,
                 locale = locale,
                 onPickVia = onPickVia,
                 onAddVia = onAddVia,
-                onRemoveVia = onRemoveVia,
-                onToggleFavoriteVia = onToggleFavoriteVia,
-                onApplyFavoriteVia = onApplyFavoriteVia,
-                onRemoveFavoriteVia = onRemoveFavoriteVia
+                onRemoveVia = onRemoveVia
             )
 
             Spacer(Modifier.height(10.dp))

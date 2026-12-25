@@ -116,7 +116,7 @@ class TransitMultiRouteFinder(
         val rawByMode = HashMap<SearchMode, EvaluatedPath>(4)
         val anchorCandidates = ArrayList<EvaluatedPath>(4)
         for (mode in SearchMode.values()) {
-            val evaluated = evaluateWaypoints(waypoints, options, coveredEdges) { legFrom, legTo ->
+            val evaluated = evaluateWaypoints(waypoints, graph, options, coveredEdges) { legFrom, legTo, legCtx ->
                 router.findBestStepsByMode(
                     fromIdx = legFrom,
                     toIdx = legTo,
@@ -125,7 +125,8 @@ class TransitMultiRouteFinder(
                     graph = graph,
                     coveredEdges = coveredEdges,
                     lineFree = lineFree,
-                    passMode = passMode
+                    passMode = passMode,
+                    legContext = legCtx
                 )
             }
             if (evaluated != null) {
@@ -152,7 +153,7 @@ class TransitMultiRouteFinder(
 
         // Phase B: Pareto trade-off weight sweep (3 profiles always run to guarantee mid-tier diversity)
         for (profile in PARETO_PROFILES) {
-            val evaluated = evaluateWaypoints(waypoints, options, coveredEdges) { legFrom, legTo ->
+            val evaluated = evaluateWaypoints(waypoints, graph, options, coveredEdges) { legFrom, legTo, legCtx ->
                 router.findWeightedSteps(
                     fromIdx = legFrom,
                     toIdx = legTo,
@@ -165,7 +166,8 @@ class TransitMultiRouteFinder(
                     lineFree = lineFree,
                     passMode = passMode,
                     linePenalties = null,
-                    deadlineNanos = 0L
+                    deadlineNanos = 0L,
+                    legContext = legCtx
                 )
             } ?: continue
             addCandidate(
@@ -186,7 +188,7 @@ class TransitMultiRouteFinder(
 
             val penalties = computeLinePenalties(pool, graph.lineIds.size, lineIdToIdx)
             val profile = PENALTY_BASE_PROFILES[round % PENALTY_BASE_PROFILES.size]
-            val evaluated = evaluateWaypoints(waypoints, options, coveredEdges) { legFrom, legTo ->
+            val evaluated = evaluateWaypoints(waypoints, graph, options, coveredEdges) { legFrom, legTo, legCtx ->
                 router.findWeightedSteps(
                     fromIdx = legFrom,
                     toIdx = legTo,
@@ -199,7 +201,8 @@ class TransitMultiRouteFinder(
                     lineFree = lineFree,
                     passMode = passMode,
                     linePenalties = penalties,
-                    deadlineNanos = deadlineNanos
+                    deadlineNanos = deadlineNanos,
+                    legContext = legCtx
                 )
             }
             val added = if (evaluated != null) {
@@ -223,15 +226,28 @@ class TransitMultiRouteFinder(
 
     private inline fun evaluateWaypoints(
         waypoints: List<Int>,
+        graph: CompiledGraph,
         options: SearchOptions,
         coveredEdges: Set<CommuterPassEdge>,
-        legFinder: (Int, Int) -> List<RouterStep>?
+        legFinder: (Int, Int, TransitRouter.LegContext?) -> List<RouterStep>?
     ): EvaluatedPath? {
         val combinedSteps = ArrayList<RouterStep>()
+        var legContext: TransitRouter.LegContext? = null
         for (wi in 0 until waypoints.lastIndex) {
-            val legSteps = legFinder(waypoints[wi], waypoints[wi + 1]) ?: return null
+            val legSteps = legFinder(waypoints[wi], waypoints[wi + 1], legContext) ?: return null
             if (legSteps.isEmpty()) return null
             combinedSteps.addAll(legSteps)
+            val lastStep = combinedSteps.lastOrNull()
+            if (lastStep != null) {
+                val lastLineIdx = graph.lineIdToIdx[lastStep.lineId] ?: -1
+                val prevStationIdx = graph.stationIdToIdx[lastStep.from] ?: -1
+                legContext = TransitRouter.LegContext(
+                    lastLineIdx = lastLineIdx,
+                    prevStationIdx = prevStationIdx,
+                    lastIsWalk = lastStep.lineId == TransitPathEvaluator.TRANSFER_WALK_LINE_ID,
+                    hasUsedTransit = combinedSteps.any { it.lineId != TransitPathEvaluator.TRANSFER_WALK_LINE_ID }
+                )
+            }
         }
         if (combinedSteps.isEmpty()) return null
         return router.pathEvaluator.evaluatePath(combinedSteps, options, coveredEdges)
@@ -342,12 +358,16 @@ class TransitMultiRouteFinder(
             var minFare = Int.MAX_VALUE
             var fastestMinutes = Int.MAX_VALUE
             var nonExpressFastestMinutes = Int.MAX_VALUE
+            var hasNonShortExpress = false
             for (entry in pool) {
                 val r = entry.route
                 if (r.totalFare < minFare) minFare = r.totalFare
                 if (r.totalMinutes < fastestMinutes) fastestMinutes = r.totalMinutes
                 if (!r.hasExpressSurcharge && r.totalMinutes < nonExpressFastestMinutes) {
                     nonExpressFastestMinutes = r.totalMinutes
+                }
+                if (!r.isShortUrbanExpress) {
+                    hasNonShortExpress = true
                 }
             }
 
@@ -368,6 +388,7 @@ class TransitMultiRouteFinder(
                 if (entry.isAnchor) continue
                 val r = entry.route
                 if (r.signature in seenSig || entry.collapsedSignature in seenCollapsed) continue
+                if (r.isShortUrbanExpress && hasNonShortExpress) continue
                 if (r.hasExpressSurcharge && r.totalMinutes >= nonExpressFastestMinutes) continue
                 if (r.totalFare > minFare * 2.2 + 200.0 && r.totalMinutes > fastestMinutes * 1.5 + 10.0) continue
                 if (r.totalMinutes > fastestMinutes * 1.9 + 20.0 && r.totalFare >= minFare) continue

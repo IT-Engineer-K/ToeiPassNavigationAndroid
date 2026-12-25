@@ -167,10 +167,6 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
                         onPickVia = { idx -> pickerTarget = StationPickerTarget.Via(idx) },
                         onAddVia = { pickerTarget = StationPickerTarget.AddVia },
                         onRemoveVia = { idx -> viewModel.removeViaStation(idx) },
-                        onToggleFavoriteVia = { id -> viewModel.toggleFavoriteViaStation(id) },
-                        onApplyFavoriteVia = { id -> viewModel.applyFavoriteViaStation(id) },
-                        onRemoveFavoriteVia = { id -> viewModel.removeFavoriteViaStation(id) },
-                        onHomeClick = { viewModel.setHomeAsDeparture(locale) },
                         onSwapClick = { viewModel.swapStations() },
                         onPickTime = {
                             TimePickerDialog(

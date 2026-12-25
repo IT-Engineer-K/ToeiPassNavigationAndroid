@@ -287,11 +287,9 @@ class ToeiPassUiLayoutTest {
     }
 
     @Test
-    fun viaStationsSection_displaysRowsAddButtonAndFavoriteChipsAt360dp() {
+    fun viaStationsSection_displaysRowsAndAddButtonAt360dp() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val locale = Locale.JAPANESE
-        var toggledFavId: String? = null
-        var appliedFavId: String? = null
         var removedIndex: Int? = null
         var addClicked = false
 
@@ -300,15 +298,11 @@ class ToeiPassUiLayoutTest {
                 Box(modifier = Modifier.width(360.dp)) {
                     ViaStationsSection(
                         viaStationIds = listOf("shinjuku"),
-                        favoriteViaStationIds = listOf("higashi_nakano"),
                         dataset = sampleDataset,
                         locale = locale,
                         onPickVia = {},
                         onAddVia = { addClicked = true },
-                        onRemoveVia = { removedIndex = it },
-                        onToggleFavoriteVia = { toggledFavId = it },
-                        onApplyFavoriteVia = { appliedFavId = it },
-                        onRemoveFavoriteVia = {}
+                        onRemoveVia = { removedIndex = it }
                     )
                 }
             }
@@ -318,13 +312,6 @@ class ToeiPassUiLayoutTest {
         composeTestRule.onNodeWithText("新宿").assertIsDisplayed()
         composeTestRule.onNodeWithText(context.getString(R.string.btn_add_via)).assertIsDisplayed().performClick()
         assertTrue(addClicked)
-
-        composeTestRule.onNodeWithText(context.getString(R.string.favorite_via_title)).assertIsDisplayed()
-        composeTestRule.onNodeWithText("東中野").assertIsDisplayed().performClick()
-        assertTrue(appliedFavId == "higashi_nakano")
-
-        composeTestRule.onNodeWithContentDescription(context.getString(R.string.cd_favorite_via_add)).performClick()
-        assertTrue(toggledFavId == "shinjuku")
 
         composeTestRule.onNodeWithContentDescription(context.getString(R.string.cd_remove_via)).performClick()
         assertTrue(removedIndex == 0)

@@ -21,7 +21,6 @@ import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.CommuterPassStorage
 import com.konju.toeipassnavi.engine.DefaultPresets
 import com.konju.toeipassnavi.engine.Edge
-import com.konju.toeipassnavi.engine.InMemoryFavoriteViaStorage
 import com.konju.toeipassnavi.engine.InMemoryRouteHistoryStorage
 import com.konju.toeipassnavi.engine.InMemorySearchStateStorage
 import com.konju.toeipassnavi.engine.Operator
@@ -262,7 +261,7 @@ class ToeiPassViewModelTest {
         )
 
         // 明示的に国内デフォルトへ合わせてから英語へ切替 -> インバウンドデフォルトへ遷移
-        viewModel.selectFromStation(DefaultPresets.HOME_STATION_ID)
+        viewModel.selectFromStation(DefaultPresets.DEFAULT_FROM_STATION_ID)
         viewModel.selectToStation(DefaultPresets.DEFAULT_TO_STATION_ID)
         viewModel.syncDefaultStationsForLocale(Locale.ENGLISH)
         assertEquals(DefaultPresets.INBOUND_DEFAULT_FROM_STATION_ID, viewModel.uiState.value.fromStationId)
@@ -270,7 +269,7 @@ class ToeiPassViewModelTest {
 
         // 日本語へ戻すと国内デフォルトへ戻る
         viewModel.syncDefaultStationsForLocale(Locale.JAPANESE)
-        assertEquals(DefaultPresets.HOME_STATION_ID, viewModel.uiState.value.fromStationId)
+        assertEquals(DefaultPresets.DEFAULT_FROM_STATION_ID, viewModel.uiState.value.fromStationId)
         assertEquals(DefaultPresets.DEFAULT_TO_STATION_ID, viewModel.uiState.value.toStationId)
 
         // ユーザーが任意駅を選んだ後は言語切替しても上書きしない
@@ -279,12 +278,6 @@ class ToeiPassViewModelTest {
         viewModel.syncDefaultStationsForLocale(Locale.ENGLISH)
         assertEquals("shibuya", viewModel.uiState.value.fromStationId)
         assertEquals("haneda_airport", viewModel.uiState.value.toStationId)
-
-        // Hubボタンはロケールに応じて出発駅を切り替える
-        viewModel.setHomeAsDeparture(Locale.KOREAN)
-        assertEquals(DefaultPresets.INBOUND_DEFAULT_FROM_STATION_ID, viewModel.uiState.value.fromStationId)
-        viewModel.setHomeAsDeparture(Locale.JAPANESE)
-        assertEquals(DefaultPresets.HOME_STATION_ID, viewModel.uiState.value.fromStationId)
     }
 
     @Test
@@ -473,7 +466,7 @@ class ToeiPassViewModelTest {
 
         // 2) 保存状態が空でも履歴があれば履歴先頭を復元し、英語切替ガードを維持する
         val historyOnlyStore = InMemoryRouteHistoryStorage(
-            listOf(RouteHistoryEntry(DefaultPresets.HOME_STATION_ID, DefaultPresets.DEFAULT_TO_STATION_ID, 5000L))
+            listOf(RouteHistoryEntry("musashi_koganei", DefaultPresets.DEFAULT_TO_STATION_ID, 5000L))
         )
         val historyVm = ToeiPassViewModel(
             application = Application(),
@@ -486,10 +479,10 @@ class ToeiPassViewModelTest {
             computeDispatcher = testDispatcher,
             searchStateStore = InMemorySearchStateStorage()
         )
-        assertEquals(DefaultPresets.HOME_STATION_ID, historyVm.uiState.value.fromStationId)
+        assertEquals("musashi_koganei", historyVm.uiState.value.fromStationId)
         assertEquals(DefaultPresets.DEFAULT_TO_STATION_ID, historyVm.uiState.value.toStationId)
         historyVm.syncDefaultStationsForLocale(Locale.ENGLISH)
-        assertEquals(DefaultPresets.HOME_STATION_ID, historyVm.uiState.value.fromStationId)
+        assertEquals("musashi_koganei", historyVm.uiState.value.fromStationId)
         assertEquals(DefaultPresets.DEFAULT_TO_STATION_ID, historyVm.uiState.value.toStationId)
 
         // 3) 保存状態に無効駅IDが含まれていても安全にフォールバックする
@@ -506,7 +499,7 @@ class ToeiPassViewModelTest {
             computeDispatcher = testDispatcher,
             searchStateStore = invalidSavedStore
         )
-        assertEquals(DefaultPresets.HOME_STATION_ID, fallbackVm.uiState.value.fromStationId)
+        assertEquals(DefaultPresets.DEFAULT_FROM_STATION_ID, fallbackVm.uiState.value.fromStationId)
         assertEquals("tokyo", fallbackVm.uiState.value.toStationId)
 
         // 4) 旧TOKYO_SUBWAY_TICKET保存状態からの起動時はTOEI_FREE_PASSへ安全フォールバックする
@@ -561,7 +554,6 @@ class ToeiPassViewModelTest {
         )
         val historyStore = InMemoryRouteHistoryStorage()
         val stateStore = InMemorySearchStateStorage()
-        val favStore = InMemoryFavoriteViaStorage()
 
         val vm = ToeiPassViewModel(
             application = Application(),
@@ -572,15 +564,14 @@ class ToeiPassViewModelTest {
             routeHistoryStore = historyStore,
             initialDataset = dataset,
             computeDispatcher = testDispatcher,
-            searchStateStore = stateStore,
-            favoriteViaStore = favStore
+            searchStateStore = stateStore
         )
 
         // 起動直後は View 1 (INPUT) で自動検索されない
         assertEquals(SearchScreenPage.INPUT, vm.uiState.value.currentPage)
         assertTrue(vm.uiState.value.routes.isEmpty())
 
-        // 駅・自宅・入替・モード・オプション変更のみでは自動検索・遷移・履歴記録されない
+        // 駅・入替・モード・オプション変更のみでは自動検索・遷移・履歴記録されない
         vm.selectFromStation("shinjuku")
         vm.selectToStation("asakusa")
         vm.addViaStation("roppongi")
@@ -598,24 +589,13 @@ class ToeiPassViewModelTest {
         assertTrue(vm.uiState.value.routes.isEmpty())
         assertTrue(vm.uiState.value.searchHistory.isEmpty())
 
-        // お気に入り途中駅トグル・永続化・ワンタップ適用
-        vm.toggleFavoriteViaStation("roppongi")
-        assertEquals(listOf("roppongi"), vm.uiState.value.favoriteViaStationIds)
-        assertEquals(listOf("roppongi"), favStore.loadFavorites())
-        // すでに viaStationIds に入っている roppongi をチップタップすると削除トグル
-        vm.applyFavoriteViaStation("roppongi")
-        assertEquals(listOf("otemachi"), vm.uiState.value.viaStationIds)
-        // もう一度タップで再挿入
-        vm.applyFavoriteViaStation("roppongi")
-        assertEquals(listOf("otemachi", "roppongi"), vm.uiState.value.viaStationIds)
-
         // 検索実行ボタンで View 2 (RESULTS) へ遷移し履歴に記録される
         vm.submitSearch()
         advanceUntilIdle()
         assertEquals(SearchScreenPage.RESULTS, vm.uiState.value.currentPage)
         assertTrue(vm.uiState.value.routes.isNotEmpty())
         assertEquals(1, vm.uiState.value.searchHistory.size)
-        assertEquals(listOf("otemachi", "roppongi"), vm.uiState.value.searchHistory[0].viaStationIds)
+        assertEquals(listOf("roppongi", "otemachi"), vm.uiState.value.searchHistory[0].viaStationIds)
 
         // 戻る操作で INPUT へ復帰
         vm.navigateBackToInput()

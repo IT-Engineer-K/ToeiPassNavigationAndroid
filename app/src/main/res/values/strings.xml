@@ -18,10 +18,7 @@
     <string name="via_summary_prefix">経由</string>
     <string name="via_summary_format">%1$s → (経由: %2$s) → %3$s</string>
     <string name="btn_add_via">途中駅を追加</string>
-    <string name="favorite_via_title">よく使う途中駅</string>
     <string name="picker_via_title">途中駅を選択</string>
-    <string name="cd_favorite_via_add">よく使う途中駅に登録</string>
-    <string name="cd_favorite_via_remove">よく使う途中駅から解除</string>
     <string name="cd_remove_via">途中駅を削除</string>
     <string name="via_error_max_limit">途中駅は最大%1$d駅まで指定できます。</string>
     <string name="via_error_same_endpoint">出発駅・到着駅と同じ駅は途中駅に追加できません。</string>
@@ -29,7 +26,6 @@
     <string name="results_condition_meta_time">%1$s%2$s</string>
     <string name="results_meta_time_dep_suffix">発</string>
     <string name="results_meta_time_arr_suffix">着</string>
-    <string name="btn_home">自宅</string>
     <string name="btn_swap">入替</string>
     <string name="cd_search_station">駅を検索</string>
     <string name="cd_select_time">時刻選択</string>

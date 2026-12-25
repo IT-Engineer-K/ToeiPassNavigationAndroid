@@ -43,6 +43,15 @@ class StationSearchTest {
         assertEquals("shinjuku", dataset.filterStations("新宿").first().id)
         assertEquals("shinagawa", dataset.filterStations("品川").first().id)
 
+        // Bug 5 regression: Tokyo/Toei parenthesized hubs outrank regional stations
+        assertEquals("otemachi", dataset.filterStations("大手町").first().id)
+        assertEquals("daimon", dataset.filterStations("大門").first().id)
+        assertEquals("kasuga", dataset.filterStations("春日").first().id)
+        assertEquals("ogawamachi", dataset.filterStations("小川町").first().id)
+        assertEquals("okubo", dataset.filterStations("大久保").first().id)
+        assertEquals("otemachi", dataset.filterStations("おおてまち").first().id)
+        assertEquals("takada_2", dataset.filterStations("高田（新潟）").first().id)
+
         // area（"東京23区"）のみ一致する駅は名前一致駅より後ろに配置される
         val bigSightIdx = tokyoResults.indexOfFirst { it.id == "tokyo_big_sight" }
         val shibuyaIdx = tokyoResults.indexOfFirst { it.id == "shibuya" }

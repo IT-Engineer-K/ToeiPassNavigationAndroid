@@ -38,10 +38,6 @@ import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.CommuterPassStorage
 import com.konju.toeipassnavi.engine.CommuterPassStore
 import com.konju.toeipassnavi.engine.DefaultPresets
-import com.konju.toeipassnavi.engine.FavoriteViaCodec
-import com.konju.toeipassnavi.engine.FavoriteViaStorage
-import com.konju.toeipassnavi.engine.FavoriteViaStore
-import com.konju.toeipassnavi.engine.InMemoryFavoriteViaStorage
 import com.konju.toeipassnavi.engine.InMemoryRouteHistoryStorage
 import com.konju.toeipassnavi.engine.InMemorySearchStateStorage
 import com.konju.toeipassnavi.engine.PassMode
@@ -89,7 +85,6 @@ class ToeiPassViewModel internal constructor(
     initialDataset: TransitDataset? = null,
     private val computeDispatcher: CoroutineDispatcher = Dispatchers.Default,
     private val searchStateStore: SearchStateStorage = InMemorySearchStateStorage(),
-    private val favoriteViaStore: FavoriteViaStorage = InMemoryFavoriteViaStorage(),
     internal val adManager: AdManager? = null,
     internal val houseAdController: HouseAdController? = null,
     internal val houseAdCooldownTracker: HouseAdCooldownTracker? = null,
@@ -151,7 +146,6 @@ class ToeiPassViewModel internal constructor(
         loadDatasetOnInit = true,
         routeHistoryStore = RouteHistoryStore(application),
         searchStateStore = SearchStateStore(application),
-        favoriteViaStore = FavoriteViaStore(application),
         adManager = deps.adManager,
         houseAdController = deps.houseController,
         houseAdCooldownTracker = deps.cooldownTracker,
@@ -177,7 +171,6 @@ class ToeiPassViewModel internal constructor(
         val initialLocale = resolveCurrentLocale()
         val loadedHistory = routeHistoryStore.loadHistory()
         val savedState = searchStateStore.loadState()
-        val loadedFavorites = favoriteViaStore.loadFavorites()
         val initialStations = ToeiPassStatePersistence.resolveInitialStations(
             savedState = savedState,
             history = loadedHistory,
@@ -195,7 +188,6 @@ class ToeiPassViewModel internal constructor(
                 fromStationId = initialStations.fromStationId,
                 toStationId = initialStations.toStationId,
                 viaStationIds = initialVia,
-                favoriteViaStationIds = loadedFavorites,
                 searchedFromStationId = initialStations.fromStationId,
                 searchedToStationId = initialStations.toStationId,
                 searchedViaStationIds = initialVia,
@@ -267,13 +259,6 @@ class ToeiPassViewModel internal constructor(
             toId = validatedStations.toStationId,
             isValidStationId = { dataset.getStation(it) != null }
         )
-        val normalizedFavorites = FavoriteViaCodec.normalize(
-            entries = _uiState.value.favoriteViaStationIds,
-            isValidStationId = { dataset.getStation(it) != null }
-        )
-        if (persistNormalized && normalizedFavorites != _uiState.value.favoriteViaStationIds) {
-            favoriteViaStore.saveFavorites(normalizedFavorites)
-        }
         _uiState.update {
             it.copy(
                 isLoading = false,
@@ -281,7 +266,6 @@ class ToeiPassViewModel internal constructor(
                 fromStationId = validatedStations.fromStationId,
                 toStationId = validatedStations.toStationId,
                 viaStationIds = normalizedVia,
-                favoriteViaStationIds = normalizedFavorites,
                 searchedFromStationId = validatedStations.fromStationId,
                 searchedToStationId = validatedStations.toStationId,
                 searchedViaStationIds = normalizedVia,
@@ -436,7 +420,7 @@ class ToeiPassViewModel internal constructor(
         }
         val isJa = TransitLocale.isJapanese(locale)
         val shouldSwitchToInbound = !isJa &&
-            state.fromStationId == DefaultPresets.HOME_STATION_ID &&
+            state.fromStationId == DefaultPresets.DEFAULT_FROM_STATION_ID &&
             state.toStationId == DefaultPresets.DEFAULT_TO_STATION_ID
         val shouldSwitchToDomestic = isJa &&
             state.fromStationId == DefaultPresets.INBOUND_DEFAULT_FROM_STATION_ID &&
@@ -449,17 +433,6 @@ class ToeiPassViewModel internal constructor(
                 )
             }
         }
-    }
-
-    fun setHomeAsDeparture(locale: Locale = resolveCurrentLocale()) {
-        val homeId = DefaultPresets.defaultFromStationId(locale)
-        _uiState.update { state ->
-            state.copy(
-                fromStationId = homeId,
-                viaStationIds = state.viaStationIds.filterNot { it == homeId }
-            )
-        }
-        persistSearchState()
     }
 
     fun swapStations() {
@@ -534,39 +507,6 @@ class ToeiPassViewModel internal constructor(
         val updated = state.viaStationIds.filterIndexed { i, _ -> i != index }
         _uiState.update { it.copy(viaStationIds = updated) }
         persistSearchState()
-    }
-
-    fun toggleFavoriteViaStation(stationId: String) {
-        val ds = _uiState.value.dataset
-        val updated = FavoriteViaCodec.toggleFavorite(
-            current = _uiState.value.favoriteViaStationIds,
-            stationId = stationId,
-            isValidStationId = { id -> ds == null || ds.getStation(id) != null }
-        )
-        favoriteViaStore.saveFavorites(updated)
-        _uiState.update { it.copy(favoriteViaStationIds = updated) }
-    }
-
-    fun removeFavoriteViaStation(stationId: String) {
-        val ds = _uiState.value.dataset
-        val updated = FavoriteViaCodec.removeFavorite(
-            current = _uiState.value.favoriteViaStationIds,
-            stationId = stationId,
-            isValidStationId = { id -> ds == null || ds.getStation(id) != null }
-        )
-        favoriteViaStore.saveFavorites(updated)
-        _uiState.update { it.copy(favoriteViaStationIds = updated) }
-    }
-
-    fun applyFavoriteViaStation(stationId: String) {
-        val id = stationId.trim()
-        if (id.isEmpty()) return
-        val existingIndex = _uiState.value.viaStationIds.indexOf(id)
-        if (existingIndex >= 0) {
-            removeViaStation(existingIndex)
-        } else {
-            addViaStation(id)
-        }
     }
 
     fun submitSearch() {

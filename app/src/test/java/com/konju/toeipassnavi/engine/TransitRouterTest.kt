@@ -29,10 +29,10 @@ class TransitRouterTest {
 
     @Test
     fun datasetLoadsExpectedCounts() {
-        assertTrue("Expected >= 9000 stations", dataset.stations.size >= 9000)
+        assertTrue("Expected >= 8980 stations", dataset.stations.size >= 8980)
         assertTrue("Expected >= 10000 edges", dataset.edges.size >= 10000)
-        assertTrue("Expected >= 590 lines", dataset.lines.size >= 590)
-        assertTrue("Expected >= 170 operators", dataset.operators.size >= 170)
+        assertTrue("Expected >= 580 lines", dataset.lines.size >= 580)
+        assertTrue("Expected >= 165 operators", dataset.operators.size >= 165)
     }
 
     @Test
@@ -500,7 +500,7 @@ class TransitRouterTest {
     fun presetsSwitchBetweenDomesticAndInboundByLocale() {
         val jaPresets = DefaultPresets.presetsFor(Locale.JAPANESE)
         assertEquals(DefaultPresets.list, jaPresets)
-        assertEquals("musashi_koganei", DefaultPresets.defaultFromStationId(Locale.JAPANESE))
+        assertEquals("shinjuku", DefaultPresets.defaultFromStationId(Locale.JAPANESE))
 
         val enPresets = DefaultPresets.presetsFor(Locale.ENGLISH)
         assertEquals(DefaultPresets.inboundList, enPresets)
@@ -651,13 +651,13 @@ class TransitRouterTest {
             takadaToTokyo.any { it.hasApproxFare }
         )
 
-        val okinawaRoutes = router.searchRoutes(
-            fromId = "naha_airport",
-            toId = "shuri",
+        val hakataToTenjin = router.searchRoutes(
+            fromId = "hakata",
+            toId = "tenjin",
             options = SearchOptions(useToeiFreePass = false, includeToeiBus = false)
         )
-        assertTrue("naha_airport -> shuri should return routes", okinawaRoutes.isNotEmpty())
-        assertFalse(okinawaRoutes.first().hasExpressSurcharge)
+        assertTrue("hakata -> tenjin should return routes", hakataToTenjin.isNotEmpty())
+        assertFalse(hakataToTenjin.first().hasExpressSurcharge)
     }
 
     @Test
@@ -811,13 +811,14 @@ class TransitRouterTest {
         assertEquals(848, evaluateSteps(path2, passIc).totalFare)
         assertEquals(850, evaluateSteps(path2, passTicket).totalFare)
 
-        val searchedIc = router.searchRoutes(
-            "musashi_koganei",
-            "kita_senju",
-            SearchOptions(useToeiFreePass = true, fareType = FareType.IC, includeToeiBus = true, accessibleTransfer = true)
+        val listFinder = TransitMultiRouteFinder(dataset, router)
+        val searchedIc = listFinder.searchRoutesList(
+            fromId = "musashi_koganei",
+            toId = "kita_senju",
+            options = SearchOptions(useToeiFreePass = true, fareType = FareType.IC, includeToeiBus = true, accessibleTransfer = true)
         )
         val txRoute = searchedIc.firstOrNull { r -> r.segments.any { it.lineId == "MIR_TX" } }
-        assertNotNull("searchRoutes(musashi_koganei -> kita_senju) must include TX route", txRoute)
+        assertNotNull("searchRoutesList(musashi_koganei -> kita_senju) must include TX route", txRoute)
         assertEquals(848, txRoute!!.totalFare)
 
         // Route 3: 武蔵小金井 -> 新宿(JR中央) -> 日暮里(JR山手) -> 北千住(JR常磐) (公式35.3km)

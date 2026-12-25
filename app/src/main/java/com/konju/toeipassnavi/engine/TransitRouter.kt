@@ -31,13 +31,23 @@ class TransitRouter(private val dataset: TransitDataset) {
         val addOnTableKm100: Int,
         val addOnTableFare: Int,
         val busSegAllCovered: Boolean,
+        val lastIsWalk: Boolean,
+        val hasUsedTransit: Boolean,
         val rideMinutes: Int,
         val transferCount: Int,
+        val marginWaitCount: Int,
         val cumPenalty: Long = 0L,
         val score: Long
     ) : Comparable<SearchNode> {
         override fun compareTo(other: SearchNode): Int = score.compareTo(other.score)
     }
+
+    internal data class LegContext(
+        val lastLineIdx: Int,
+        val prevStationIdx: Int,
+        val lastIsWalk: Boolean,
+        val hasUsedTransit: Boolean
+    )
 
     internal val fareCalculator = TransitFareCalculator(dataset)
     internal val pathEvaluator = TransitPathEvaluator(dataset, fareCalculator)
@@ -123,6 +133,9 @@ class TransitRouter(private val dataset: TransitDataset) {
             val fareGroupId = fareCalculator.fareGroupId(line.operatorId, edge.lineId)
             val fareGroupIdx = fareGroupIdToIdx.getOrPut(fareGroupId) { fareGroupIdToIdx.size }
             val isBus = fareCalculator.isFlatPerSegmentGroup(fareGroupId)
+            val isWalk = edge.lineId == TransitPathEvaluator.TRANSFER_WALK_LINE_ID
+            val isNonMergeable = edge.lineId in TransitPathEvaluator.NON_MERGEABLE_LINE_IDS
+            val isExpressSurcharge = line.needsExpressSurcharge
             val km100 = fareCalculator.kmToKm100(edge.km)
             val fareClassCode = when (line.fareClass) {
                 "local" -> 1
@@ -145,6 +158,9 @@ class TransitRouter(private val dataset: TransitDataset) {
                     addOnMax = edge.addOnMax,
                     addOnTable = addOnTable,
                     isBus = isBus,
+                    isWalk = isWalk,
+                    isNonMergeable = isNonMergeable,
+                    isExpressSurcharge = isExpressSurcharge,
                     minutes = edge.minutes,
                     km = edge.km,
                     km100 = km100
@@ -165,6 +181,9 @@ class TransitRouter(private val dataset: TransitDataset) {
                     addOnMax = edge.addOnMax,
                     addOnTable = addOnTable,
                     isBus = isBus,
+                    isWalk = isWalk,
+                    isNonMergeable = isNonMergeable,
+                    isExpressSurcharge = isExpressSurcharge,
                     minutes = edge.minutes,
                     km = edge.km,
                     km100 = km100
@@ -173,7 +192,7 @@ class TransitRouter(private val dataset: TransitDataset) {
         }
 
         val adj = Array(stationCount) { idx -> tempAdj[idx].toTypedArray() }
-        val built = CompiledGraph(stationIdToIdx, lineIds, operators, opSpecialFares, opBfZoneSets, adj)
+        val built = CompiledGraph(stationIdToIdx, lineIds, lineIdToIdx, operators, opSpecialFares, opBfZoneSets, adj)
         if (includeToeiBus) {
             cachedGraphWithBus = built
         } else {
@@ -209,7 +228,8 @@ class TransitRouter(private val dataset: TransitDataset) {
         graph: CompiledGraph,
         coveredEdges: Set<CommuterPassEdge>,
         lineFree: BooleanArray,
-        passMode: PassMode
+        passMode: PassMode,
+        legContext: LegContext? = null
     ): List<RouterStep>? {
         val (fareW, timeW, transferW) = modeWeights(mode)
         return findWeightedSteps(
@@ -222,7 +242,8 @@ class TransitRouter(private val dataset: TransitDataset) {
             graph = graph,
             coveredEdges = coveredEdges,
             lineFree = lineFree,
-            passMode = passMode
+            passMode = passMode,
+            legContext = legContext
         )
     }
 
@@ -238,12 +259,21 @@ class TransitRouter(private val dataset: TransitDataset) {
         lineFree: BooleanArray,
         passMode: PassMode,
         linePenalties: IntArray? = null,
-        deadlineNanos: Long = 0L
+        deadlineNanos: Long = 0L,
+        legContext: LegContext? = null
     ): List<RouterStep>? {
         if (fromIdx == toIdx) return emptyList()
         val transferMargin = if (options.accessibleTransfer) 9 else 5
         val isTicket = options.fareType == FareType.TICKET
         val hasCommuterPass = coveredEdges.isNotEmpty()
+        val expressEntryPenalty =
+            SHINKANSEN_PENALTY_YEN * fareW +
+                SHINKANSEN_PENALTY_MINUTES * timeW +
+                SHINKANSEN_PENALTY_TRANSFERS * transferW
+        val initialLineIdx = legContext?.lastLineIdx ?: -1
+        val initialPrevStationIdx = legContext?.prevStationIdx ?: -1
+        val initialIsWalk = legContext?.lastIsWalk ?: false
+        val initialHasUsedTransit = legContext?.hasUsedTransit ?: false
         val stationIdByIdx = Array(graph.adj.size) { "" }
         for ((id, idx) in graph.stationIdToIdx) {
             stationIdByIdx[idx] = id
@@ -255,7 +285,7 @@ class TransitRouter(private val dataset: TransitDataset) {
                 parent = null,
                 step = null,
                 stationIdx = fromIdx,
-                lastLineIdx = -1,
+                lastLineIdx = initialLineIdx,
                 currentFareGroupIdx = -1,
                 committedFare = 0,
                 currentOpFare = 0,
@@ -274,8 +304,11 @@ class TransitRouter(private val dataset: TransitDataset) {
                 addOnTableKm100 = 0,
                 addOnTableFare = 0,
                 busSegAllCovered = false,
+                lastIsWalk = initialIsWalk,
+                hasUsedTransit = initialHasUsedTransit,
                 rideMinutes = 0,
                 transferCount = 0,
+                marginWaitCount = 0,
                 score = 0L
             )
         )
@@ -290,8 +323,10 @@ class TransitRouter(private val dataset: TransitDataset) {
             val current = queue.poll() ?: break
             if (current.score >= bestFinalScore) break
 
-            if (current.lastLineIdx != -1) {
-                val currentKey = (current.stationIdx.toLong() shl 20) or current.lastLineIdx.toLong()
+            if (current.parent != null && current.lastLineIdx != -1) {
+                val currentKey = (current.stationIdx.toLong() shl 21) or
+                    (current.lastLineIdx.toLong() shl 1) or
+                    (if (current.hasUsedTransit) 1L else 0L)
                 val recorded = bestScoreAtState[currentKey]
                 if (recorded != null && current.score > recorded) continue
             }
@@ -310,12 +345,30 @@ class TransitRouter(private val dataset: TransitDataset) {
             val neighbors = graph.adj[current.stationIdx]
             for (edge in neighbors) {
                 if (edge.toIdx == parentStationIdx) continue
+                if (current.lastIsWalk && edge.isWalk) continue
 
-                val sameLine = current.lastLineIdx == edge.lineIdx
-                val nextTransferCount =
-                    if (current.lastLineIdx != -1 && !sameLine) current.transferCount + 1 else current.transferCount
+                val isInitialUTurn = current.parent == null &&
+                    initialPrevStationIdx >= 0 &&
+                    edge.toIdx == initialPrevStationIdx &&
+                    current.lastLineIdx == edge.lineIdx
+                val sameLine = current.lastLineIdx == edge.lineIdx &&
+                    !edge.isNonMergeable &&
+                    !isInitialUTurn
+
+                var nextTransferCount = current.transferCount
+                var nextMarginWaitCount = current.marginWaitCount
+                var nextHasUsedTransit = current.hasUsedTransit
+                if (!edge.isWalk) {
+                    if (current.hasUsedTransit && !sameLine) {
+                        nextTransferCount += 1
+                        if (!current.lastIsWalk) {
+                            nextMarginWaitCount += 1
+                        }
+                    }
+                    nextHasUsedTransit = true
+                }
                 val nextRideMinutes = current.rideMinutes + edge.minutes
-                val nextTotalMinutes = nextRideMinutes + nextTransferCount * transferMargin
+                val nextTotalMinutes = nextRideMinutes + nextMarginWaitCount * transferMargin
 
                 val stepCovered = lineFree[edge.lineIdx] || (
                     hasCommuterPass &&
@@ -510,12 +563,15 @@ class TransitRouter(private val dataset: TransitDataset) {
                 }
 
                 val nextTotalFare = nextCommittedFare + nextCurrentOpFare
-                val stepPenalty = if (!sameLine && linePenalties != null) linePenalties[edge.lineIdx].toLong() else 0L
-                val nextCumPenalty = current.cumPenalty + stepPenalty
+                val routePenalty = if (!sameLine && linePenalties != null) linePenalties[edge.lineIdx].toLong() else 0L
+                val expressPenalty = if (!edge.isWalk && !sameLine && edge.isExpressSurcharge) expressEntryPenalty else 0L
+                val nextCumPenalty = current.cumPenalty + routePenalty + expressPenalty
                 val score = nextTotalFare * fareW + nextTotalMinutes * timeW + nextTransferCount * transferW + nextCumPenalty
                 if (score >= bestFinalScore) continue
 
-                val stateKey = (edge.toIdx.toLong() shl 20) or edge.lineIdx.toLong()
+                val stateKey = (edge.toIdx.toLong() shl 21) or
+                    (edge.lineIdx.toLong() shl 1) or
+                    (if (nextHasUsedTransit) 1L else 0L)
                 val prevBest = bestScoreAtState[stateKey]
                 if (prevBest != null && prevBest <= score) continue
 
@@ -556,8 +612,11 @@ class TransitRouter(private val dataset: TransitDataset) {
                         addOnTableKm100 = nextAddOnTableKm100,
                         addOnTableFare = nextAddOnTableFare,
                         busSegAllCovered = nextBusAllCovered,
+                        lastIsWalk = edge.isWalk,
+                        hasUsedTransit = nextHasUsedTransit,
                         rideMinutes = nextRideMinutes,
                         transferCount = nextTransferCount,
+                        marginWaitCount = nextMarginWaitCount,
                         cumPenalty = nextCumPenalty,
                         score = score
                     )
@@ -609,6 +668,7 @@ class TransitRouter(private val dataset: TransitDataset) {
 
         return buildUniqueResults { mode ->
             val combinedSteps = ArrayList<RouterStep>()
+            var legContext: LegContext? = null
             for (leg in 0 until waypoints.lastIndex) {
                 val legSteps = findBestStepsByMode(
                     fromIdx = waypoints[leg],
@@ -618,9 +678,21 @@ class TransitRouter(private val dataset: TransitDataset) {
                     graph = graph,
                     coveredEdges = coveredEdges,
                     lineFree = lineFree,
-                    passMode = passMode
+                    passMode = passMode,
+                    legContext = legContext
                 ) ?: return@buildUniqueResults null
                 combinedSteps.addAll(legSteps)
+                val lastStep = combinedSteps.lastOrNull()
+                if (lastStep != null) {
+                    val lastLineIdx = graph.lineIdToIdx[lastStep.lineId] ?: -1
+                    val prevStationIdx = graph.stationIdToIdx[lastStep.from] ?: -1
+                    legContext = LegContext(
+                        lastLineIdx = lastLineIdx,
+                        prevStationIdx = prevStationIdx,
+                        lastIsWalk = lastStep.lineId == TransitPathEvaluator.TRANSFER_WALK_LINE_ID,
+                        hasUsedTransit = combinedSteps.any { it.lineId != TransitPathEvaluator.TRANSFER_WALK_LINE_ID }
+                    )
+                }
             }
             if (combinedSteps.isEmpty()) return@buildUniqueResults null
             pathEvaluator.evaluatePath(combinedSteps, options, coveredEdges)
@@ -663,14 +735,27 @@ class TransitRouter(private val dataset: TransitDataset) {
             fareCalculator.isLineFreeWithPass(line.operatorId, passMode)
         }
 
+    internal fun isShortUrbanExpressPath(evaluated: EvaluatedPath): Boolean {
+        val expressKm = evaluated.segments.asSequence()
+            .filter { it.requiresExpressSurcharge }
+            .sumOf { it.km }
+        return expressKm > 0.0 && expressKm <= TransitPathEvaluator.SHORT_SHINKANSEN_MAX_KM
+    }
+
     internal fun pickBestEvaluatedForMode(
         mode: SearchMode,
         candidates: List<EvaluatedPath>,
         fallback: EvaluatedPath?
     ): EvaluatedPath? {
         if (candidates.isEmpty() || mode == SearchMode.BALANCED) return fallback
-        var best = fallback ?: candidates.first()
-        for (c in candidates) {
+        val nonShortExpress = candidates.filterNot { isShortUrbanExpressPath(it) }
+        val pool = if (nonShortExpress.isNotEmpty()) nonShortExpress else candidates
+        var best = if (fallback != null && (nonShortExpress.isEmpty() || !isShortUrbanExpressPath(fallback))) {
+            fallback
+        } else {
+            pool.first()
+        }
+        for (c in pool) {
             val better = when (mode) {
                 SearchMode.CHEAPEST ->
                     c.totalFare < best.totalFare ||
@@ -746,6 +831,9 @@ class TransitRouter(private val dataset: TransitDataset) {
 
     companion object {
         const val MAX_VIA_STATIONS = 3
+        private const val SHINKANSEN_PENALTY_YEN = 870L
+        private const val SHINKANSEN_PENALTY_MINUTES = 10L
+        private const val SHINKANSEN_PENALTY_TRANSFERS = 1L
 
         /**
          * 選択されたルート結果から定期券区間として登録するエッジ一覧を抽出する。
