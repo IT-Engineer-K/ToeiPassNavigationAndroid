@@ -40,6 +40,7 @@ import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.ui.theme.SlateMuted
 import com.konju.toeipassnavi.ui.theme.SlateBg
 import com.konju.toeipassnavi.ui.theme.ToeiGreen
+import io.github.itengineerk.billing.compose.rememberEntitlementState
 import java.util.Locale
 
 private sealed interface StationPickerTarget {
@@ -53,6 +54,8 @@ private sealed interface StationPickerTarget {
 @Composable
 fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsState()
+    val liveEntitlement by rememberEntitlementState(viewModel.billingGateway)
+    val effectiveIsAdFree = state.entitlement.isAdFree || liveEntitlement.isAdFree
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val locale = remember(configuration) {
@@ -78,8 +81,8 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
         scrollState.scrollTo(0)
     }
 
-    LaunchedEffect(activity, state.entitlement.isAdFree) {
-        if (activity != null && !state.entitlement.isAdFree) {
+    LaunchedEffect(activity, effectiveIsAdFree) {
+        if (activity != null && !effectiveIsAdFree) {
             viewModel.gatherConsentAndInitAds(activity)
         }
     }
@@ -96,8 +99,14 @@ fun ToeiPassScreen(viewModel: ToeiPassViewModel = viewModel()) {
         containerColor = SlateBg,
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         bottomBar = {
-            if (state.shouldShowBannerAds) {
-                AdBannerBar(onOpenRemoveAds = { showSettingsSheet = true })
+            if (state.shouldShowBannerAds && !effectiveIsAdFree) {
+                AdBannerBar(
+                    adManager = viewModel.adManager,
+                    houseAdController = viewModel.houseAdController,
+                    cooldownTracker = viewModel.houseAdCooldownTracker,
+                    locale = locale,
+                    onOpenRemoveAds = { showSettingsSheet = true }
+                )
             }
         }
     ) { innerPadding ->

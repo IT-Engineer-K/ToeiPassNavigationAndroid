@@ -7,12 +7,15 @@ import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -38,20 +41,23 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.os.LocaleListCompat
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdSize
-import com.google.android.gms.ads.AdView
 import com.konju.toeipassnavi.BuildConfig
 import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.ui.theme.AccentBlue
@@ -62,6 +68,13 @@ import com.konju.toeipassnavi.ui.theme.ToeiGreen
 import com.konju.toeipassnavi.ui.theme.ToeiGreenBorder
 import com.konju.toeipassnavi.ui.theme.ToeiGreenDark
 import com.konju.toeipassnavi.ui.theme.ToeiGreenLight
+import io.github.itengineerk.ads.compose.AdaptiveBannerWithHouseFallback
+import io.github.itengineerk.ads.core.AdManager
+import io.github.itengineerk.ads.house.HouseAdController
+import io.github.itengineerk.ads.house.HouseAdCooldownTracker
+import io.github.itengineerk.ads.house.HouseAdFormat
+import io.github.itengineerk.ads.house.HouseAdItem
+import java.util.Locale
 
 internal tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
@@ -83,14 +96,20 @@ private val APP_LANGUAGES = listOf(
 )
 
 /**
- * 画面下部に配置するアダプティブバナー広告。
+ * 画面下部に配置するアダプティブバナー広告（AdMob プライマリ＋`:ads-house-catalog` 自社広告フォールバック）。
  * 課金解除済み (isAdFree == true) または同意未取得時は呼び出し元で描画をスキップする。
  */
 @Composable
 fun AdBannerBar(
+    adManager: AdManager?,
+    houseAdController: HouseAdController?,
+    cooldownTracker: HouseAdCooldownTracker?,
+    locale: Locale,
     onOpenRemoveAds: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (adManager == null || houseAdController == null) return
+
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = Color.White,
@@ -135,28 +154,114 @@ fun AdBannerBar(
                     }
                 }
             }
-            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                val widthDp = maxWidth.value.toInt()
-                if (widthDp > 0) {
-                    key(widthDp) {
-                        AndroidView(
-                            modifier = Modifier.fillMaxWidth(),
-                            factory = { ctx ->
-                                AdView(ctx).apply {
-                                    adUnitId = BuildConfig.ADMOB_BANNER_AD_UNIT_ID
-                                    setAdSize(
-                                        AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
-                                            ctx,
-                                            widthDp
-                                        )
-                                    )
-                                    loadAd(AdRequest.Builder().build())
-                                }
-                            },
-                            onRelease = { it.destroy() }
+            AdaptiveBannerWithHouseFallback(
+                adManager = adManager,
+                adUnitId = BuildConfig.ADMOB_BANNER_AD_UNIT_ID,
+                houseAdController = houseAdController,
+                modifier = Modifier.fillMaxWidth(),
+                cooldownTracker = cooldownTracker,
+                houseAdFormat = HouseAdFormat.BANNER,
+                locale = locale,
+                houseContent = { item, _ ->
+                    ToeiHouseBannerContent(item = item)
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun ToeiHouseBannerContent(item: HouseAdItem) {
+    val descriptionText = buildString {
+        if (item.badgeText.isNotBlank()) {
+            append(item.badgeText)
+            append(": ")
+        }
+        append(item.title)
+        if (item.description.isNotBlank()) {
+            append(". ")
+            append(item.description)
+        }
+    }
+
+    Surface(
+        color = Color(0xFFF8FAFC),
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 4.dp)
+            .defaultMinSize(minHeight = 52.dp)
+            .border(1.dp, SlateBorder, RoundedCornerShape(8.dp))
+            .semantics {
+                role = Role.Button
+                contentDescription = descriptionText
+            }
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (item.iconResId != 0) {
+                Image(
+                    painter = painterResource(id = item.iconResId),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                )
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (item.badgeText.isNotBlank()) {
+                        Text(
+                            text = item.badgeText,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = ToeiGreenDark,
+                            modifier = Modifier
+                                .background(ToeiGreenLight, RoundedCornerShape(4.dp))
+                                .padding(horizontal = 5.dp, vertical = 1.dp)
                         )
                     }
+                    Text(
+                        text = item.title,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = SlateText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
+                if (item.description.isNotBlank()) {
+                    Text(
+                        text = item.description,
+                        fontSize = 11.sp,
+                        color = SlateMuted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            if (item.ctaText.isNotBlank()) {
+                Text(
+                    text = item.ctaText,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    modifier = Modifier
+                        .background(ToeiGreen, RoundedCornerShape(6.dp))
+                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                )
             }
         }
     }

@@ -5,12 +5,13 @@ import android.app.Application
 import com.konju.toeipassnavi.BuildConfig
 import com.konju.toeipassnavi.ads.AdConsentGateway
 import com.konju.toeipassnavi.ads.AdConsentState
-import com.konju.toeipassnavi.billing.BillingCatalog
-import com.konju.toeipassnavi.billing.BillingGateway
-import com.konju.toeipassnavi.billing.EntitlementState
-import com.konju.toeipassnavi.billing.FakeBillingGateway
-import com.konju.toeipassnavi.billing.InMemoryEntitlementStore
-import com.konju.toeipassnavi.billing.ProductSpec
+import io.github.itengineerk.billing.core.BillingCatalog
+import io.github.itengineerk.billing.core.EntitlementState
+import io.github.itengineerk.billing.core.FakeBillingGateway
+import io.github.itengineerk.billing.core.InMemoryEntitlementStore
+import io.github.itengineerk.billing.core.ProductSpec
+import io.github.itengineerk.billing.core.PurchaseEventListener
+import io.github.itengineerk.billing.core.StateFlowBillingGateway
 import com.konju.toeipassnavi.delay.DelayLineInfo
 import com.konju.toeipassnavi.delay.DelayStatusSnapshot
 import com.konju.toeipassnavi.delay.DelayVoteGateway
@@ -91,7 +92,7 @@ class ToeiPassViewModelTest {
 
     private class RecordingBillingGateway(
         private val delegate: FakeBillingGateway
-    ) : BillingGateway by delegate {
+    ) : StateFlowBillingGateway by delegate {
         val events = mutableListOf<String>()
 
         override fun initialize() {
@@ -104,7 +105,7 @@ class ToeiPassViewModelTest {
             return delegate.currentEntitlementState()
         }
 
-        override fun addPurchaseEventListener(listener: (com.konju.toeipassnavi.billing.BillingOutcome<EntitlementState>) -> Unit) {
+        override fun addPurchaseEventListener(listener: PurchaseEventListener) {
             events.add("addPurchaseEventListener")
             delegate.addPurchaseEventListener(listener)
         }
@@ -174,7 +175,7 @@ class ToeiPassViewModelTest {
             store = InMemoryEntitlementStore(cachedAdFree)
         ).apply {
             // キャッシュされた広告解除状態が初期化直後に有効なオフライン起動状態を再現
-            shouldFailRestore = true
+            setOnline(false)
         }
         val recordingBilling = RecordingBillingGateway(fakeBilling)
         val consentedGateway = FakeAdConsentGateway(
@@ -238,7 +239,7 @@ class ToeiPassViewModelTest {
         advanceUntilIdle()
         assertTrue(viewModel.uiState.value.shouldShowBannerAds)
 
-        fakeBilling.simulatePurchase(BuildConfig.REMOVE_ADS_PRODUCT_ID)
+        fakeBilling.simulatePurchaseSuccess(BuildConfig.REMOVE_ADS_PRODUCT_ID)
         advanceUntilIdle()
         assertFalse(viewModel.uiState.value.shouldShowBannerAds)
     }

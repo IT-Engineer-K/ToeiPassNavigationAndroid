@@ -11,13 +11,24 @@ import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.ads.AdConsentGateway
 import com.konju.toeipassnavi.ads.AdConsentManager
 import com.konju.toeipassnavi.ads.AdConsentState
-import com.konju.toeipassnavi.billing.BillingCatalog
-import com.konju.toeipassnavi.billing.BillingGateway
-import com.konju.toeipassnavi.billing.BillingOutcome
-import com.konju.toeipassnavi.billing.BillingStatusCode
-import com.konju.toeipassnavi.billing.EntitlementState
-import com.konju.toeipassnavi.billing.PlayBillingGateway
-import com.konju.toeipassnavi.billing.ProductSpec
+import com.konju.toeipassnavi.billing.MigratingEntitlementStore
+import io.github.itengineerk.ads.core.AdManager
+import io.github.itengineerk.ads.core.HouseAdFallbackBridge
+import io.github.itengineerk.ads.house.HouseAdController
+import io.github.itengineerk.ads.house.HouseAdCooldownTracker
+import io.github.itengineerk.ads.house.HouseAdPolicyConfig
+import io.github.itengineerk.ads.house.SharedPreferencesCooldownStore
+import io.github.itengineerk.ads.house.catalog.CompanyHouseAdCatalog
+import io.github.itengineerk.ads.house.catalog.CompanyHouseAdOptions
+import io.github.itengineerk.billing.core.BillingCatalog
+import io.github.itengineerk.billing.core.BillingGateway
+import io.github.itengineerk.billing.core.BillingOutcome
+import io.github.itengineerk.billing.core.BillingStatusCode
+import io.github.itengineerk.billing.core.EntitlementState
+import io.github.itengineerk.billing.core.PlayBillingGateway
+import io.github.itengineerk.billing.core.ProductSpec
+import io.github.itengineerk.billing.core.PurchaseEventListener
+import io.github.itengineerk.billing.core.entitlementStateFlow
 import com.konju.toeipassnavi.delay.DelayVoteCodec
 import com.konju.toeipassnavi.delay.DelayVoteGateway
 import com.konju.toeipassnavi.delay.DelayVoteRepository
@@ -65,7 +76,7 @@ import java.util.UUID
 class ToeiPassViewModel internal constructor(
     application: Application,
     private val commuterPassStore: CommuterPassStorage,
-    private val billingGateway: BillingGateway,
+    internal val billingGateway: BillingGateway,
     private val adConsentManager: AdConsentGateway,
     loadDatasetOnInit: Boolean,
     private val delayVoteGateway: DelayVoteGateway = DelayVoteRepository(
@@ -76,26 +87,73 @@ class ToeiPassViewModel internal constructor(
     initialDataset: TransitDataset? = null,
     private val computeDispatcher: CoroutineDispatcher = Dispatchers.Default,
     private val searchStateStore: SearchStateStorage = InMemorySearchStateStorage(),
-    private val favoriteViaStore: FavoriteViaStorage = InMemoryFavoriteViaStorage()
+    private val favoriteViaStore: FavoriteViaStorage = InMemoryFavoriteViaStorage(),
+    internal val adManager: AdManager? = null,
+    internal val houseAdController: HouseAdController? = null,
+    internal val houseAdCooldownTracker: HouseAdCooldownTracker? = null,
+    private val houseAdFallbackBridge: HouseAdFallbackBridge? = null
 ) : AndroidViewModel(application) {
+
+    companion object {
+        private fun createProductionDependencies(application: Application): ProductionDeps {
+            val billing = PlayBillingGateway(
+                application,
+                BillingCatalog.of(
+                    ProductSpec.oneTimeNonConsumable(
+                        productId = BuildConfig.REMOVE_ADS_PRODUCT_ID,
+                        grantsAdFree = true
+                    )
+                ),
+                MigratingEntitlementStore(application)
+            )
+            val adMgr = AdManager(context = application)
+            val consentMgr = AdConsentManager(adMgr)
+            val cooldownTracker = HouseAdCooldownTracker(
+                store = SharedPreferencesCooldownStore(application),
+                cooldownDurationMs = HouseAdPolicyConfig.DEFAULT_COOLDOWN_MS
+            )
+            val houseController = CompanyHouseAdCatalog.createController(
+                context = application,
+                policyConfig = HouseAdPolicyConfig(allowLocaleFallback = true),
+                options = CompanyHouseAdOptions.forContext(application),
+                initialAdFree = false
+            )
+            val bridge = HouseAdFallbackBridge(
+                adManager = adMgr,
+                houseAdController = houseController,
+                cooldownTracker = cooldownTracker
+            ).apply { attach() }
+            return ProductionDeps(billing, adMgr, consentMgr, cooldownTracker, houseController, bridge)
+        }
+    }
+
+    private data class ProductionDeps(
+        val billing: BillingGateway,
+        val adManager: AdManager,
+        val consentManager: AdConsentManager,
+        val cooldownTracker: HouseAdCooldownTracker,
+        val houseController: HouseAdController,
+        val bridge: HouseAdFallbackBridge
+    )
 
     constructor(application: Application) : this(
         application = application,
+        deps = createProductionDependencies(application)
+    )
+
+    private constructor(application: Application, deps: ProductionDeps) : this(
+        application = application,
         commuterPassStore = CommuterPassStore(application),
-        billingGateway = PlayBillingGateway(
-            application,
-            BillingCatalog.of(
-                ProductSpec.oneTimeNonConsumable(
-                    productId = BuildConfig.REMOVE_ADS_PRODUCT_ID,
-                    grantsAdFree = true
-                )
-            )
-        ),
-        adConsentManager = AdConsentManager(application),
+        billingGateway = deps.billing,
+        adConsentManager = deps.consentManager,
         loadDatasetOnInit = true,
         routeHistoryStore = RouteHistoryStore(application),
         searchStateStore = SearchStateStore(application),
-        favoriteViaStore = FavoriteViaStore(application)
+        favoriteViaStore = FavoriteViaStore(application),
+        adManager = deps.adManager,
+        houseAdController = deps.houseController,
+        houseAdCooldownTracker = deps.cooldownTracker,
+        houseAdFallbackBridge = deps.bridge
     )
 
     private val _uiState: MutableStateFlow<ToeiPassUiState>
@@ -106,11 +164,13 @@ class ToeiPassViewModel internal constructor(
     private var delayStatusJob: Job? = null
     private var hasRestoredOrCustomizedStations: Boolean = false
 
-    private val purchaseEventListener: (BillingOutcome<EntitlementState>) -> Unit
+    private val purchaseEventListener: PurchaseEventListener
 
     init {
         // キャッシュ済み課金権限を先に読み込み、同意済み・購入済みユーザーの初回描画で広告が発火しないようにする
         billingGateway.initialize()
+        val initialEntitlement = billingGateway.currentEntitlementState()
+        adConsentManager.setAdFree(initialEntitlement.isAdFree)
         val initialLocale = resolveCurrentLocale()
         val loadedHistory = routeHistoryStore.loadHistory()
         val savedState = searchStateStore.loadState()
@@ -141,7 +201,7 @@ class ToeiPassViewModel internal constructor(
                 commuterPasses = commuterPassStore.loadPasses(),
                 accessibleTransfer = savedState.accessibleTransfer ?: true,
                 includeToeiBus = savedState.includeToeiBus ?: true,
-                entitlement = billingGateway.currentEntitlementState(),
+                entitlement = initialEntitlement,
                 consentState = adConsentManager.state.value,
                 isDelayVoteConfigured = delayVoteGateway.isConfigured,
                 delayStatusByLine = delayVoteGateway.getCachedStatusMap(),
@@ -150,7 +210,7 @@ class ToeiPassViewModel internal constructor(
             )
         )
         uiState = _uiState.asStateFlow()
-        purchaseEventListener = { outcome ->
+        purchaseEventListener = PurchaseEventListener { outcome ->
             val app = getApplication<Application>()
             _uiState.update { it.copy(isBillingBusy = false) }
             when (outcome) {
@@ -236,7 +296,8 @@ class ToeiPassViewModel internal constructor(
 
     private fun observeBillingAndConsent() {
         viewModelScope.launch {
-            billingGateway.entitlementState.collect { entitlement ->
+            billingGateway.entitlementStateFlow().collect { entitlement ->
+                adConsentManager.setAdFree(entitlement.isAdFree)
                 _uiState.update { it.copy(entitlement = entitlement) }
             }
         }
@@ -893,6 +954,8 @@ class ToeiPassViewModel internal constructor(
     }
 
     override fun onCleared() {
+        houseAdFallbackBridge?.destroy()
+        adConsentManager.destroy()
         billingGateway.removePurchaseEventListener(purchaseEventListener)
         billingGateway.destroy()
         super.onCleared()

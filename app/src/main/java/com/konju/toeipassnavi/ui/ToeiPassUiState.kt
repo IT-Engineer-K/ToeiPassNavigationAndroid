@@ -1,8 +1,8 @@
 package com.konju.toeipassnavi.ui
 
 import com.konju.toeipassnavi.ads.AdConsentState
-import com.konju.toeipassnavi.billing.EntitlementState
-import com.konju.toeipassnavi.billing.ProductOffer
+import io.github.itengineerk.billing.core.EntitlementState
+import io.github.itengineerk.billing.core.ProductOffer
 import com.konju.toeipassnavi.delay.DelayLineInfo
 import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.DefaultPresets

@@ -14,8 +14,34 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        mavenLocal {
+            content {
+                includeGroup("io.github.itengineerk.ads")
+                includeGroup("io.github.itengineerk.billing")
+            }
+        }
         google()
         mavenCentral()
+        def gprUser = System.getenv("GITHUB_ACTOR")?.trim()
+            ?: providers.gradleProperty("gpr.user").orNull?.trim()
+        def gprKey = System.getenv("GITHUB_TOKEN")?.trim()
+            ?: providers.gradleProperty("gpr.key").orNull?.trim()
+        if (gprUser && gprKey) {
+            maven {
+                url = uri("https://maven.pkg.github.com/IT-Engineer-K/android-admob-kit")
+                credentials {
+                    username = gprUser
+                    password = gprKey
+                }
+            }
+            maven {
+                url = uri("https://maven.pkg.github.com/IT-Engineer-K/android-play-billing-kit")
+                credentials {
+                    username = gprUser
+                    password = gprKey
+                }
+            }
+        }
     }
 }
 rootProject.name = "ToeiPassNavi"
