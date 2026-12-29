@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">تذكرة توي المجانية</string>
+    <string name="header_badge_standard">الأجرة القياسية</string>
+    <string name="header_subtitle">تذكرة توي المجانية (0 ين) + اشتراك التنقل + خطوط JR ومترو طوكيو والخطوط الخاصة</string>
+    <string name="cd_settings_billing">الإعدادات وإزالة الإعلانات واللغة</string>
+
+    <string name="loading_transit_data">جارٍ تحميل بيانات النقل…</string>
+    <string name="error_load_data">تعذر تحميل بيانات النقل: %1$s</string>
+    <string name="empty_same_station">يُرجى اختيار محطتين مختلفتين للمغادرة والوصول.</string>
+    <string name="empty_no_routes">لم يتم العثور على مسارات مطابقة.</string>
+
+    <string name="label_from">من</string>
+    <string name="label_to">إلى</string>
+    <string name="label_via">عبر %1$d</string>
+    <string name="via_summary_prefix">عبر</string>
+    <string name="via_summary_format">%1$s ← (عبر: %2$s) ← %3$s</string>
+    <string name="btn_add_via">إضافة محطة عبور</string>
+    <string name="picker_via_title">اختر محطة العبور</string>
+    <string name="cd_remove_via">إزالة محطة العبور</string>
+    <string name="via_error_max_limit">يمكنك إضافة ما يصل إلى %1$d محطات عبور.</string>
+    <string name="via_error_same_endpoint">لا يمكن إضافة محطة المغادرة أو الوصول كمحطة عبور.</string>
+    <string name="btn_back_to_search">العودة إلى البحث</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">مغادرة</string>
+    <string name="results_meta_time_arr_suffix">وصول</string>
+    <string name="btn_swap">تبديل</string>
+    <string name="cd_search_station">بحث عن محطة</string>
+    <string name="cd_select_time">اختيار الوقت</string>
+    <string name="time_mode_departure">المغادرة</string>
+    <string name="time_mode_arrival">الوصول</string>
+    <string name="btn_now">الآن</string>
+
+    <string name="pass_mode_label">وضع التذكرة</string>
+    <string name="pass_mode_toei">تذكرة توي (0 ين)</string>
+    <string name="pass_mode_none">بدون تذكرة</string>
+    <string name="option_accessible_transfer">تحويل ميسّر</string>
+    <string name="option_toei_bus">حافلات توي</string>
+    <string name="btn_search_routes">البحث عن مسارات</string>
+
+    <string name="commuter_none">ضبط اشتراك التنقل (لا يوجد)</string>
+    <string name="commuter_multi">اشتراك التنقل (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">اشتراك التنقل (%1$d متوقف مؤقتًا)</string>
+    <string name="commuter_single">اشتراك التنقل (%1$s↔%2$s)</string>
+    <string name="commuter_count">اشتراك التنقل (%1$d)</string>
+    <string name="commuter_register">إضافة</string>
+    <string name="commuter_settings">تعديل</string>
+
+    <string name="presets_title">المسارات الشائعة والأخيرة (انقر للبحث)</string>
+    <string name="btn_clear_history">مسح</string>
+    <string name="picker_from_title">اختر محطة المغادرة</string>
+    <string name="picker_to_title">اختر محطة الوصول</string>
+
+    <string name="station_search_placeholder">ابحث بالمحطة أو القراءة أو المنطقة</string>
+    <string name="cd_clear">مسح</string>
+    <string name="station_not_found">لم يتم العثور على محطات مطابقة</string>
+
+    <string name="route_tab_title">المسار %1$d</string>
+    <string name="fare_yen">%1$d ين</string>
+    <string name="fare_yen_approx">~%1$d ين</string>
+    <string name="tab_approx_tag">تقديري</string>
+    <string name="tab_express_surcharge_suffix"> · رسوم إضافية للسريع</string>
+    <string name="fare_headline_approx_and_surcharge">يشمل أجرة تقديرية · رسوم شينكانسن إضافية</string>
+    <string name="fare_headline_approx_only">يشمل أجرة تقديرية</string>
+    <string name="fare_headline_surcharge_only">الأجرة الأساسية فقط (رسوم شينكانسن إضافية)</string>
+    <string name="fare_notice_approx">المقاطع المميزة بـ \"أجرة تقديرية\" تعرض أسعارًا مرجعية وفق جداول المسافات القياسية أو استثناءات غير مدعومة، وقد تختلف الأجرة الفعلية.</string>
+    <string name="fare_notice_shinkansen">تعرض مبالغ شينكانسن الأجرة الأساسية فقط، وتُدفع رسوم القطار السريع (المقاعد المحجوزة أو غير المحجوزة) بشكل منفصل.</string>
+    <string name="route_time_notice">أوقات المغادرة والوصول ومدة الرحلة هي تقديرات قياسية وقد تختلف عن الجداول الفعلية.</string>
+    <string name="segment_badge_approx">أجرة تقديرية</string>
+    <string name="segment_badge_shinkansen_surcharge">شينكانسن · رسوم إضافية</string>
+    <string name="fare_free">0 ين</string>
+    <string name="fare_through">متواصل</string>
+    <string name="route_summary_short">%1$d د · %2$d تبديل</string>
+    <string name="route_depart_arrive">%1$s ← %2$s</string>
+    <string name="minutes_short">%1$d د</string>
+    <string name="ride_minutes">الركوب %1$d د</string>
+    <string name="transfer_count_margin">التبديلات %1$d (%2$d د لكل تبديل)</string>
+    <string name="distance_km">%1$.1f كم</string>
+    <string name="transfer_wait_minutes">مهلة التبديل ~%1$d د</string>
+    <string name="segment_ride_km">%1$d د (%2$.1f كم)</string>
+    <string name="segment_stops_short">%1$d محطات</string>
+    <string name="cd_segment_stops_expand">إظهار %1$d محطات (%2$d وسطية)</string>
+    <string name="cd_segment_stops_collapse">إخفاء %1$d محطات (%2$d وسطية)</string>
+    <string name="segment_direct">مباشر (محطة واحدة)</string>
+
+    <string name="mode_badge_cheapest">الأرخص</string>
+    <string name="mode_badge_fastest">الأسرع</string>
+    <string name="mode_badge_easiest">الأسهل</string>
+    <string name="mode_badge_balanced">متوازن</string>
+    <string name="mode_label_cheapest">الأرخص (أولوية لخطوط التذكرة)</string>
+    <string name="mode_label_fastest">الأسرع (أقصر مدة رحلة)</string>
+    <string name="mode_label_easiest">أقل عدد تبديلات</string>
+    <string name="mode_label_balanced">توازن الوقت والأجرة</string>
+
+    <string name="fare_label_toei_free">تذكرة توي المجانية</string>
+    <string name="fare_label_commuter">اشتراك التنقل</string>
+    <string name="fare_label_commuter_out">%1$s إضافي (%2$.1f كم)</string>
+    <string name="fare_label_through">%1$s متواصل</string>
+    <string name="fare_label_commuter_through">%1$s متواصل (اشتراك)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f كم)</string>
+
+    <string name="cd_back">رجوع</string>
+    <string name="commuter_back_label">العودة إلى اشتراكات التنقل</string>
+    <string name="commuter_pick_from">الاشتراك: اختر المغادرة</string>
+    <string name="commuter_pick_to">الاشتراك: اختر الوصول</string>
+    <string name="commuter_pick_via">الاشتراك: اختر محطة العبور</string>
+    <string name="commuter_sheet_title">اشتراكات التنقل</string>
+    <string name="btn_close">إغلاق</string>
+    <string name="commuter_sheet_desc">تُحسب المقاطع المشمولة بـ 0 ين، وتُفرض الأجرة على المقاطع خارج الاشتراك فقط.</string>
+    <string name="commuter_empty">لم يتم تسجيل أي اشتراك تنقل بعد. أضف واحدًا أدناه.</string>
+    <string name="commuter_registered_count">الاشتراكات المسجلة (%1$d)</string>
+    <string name="commuter_add_title">إضافة اشتراك تنقل جديد</string>
+    <string name="commuter_from_label">من</string>
+    <string name="commuter_to_label">إلى</string>
+    <string name="commuter_via_label">عبر %1$d</string>
+    <string name="commuter_add_via">إضافة محطة عبور (اختياري)</string>
+    <string name="commuter_via_summary">عبر: %1$s</string>
+    <string name="commuter_no_candidates">لم يتم العثور على مسار يمر عبر محطات العبور المحددة.</string>
+    <string name="commuter_select_station">اختر محطة</string>
+    <string name="commuter_same_station_error">يُرجى اختيار محطتين مختلفتين.</string>
+    <string name="commuter_select_route">اختر مسار الاشتراك</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f كم · ~%3$d د</string>
+    <string name="commuter_add_button">تسجيل اشتراك التنقل هذا</string>
+    <string name="cd_delete">حذف</string>
+    <string name="status_commuter_added">تمت إضافة اشتراك التنقل (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">تمت إزالة اشتراك التنقل.</string>
+
+    <string name="settings_sheet_title">الإعدادات وإزالة الإعلانات واللغة</string>
+    <string name="remove_ads_banner_cta">إزالة الإعلانات</string>
+    <string name="remove_ads_title">إزالة الإعلانات (شراء لمرة واحدة)</string>
+    <string name="remove_ads_desc">ادفع مرة واحدة لإزالة جميع إعلانات البانر داخل التطبيق نهائيًا.</string>
+    <string name="remove_ads_buy_btn">إزالة الإعلانات (%1$s)</string>
+    <string name="remove_ads_restore_btn">استعادة المشتريات</string>
+    <string name="remove_ads_active_badge">تم تفعيل وضع بدون إعلانات</string>
+    <string name="remove_ads_pending_note">الدفع قيد الانتظار. سيتم إخفاء الإعلانات تلقائيًا فور التأكيد.</string>
+    <string name="remove_ads_offline_note">وضع عدم الاتصال: يتم الاحتفاظ بحالة إزالة الإعلانات من ذاكرة الجهاز.</string>
+
+    <string name="billing_status_purchased">شكرًا لك! تمت إزالة الإعلانات الآن.</string>
+    <string name="billing_status_restored">تمت مزامنة المشتريات (وضع بدون إعلانات مفعّل).</string>
+    <string name="billing_status_not_found">لم يتم العثور على مشتريات نشطة.</string>
+    <string name="billing_status_pending">الدفع بانتظار التأكيد.</string>
+    <string name="billing_status_canceled">تم إلغاء الشراء.</string>
+    <string name="billing_status_failed">فشلت عملية الشراء (%1$s). يُرجى التحقق من الاتصال والمحاولة مجددًا.</string>
+
+    <string name="language_section_title">اللغة</string>
+    <string name="language_system_default">النظام</string>
+    <string name="language_more_btn">كل اللغات</string>
+    <string name="language_picker_title">اختر لغة التطبيق</string>
+    <string name="language_search_placeholder">ابحث عن لغة…</string>
+    <string name="legal_section_title">الخصوصية والشؤون القانونية</string>
+    <string name="btn_privacy_policy">سياسة الخصوصية</string>
+    <string name="btn_tokushoho">إشعار قانوني (اليابان)</string>
+    <string name="btn_ad_privacy_options">إعدادات خصوصية الإعلانات</string>
+    <string name="data_source_attribution">مصدر البيانات: معلومات الأراضي الوطنية من وزارة الأراضي والبنية التحتية والنقل والسياحة اليابانية (السكك الحديدية N02 والمناطق الإدارية N03) بموجب CC BY 4.0 وODPT وWikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">الأرخص</string>
+    <string name="sort_tab_fastest">الأسرع</string>
+    <string name="sort_tab_easiest">التبديلات</string>
+    <string name="btn_back_to_route_list">العودة إلى المسارات</string>
+    <string name="results_candidate_count">%1$d مسارات</string>
+    <string name="results_time_estimate_short">أوقات تقديرية</string>
+    <string name="route_list_time_range">%1$s ← %2$s</string>
+    <string name="route_list_transfer_count">%1$d تبديل</string>
+    <string name="route_list_walk_short">مشي</string>
+    <string name="route_list_surcharge_tag">رسوم السريع</string>
+    <string name="cd_sort_by">ترتيب حسب %1$s</string>
+    <string name="cd_route_list_item">الخيار %1$d، من %2$s إلى %3$s، %4$d د، %5$s، %6$d تبديلات، عرض التفاصيل</string>
+</resources>

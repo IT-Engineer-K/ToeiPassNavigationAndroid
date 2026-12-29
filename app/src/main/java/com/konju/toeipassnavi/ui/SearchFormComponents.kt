@@ -35,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.konju.toeipassnavi.R
@@ -84,10 +85,12 @@ fun SearchFormCard(
             ) {
                 Text(
                     text = stringResource(R.string.label_from),
-                    fontSize = 13.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = SlateText,
-                    modifier = Modifier.width(42.dp)
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.width(56.dp)
                 )
                 StationSelectorBox(
                     stationName = fromStationName,
@@ -115,10 +118,12 @@ fun SearchFormCard(
             ) {
                 Text(
                     text = stringResource(R.string.label_to),
-                    fontSize = 13.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = SlateText,
-                    modifier = Modifier.width(42.dp)
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.width(56.dp)
                 )
                 StationSelectorBox(
                     stationName = toStationName,

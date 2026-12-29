@@ -3,7 +3,6 @@
     <string name="app_name">ToeiPassNavi</string>
     <string name="header_badge_toei">도에이 무료승차권</string>
     <string name="header_badge_standard">일반 요금 검색</string>
-    <string name="header_title">ToeiPassNavi</string>
     <string name="header_subtitle">도에이 교통 무료승차권(0엔) + 정기권 + JR·도쿄메트로·사철 환승 안내</string>
     <string name="cd_settings_billing">설정·광고 제거·언어</string>
 
@@ -36,7 +35,7 @@
     <string name="pass_mode_label">승차권 모드</string>
     <string name="pass_mode_toei">도에이 무료권(0엔)</string>
     <string name="pass_mode_none">패스 없음</string>
-    <string name="option_accessible_transfer">여유 환승</string>
+    <string name="option_accessible_transfer">환승 여유시간</string>
     <string name="option_toei_bus">도에이 버스</string>
     <string name="btn_search_routes">경로 검색</string>
 
@@ -53,7 +52,7 @@
     <string name="picker_from_title">출발역 선택</string>
     <string name="picker_to_title">도착역 선택</string>
 
-    <string name="station_search_placeholder">역명·가나·지역으로 검색</string>
+    <string name="station_search_placeholder">역명·발음(가나)·지역으로 검색</string>
     <string name="cd_clear">지우기</string>
     <string name="station_not_found">일치하는 역을 찾을 수 없습니다</string>
 
@@ -131,7 +130,6 @@
     <string name="remove_ads_banner_cta">광고 제거</string>
     <string name="remove_ads_title">광고 제거(영구 소장)</string>
     <string name="remove_ads_desc">한 번 구매하면 앱 내의 모든 배너 광고를 영구적으로 숨길 수 있습니다.</string>
-    <string name="remove_ads_default_price">¥320</string>
     <string name="remove_ads_buy_btn">구매하고 광고 제거(%1$s)</string>
     <string name="remove_ads_restore_btn">구매 복원</string>
     <string name="remove_ads_active_badge">광고 제거 활성화됨</string>
@@ -146,9 +144,13 @@
     <string name="billing_status_failed">결제 처리에 실패했습니다(%1$s). 네트워크 상태를 확인한 후 다시 시도해 주세요.</string>
 
     <string name="language_section_title">표시 언어 / Language</string>
+    <string name="language_system_default">시스템 기본</string>
+    <string name="language_more_btn">전체 언어</string>
+    <string name="language_picker_title">앱 언어 선택</string>
+    <string name="language_search_placeholder">언어 검색…</string>
     <string name="legal_section_title">개인정보 및 법적 고지</string>
     <string name="btn_privacy_policy">개인정보처리방침</string>
-    <string name="btn_tokushoho">특정상거래법 표기</string>
+    <string name="btn_tokushoho">법적 고지 (일본 특정상거래법)</string>
     <string name="btn_ad_privacy_options">광고 개인정보 설정</string>
     <string name="data_source_attribution">데이터 출처: 일본 국토교통성 「국토수치정보(철도 데이터 N02·행정구역 데이터 N03)」(CC BY 4.0), ODPT 및 Wikidata(CC0) 가공 제작</string>
 

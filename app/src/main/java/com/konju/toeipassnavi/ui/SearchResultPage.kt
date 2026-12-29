@@ -38,6 +38,7 @@ import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.engine.PassMode
 import com.konju.toeipassnavi.engine.RouteSortOption
 import com.konju.toeipassnavi.engine.TimeMode
+import com.konju.toeipassnavi.engine.TransitLocale
 import com.konju.toeipassnavi.ui.theme.SlateBorder
 import com.konju.toeipassnavi.ui.theme.SlateMuted
 import com.konju.toeipassnavi.ui.theme.SlateText
@@ -112,8 +113,10 @@ fun ResultsBackBar(
     val dataset = state.dataset
     val fromName = dataset?.getStationName(state.searchedFromStationId, locale) ?: state.searchedFromStationId
     val toName = dataset?.getStationName(state.searchedToStationId, locale) ?: state.searchedToStationId
+    val viaJoinSep = if (TransitLocale.isJapanese(locale)) "・" else ", "
+    val metaJoinSep = if (TransitLocale.isJapanese(locale)) " ・ " else " · "
     val summaryText = if (state.searchedViaStationIds.isNotEmpty()) {
-        val viaNames = state.searchedViaStationIds.joinToString("・") { id ->
+        val viaNames = state.searchedViaStationIds.joinToString(viaJoinSep) { id ->
             dataset?.getStationName(id, locale) ?: id
         }
         stringResource(R.string.via_summary_format, fromName, viaNames, toName)
@@ -170,7 +173,7 @@ fun ResultsBackBar(
                     )
                     ResultsConditionSummary(
                         summaryText = summaryText,
-                        metaText = metaParts.joinToString(" ・ ")
+                        metaText = metaParts.joinToString(metaJoinSep)
                     )
                 }
             } else {
@@ -186,7 +189,7 @@ fun ResultsBackBar(
                     )
                     ResultsConditionSummary(
                         summaryText = summaryText,
-                        metaText = metaParts.joinToString(" ・ "),
+                        metaText = metaParts.joinToString(metaJoinSep),
                         modifier = Modifier.weight(1f)
                     )
                 }

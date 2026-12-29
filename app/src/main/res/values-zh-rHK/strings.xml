@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">都營免費乘車券</string>
+    <string name="header_badge_standard">一般票價查詢</string>
+    <string name="header_subtitle">都營交通免費乘車券（都營0日圓）+ 通勤定期票 + JR·東京地鐵·私鐵轉乘</string>
+    <string name="cd_settings_billing">設定·移除廣告·語言</string>
+
+    <string name="loading_transit_data">正在載入路線資料…</string>
+    <string name="error_load_data">路線資料載入失敗: %1$s</string>
+    <string name="empty_same_station">請選擇不同的出發站與抵達站。</string>
+    <string name="empty_no_routes">找不到符合條件的路線。</string>
+
+    <string name="label_from">出發</string>
+    <string name="label_to">抵達</string>
+    <string name="label_via">途經%1$d</string>
+    <string name="via_summary_prefix">途經</string>
+    <string name="via_summary_format">%1$s → (途經: %2$s) → %3$s</string>
+    <string name="btn_add_via">新增途經站</string>
+    <string name="picker_via_title">選擇途經站</string>
+    <string name="cd_remove_via">刪除途經站</string>
+    <string name="via_error_max_limit">最多可指定%1$d個途經站。</string>
+    <string name="via_error_same_endpoint">無法將與出發站或抵達站相同的車站設為途經站。</string>
+    <string name="btn_back_to_search">返回條件</string>
+    <string name="results_condition_meta_time">%1$s%2$s</string>
+    <string name="results_meta_time_dep_suffix">發</string>
+    <string name="results_meta_time_arr_suffix">抵</string>
+    <string name="btn_swap">互換</string>
+    <string name="cd_search_station">搜尋車站</string>
+    <string name="cd_select_time">選擇時間</string>
+    <string name="time_mode_departure">出發</string>
+    <string name="time_mode_arrival">抵達</string>
+    <string name="btn_now">現在時間</string>
+
+    <string name="pass_mode_label">乘車券模式</string>
+    <string name="pass_mode_toei">都營免費券(0日圓)</string>
+    <string name="pass_mode_none">不使用票券</string>
+    <string name="option_accessible_transfer">寬裕轉乘時間</string>
+    <string name="option_toei_bus">都營巴士</string>
+    <string name="btn_search_routes">搜尋路線</string>
+
+    <string name="commuter_none">設定通勤定期票（未登錄）</string>
+    <string name="commuter_multi">已套用定期票（%1$s↔%2$s 等%3$d筆）</string>
+    <string name="commuter_paused">通勤定期票（共%1$d筆·已暫停）</string>
+    <string name="commuter_single">已套用定期票（%1$s↔%2$s）</string>
+    <string name="commuter_count">已套用定期票（%1$d筆）</string>
+    <string name="commuter_register">登錄</string>
+    <string name="commuter_settings">設定</string>
+
+    <string name="presets_title">常用區間與紀錄（點擊立即查詢）</string>
+    <string name="btn_clear_history">清除紀錄</string>
+    <string name="picker_from_title">選擇出發站</string>
+    <string name="picker_to_title">選擇抵達站</string>
+
+    <string name="station_search_placeholder">以站名·讀音·區域搜尋</string>
+    <string name="cd_clear">清除</string>
+    <string name="station_not_found">找不到相符的車站</string>
+
+    <string name="route_tab_title">路線 %1$d</string>
+    <string name="fare_yen">%1$d日圓</string>
+    <string name="fare_yen_approx">約%1$d日圓</string>
+    <string name="tab_approx_tag">估算</string>
+    <string name="tab_express_surcharge_suffix"> · 另計特急費</string>
+    <string name="fare_headline_approx_and_surcharge">含估算票價 · 不含新幹線特急費</string>
+    <string name="fare_headline_approx_only">包含估算票價（僅供參考）</string>
+    <string name="fare_headline_surcharge_only">僅基礎車票（不含新幹線特急費）</string>
+    <string name="fare_notice_approx">標註「估算票價」的區間顯示依標準里程制或暫未支援的加收、特例計算的參考票價，實際票價可能有所不同。</string>
+    <string name="fare_notice_shinkansen">新幹線區間所示金額僅為基本乘車券票價，特急費（指定席、自由席等）需另行支付。</string>
+    <string name="route_time_notice">發車/抵達時間及所需時間僅為標準參考估算，與實際時刻表有所不同。</string>
+    <string name="segment_badge_approx">估算票價</string>
+    <string name="segment_badge_shinkansen_surcharge">新幹線 · 另計特急費</string>
+    <string name="fare_free">0日圓</string>
+    <string name="fare_through">聯乘通算</string>
+    <string name="route_summary_short">%1$d分·轉乘%2$d次</string>
+    <string name="route_depart_arrive">%1$s發 → %2$s抵</string>
+    <string name="minutes_short">%1$d分</string>
+    <string name="ride_minutes">乘車 %1$d分</string>
+    <string name="transfer_count_margin">轉乘 %1$d次（每次約%2$d分）</string>
+    <string name="distance_km">%1$.1fkm</string>
+    <string name="transfer_wait_minutes">轉乘參考 %1$d分</string>
+    <string name="segment_ride_km">乘車%1$d分 (%2$.1fkm)</string>
+    <string name="segment_stops_short">%1$d站</string>
+    <string name="cd_segment_stops_expand">展開%1$d站（途經%2$d站）</string>
+    <string name="cd_segment_stops_collapse">收合%1$d站（途經%2$d站）</string>
+    <string name="segment_direct">直達（1區間）</string>
+
+    <string name="mode_badge_cheapest">省</string>
+    <string name="mode_badge_fastest">快</string>
+    <string name="mode_badge_easiest">少轉</string>
+    <string name="mode_badge_balanced">標準</string>
+    <string name="mode_label_cheapest">最省錢（優先免費區間）</string>
+    <string name="mode_label_fastest">最快（優先所需時間）</string>
+    <string name="mode_label_easiest">少轉乘（減少移動負擔）</string>
+    <string name="mode_label_balanced">時間與票價均衡</string>
+
+    <string name="fare_label_toei_free">都營免費乘車券</string>
+    <string name="fare_label_commuter">已套用定期票</string>
+    <string name="fare_label_commuter_out">%1$s 區間外 (%2$.1fkm)</string>
+    <string name="fare_label_through">%1$s 聯乘通算</string>
+    <string name="fare_label_commuter_through">%1$s 聯乘通算(含定期票)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1fkm)</string>
+
+    <string name="cd_back">返回</string>
+    <string name="commuter_back_label">返回定期票設定</string>
+    <string name="commuter_pick_from">定期區間：選擇上車站</string>
+    <string name="commuter_pick_to">定期區間：選擇下車站</string>
+    <string name="commuter_pick_via">定期區間：選擇途經站</string>
+    <string name="commuter_sheet_title">通勤定期票管理</string>
+    <string name="btn_close">關閉</string>
+    <string name="commuter_sheet_desc">已登錄的定期區間車資以0日圓計算（超出區間時僅計超出部分）。</string>
+    <string name="commuter_empty">尚無已登錄的定期票，可於下方新增。</string>
+    <string name="commuter_registered_count">已登錄定期票（%1$d筆）</string>
+    <string name="commuter_add_title">新增定期票</string>
+    <string name="commuter_from_label">上車站</string>
+    <string name="commuter_to_label">下車站</string>
+    <string name="commuter_via_label">途經%1$d</string>
+    <string name="commuter_add_via">新增途經站（選填）</string>
+    <string name="commuter_via_summary">途經：%1$s</string>
+    <string name="commuter_no_candidates">找不到經過所選途經站的路線。</string>
+    <string name="commuter_select_station">請選擇車站</string>
+    <string name="commuter_same_station_error">請選擇不同的上車站與下車站。</string>
+    <string name="commuter_select_route">選擇定期區間路線</string>
+    <string name="commuter_candidate_meta">%1$s·%2$.1fkm·約%3$d分</string>
+    <string name="commuter_add_button">以此區間登錄定期票</string>
+    <string name="cd_delete">刪除</string>
+    <string name="status_commuter_added">已登錄定期票（%1$s ↔ %2$s）</string>
+    <string name="status_commuter_removed">已刪除定期票。</string>
+
+    <string name="settings_sheet_title">設定·移除廣告·語言</string>
+    <string name="remove_ads_banner_cta">移除廣告</string>
+    <string name="remove_ads_title">移除廣告（買斷制）</string>
+    <string name="remove_ads_desc">單次購買即可永久隱藏應用程式內的所有橫幅廣告。</string>
+    <string name="remove_ads_buy_btn">購買並移除廣告（%1$s）</string>
+    <string name="remove_ads_restore_btn">恢復購買</string>
+    <string name="remove_ads_active_badge">已啟用無廣告模式</string>
+    <string name="remove_ads_pending_note">付款確認中，確認完成後將自動隱藏廣告。</string>
+    <string name="remove_ads_offline_note">離線狀態下已透過本機快取維持無廣告狀態。</string>
+
+    <string name="billing_status_purchased">感謝購買！廣告已永久移除。</string>
+    <string name="billing_status_restored">已同步購買狀態（無廣告模式已啟用）。</string>
+    <string name="billing_status_not_found">找不到有效的購買紀錄。</string>
+    <string name="billing_status_pending">付款正在確認中，完成後將自動套用。</string>
+    <string name="billing_status_canceled">已取消購買。</string>
+    <string name="billing_status_failed">購買失敗（%1$s），請確認網路連線後再試。</string>
+
+    <string name="language_section_title">顯示語言 / Language</string>
+    <string name="language_system_default">跟隨系統</string>
+    <string name="language_more_btn">全部語言</string>
+    <string name="language_picker_title">選擇應用程式語言</string>
+    <string name="language_search_placeholder">搜尋語言…</string>
+    <string name="legal_section_title">隱私權與法律聲明</string>
+    <string name="btn_privacy_policy">隱私權政策</string>
+    <string name="btn_tokushoho">法律聲明（日本特定商業交易法）</string>
+    <string name="btn_ad_privacy_options">廣告隱私設定</string>
+    <string name="data_source_attribution">資料來源：基於日本國土交通省《國土數值資訊（鐵路資料 N02·行政區域資料 N03）》（CC BY 4.0）、ODPT 及 Wikidata（CC0）加工製作</string>
+
+    <string name="sort_tab_cheapest">依票價</string>
+    <string name="sort_tab_fastest">依時間</string>
+    <string name="sort_tab_easiest">依轉乘</string>
+    <string name="btn_back_to_route_list">返回候選列表</string>
+    <string name="results_candidate_count">共 %1$d 條路線</string>
+    <string name="results_time_estimate_short">標準參考時間</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">轉乘%1$d次</string>
+    <string name="route_list_walk_short">步行</string>
+    <string name="route_list_surcharge_tag">另需特急費</string>
+    <string name="cd_sort_by">依%1$s排序</string>
+    <string name="cd_route_list_item">方案%1$d，%2$s至%3$s，%4$d分鐘，%5$s，轉乘%6$d次，查看詳情</string>
+</resources>

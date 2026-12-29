@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Pass gratuito Toei</string>
+    <string name="header_badge_standard">Tariffa standard</string>
+    <string name="header_subtitle">Pass Toei (0 ¥) + Abbonamento + JR / Metro / Private</string>
+    <string name="cd_settings_billing">Impostazioni, rimuovi annunci e lingua</string>
+
+    <string name="loading_transit_data">Caricamento dati di trasporto…</string>
+    <string name="error_load_data">Impossibile caricare i dati: %1$s</string>
+    <string name="empty_same_station">Seleziona stazioni di partenza e arrivo diverse.</string>
+    <string name="empty_no_routes">Nessun percorso corrispondente trovato.</string>
+
+    <string name="label_from">Da</string>
+    <string name="label_to">A</string>
+    <string name="label_via">Via %1$d</string>
+    <string name="via_summary_prefix">Via</string>
+    <string name="via_summary_format">%1$s → (Via: %2$s) → %3$s</string>
+    <string name="btn_add_via">Aggiungi stazione intermedia</string>
+    <string name="picker_via_title">Seleziona stazione intermedia</string>
+    <string name="cd_remove_via">Rimuovi stazione intermedia</string>
+    <string name="via_error_max_limit">Puoi aggiungere fino a %1$d stazioni intermedie.</string>
+    <string name="via_error_same_endpoint">La stazione di partenza o di arrivo non può essere aggiunta come tappa intermedia.</string>
+    <string name="btn_back_to_search">Torna alla ricerca</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Part.</string>
+    <string name="results_meta_time_arr_suffix">Arr.</string>
+    <string name="btn_swap">Inverti</string>
+    <string name="cd_search_station">Cerca stazione</string>
+    <string name="cd_select_time">Seleziona orario</string>
+    <string name="time_mode_departure">Partenza</string>
+    <string name="time_mode_arrival">Arrivo</string>
+    <string name="btn_now">Adesso</string>
+
+    <string name="pass_mode_label">Modalità pass</string>
+    <string name="pass_mode_toei">Pass Toei (0 ¥)</string>
+    <string name="pass_mode_none">Senza pass</string>
+    <string name="option_accessible_transfer">Cambio accessibile</string>
+    <string name="option_toei_bus">Bus Toei</string>
+    <string name="btn_search_routes">Cerca percorsi</string>
+
+    <string name="commuter_none">Imposta abbonamento (nessuno)</string>
+    <string name="commuter_multi">Abbonamento (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Abbonamento (%1$d in pausa)</string>
+    <string name="commuter_single">Abbonamento (%1$s↔%2$s)</string>
+    <string name="commuter_count">Abbonamento (%1$d)</string>
+    <string name="commuter_register">Aggiungi</string>
+    <string name="commuter_settings">Modifica</string>
+
+    <string name="presets_title">Tratte frequenti e cronologia (tocca)</string>
+    <string name="btn_clear_history">Cancella</string>
+    <string name="picker_from_title">Seleziona stazione di partenza</string>
+    <string name="picker_to_title">Seleziona stazione di arrivo</string>
+
+    <string name="station_search_placeholder">Cerca per stazione, lettura o zona</string>
+    <string name="cd_clear">Cancella</string>
+    <string name="station_not_found">Nessuna stazione trovata</string>
+
+    <string name="route_tab_title">Percorso %1$d</string>
+    <string name="fare_yen">%1$d ¥</string>
+    <string name="fare_yen_approx">~%1$d ¥</string>
+    <string name="tab_approx_tag">Stima</string>
+    <string name="tab_express_surcharge_suffix"> · Suppl. esp.</string>
+    <string name="fare_headline_approx_and_surcharge">Include tariffa stimata · Suppl. Shinkansen extra</string>
+    <string name="fare_headline_approx_only">Tariffa stimata inclusa</string>
+    <string name="fare_headline_surcharge_only">Solo tariffa base (suppl. Shinkansen extra)</string>
+    <string name="fare_notice_approx">Le tratte «Tariffa st.» mostrano importi indicativi basati su tabelle chilometriche o supplementi non supportati. La tariffa reale può variare.</string>
+    <string name="fare_notice_shinkansen">Gli importi Shinkansen mostrano solo la tariffa base. I supplementi espresso (posto riservato o libero) vanno pagati a parte.</string>
+    <string name="route_time_notice">Gli orari di partenza/arrivo e i tempi di percorrenza sono stime standard e possono differire dagli orari reali.</string>
+    <string name="segment_badge_approx">Tariffa st.</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Suppl. extra</string>
+    <string name="fare_free">0 ¥</string>
+    <string name="fare_through">Continuo</string>
+    <string name="route_summary_short">%1$d min · %2$d cambi</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Viaggio %1$d min</string>
+    <string name="transfer_count_margin">Cambi %1$d (%2$d min ciasc.)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Margine cambio ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d fermate</string>
+    <string name="cd_segment_stops_expand">Mostra %1$d fermate (%2$d intermedie)</string>
+    <string name="cd_segment_stops_collapse">Nascondi %1$d fermate (%2$d intermedie)</string>
+    <string name="segment_direct">Diretto (1 fermata)</string>
+
+    <string name="mode_badge_cheapest">Econ.</string>
+    <string name="mode_badge_fastest">Veloce</string>
+    <string name="mode_badge_easiest">Facile</string>
+    <string name="mode_badge_balanced">Std</string>
+    <string name="mode_label_cheapest">Più economico (priorità linee pass)</string>
+    <string name="mode_label_fastest">Più veloce (tempo minimo)</string>
+    <string name="mode_label_easiest">Meno cambi</string>
+    <string name="mode_label_balanced">Equilibrio tempo e tariffa</string>
+
+    <string name="fare_label_toei_free">Pass gratuito Toei</string>
+    <string name="fare_label_commuter">Abbonamento</string>
+    <string name="fare_label_commuter_out">%1$s Extra (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Continuo</string>
+    <string name="fare_label_commuter_through">%1$s Continuo (Pass)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Indietro</string>
+    <string name="commuter_back_label">Torna agli abbonamenti</string>
+    <string name="commuter_pick_from">Abbonamento: scegli partenza</string>
+    <string name="commuter_pick_to">Abbonamento: scegli arrivo</string>
+    <string name="commuter_pick_via">Abbonamento: scegli via</string>
+    <string name="commuter_sheet_title">Abbonamenti</string>
+    <string name="btn_close">Chiudi</string>
+    <string name="commuter_sheet_desc">Le tratte coperte sono calcolate a 0 ¥ (si pagano solo le tratte fuori abbonamento).</string>
+    <string name="commuter_empty">Nessun abbonamento salvato. Aggiungine uno qui sotto.</string>
+    <string name="commuter_registered_count">Abbonamenti salvati (%1$d)</string>
+    <string name="commuter_add_title">Aggiungi nuovo abbonamento</string>
+    <string name="commuter_from_label">Da</string>
+    <string name="commuter_to_label">A</string>
+    <string name="commuter_via_label">Via %1$d</string>
+    <string name="commuter_add_via">Aggiungi stazione via (opzionale)</string>
+    <string name="commuter_via_summary">Via: %1$s</string>
+    <string name="commuter_no_candidates">Nessun percorso trovato attraverso le stazioni via selezionate.</string>
+    <string name="commuter_select_station">Seleziona una stazione</string>
+    <string name="commuter_same_station_error">Seleziona stazioni diverse.</string>
+    <string name="commuter_select_route">Seleziona percorso abbonamento</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Salva questo abbonamento</string>
+    <string name="cd_delete">Elimina</string>
+    <string name="status_commuter_added">Abbonamento aggiunto (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Abbonamento rimosso.</string>
+
+    <string name="settings_sheet_title">Impostazioni, rimuovi annunci e lingua</string>
+    <string name="remove_ads_banner_cta">No pubblicità</string>
+    <string name="remove_ads_title">Rimuovi annunci (acquisto unico)</string>
+    <string name="remove_ads_desc">Paga una sola volta per rimuovere per sempre tutti i banner pubblicitari dall\'app.</string>
+    <string name="remove_ads_buy_btn">Rimuovi annunci (%1$s)</string>
+    <string name="remove_ads_restore_btn">Ripristina acquisti</string>
+    <string name="remove_ads_active_badge">Senza pubblicità attivo</string>
+    <string name="remove_ads_pending_note">Pagamento in sospeso. Gli annunci verranno nascosti alla conferma.</string>
+    <string name="remove_ads_offline_note">Modalità offline: stato senza pubblicità mantenuto dalla cache locale.</string>
+
+    <string name="billing_status_purchased">Grazie! Gli annunci sono stati rimossi.</string>
+    <string name="billing_status_restored">Acquisti sincronizzati (senza pubblicità attivo).</string>
+    <string name="billing_status_not_found">Nessun acquisto attivo trovato.</string>
+    <string name="billing_status_pending">Pagamento in attesa di conferma.</string>
+    <string name="billing_status_canceled">Acquisto annullato.</string>
+    <string name="billing_status_failed">Acquisto non riuscito (%1$s). Controlla la connessione e riprova.</string>
+
+    <string name="language_section_title">Lingua</string>
+    <string name="language_system_default">Sistema</string>
+    <string name="language_more_btn">Tutte le lingue</string>
+    <string name="language_picker_title">Seleziona lingua dell\'app</string>
+    <string name="language_search_placeholder">Cerca lingua…</string>
+    <string name="legal_section_title">Privacy e note legali</string>
+    <string name="btn_privacy_policy">Informativa sulla privacy</string>
+    <string name="btn_tokushoho">Note legali (Giappone)</string>
+    <string name="btn_ad_privacy_options">Impostazioni privacy annunci</string>
+    <string name="data_source_attribution">Fonti dati: MLIT National Land Numerical Information (ferrovie N02 e aree amministrative N03), elaborate sotto CC BY 4.0, ODPT e Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Prezzo</string>
+    <string name="sort_tab_fastest">Durata</string>
+    <string name="sort_tab_easiest">Cambi</string>
+    <string name="btn_back_to_route_list">Torna ai percorsi</string>
+    <string name="results_candidate_count">%1$d percorsi</string>
+    <string name="results_time_estimate_short">Orari stimati</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d cambi</string>
+    <string name="route_list_walk_short">A piedi</string>
+    <string name="route_list_surcharge_tag">Suppl.</string>
+    <string name="cd_sort_by">Ordina per %1$s</string>
+    <string name="cd_route_list_item">Opzione %1$d, da %2$s a %3$s, %4$d min, %5$s, %6$d cambi, vedi dettagli</string>
+</resources>

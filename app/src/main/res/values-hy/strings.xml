@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei անվճար անցաթուղթ</string>
+    <string name="header_badge_standard">Սովորական սակագին</string>
+    <string name="header_subtitle">Toei անվճար անցաթուղթ (¥0) + աբոնեմենտ + JR / մետրո / մասնավոր գծեր</string>
+    <string name="cd_settings_billing">Կարգավորումներ, գովազդի հեռացում և լեզու</string>
+
+    <string name="loading_transit_data">Տրանսպորտային տվյալները բեռնվում են…</string>
+    <string name="error_load_data">Չհաջողվեց բեռնել տրանսպորտային տվյալները՝ %1$s</string>
+    <string name="empty_same_station">Խնդրում ենք ընտրել մեկնման և ժամանման տարբեր կայարաններ։</string>
+    <string name="empty_no_routes">Համապատասխան երթուղիներ չեն գտնվել։</string>
+
+    <string name="label_from">Որտեղից</string>
+    <string name="label_to">Ուր</string>
+    <string name="label_via">Միջոցով %1$d</string>
+    <string name="via_summary_prefix">Միջոցով</string>
+    <string name="via_summary_format">%1$s → (Միջոցով՝ %2$s) → %3$s</string>
+    <string name="btn_add_via">Ավելացնել միջանկյալ կայարան</string>
+    <string name="picker_via_title">Ընտրել միջանկյալ կայարան</string>
+    <string name="cd_remove_via">Հեռացնել միջանկյալ կայարանը</string>
+    <string name="via_error_max_limit">Կարող եք ավելացնել մինչև %1$d միջանկյալ կայարան։</string>
+    <string name="via_error_same_endpoint">Մեկնման կամ ժամանման կայարանը չի կարող ավելացվել որպես միջանկյալ։</string>
+    <string name="btn_back_to_search">Վերադառնալ որոնմանը</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Մեկն.</string>
+    <string name="results_meta_time_arr_suffix">Ժամ.</string>
+    <string name="btn_swap">Փոխել</string>
+    <string name="cd_search_station">Որոնել կայարան</string>
+    <string name="cd_select_time">Ընտրել ժամը</string>
+    <string name="time_mode_departure">Մեկնում</string>
+    <string name="time_mode_arrival">Ժամանում</string>
+    <string name="btn_now">Հիմա</string>
+
+    <string name="pass_mode_label">Անցաթղթի ռեժիմ</string>
+    <string name="pass_mode_toei">Toei անցաթուղթ (¥0)</string>
+    <string name="pass_mode_none">Առանց անցաթղթի</string>
+    <string name="option_accessible_transfer">Հարմար տեղափոխում</string>
+    <string name="option_toei_bus">Toei ավտոբուս</string>
+    <string name="btn_search_routes">Որոնել երթուղիներ</string>
+
+    <string name="commuter_none">Կարգավորել աբոնեմենտ (չկա)</string>
+    <string name="commuter_multi">Աբոնեմենտ (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Աբոնեմենտ (%1$d դադարեցված)</string>
+    <string name="commuter_single">Աբոնեմենտ (%1$s↔%2$s)</string>
+    <string name="commuter_count">Աբոնեմենտ (%1$d)</string>
+    <string name="commuter_register">Ավելացնել</string>
+    <string name="commuter_settings">Խմբագրել</string>
+
+    <string name="presets_title">Հանրաճանաչ և վերջին երթուղիներ (հպեք՝ որոնելու համար)</string>
+    <string name="btn_clear_history">Մաքրել</string>
+    <string name="picker_from_title">Ընտրել մեկնման կայարանը</string>
+    <string name="picker_to_title">Ընտրել ժամանման կայարանը</string>
+
+    <string name="station_search_placeholder">Որոնել կայարանով, ընթերցմամբ կամ թաղամասով</string>
+    <string name="cd_clear">Մաքրել</string>
+    <string name="station_not_found">Համապատասխան կայարաններ չեն գտնվել</string>
+
+    <string name="route_tab_title">Երթուղի %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Մոտ.</string>
+    <string name="tab_express_surcharge_suffix"> · Էքսպրես հավելավճար</string>
+    <string name="fare_headline_approx_and_surcharge">Ներառում է մոտ. սակագին · Սինկանսենի հավելավճարն առանձին է</string>
+    <string name="fare_headline_approx_only">Ներառում է մոտավոր սակագին</string>
+    <string name="fare_headline_surcharge_only">Միայն հիմնական սակագին (Սինկանսենի հավելավճարն առանձին է)</string>
+    <string name="fare_notice_approx">\"Մոտ. սակագին\" նշումով հատվածները ցույց են տալիս կողմնորոշիչ գներ՝ ըստ հեռավորության ստանդարտ աղյուսակների կամ չաջակցվող հավելավճարների/բացառությունների։ Իրական արժեքը կարող է տարբերվել։</string>
+    <string name="fare_notice_shinkansen">Սինկանսենի գումարները ցույց են տալիս միայն հիմնական սակագինը։ Էքսպրես հավելավճարը (ամրագրված կամ ազատ տեղ) վճարվում է առանձին։</string>
+    <string name="route_time_notice">Մեկնման/ժամանման ժամերը և ուղևորության տևողությունը ստանդարտ գնահատականներ են և կարող են տարբերվել իրական չվացուցակներից։</string>
+    <string name="segment_badge_approx">Մոտ. սակագին</string>
+    <string name="segment_badge_shinkansen_surcharge">Սինկանսեն · Հավելավճարն առանձին</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Միջանցիկ</string>
+    <string name="route_summary_short">%1$d ր · %2$d տեղ.</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d ր</string>
+    <string name="ride_minutes">Ընթացքը՝ %1$d ր</string>
+    <string name="transfer_count_margin">Տեղափոխումներ՝ %1$d (%2$d ր յուր.)</string>
+    <string name="distance_km">%1$.1f կմ</string>
+    <string name="transfer_wait_minutes">Տեղափոխման պաշար ~%1$d ր</string>
+    <string name="segment_ride_km">%1$d ր (%2$.1f կմ)</string>
+    <string name="segment_stops_short">%1$d կանգ.</string>
+    <string name="cd_segment_stops_expand">Ցուցադրել %1$d կանգառ (%2$d միջանկյալ)</string>
+    <string name="cd_segment_stops_collapse">Թաքցնել %1$d կանգառ (%2$d միջանկյալ)</string>
+    <string name="segment_direct">Ուղիղ (1 կանգառ)</string>
+
+    <string name="mode_badge_cheapest">Էժան</string>
+    <string name="mode_badge_fastest">Արագ</string>
+    <string name="mode_badge_easiest">Հեշտ</string>
+    <string name="mode_badge_balanced">Ստանդ.</string>
+    <string name="mode_label_cheapest">Ամենաէժան (առաջնահերթություն անցաթղթի գծերին)</string>
+    <string name="mode_label_fastest">Ամենաարագ (ամենակարճ ժամանակը)</string>
+    <string name="mode_label_easiest">Նվազագույն տեղափոխումներ</string>
+    <string name="mode_label_balanced">Հավասարակշռված ժամանակ և գին</string>
+
+    <string name="fare_label_toei_free">Toei անվճար անցաթուղթ</string>
+    <string name="fare_label_commuter">Աբոնեմենտ</string>
+    <string name="fare_label_commuter_out">%1$s հավելավճար (%2$.1f կմ)</string>
+    <string name="fare_label_through">%1$s միջանցիկ</string>
+    <string name="fare_label_commuter_through">%1$s միջանցիկ (աբոն.)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f կմ)</string>
+
+    <string name="cd_back">Հետ</string>
+    <string name="commuter_back_label">Վերադառնալ աբոնեմենտներին</string>
+    <string name="commuter_pick_from">Անցաթուղթ՝ ընտրել մեկնումը</string>
+    <string name="commuter_pick_to">Անցաթուղթ՝ ընտրել ժամանումը</string>
+    <string name="commuter_pick_via">Անցաթուղթ՝ ընտրել միջանկյալը</string>
+    <string name="commuter_sheet_title">Աբոնեմենտներ</string>
+    <string name="btn_close">Փակել</string>
+    <string name="commuter_sheet_desc">Ծածկված հատվածները հաշվարկվում են որպես ¥0 (վճարվում են միայն անցաթղթից դուրս հատվածները)։</string>
+    <string name="commuter_empty">Դեռևս գրանցված աբոնեմենտներ չկան։ Ավելացրեք ստորև։</string>
+    <string name="commuter_registered_count">Գրանցված աբոնեմենտներ (%1$d)</string>
+    <string name="commuter_add_title">Ավելացնել նոր աբոնեմենտ</string>
+    <string name="commuter_from_label">Որտեղից</string>
+    <string name="commuter_to_label">Ուր</string>
+    <string name="commuter_via_label">Միջոցով %1$d</string>
+    <string name="commuter_add_via">Ավելացնել միջանկյալ կայարան (ոչ պարտադիր)</string>
+    <string name="commuter_via_summary">Միջոցով՝ %1$s</string>
+    <string name="commuter_no_candidates">Ընտրված միջանկյալ կայարաններով անցնող երթուղի չի գտնվել։</string>
+    <string name="commuter_select_station">Ընտրեք կայարան</string>
+    <string name="commuter_same_station_error">Խնդրում ենք ընտրել տարբեր կայարաններ։</string>
+    <string name="commuter_select_route">Ընտրել աբոնեմենտի երթուղին</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f կմ · ~%3$d ր</string>
+    <string name="commuter_add_button">Գրանցել այս աբոնեմենտը</string>
+    <string name="cd_delete">Ջնջել</string>
+    <string name="status_commuter_added">Աբոնեմենտն ավելացվել է (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Աբոնեմենտը հեռացվել է։</string>
+
+    <string name="settings_sheet_title">Կարգավորումներ, գովազդի հեռացում և լեզու</string>
+    <string name="remove_ads_banner_cta">Հեռացնել գովազդը</string>
+    <string name="remove_ads_title">Հեռացնել գովազդը (մեկանգամյա գնում)</string>
+    <string name="remove_ads_desc">Վճարեք մեկ անգամ՝ հավելվածի ներսում բոլոր բաններային գովազդները մշտապես հեռացնելու համար։</string>
+    <string name="remove_ads_buy_btn">Հեռացնել գովազդը (%1$s)</string>
+    <string name="remove_ads_restore_btn">Վերականգնել գնումները</string>
+    <string name="remove_ads_active_badge">Առանց գովազդի ակտիվ է</string>
+    <string name="remove_ads_pending_note">Վճարումը սպասում է հաստատման։ Հաստատվելուց հետո գովազդը կթաքցվի ավտոմատ կերպով։</string>
+    <string name="remove_ads_offline_note">Անցանց ռեժիմ՝ առանց գովազդի կարգավիճակը պահպանվում է տեղական քեշից։</string>
+
+    <string name="billing_status_purchased">Շնորհակալություն։ Գովազդն այժմ հեռացված է։</string>
+    <string name="billing_status_restored">Գնումները համաժամեցվել են (առանց գովազդի ակտիվ է)։</string>
+    <string name="billing_status_not_found">Ակտիվ գնումներ չեն գտնվել։</string>
+    <string name="billing_status_pending">Վճարումը սպասում է հաստատման։</string>
+    <string name="billing_status_canceled">Գնումը չեղարկվել է։</string>
+    <string name="billing_status_failed">Գնումը ձախողվեց (%1$s)։ Ստուգեք կապը և փորձեք կրկին։</string>
+
+    <string name="language_section_title">Լեզու</string>
+    <string name="language_system_default">Համակարգային</string>
+    <string name="language_more_btn">Բոլոր լեզուները</string>
+    <string name="language_picker_title">Ընտրել հավելվածի լեզուն</string>
+    <string name="language_search_placeholder">Որոնել լեզու…</string>
+    <string name="legal_section_title">Գաղտնիություն և իրավական տեղեկություն</string>
+    <string name="btn_privacy_policy">Գաղտնիության քաղաքականություն</string>
+    <string name="btn_tokushoho">Իրավական ծանուցում (Ճապոնիա)</string>
+    <string name="btn_ad_privacy_options">Գովազդի գաղտնիության կարգավորումներ</string>
+    <string name="data_source_attribution">Տվյալների աղբյուր՝ MLIT ազգային տարածքային թվային տեղեկատվություն (երկաթուղի N02 և վարչական տարածքներ N03), մշակված CC BY 4.0-ով, ODPT և Wikidata (CC0)։</string>
+
+    <string name="sort_tab_cheapest">Ամենաէժան</string>
+    <string name="sort_tab_fastest">Ամենաարագ</string>
+    <string name="sort_tab_easiest">Տեղափոխ.</string>
+    <string name="btn_back_to_route_list">Վերադառնալ երթուղիներին</string>
+    <string name="results_candidate_count">%1$d երթուղի</string>
+    <string name="results_time_estimate_short">Մոտ. ժամանակ</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d տեղ.</string>
+    <string name="route_list_walk_short">Ոտքով</string>
+    <string name="route_list_surcharge_tag">Էքսպ. վճար</string>
+    <string name="cd_sort_by">Դասավորել ըստ՝ %1$s</string>
+    <string name="cd_route_list_item">Տարբերակ %1$d, %2$s-ից %3$s, %4$d ր, %5$s, %6$d տեղափոխում, դիտել մանրամասները</string>
+</resources>

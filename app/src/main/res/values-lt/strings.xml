@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei nemokamas bilietas</string>
+    <string name="header_badge_standard">Įprastas tarifas</string>
+    <string name="header_subtitle">Toei nemokamas bilietas (¥0) + terminuotas bilietas + JR / Metro / privatūs geležinkeliai</string>
+    <string name="cd_settings_billing">Nustatymai, reklamų šalinimas ir kalba</string>
+
+    <string name="loading_transit_data">Įkeliami transporto duomenys…</string>
+    <string name="error_load_data">Nepavyko įkelti transporto duomenų: %1$s</string>
+    <string name="empty_same_station">Pasirinkite skirtingas išvykimo ir atvykimo stotis.</string>
+    <string name="empty_no_routes">Atitinkančių maršrutų nerasta.</string>
+
+    <string name="label_from">Iš</string>
+    <string name="label_to">Į</string>
+    <string name="label_via">Per %1$d</string>
+    <string name="via_summary_prefix">Per</string>
+    <string name="via_summary_format">%1$s → (Per: %2$s) → %3$s</string>
+    <string name="btn_add_via">Pridėti tarpinę stotį</string>
+    <string name="picker_via_title">Pasirinkite tarpinę stotį</string>
+    <string name="cd_remove_via">Pašalinti tarpinę stotį</string>
+    <string name="via_error_max_limit">Galite pridėti iki %1$d tarpinių stočių.</string>
+    <string name="via_error_same_endpoint">Išvykimo ar atvykimo stoties negalima pridėti kaip tarpinės stoties.</string>
+    <string name="btn_back_to_search">Grįžti į paiešką</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Išv.</string>
+    <string name="results_meta_time_arr_suffix">Atv.</string>
+    <string name="btn_swap">Sukeisti</string>
+    <string name="cd_search_station">Ieškoti stoties</string>
+    <string name="cd_select_time">Pasirinkti laiką</string>
+    <string name="time_mode_departure">Išvykimas</string>
+    <string name="time_mode_arrival">Atvykimas</string>
+    <string name="btn_now">Dabar</string>
+
+    <string name="pass_mode_label">Bilieto režimas</string>
+    <string name="pass_mode_toei">Toei bilietas (¥0)</string>
+    <string name="pass_mode_none">Be bilieto</string>
+    <string name="option_accessible_transfer">Patogus persėdimas</string>
+    <string name="option_toei_bus">Toei autobusas</string>
+    <string name="btn_search_routes">Ieškoti maršrutų</string>
+
+    <string name="commuter_none">Nustatyti terminuotą bilietą (nėra)</string>
+    <string name="commuter_multi">Terminuotas bilietas (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Terminuotas bilietas (%1$d pristabdyta)</string>
+    <string name="commuter_single">Terminuotas bilietas (%1$s↔%2$s)</string>
+    <string name="commuter_count">Terminuotas bilietas (%1$d)</string>
+    <string name="commuter_register">Pridėti</string>
+    <string name="commuter_settings">Redaguoti</string>
+
+    <string name="presets_title">Populiarūs ir naujausi maršrutai (bakstelėkite paieškai)</string>
+    <string name="btn_clear_history">Išvalyti</string>
+    <string name="picker_from_title">Pasirinkite išvykimo stotį</string>
+    <string name="picker_to_title">Pasirinkite atvykimo stotį</string>
+
+    <string name="station_search_placeholder">Ieškoti pagal stotį, tarimą ar rajoną</string>
+    <string name="cd_clear">Išvalyti</string>
+    <string name="station_not_found">Atitinkančių stočių nerasta</string>
+
+    <string name="route_tab_title">Maršrutas %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Apyt.</string>
+    <string name="tab_express_surcharge_suffix"> · Greitojo priemoka</string>
+    <string name="fare_headline_approx_and_surcharge">Įtraukta apyt. kaina · Shinkansen priemoka atskirai</string>
+    <string name="fare_headline_approx_only">Įtraukta apytikslė kaina</string>
+    <string name="fare_headline_surcharge_only">Tik bazinė kaina (Shinkansen priemoka atskirai)</string>
+    <string name="fare_notice_approx">Atkarpose, pažymėtose \"Apyt. kaina\", rodomos orientacinės kainos pagal standartines atstumo lenteles arba nepalaikomas priemokas/išimtis. Tikrosios kainos gali skirtis.</string>
+    <string name="fare_notice_shinkansen">Shinkansen sumose nurodyta tik bazinė kaina. Greitojo traukinio priemoka (rezervuota ar nerezervuota vieta) mokama atskirai.</string>
+    <string name="route_time_notice">Išvykimo/atvykimo laikai ir kelionės trukmė yra standartiniai įverčiai ir gali skirtis nuo tikrų tvarkaraščių.</string>
+    <string name="segment_badge_approx">Apyt. kaina</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Priemoka atskirai</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Tiesioginis</string>
+    <string name="route_summary_short">%1$d min. · %2$d pers.</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min.</string>
+    <string name="ride_minutes">Važiavimas %1$d min.</string>
+    <string name="transfer_count_margin">Persėdimų %1$d (po %2$d min.)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Persėdimo rezervas ~%1$d min.</string>
+    <string name="segment_ride_km">%1$d min. (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d stot.</string>
+    <string name="cd_segment_stops_expand">Rodyti %1$d stotis (%2$d tarpinių)</string>
+    <string name="cd_segment_stops_collapse">Slėpti %1$d stotis (%2$d tarpinių)</string>
+    <string name="segment_direct">Tiesioginis (1 stotis)</string>
+
+    <string name="mode_badge_cheapest">Pigu</string>
+    <string name="mode_badge_fastest">Greitai</string>
+    <string name="mode_badge_easiest">Lengva</string>
+    <string name="mode_badge_balanced">Stand.</string>
+    <string name="mode_label_cheapest">Pigiausias (pirmenybė bilieto linijoms)</string>
+    <string name="mode_label_fastest">Greičiausias (trumpiausia kelionė)</string>
+    <string name="mode_label_easiest">Mažiausiai persėdimų</string>
+    <string name="mode_label_balanced">Subalansuotas laikas ir kaina</string>
+
+    <string name="fare_label_toei_free">Toei nemokamas bilietas</string>
+    <string name="fare_label_commuter">Terminuotas bilietas</string>
+    <string name="fare_label_commuter_out">%1$s priemoka (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s tiesioginis</string>
+    <string name="fare_label_commuter_through">%1$s tiesioginis (bilietas)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Atgal</string>
+    <string name="commuter_back_label">Grįžti į terminuotus bilietus</string>
+    <string name="commuter_pick_from">Bilietas: pasirinkite išvykimą</string>
+    <string name="commuter_pick_to">Bilietas: pasirinkite atvykimą</string>
+    <string name="commuter_pick_via">Bilietas: pasirinkite tarpinę stotį</string>
+    <string name="commuter_sheet_title">Terminuoti bilietai</string>
+    <string name="btn_close">Uždaryti</string>
+    <string name="commuter_sheet_desc">Padengtos atkarpos skaičiuojamos kaip ¥0 (apmokestinamos tik atkarpos už bilieto ribų).</string>
+    <string name="commuter_empty">Dar nėra užregistruotų terminuotų bilietų. Pridėkite žemiau.</string>
+    <string name="commuter_registered_count">Registruoti bilietai (%1$d)</string>
+    <string name="commuter_add_title">Pridėti naują terminuotą bilietą</string>
+    <string name="commuter_from_label">Iš</string>
+    <string name="commuter_to_label">Į</string>
+    <string name="commuter_via_label">Per %1$d</string>
+    <string name="commuter_add_via">Pridėti tarpinę stotį (nebūtina)</string>
+    <string name="commuter_via_summary">Per: %1$s</string>
+    <string name="commuter_no_candidates">Nerasta maršruto per pasirinktas tarpines stotis.</string>
+    <string name="commuter_select_station">Pasirinkite stotį</string>
+    <string name="commuter_same_station_error">Pasirinkite skirtingas stotis.</string>
+    <string name="commuter_select_route">Pasirinkite bilieto maršrutą</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min.</string>
+    <string name="commuter_add_button">Registruoti šį terminuotą bilietą</string>
+    <string name="cd_delete">Ištrinti</string>
+    <string name="status_commuter_added">Terminuotas bilietas pridėtas (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Terminuotas bilietas pašalintas.</string>
+
+    <string name="settings_sheet_title">Nustatymai, reklamų šalinimas ir kalba</string>
+    <string name="remove_ads_banner_cta">Pašalinti reklamas</string>
+    <string name="remove_ads_title">Pašalinti reklamas (vienkartinis pirkimas)</string>
+    <string name="remove_ads_desc">Sumokėkite vieną kartą, kad visam laikui pašalintumėte visas reklamjuostes programėlėje.</string>
+    <string name="remove_ads_buy_btn">Pašalinti reklamas (%1$s)</string>
+    <string name="remove_ads_restore_btn">Atkurti pirkimus</string>
+    <string name="remove_ads_active_badge">Be reklamų aktyvu</string>
+    <string name="remove_ads_pending_note">Mokėjimas laukia patvirtinimo. Reklamos bus automatiškai paslėptos patvirtinus.</string>
+    <string name="remove_ads_offline_note">Režimas neprisijungus: būsena be reklamų išsaugoma iš vietinės talpyklos.</string>
+
+    <string name="billing_status_purchased">Ačiū! Reklamos pašalintos.</string>
+    <string name="billing_status_restored">Pirkimai sinchronizuoti (be reklamų aktyvu).</string>
+    <string name="billing_status_not_found">Aktyvių pirkimų nerasta.</string>
+    <string name="billing_status_pending">Mokėjimas laukia patvirtinimo.</string>
+    <string name="billing_status_canceled">Pirkimas atšauktas.</string>
+    <string name="billing_status_failed">Pirkimas nepavyko (%1$s). Patikrinkite ryšį ir bandykite dar kartą.</string>
+
+    <string name="language_section_title">Kalba</string>
+    <string name="language_system_default">Sistemos</string>
+    <string name="language_more_btn">Visos kalbos</string>
+    <string name="language_picker_title">Pasirinkite programėlės kalbą</string>
+    <string name="language_search_placeholder">Ieškoti kalbos…</string>
+    <string name="legal_section_title">Privatumas ir teisinė informacija</string>
+    <string name="btn_privacy_policy">Privatumo politika</string>
+    <string name="btn_tokushoho">Teisinis pranešimas (Japonija)</string>
+    <string name="btn_ad_privacy_options">Reklamų privatumo nustatymai</string>
+    <string name="data_source_attribution">Duomenų šaltinis: MLIT Nacionalinė žemės skaitmeninė informacija (geležinkeliai N02 ir administracinės teritorijos N03), apdorota pagal CC BY 4.0, ODPT ir Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Pigiausias</string>
+    <string name="sort_tab_fastest">Greičiausias</string>
+    <string name="sort_tab_easiest">Persėdimai</string>
+    <string name="btn_back_to_route_list">Grįžti į maršrutus</string>
+    <string name="results_candidate_count">%1$d maršrutai</string>
+    <string name="results_time_estimate_short">Apyt. laikai</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d pers.</string>
+    <string name="route_list_walk_short">Pėsčiomis</string>
+    <string name="route_list_surcharge_tag">Ekspreso mok.</string>
+    <string name="cd_sort_by">Rūšiuoti pagal: %1$s</string>
+    <string name="cd_route_list_item">Variantas %1$d, iš %2$s į %3$s, %4$d min., %5$s, %6$d persėdimų, peržiūrėti išsamią informaciją</string>
+</resources>

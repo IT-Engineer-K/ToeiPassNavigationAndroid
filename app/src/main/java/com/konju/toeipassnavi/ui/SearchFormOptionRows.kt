@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -33,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -75,6 +77,7 @@ internal fun PassModeSelector(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
+                        .heightIn(min = 38.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .clickable { onSelect(mode) },
                     shape = RoundedCornerShape(10.dp),
@@ -83,14 +86,16 @@ internal fun PassModeSelector(
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 9.dp)
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 7.dp)
                     ) {
                         Text(
                             text = label,
                             fontSize = 11.sp,
+                            lineHeight = 13.sp,
+                            textAlign = TextAlign.Center,
                             fontWeight = FontWeight.ExtraBold,
                             color = if (selected) ToeiGreenDark else SlateMuted,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -291,6 +296,7 @@ internal fun OptionToggleRow(
 ) {
     Surface(
         modifier = modifier
+            .heightIn(min = 42.dp)
             .clip(RoundedCornerShape(10.dp))
             .clickable { onCheckedChange(!checked) },
         shape = RoundedCornerShape(10.dp),
@@ -299,7 +305,7 @@ internal fun OptionToggleRow(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp)
+            modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
         ) {
             Icon(
                 imageVector = icon,
@@ -310,10 +316,11 @@ internal fun OptionToggleRow(
             Spacer(Modifier.width(5.dp))
             Text(
                 text = label,
-                fontSize = 12.sp,
+                fontSize = 11.sp,
+                lineHeight = 13.sp,
                 fontWeight = FontWeight.Bold,
                 color = if (checked) ToeiGreenDark else SlateMuted,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )

@@ -39,6 +39,7 @@ import com.konju.toeipassnavi.engine.PassMode
 import com.konju.toeipassnavi.engine.RouteHistoryCodec
 import com.konju.toeipassnavi.engine.RouteHistoryEntry
 import com.konju.toeipassnavi.engine.TransitDataset
+import com.konju.toeipassnavi.engine.TransitLocale
 import com.konju.toeipassnavi.ui.theme.SlateBorder
 import com.konju.toeipassnavi.ui.theme.SlateMuted
 import com.konju.toeipassnavi.ui.theme.SlateText
@@ -127,11 +128,13 @@ fun PresetSection(
 ) {
     val presets = DefaultPresets.presetsFor(locale)
     val viaPrefix = stringResource(R.string.via_summary_prefix)
+    val viaSeparator = if (TransitLocale.isJapanese(locale)) "・" else ", "
     val quickQueries = RouteHistoryCodec.buildQuickQueries(
         history = searchHistory,
         presets = presets,
         getStationName = { id -> dataset?.getStationName(id, locale) ?: id },
-        viaPrefix = viaPrefix
+        viaPrefix = viaPrefix,
+        viaSeparator = viaSeparator
     )
     val hasHistory = quickQueries.any { it.isHistory }
 

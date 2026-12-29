@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei Pulsuz Bilet</string>
+    <string name="header_badge_standard">Standart Gediş Haqqı</string>
+    <string name="header_subtitle">Toei Pulsuz Bilet (¥0) + Abonement + JR / Metro / Özəl Dəmir Yolları</string>
+    <string name="cd_settings_billing">Ayarlar, Reklamların Silinməsi və Dil</string>
+
+    <string name="loading_transit_data">Nəqliyyat məlumatları yüklənir…</string>
+    <string name="error_load_data">Nəqliyyat məlumatları yüklənmədi: %1$s</string>
+    <string name="empty_same_station">Zəhmət olmasa fərqli gediş və gəliş stansiyaları seçin.</string>
+    <string name="empty_no_routes">Uyğun marşrut tapılmadı.</string>
+
+    <string name="label_from">Haradan</string>
+    <string name="label_to">Haraya</string>
+    <string name="label_via">Vasitəsilə %1$d</string>
+    <string name="via_summary_prefix">Vasitəsilə</string>
+    <string name="via_summary_format">%1$s → (Vasitəsilə: %2$s) → %3$s</string>
+    <string name="btn_add_via">Ara stansiya əlavə et</string>
+    <string name="picker_via_title">Ara Stansiya Seçin</string>
+    <string name="cd_remove_via">Ara stansiyanı sil</string>
+    <string name="via_error_max_limit">Ən çoxu %1$d ara stansiya əlavə edə bilərsiniz.</string>
+    <string name="via_error_same_endpoint">Gediş və ya gəliş stansiyası ara stansiya kimi əlavə edilə bilməz.</string>
+    <string name="btn_back_to_search">Axtarışa qayıt</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Gediş</string>
+    <string name="results_meta_time_arr_suffix">Gəliş</string>
+    <string name="btn_swap">Dəyiş</string>
+    <string name="cd_search_station">Stansiya axtar</string>
+    <string name="cd_select_time">Vaxt seç</string>
+    <string name="time_mode_departure">Gediş</string>
+    <string name="time_mode_arrival">Gəliş</string>
+    <string name="btn_now">İndi</string>
+
+    <string name="pass_mode_label">Bilet Rejimi</string>
+    <string name="pass_mode_toei">Toei Bileti (¥0)</string>
+    <string name="pass_mode_none">Biletsiz</string>
+    <string name="option_accessible_transfer">Rahat Keçid</string>
+    <string name="option_toei_bus">Toei Avtobusu</string>
+    <string name="btn_search_routes">Marşrut Axtar</string>
+
+    <string name="commuter_none">Abonement Təyin Et (Yoxdur)</string>
+    <string name="commuter_multi">Abonement (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Abonement (%1$d dayandırılıb)</string>
+    <string name="commuter_single">Abonement (%1$s↔%2$s)</string>
+    <string name="commuter_count">Abonement (%1$d)</string>
+    <string name="commuter_register">Əlavə et</string>
+    <string name="commuter_settings">Redaktə et</string>
+
+    <string name="presets_title">Populyar və Son Marşrutlar (Axtarmaq üçün toxunun)</string>
+    <string name="btn_clear_history">Təmizlə</string>
+    <string name="picker_from_title">Gediş Stansiyasını Seçin</string>
+    <string name="picker_to_title">Gəliş Stansiyasını Seçin</string>
+
+    <string name="station_search_placeholder">Stansiya, oxunuş və ya ərazi üzrə axtar</string>
+    <string name="cd_clear">Təmizlə</string>
+    <string name="station_not_found">Uyğun stansiya tapılmadı</string>
+
+    <string name="route_tab_title">Marşrut %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Təxm.</string>
+    <string name="tab_express_surcharge_suffix"> · Ekspress haqqı əlavə</string>
+    <string name="fare_headline_approx_and_surcharge">Təxmini tarif daxildir · Shinkansen əlavə haqqı ayrıca</string>
+    <string name="fare_headline_approx_only">Təxmini gediş haqqı daxildir</string>
+    <string name="fare_headline_surcharge_only">Yalnız əsas tarif (Shinkansen əlavə haqqı ayrıca)</string>
+    <string name="fare_notice_approx">\"Təxm. Tarif\" kimi işarələnmiş hissələr standart məsafə cədvəllərinə və ya dəstəklənməyən əlavə ödənişlərə/istisnalara əsaslanan təxmini gediş haqqını göstərir. Faktiki qiymətlər fərqlənə bilər.</string>
+    <string name="fare_notice_shinkansen">Shinkansen məbləğləri yalnız əsas gediş haqqını göstərir. Ekspress əlavə haqqı (rezerv edilmiş və ya sərbəst yer) ayrıca tələb olunur.</string>
+    <string name="route_time_notice">Gediş/gəliş vaxtları və səyahət müddətləri standart təxminlərdir və faktiki cədvəllərdən fərqlənə bilər.</string>
+    <string name="segment_badge_approx">Təxm. Tarif</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Əlavə haqq ayrıca</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Birbaşa keçid</string>
+    <string name="route_summary_short">%1$d dəq · %2$d keçid</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d dəq</string>
+    <string name="ride_minutes">Gediş %1$d dəq</string>
+    <string name="transfer_count_margin">Keçidlər %1$d (hər biri %2$d dəq)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Keçid ehtiyatı ~%1$d dəq</string>
+    <string name="segment_ride_km">%1$d dəq (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d dayan.</string>
+    <string name="cd_segment_stops_expand">%1$d dayanacağı göstər (%2$d ara dayanacaq)</string>
+    <string name="cd_segment_stops_collapse">%1$d dayanacağı gizlət (%2$d ara dayanacaq)</string>
+    <string name="segment_direct">Birbaşa (1 dayanacaq)</string>
+
+    <string name="mode_badge_cheapest">Ucuz</string>
+    <string name="mode_badge_fastest">Sürətli</string>
+    <string name="mode_badge_easiest">Rahat</string>
+    <string name="mode_badge_balanced">Stand.</string>
+    <string name="mode_label_cheapest">Ən Ucuz (Bilet xətlərinə üstünlük)</string>
+    <string name="mode_label_fastest">Ən Sürətli (Ən qısa vaxt)</string>
+    <string name="mode_label_easiest">Ən Az Keçid</string>
+    <string name="mode_label_balanced">Balanslaşdırılmış Vaxt və Qiymət</string>
+
+    <string name="fare_label_toei_free">Toei Pulsuz Bilet</string>
+    <string name="fare_label_commuter">Abonement</string>
+    <string name="fare_label_commuter_out">%1$s Əlavə (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Birbaşa</string>
+    <string name="fare_label_commuter_through">%1$s Birbaşa (Abonement)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Geri</string>
+    <string name="commuter_back_label">Abonementlərə qayıt</string>
+    <string name="commuter_pick_from">Bilet: Gedişi Seçin</string>
+    <string name="commuter_pick_to">Bilet: Gəlişi Seçin</string>
+    <string name="commuter_pick_via">Bilet: Ara Stansiyanı Seçin</string>
+    <string name="commuter_sheet_title">Abonementlər</string>
+    <string name="btn_close">Bağla</string>
+    <string name="commuter_sheet_desc">Əhatə olunan hissələr ¥0 kimi hesablanır (yalnız abonementdən kənar hissələrə görə ödəniş hesablanır).</string>
+    <string name="commuter_empty">Hələ qeydiyyatdan keçmiş abonement yoxdur. Aşağıdan əlavə edin.</string>
+    <string name="commuter_registered_count">Qeydiyyatlı Abonementlər (%1$d)</string>
+    <string name="commuter_add_title">Yeni Abonement Əlavə Et</string>
+    <string name="commuter_from_label">Haradan</string>
+    <string name="commuter_to_label">Haraya</string>
+    <string name="commuter_via_label">Vasitəsilə %1$d</string>
+    <string name="commuter_add_via">Ara stansiya əlavə et (ixtiyari)</string>
+    <string name="commuter_via_summary">Vasitəsilə: %1$s</string>
+    <string name="commuter_no_candidates">Seçilmiş ara stansiyalardan keçən marşrut tapılmadı.</string>
+    <string name="commuter_select_station">Stansiya seçin</string>
+    <string name="commuter_same_station_error">Zəhmət olmasa fərqli stansiyalar seçin.</string>
+    <string name="commuter_select_route">Bilet Marşrutunu Seçin</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d dəq</string>
+    <string name="commuter_add_button">Bu Abonementi Qeyd Et</string>
+    <string name="cd_delete">Sil</string>
+    <string name="status_commuter_added">Abonement əlavə edildi (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Abonement silindi.</string>
+
+    <string name="settings_sheet_title">Ayarlar, Reklamların Silinməsi və Dil</string>
+    <string name="remove_ads_banner_cta">Reklamları Sil</string>
+    <string name="remove_ads_title">Reklamları Sil (Birdəfəlik Alış)</string>
+    <string name="remove_ads_desc">Tətbiq daxilindəki bütün banner reklamlarını həmişəlik silmək üçün bir dəfə ödəyin.</string>
+    <string name="remove_ads_buy_btn">Reklamları Sil (%1$s)</string>
+    <string name="remove_ads_restore_btn">Alışları Bərpa Et</string>
+    <string name="remove_ads_active_badge">Reklamsız Aktivdir</string>
+    <string name="remove_ads_pending_note">Ödəniş təsdiq gözləyir. Təsdiqləndikdən sonra reklamlar avtomatik gizlədiləcək.</string>
+    <string name="remove_ads_offline_note">Oflayn rejim: reklamsız status yerli keşdən saxlanılır.</string>
+
+    <string name="billing_status_purchased">Təşəkkür edirik! Reklamlar artıq silindi.</string>
+    <string name="billing_status_restored">Alışlar sinxronlaşdırıldı (Reklamsız aktivdir).</string>
+    <string name="billing_status_not_found">Aktiv alış tapılmadı.</string>
+    <string name="billing_status_pending">Ödəniş təsdiq gözləyir.</string>
+    <string name="billing_status_canceled">Alış ləğv edildi.</string>
+    <string name="billing_status_failed">Alış baş tutmadı (%1$s). Bağlantınızı yoxlayıb yenidən cəhd edin.</string>
+
+    <string name="language_section_title">Dil</string>
+    <string name="language_system_default">Sistem</string>
+    <string name="language_more_btn">Bütün dillər</string>
+    <string name="language_picker_title">Tətbiq Dilini Seçin</string>
+    <string name="language_search_placeholder">Dil axtar…</string>
+    <string name="legal_section_title">Məxfilik və Hüquqi Məlumat</string>
+    <string name="btn_privacy_policy">Məxfilik Siyasəti</string>
+    <string name="btn_tokushoho">Hüquqi Bildiriş (Yaponiya)</string>
+    <string name="btn_ad_privacy_options">Reklam Məxfiliyi Ayarları</string>
+    <string name="data_source_attribution">Məlumat mənbəyi: MLIT Milli Torpaq Rəqəmsal Məlumatı (Dəmir yolu N02 və İnzibati Ərazilər N03), CC BY 4.0 altında işlənib, ODPT və Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Ən Ucuz</string>
+    <string name="sort_tab_fastest">Ən Sürətli</string>
+    <string name="sort_tab_easiest">Keçidlər</string>
+    <string name="btn_back_to_route_list">Marşrutlara qayıt</string>
+    <string name="results_candidate_count">%1$d marşrut</string>
+    <string name="results_time_estimate_short">Təxm. vaxtlar</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d keçid</string>
+    <string name="route_list_walk_short">Piyada</string>
+    <string name="route_list_surcharge_tag">Ekspress haqqı</string>
+    <string name="cd_sort_by">Sırala: %1$s</string>
+    <string name="cd_route_list_item">Seçim %1$d, %2$s — %3$s, %4$d dəq, %5$s, %6$d keçid, təfərrüatlara bax</string>
+</resources>

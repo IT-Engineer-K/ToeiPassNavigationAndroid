@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">ตั๋วฟรีโทะเอ</string>
+    <string name="header_badge_standard">ค่าโดยสารปกติ</string>
+    <string name="header_subtitle">ตั๋วฟรีโทะเอ (¥0) + ตั๋วเดือน + ต่อรถ JR / เมโทร / รถไฟเอกชน</string>
+    <string name="cd_settings_billing">การตั้งค่า ลบโฆษณา และภาษา</string>
+
+    <string name="loading_transit_data">กำลังโหลดข้อมูลเส้นทาง…</string>
+    <string name="error_load_data">โหลดข้อมูลเส้นทางไม่สำเร็จ: %1$s</string>
+    <string name="empty_same_station">กรุณาเลือกสถานีต้นทางและสถานีปลายทางที่แตกต่างกัน</string>
+    <string name="empty_no_routes">ไม่พบเส้นทางที่ตรงตามเงื่อนไข</string>
+
+    <string name="label_from">ต้นทาง</string>
+    <string name="label_to">ปลายทาง</string>
+    <string name="label_via">ผ่าน %1$d</string>
+    <string name="via_summary_prefix">ผ่าน</string>
+    <string name="via_summary_format">%1$s → (ผ่าน: %2$s) → %3$s</string>
+    <string name="btn_add_via">เพิ่มสถานีผ่าน</string>
+    <string name="picker_via_title">เลือกสถานีผ่าน</string>
+    <string name="cd_remove_via">ลบสถานีผ่าน</string>
+    <string name="via_error_max_limit">สามารถเพิ่มสถานีผ่านได้สูงสุด %1$d สถานี</string>
+    <string name="via_error_same_endpoint">ไม่สามารถเพิ่มสถานีต้นทางหรือปลายทางเป็นสถานีผ่านได้</string>
+    <string name="btn_back_to_search">กลับไปหน้าค้นหา</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">ออก</string>
+    <string name="results_meta_time_arr_suffix">ถึง</string>
+    <string name="btn_swap">สลับ</string>
+    <string name="cd_search_station">ค้นหาสถานี</string>
+    <string name="cd_select_time">เลือกเวลา</string>
+    <string name="time_mode_departure">เวลาออก</string>
+    <string name="time_mode_arrival">เวลาถึง</string>
+    <string name="btn_now">ตอนนี้</string>
+
+    <string name="pass_mode_label">โหมดบัตรโดยสาร</string>
+    <string name="pass_mode_toei">ตั๋วฟรีโทะเอ (¥0)</string>
+    <string name="pass_mode_none">ไม่ใช้พาส</string>
+    <string name="option_accessible_transfer">ต่อรถแบบเผื่อเวลา</string>
+    <string name="option_toei_bus">รถบัสโทะเอ</string>
+    <string name="btn_search_routes">ค้นหาเส้นทาง</string>
+
+    <string name="commuter_none">ตั้งค่าตั๋วเดือน (ยังไม่มี)</string>
+    <string name="commuter_multi">ตั๋วเดือน (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">ตั๋วเดือน (หยุดใช้งาน %1$d รายการ)</string>
+    <string name="commuter_single">ตั๋วเดือน (%1$s↔%2$s)</string>
+    <string name="commuter_count">ตั๋วเดือน (%1$d รายการ)</string>
+    <string name="commuter_register">เพิ่ม</string>
+    <string name="commuter_settings">แก้ไข</string>
+
+    <string name="presets_title">เส้นทางยอดนิยมและล่าสุด (แตะเพื่อค้นหา)</string>
+    <string name="btn_clear_history">ล้างประวัติ</string>
+    <string name="picker_from_title">เลือกสถานีต้นทาง</string>
+    <string name="picker_to_title">เลือกสถานีปลายทาง</string>
+
+    <string name="station_search_placeholder">ค้นหาจากชื่อสถานี เสียงอ่าน หรือพื้นที่</string>
+    <string name="cd_clear">ล้าง</string>
+    <string name="station_not_found">ไม่พบสถานีที่ตรงกัน</string>
+
+    <string name="route_tab_title">เส้นทาง %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">ประมาณ</string>
+    <string name="tab_express_surcharge_suffix"> · ไม่รวมค่าด่วนพิเศษ</string>
+    <string name="fare_headline_approx_and_surcharge">รวมค่าโดยสารโดยประมาณ · ไม่รวมค่าธรรมเนียมชินคันเซ็น</string>
+    <string name="fare_headline_approx_only">รวมค่าโดยสารโดยประมาณ</string>
+    <string name="fare_headline_surcharge_only">เฉพาะค่าโดยสารพื้นฐาน (ไม่รวมค่าธรรมเนียมชินคันเซ็น)</string>
+    <string name="fare_notice_approx">ช่วงที่ระบุว่า \"ค่าโดยสารประมาณ\" แสดงราคาอ้างอิงตามตารางระยะทางมาตรฐานหรือค่าธรรมเนียม/ข้อยกเว้นที่ยังไม่รองรับ ค่าโดยสารจริงอาจแตกต่างออกไป</string>
+    <string name="fare_notice_shinkansen">ยอดเงินของชินคันเซ็นแสดงเฉพาะค่าโดยสารพื้นฐาน ค่าธรรมเนียมรถด่วนพิเศษ (ที่นั่งจองหรือที่นั่งอิสระ) ต้องชำระแยกต่างหาก</string>
+    <string name="route_time_notice">เวลาออก/เวลาถึงและระยะเวลาเดินทางเป็นการประมาณการมาตรฐาน อาจแตกต่างจากตารางเดินรถจริง</string>
+    <string name="segment_badge_approx">ค่าโดยสารประมาณ</string>
+    <string name="segment_badge_shinkansen_surcharge">ชินคันเซ็น · ค่าด่วนแยกต่างหาก</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">คิดต่อเนื่อง</string>
+    <string name="route_summary_short">%1$d นาที · ต่อรถ %2$d ครั้ง</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d นาที</string>
+    <string name="ride_minutes">นั่งรถ %1$d นาที</string>
+    <string name="transfer_count_margin">ต่อรถ %1$d ครั้ง (ครั้งละ %2$d นาที)</string>
+    <string name="distance_km">%1$.1f กม.</string>
+    <string name="transfer_wait_minutes">เวลาเผื่อต่อรถ ~%1$d นาที</string>
+    <string name="segment_ride_km">%1$d นาที (%2$.1f กม.)</string>
+    <string name="segment_stops_short">%1$d สถานี</string>
+    <string name="cd_segment_stops_expand">แสดง %1$d สถานี (ผ่าน %2$d สถานี)</string>
+    <string name="cd_segment_stops_collapse">ซ่อน %1$d สถานี (ผ่าน %2$d สถานี)</string>
+    <string name="segment_direct">วิ่งตรง (1 ช่วง)</string>
+
+    <string name="mode_badge_cheapest">ถูกสุด</string>
+    <string name="mode_badge_fastest">เร็วสุด</string>
+    <string name="mode_badge_easiest">ต่อน้อย</string>
+    <string name="mode_badge_balanced">สมดุล</string>
+    <string name="mode_label_cheapest">ถูกที่สุด (เน้นสายที่ใช้พาสได้)</string>
+    <string name="mode_label_fastest">เร็วที่สุด (ใช้เวลาเดินทางน้อยสุด)</string>
+    <string name="mode_label_easiest">ต่อรถน้อยที่สุด</string>
+    <string name="mode_label_balanced">สมดุลระหว่างเวลากับค่าโดยสาร</string>
+
+    <string name="fare_label_toei_free">ตั๋วฟรีโทะเอ</string>
+    <string name="fare_label_commuter">ตั๋วเดือน</string>
+    <string name="fare_label_commuter_out">%1$s นอกเขตพาส (%2$.1f กม.)</string>
+    <string name="fare_label_through">%1$s คิดค่าโดยสารต่อเนื่อง</string>
+    <string name="fare_label_commuter_through">%1$s คิดต่อเนื่อง (ตั๋วเดือน)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f กม.)</string>
+
+    <string name="cd_back">ย้อนกลับ</string>
+    <string name="commuter_back_label">กลับไปที่ตั๋วเดือน</string>
+    <string name="commuter_pick_from">พาส: เลือกสถานีต้นทาง</string>
+    <string name="commuter_pick_to">พาส: เลือกสถานีปลายทาง</string>
+    <string name="commuter_pick_via">พาส: เลือกสถานีผ่าน</string>
+    <string name="commuter_sheet_title">จัดการตั๋วเดือน</string>
+    <string name="btn_close">ปิด</string>
+    <string name="commuter_sheet_desc">ช่วงที่อยู่ในเขตตั๋วเดือนจะคำนวณเป็น ¥0 (คิดเฉพาะค่าโดยสารส่วนที่เกินออกนอกเขตพาส)</string>
+    <string name="commuter_empty">ยังไม่มีตั๋วเดือนที่บันทึกไว้ เพิ่มได้ด้านล่าง</string>
+    <string name="commuter_registered_count">ตั๋วเดือนที่บันทึกไว้ (%1$d)</string>
+    <string name="commuter_add_title">เพิ่มตั๋วเดือนใหม่</string>
+    <string name="commuter_from_label">ต้นทาง</string>
+    <string name="commuter_to_label">ปลายทาง</string>
+    <string name="commuter_via_label">ผ่าน %1$d</string>
+    <string name="commuter_add_via">เพิ่มสถานีผ่าน (ไม่บังคับ)</string>
+    <string name="commuter_via_summary">ผ่าน: %1$s</string>
+    <string name="commuter_no_candidates">ไม่พบเส้นทางที่ผ่านสถานีที่เลือก</string>
+    <string name="commuter_select_station">เลือกสถานี</string>
+    <string name="commuter_same_station_error">กรุณาเลือกสถานีที่แตกต่างกัน</string>
+    <string name="commuter_select_route">เลือกเส้นทางของตั๋วเดือน</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f กม. · ~%3$d นาที</string>
+    <string name="commuter_add_button">บันทึกตั๋วเดือนนี้</string>
+    <string name="cd_delete">ลบ</string>
+    <string name="status_commuter_added">เพิ่มตั๋วเดือนแล้ว (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">ลบตั๋วเดือนแล้ว</string>
+
+    <string name="settings_sheet_title">การตั้งค่า ลบโฆษณา และภาษา</string>
+    <string name="remove_ads_banner_cta">ลบโฆษณา</string>
+    <string name="remove_ads_title">ลบโฆษณา (ซื้อครั้งเดียว)</string>
+    <string name="remove_ads_desc">ชำระครั้งเดียวเพื่อลบแบนเนอร์โฆษณาทั้งหมดในแอปอย่างถาวร</string>
+    <string name="remove_ads_buy_btn">ลบโฆษณา (%1$s)</string>
+    <string name="remove_ads_restore_btn">กู้คืนการซื้อ</string>
+    <string name="remove_ads_active_badge">ใช้งานโหมดไร้โฆษณาอยู่</string>
+    <string name="remove_ads_pending_note">กำลังรอการยืนยันการชำระเงิน โฆษณาจะถูกซ่อนโดยอัตโนมัติเมื่อยืนยันแล้ว</string>
+    <string name="remove_ads_offline_note">โหมดออฟไลน์: คงสถานะไร้โฆษณาจากแคชในเครื่อง</string>
+
+    <string name="billing_status_purchased">ขอบคุณ! ลบโฆษณาเรียบร้อยแล้ว</string>
+    <string name="billing_status_restored">ซิงค์การซื้อแล้ว (เปิดใช้งานไร้โฆษณา)</string>
+    <string name="billing_status_not_found">ไม่พบรายการซื้อที่ใช้งานอยู่</string>
+    <string name="billing_status_pending">กำลังรอการยืนยันการชำระเงิน</string>
+    <string name="billing_status_canceled">ยกเลิกการซื้อแล้ว</string>
+    <string name="billing_status_failed">การซื้อไม่สำเร็จ (%1$s) กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+
+    <string name="language_section_title">ภาษา</string>
+    <string name="language_system_default">ตามระบบ</string>
+    <string name="language_more_btn">ทุกภาษา</string>
+    <string name="language_picker_title">เลือกภาษาของแอป</string>
+    <string name="language_search_placeholder">ค้นหาภาษา…</string>
+    <string name="legal_section_title">ความเป็นส่วนตัวและกฎหมาย</string>
+    <string name="btn_privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="btn_tokushoho">ประกาศทางกฎหมาย (ญี่ปุ่น)</string>
+    <string name="btn_ad_privacy_options">การตั้งค่าความเป็นส่วนตัวของโฆษณา</string>
+    <string name="data_source_attribution">แหล่งข้อมูล: ข้อมูลเชิงตัวเลขแห่งชาติ MLIT (ทางรถไฟ N02 และเขตปกครอง N03) ดัดแปลงภายใต้ CC BY 4.0, ODPT และ Wikidata (CC0)</string>
+
+    <string name="sort_tab_cheapest">ถูกสุด</string>
+    <string name="sort_tab_fastest">เร็วสุด</string>
+    <string name="sort_tab_easiest">ต่อน้อย</string>
+    <string name="btn_back_to_route_list">กลับไปรายการเส้นทาง</string>
+    <string name="results_candidate_count">%1$d เส้นทาง</string>
+    <string name="results_time_estimate_short">เวลาโดยประมาณ</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">ต่อรถ %1$d ครั้ง</string>
+    <string name="route_list_walk_short">เดิน</string>
+    <string name="route_list_surcharge_tag">ค่าด่วนแยก</string>
+    <string name="cd_sort_by">เรียงตาม%1$s</string>
+    <string name="cd_route_list_item">ตัวเลือก %1$d, %2$s ถึง %3$s, %4$d นาที, %5$s, ต่อรถ %6$d ครั้ง, ดูรายละเอียด</string>
+</resources>

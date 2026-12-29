@@ -35,6 +35,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -84,6 +88,7 @@ fun SettingsAndBillingSheetContent(
 ) {
     val context = LocalContext.current
     val currentTags = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+    var showAllLanguagesDialog by remember { mutableStateOf(false) }
     val priceText = state.removeAdsOffer?.formattedPrice
         ?: stringResource(R.string.remove_ads_default_price)
     val isPending = state.entitlement.isPending(BuildConfig.REMOVE_ADS_PRODUCT_ID)
@@ -265,6 +270,66 @@ fun SettingsAndBillingSheetContent(
                     )
                 }
             }
+        }
+        Spacer(Modifier.height(6.dp))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            val isSystem = currentTags.isBlank()
+            OutlinedButton(
+                onClick = {
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+                },
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                shape = RoundedCornerShape(8.dp),
+                border = BorderStroke(
+                    width = if (isSystem) 1.5.dp else 1.dp,
+                    color = if (isSystem) ToeiGreen else SlateBorder
+                ),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = if (isSystem) ToeiGreenLight else Color.White,
+                    contentColor = if (isSystem) ToeiGreenDark else SlateText
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.language_system_default),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1
+                )
+            }
+            OutlinedButton(
+                onClick = { showAllLanguagesDialog = true },
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                shape = RoundedCornerShape(8.dp),
+                border = BorderStroke(1.dp, SlateBorder)
+            ) {
+                Text(
+                    text = stringResource(R.string.language_more_btn),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = SlateText,
+                    maxLines = 1
+                )
+            }
+        }
+
+        if (showAllLanguagesDialog) {
+            LanguagePickerDialog(
+                currentTags = currentTags,
+                onSelectTag = { tag ->
+                    val list = if (tag.isNullOrBlank()) {
+                        LocaleListCompat.getEmptyLocaleList()
+                    } else {
+                        LocaleListCompat.forLanguageTags(tag)
+                    }
+                    AppCompatDelegate.setApplicationLocales(list)
+                },
+                onDismiss = { showAllLanguagesDialog = false }
+            )
         }
 
         Spacer(Modifier.height(16.dp))

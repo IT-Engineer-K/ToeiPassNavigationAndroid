@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">כרטיס Toei חופשי</string>
+    <string name="header_badge_standard">תעריף רגיל</string>
+    <string name="header_subtitle">כרטיס Toei חופשי (0 ין) + מנוי תקופתי + רכבות JR, מטרו וקווים פרטיים</string>
+    <string name="cd_settings_billing">הגדרות, הסרת פרסומות ושפה</string>
+
+    <string name="loading_transit_data">טוען נתוני תחבורה…</string>
+    <string name="error_load_data">טעינת נתוני התחבורה נכשלה: %1$s</string>
+    <string name="empty_same_station">יש לבחור תחנות מוצא ויעד שונות.</string>
+    <string name="empty_no_routes">לא נמצאו מסלולים תואמים.</string>
+
+    <string name="label_from">מוצא</string>
+    <string name="label_to">יעד</string>
+    <string name="label_via">דרך %1$d</string>
+    <string name="via_summary_prefix">דרך</string>
+    <string name="via_summary_format">%1$s ← (דרך: %2$s) ← %3$s</string>
+    <string name="btn_add_via">הוסף תחנת ביניים</string>
+    <string name="picker_via_title">בחר תחנת ביניים</string>
+    <string name="cd_remove_via">הסר תחנת ביניים</string>
+    <string name="via_error_max_limit">ניתן להוסיף עד %1$d תחנות ביניים.</string>
+    <string name="via_error_same_endpoint">לא ניתן להוסיף את תחנת המוצא או היעד כתחנת ביניים.</string>
+    <string name="btn_back_to_search">חזרה לחיפוש</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">יציאה</string>
+    <string name="results_meta_time_arr_suffix">הגעה</string>
+    <string name="btn_swap">החלף</string>
+    <string name="cd_search_station">חפש תחנה</string>
+    <string name="cd_select_time">בחר שעה</string>
+    <string name="time_mode_departure">יציאה</string>
+    <string name="time_mode_arrival">הגעה</string>
+    <string name="btn_now">עכשיו</string>
+
+    <string name="pass_mode_label">מצב כרטיס</string>
+    <string name="pass_mode_toei">כרטיס Toei (0 ין)</string>
+    <string name="pass_mode_none">ללא כרטיס</string>
+    <string name="option_accessible_transfer">החלפה נגישה</string>
+    <string name="option_toei_bus">אוטובוס Toei</string>
+    <string name="btn_search_routes">חפש מסלולים</string>
+
+    <string name="commuter_none">הגדר מנוי תקופתי (ללא)</string>
+    <string name="commuter_multi">מנוי תקופתי (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">מנוי תקופתי (%1$d מושהה)</string>
+    <string name="commuter_single">מנוי תקופתי (%1$s↔%2$s)</string>
+    <string name="commuter_count">מנוי תקופתי (%1$d)</string>
+    <string name="commuter_register">הוסף</string>
+    <string name="commuter_settings">ערוך</string>
+
+    <string name="presets_title">מסלולים נפוצים ואחרונים (הקש לחיפוש)</string>
+    <string name="btn_clear_history">נקה</string>
+    <string name="picker_from_title">בחר תחנת מוצא</string>
+    <string name="picker_to_title">בחר תחנת יעד</string>
+
+    <string name="station_search_placeholder">חפש לפי תחנה, הגייה או אזור</string>
+    <string name="cd_clear">נקה</string>
+    <string name="station_not_found">לא נמצאו תחנות תואמות</string>
+
+    <string name="route_tab_title">מסלול %1$d</string>
+    <string name="fare_yen">%1$d ין</string>
+    <string name="fare_yen_approx">~%1$d ין</string>
+    <string name="tab_approx_tag">הערכה</string>
+    <string name="tab_express_surcharge_suffix"> · תוספת אקספרס</string>
+    <string name="fare_headline_approx_and_surcharge">כולל תעריף משוער · תוספת שינקנסן בנפרד</string>
+    <string name="fare_headline_approx_only">כולל תעריף משוער</string>
+    <string name="fare_headline_surcharge_only">מחיר בסיס בלבד (תוספת שינקנסן בנפרד)</string>
+    <string name="fare_notice_approx">מקטעים המסומנים ב-\"תעריף משוער\" מציגים מחיר ייחוס לפי טבלאות מרחק תקניות או חריגים שאינם נתמכים. המחיר בפועל עשוי להיות שונה.</string>
+    <string name="fare_notice_shinkansen">הסכומים לשינקנסן מציגים את תעריף הבסיס בלבד. תוספת רכבת מהירה (מושב שמור או לא שמור) נדרשת בנפרד.</string>
+    <string name="route_time_notice">שעות היציאה וההגעה ומשך הנסיעה הם הערכות תקניות ועשויים להיות שונים מלוחות הזמנים בפועל.</string>
+    <string name="segment_badge_approx">תעריף משוער</string>
+    <string name="segment_badge_shinkansen_surcharge">שינקנסן · תוספת אקספרס</string>
+    <string name="fare_free">0 ין</string>
+    <string name="fare_through">המשך ישיר</string>
+    <string name="route_summary_short">%1$d דק׳ · %2$d החלפות</string>
+    <string name="route_depart_arrive">%1$s ← %2$s</string>
+    <string name="minutes_short">%1$d דק׳</string>
+    <string name="ride_minutes">נסיעה %1$d דק׳</string>
+    <string name="transfer_count_margin">%1$d החלפות (%2$d דק׳ להחלפה)</string>
+    <string name="distance_km">%1$.1f ק\"מ</string>
+    <string name="transfer_wait_minutes">זמן מעבר בהחלפה ~%1$d דק׳</string>
+    <string name="segment_ride_km">%1$d דק׳ (%2$.1f ק\"מ)</string>
+    <string name="segment_stops_short">%1$d תחנות</string>
+    <string name="cd_segment_stops_expand">הצג %1$d תחנות (%2$d ביניים)</string>
+    <string name="cd_segment_stops_collapse">הסתר %1$d תחנות (%2$d ביניים)</string>
+    <string name="segment_direct">ישיר (תחנה 1)</string>
+
+    <string name="mode_badge_cheapest">זול</string>
+    <string name="mode_badge_fastest">מהיר</string>
+    <string name="mode_badge_easiest">קל</string>
+    <string name="mode_badge_balanced">מאוזן</string>
+    <string name="mode_label_cheapest">הזול ביותר (עדיפות לקווי הכרטיס)</string>
+    <string name="mode_label_fastest">המהיר ביותר (זמן נסיעה קצר)</string>
+    <string name="mode_label_easiest">הכי פחות החלפות</string>
+    <string name="mode_label_balanced">איזון זמן ומחיר</string>
+
+    <string name="fare_label_toei_free">כרטיס Toei חופשי</string>
+    <string name="fare_label_commuter">מנוי תקופתי</string>
+    <string name="fare_label_commuter_out">%1$s תוספת (%2$.1f ק\"מ)</string>
+    <string name="fare_label_through">%1$s המשך ישיר</string>
+    <string name="fare_label_commuter_through">%1$s המשך ישיר (מנוי)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f ק\"מ)</string>
+
+    <string name="cd_back">חזרה</string>
+    <string name="commuter_back_label">חזרה למנויים תקופתיים</string>
+    <string name="commuter_pick_from">מנוי: בחר תחנת מוצא</string>
+    <string name="commuter_pick_to">מנוי: בחר תחנת יעד</string>
+    <string name="commuter_pick_via">מנוי: בחר תחנת ביניים</string>
+    <string name="commuter_sheet_title">מנויים תקופתיים</string>
+    <string name="btn_close">סגור</string>
+    <string name="commuter_sheet_desc">מקטעים הכלולים במנוי מחושבים כ-0 ין (רק מקטעים שמחוץ למנוי מחויבים).</string>
+    <string name="commuter_empty">עדיין לא נרשמו מנויים תקופתיים. ניתן להוסיף למטה.</string>
+    <string name="commuter_registered_count">מנויים רשומים (%1$d)</string>
+    <string name="commuter_add_title">הוסף מנוי תקופתי חדש</string>
+    <string name="commuter_from_label">מוצא</string>
+    <string name="commuter_to_label">יעד</string>
+    <string name="commuter_via_label">דרך %1$d</string>
+    <string name="commuter_add_via">הוסף תחנת ביניים (רשות)</string>
+    <string name="commuter_via_summary">דרך: %1$s</string>
+    <string name="commuter_no_candidates">לא נמצא מסלול העובר דרך תחנות הביניים שנבחרו.</string>
+    <string name="commuter_select_station">בחר תחנה</string>
+    <string name="commuter_same_station_error">יש לבחור תחנות שונות.</string>
+    <string name="commuter_select_route">בחר מסלול למנוי</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f ק\"מ · ~%3$d דק׳</string>
+    <string name="commuter_add_button">רשום מנוי תקופתי זה</string>
+    <string name="cd_delete">מחק</string>
+    <string name="status_commuter_added">המנוי התקופתי נוסף (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">המנוי התקופתי הוסר.</string>
+
+    <string name="settings_sheet_title">הגדרות, הסרת פרסומות ושפה</string>
+    <string name="remove_ads_banner_cta">הסר פרסומות</string>
+    <string name="remove_ads_title">הסרת פרסומות (רכישה חד-פעמית)</string>
+    <string name="remove_ads_desc">שלם פעם אחת כדי להסיר לצמיתות את כל מודעות הבאנר בתוך האפליקציה.</string>
+    <string name="remove_ads_buy_btn">הסר פרסומות (%1$s)</string>
+    <string name="remove_ads_restore_btn">שחזור רכישות</string>
+    <string name="remove_ads_active_badge">מצב ללא פרסומות פעיל</string>
+    <string name="remove_ads_pending_note">התשלום בהמתנה. הפרסומות יוסתרו אוטומטית עם האישור.</string>
+    <string name="remove_ads_offline_note">מצב לא מקוון: שומר על מצב ללא פרסומות מהמטמון המקומי.</string>
+
+    <string name="billing_status_purchased">תודה! הפרסומות הוסרו כעת.</string>
+    <string name="billing_status_restored">הרכישות סונכרנו (ללא פרסומות פעיל).</string>
+    <string name="billing_status_not_found">לא נמצאו רכישות פעילות.</string>
+    <string name="billing_status_pending">התשלום ממתין לאישור.</string>
+    <string name="billing_status_canceled">הרכישה בוטלה.</string>
+    <string name="billing_status_failed">הרכישה נכשלה (%1$s). בדוק את החיבור ונסה שוב.</string>
+
+    <string name="language_section_title">שפה</string>
+    <string name="language_system_default">מערכת</string>
+    <string name="language_more_btn">כל השפות</string>
+    <string name="language_picker_title">בחר שפת אפליקציה</string>
+    <string name="language_search_placeholder">חפש שפה…</string>
+    <string name="legal_section_title">פרטיות ומשפט</string>
+    <string name="btn_privacy_policy">מדיניות פרטיות</string>
+    <string name="btn_tokushoho">הודעה משפטית (יפן)</string>
+    <string name="btn_ad_privacy_options">הגדרות פרטיות מודעות</string>
+    <string name="data_source_attribution">מקור נתונים: מידע הקרקע הלאומי של משרד הקרקעות, התשתיות, התחבורה והתיירות של יפן (מסילות N02 ואזורים מנהליים N03) בעיבוד תחת CC BY 4.0, וכן ODPT ו-Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">הזול ביותר</string>
+    <string name="sort_tab_fastest">המהיר ביותר</string>
+    <string name="sort_tab_easiest">החלפות</string>
+    <string name="btn_back_to_route_list">חזרה למסלולים</string>
+    <string name="results_candidate_count">%1$d מסלולים</string>
+    <string name="results_time_estimate_short">זמנים משוערים</string>
+    <string name="route_list_time_range">%1$s ← %2$s</string>
+    <string name="route_list_transfer_count">%1$d החלפות</string>
+    <string name="route_list_walk_short">הליכה</string>
+    <string name="route_list_surcharge_tag">תוספת אקספרס</string>
+    <string name="cd_sort_by">מיין לפי %1$s</string>
+    <string name="cd_route_list_item">אפשרות %1$d, מ-%2$s אל %3$s, %4$d דקות, %5$s, %6$d החלפות, הצג פרטים</string>
+</resources>

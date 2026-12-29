@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei ਮੁਫ਼ਤ ਪਾਸ</string>
+    <string name="header_badge_standard">ਆਮ ਕਿਰਾਇਆ</string>
+    <string name="header_subtitle">Toei ਮੁਫ਼ਤ ਪਾਸ (¥0) + ਯਾਤਰਾ ਪਾਸ + JR / ਮੈਟਰੋ / ਨਿੱਜੀ ਰੇਲ</string>
+    <string name="cd_settings_billing">ਵਿਕਲਪ, ਇਸ਼ਤਿਹਾਰ ਹਟਾਓ ਅਤੇ ਭਾਸ਼ਾ</string>
+
+    <string name="loading_transit_data">ਆਵਾਜਾਈ ਡੇਟਾ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="error_load_data">ਆਵਾਜਾਈ ਡੇਟਾ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: %1$s</string>
+    <string name="empty_same_station">ਕਿਰਪਾ ਕਰਕੇ ਰਵਾਨਗੀ ਅਤੇ ਪਹੁੰਚਣ ਲਈ ਵੱਖੋ-ਵੱਖਰੇ ਸਟੇਸ਼ਨ ਚੁਣੋ।</string>
+    <string name="empty_no_routes">ਕੋਈ ਢੁਕਵਾਂ ਰਸਤਾ ਨਹੀਂ ਮਿਲਿਆ।</string>
+
+    <string name="label_from">ਤੋਂ</string>
+    <string name="label_to">ਤੱਕ</string>
+    <string name="label_via">ਰਾਹੀਂ %1$d</string>
+    <string name="via_summary_prefix">ਰਾਹੀਂ</string>
+    <string name="via_summary_format">%1$s → (ਰਾਹੀਂ: %2$s) → %3$s</string>
+    <string name="btn_add_via">ਵਿਚਕਾਰਲਾ ਸਟੇਸ਼ਨ ਜੋੜੋ</string>
+    <string name="picker_via_title">ਵਿਚਕਾਰਲਾ ਸਟੇਸ਼ਨ ਚੁਣੋ</string>
+    <string name="cd_remove_via">ਵਿਚਕਾਰਲਾ ਸਟੇਸ਼ਨ ਹਟਾਓ</string>
+    <string name="via_error_max_limit">ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ %1$d ਵਿਚਕਾਰਲੇ ਸਟੇਸ਼ਨ ਜੋੜ ਸਕਦੇ ਹੋ।</string>
+    <string name="via_error_same_endpoint">ਰਵਾਨਗੀ ਜਾਂ ਪਹੁੰਚਣ ਵਾਲੇ ਸਟੇਸ਼ਨ ਨੂੰ ਵਿਚਕਾਰਲੇ ਸਟੇਸ਼ਨ ਵਜੋਂ ਨਹੀਂ ਜੋੜਿਆ ਜਾ ਸਕਦਾ।</string>
+    <string name="btn_back_to_search">ਖੋਜ \'ਤੇ ਵਾਪਸ ਜਾਓ</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">ਰਵਾਨਾ</string>
+    <string name="results_meta_time_arr_suffix">ਪਹੁੰਚ</string>
+    <string name="btn_swap">ਬਦਲੋ</string>
+    <string name="cd_search_station">ਸਟੇਸ਼ਨ ਖੋਜੋ</string>
+    <string name="cd_select_time">ਸਮਾਂ ਚੁਣੋ</string>
+    <string name="time_mode_departure">ਰਵਾਨਗੀ</string>
+    <string name="time_mode_arrival">ਆਮਦ</string>
+    <string name="btn_now">ਹੁਣੇ</string>
+
+    <string name="pass_mode_label">ਪਾਸ ਮੋਡ</string>
+    <string name="pass_mode_toei">Toei ਪਾਸ (¥0)</string>
+    <string name="pass_mode_none">ਪਾਸ ਤੋਂ ਬਿਨਾਂ</string>
+    <string name="option_accessible_transfer">ਸੌਖੀ ਤਬਦੀਲੀ</string>
+    <string name="option_toei_bus">Toei ਬੱਸ</string>
+    <string name="btn_search_routes">ਰਸਤੇ ਖੋਜੋ</string>
+
+    <string name="commuter_none">ਯਾਤਰਾ ਪਾਸ ਸੈੱਟ ਕਰੋ (ਕੋਈ ਨਹੀਂ)</string>
+    <string name="commuter_multi">ਯਾਤਰਾ ਪਾਸ (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">ਯਾਤਰਾ ਪਾਸ (%1$d ਰੋਕੇ ਹੋਏ)</string>
+    <string name="commuter_single">ਯਾਤਰਾ ਪਾਸ (%1$s↔%2$s)</string>
+    <string name="commuter_count">ਯਾਤਰਾ ਪਾਸ (%1$d)</string>
+    <string name="commuter_register">ਜੋੜੋ</string>
+    <string name="commuter_settings">ਸੋਧੋ</string>
+
+    <string name="presets_title">ਪ੍ਰਸਿੱਧ ਅਤੇ ਹਾਲੀਆ ਰਸਤੇ (ਖੋਜਣ ਲਈ ਟੈਪ ਕਰੋ)</string>
+    <string name="btn_clear_history">ਸਾਫ਼ ਕਰੋ</string>
+    <string name="picker_from_title">ਰਵਾਨਗੀ ਸਟੇਸ਼ਨ ਚੁਣੋ</string>
+    <string name="picker_to_title">ਪਹੁੰਚਣ ਵਾਲਾ ਸਟੇਸ਼ਨ ਚੁਣੋ</string>
+
+    <string name="station_search_placeholder">ਸਟੇਸ਼ਨ ਦਾ ਨਾਮ, ਉਚਾਰਨ ਜਾਂ ਖੇਤਰ ਰਾਹੀਂ ਖੋਜੋ</string>
+    <string name="cd_clear">ਸਾਫ਼ ਕਰੋ</string>
+    <string name="station_not_found">ਕੋਈ ਮਿਲਦਾ-ਜੁਲਦਾ ਸਟੇਸ਼ਨ ਨਹੀਂ ਮਿਲਿਆ</string>
+
+    <string name="route_tab_title">ਰਸਤਾ %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">ਅੰਦਾਜ਼ਾ</string>
+    <string name="tab_express_surcharge_suffix"> · ਐਕਸਪ੍ਰੈਸ ਵਾਧੂ</string>
+    <string name="fare_headline_approx_and_surcharge">ਅੰਦਾਜ਼ਨ ਕਿਰਾਇਆ ਸ਼ਾਮਲ · ਸ਼ਿਨਕਾਨਸੇਨ ਵਾਧੂ ਚਾਰਜ ਅਲੱਗ</string>
+    <string name="fare_headline_approx_only">ਅੰਦਾਜ਼ਨ ਕਿਰਾਇਆ ਸ਼ਾਮਲ</string>
+    <string name="fare_headline_surcharge_only">ਸਿਰਫ਼ ਮੂਲ ਕਿਰਾਇਆ (ਸ਼ਿਨਕਾਨਸੇਨ ਵਾਧੂ ਚਾਰਜ ਅਲੱਗ)</string>
+    <string name="fare_notice_approx">“ਅੰਦਾਜ਼ਨ ਕਿਰਾਇਆ” ਵਾਲੇ ਹਿੱਸੇ ਮਿਆਰੀ ਦੂਰੀ ਸਾਰਣੀਆਂ ਜਾਂ ਗੈਰ-ਸਮਰਥਿਤ ਵਾਧੂ ਚਾਰਜ/ਛੋਟਾਂ \'ਤੇ ਆਧਾਰਿਤ ਹਵਾਲਾ ਕਿਰਾਇਆ ਦਿਖਾਉਂਦੇ ਹਨ। ਅਸਲ ਕਿਰਾਇਆ ਵੱਖਰਾ ਹੋ ਸਕਦਾ ਹੈ।</string>
+    <string name="fare_notice_shinkansen">ਸ਼ਿਨਕਾਨਸੇਨ ਦੀ ਰਕਮ ਸਿਰਫ਼ ਮੂਲ ਕਿਰਾਇਆ ਦਿਖਾਉਂਦੀ ਹੈ। ਐਕਸਪ੍ਰੈਸ ਵਾਧੂ ਚਾਰਜ (ਰਿਜ਼ਰਵਡ ਜਾਂ ਗੈਰ-ਰਿਜ਼ਰਵਡ ਸੀਟ) ਵੱਖਰੇ ਤੌਰ \'ਤੇ ਲੋੜੀਂਦਾ ਹੈ।</string>
+    <string name="route_time_notice">ਰਵਾਨਗੀ/ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ ਅਤੇ ਯਾਤਰਾ ਦੀ ਮਿਆਦ ਮਿਆਰੀ ਅੰਦਾਜ਼ੇ ਹਨ ਅਤੇ ਅਸਲ ਸਮਾਂ-ਸਾਰਣੀ ਤੋਂ ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ।</string>
+    <string name="segment_badge_approx">ਅੰਦਾਜ਼ਨ ਕਿਰਾਇਆ</string>
+    <string name="segment_badge_shinkansen_surcharge">ਸ਼ਿਨਕਾਨਸੇਨ · ਵਾਧੂ ਚਾਰਜ ਅਲੱਗ</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">ਲਗਾਤਾਰ ਯਾਤਰਾ</string>
+    <string name="route_summary_short">%1$d ਮਿੰਟ · %2$d ਬਦਲਾਅ</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d ਮਿੰਟ</string>
+    <string name="ride_minutes">ਸਫ਼ਰ %1$d ਮਿੰਟ</string>
+    <string name="transfer_count_margin">ਬਦਲਾਅ %1$d (ਹਰ %2$d ਮਿੰਟ)</string>
+    <string name="distance_km">%1$.1f ਕਿਮੀ</string>
+    <string name="transfer_wait_minutes">ਬਦਲਣ ਦਾ ਸਮਾਂ ~%1$d ਮਿੰਟ</string>
+    <string name="segment_ride_km">%1$d ਮਿੰਟ (%2$.1f ਕਿਮੀ)</string>
+    <string name="segment_stops_short">%1$d ਸਟਾਪ</string>
+    <string name="cd_segment_stops_expand">%1$d ਸਟਾਪ ਦਿਖਾਓ (%2$d ਵਿਚਕਾਰਲੇ)</string>
+    <string name="cd_segment_stops_collapse">%1$d ਸਟਾਪ ਲੁਕਾਓ (%2$d ਵਿਚਕਾਰਲੇ)</string>
+    <string name="segment_direct">ਸਿੱਧਾ (1 ਸਟਾਪ)</string>
+
+    <string name="mode_badge_cheapest">ਸਸਤਾ</string>
+    <string name="mode_badge_fastest">ਤੇਜ਼</string>
+    <string name="mode_badge_easiest">ਸੌਖਾ</string>
+    <string name="mode_badge_balanced">ਸੰਤੁਲਿਤ</string>
+    <string name="mode_label_cheapest">ਸਭ ਤੋਂ ਸਸਤਾ (ਪਾਸ ਲਾਈਨਾਂ ਨੂੰ ਤਰਜੀਹ)</string>
+    <string name="mode_label_fastest">ਸਭ ਤੋਂ ਤੇਜ਼ (ਘੱਟ ਸਫ਼ਰ ਸਮਾਂ)</string>
+    <string name="mode_label_easiest">ਸਭ ਤੋਂ ਘੱਟ ਬਦਲਾਅ</string>
+    <string name="mode_label_balanced">ਸਮਾਂ ਅਤੇ ਕਿਰਾਏ ਦਾ ਸੰਤੁਲਨ</string>
+
+    <string name="fare_label_toei_free">Toei ਮੁਫ਼ਤ ਪਾਸ</string>
+    <string name="fare_label_commuter">ਯਾਤਰਾ ਪਾਸ</string>
+    <string name="fare_label_commuter_out">%1$s ਵਾਧੂ (%2$.1f ਕਿਮੀ)</string>
+    <string name="fare_label_through">%1$s ਲਗਾਤਾਰ</string>
+    <string name="fare_label_commuter_through">%1$s ਲਗਾਤਾਰ (ਪਾਸ)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f ਕਿਮੀ)</string>
+
+    <string name="cd_back">ਪਿੱਛੇ</string>
+    <string name="commuter_back_label">ਯਾਤਰਾ ਪਾਸਾਂ \'ਤੇ ਵਾਪਸ</string>
+    <string name="commuter_pick_from">ਪਾਸ: ਰਵਾਨਗੀ ਚੁਣੋ</string>
+    <string name="commuter_pick_to">ਪਾਸ: ਪਹੁੰਚ ਚੁਣੋ</string>
+    <string name="commuter_pick_via">ਪਾਸ: ਵਿਚਕਾਰਲਾ ਸਟੇਸ਼ਨ ਚੁਣੋ</string>
+    <string name="commuter_sheet_title">ਯਾਤਰਾ ਪਾਸ</string>
+    <string name="btn_close">ਬੰਦ ਕਰੋ</string>
+    <string name="commuter_sheet_desc">ਸ਼ਾਮਲ ਹਿੱਸਿਆਂ ਦੀ ਗਿਣਤੀ ¥0 ਵਜੋਂ ਕੀਤੀ ਜਾਂਦੀ ਹੈ (ਸਿਰਫ਼ ਪਾਸ ਤੋਂ ਬਾਹਰਲੇ ਹਿੱਸਿਆਂ ਦਾ ਕਿਰਾਇਆ ਲੱਗਦਾ ਹੈ)।</string>
+    <string name="commuter_empty">ਅਜੇ ਕੋਈ ਯਾਤਰਾ ਪਾਸ ਰਜਿਸਟਰ ਨਹੀਂ ਹੈ। ਹੇਠਾਂ ਜੋੜੋ।</string>
+    <string name="commuter_registered_count">ਰਜਿਸਟਰਡ ਪਾਸ (%1$d)</string>
+    <string name="commuter_add_title">ਨਵਾਂ ਯਾਤਰਾ ਪਾਸ ਜੋੜੋ</string>
+    <string name="commuter_from_label">ਤੋਂ</string>
+    <string name="commuter_to_label">ਤੱਕ</string>
+    <string name="commuter_via_label">ਰਾਹੀਂ %1$d</string>
+    <string name="commuter_add_via">ਵਿਚਕਾਰਲਾ ਸਟੇਸ਼ਨ ਜੋੜੋ (ਵਿਕਲਪਿਕ)</string>
+    <string name="commuter_via_summary">ਰਾਹੀਂ: %1$s</string>
+    <string name="commuter_no_candidates">ਚੁਣੇ ਗਏ ਵਿਚਕਾਰਲੇ ਸਟੇਸ਼ਨਾਂ ਰਾਹੀਂ ਜਾਣ ਵਾਲਾ ਕੋਈ ਰਸਤਾ ਨਹੀਂ ਮਿਲਿਆ।</string>
+    <string name="commuter_select_station">ਸਟੇਸ਼ਨ ਚੁਣੋ</string>
+    <string name="commuter_same_station_error">ਕਿਰਪਾ ਕਰਕੇ ਵੱਖੋ-ਵੱਖਰੇ ਸਟੇਸ਼ਨ ਚੁਣੋ।</string>
+    <string name="commuter_select_route">ਪਾਸ ਰਸਤਾ ਚੁਣੋ</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f ਕਿਮੀ · ~%3$d ਮਿੰਟ</string>
+    <string name="commuter_add_button">ਇਹ ਯਾਤਰਾ ਪਾਸ ਰਜਿਸਟਰ ਕਰੋ</string>
+    <string name="cd_delete">ਮਿਟਾਓ</string>
+    <string name="status_commuter_added">ਯਾਤਰਾ ਪਾਸ ਜੋੜਿਆ ਗਿਆ (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">ਯਾਤਰਾ ਪਾਸ ਹਟਾਇਆ ਗਿਆ।</string>
+
+    <string name="settings_sheet_title">ਵਿਕਲਪ, ਇਸ਼ਤਿਹਾਰ ਹਟਾਓ ਅਤੇ ਭਾਸ਼ਾ</string>
+    <string name="remove_ads_banner_cta">ਇਸ਼ਤਿਹਾਰ ਹਟਾਓ</string>
+    <string name="remove_ads_title">ਇਸ਼ਤਿਹਾਰ ਹਟਾਓ (ਇੱਕ ਵਾਰ ਖਰੀਦ)</string>
+    <string name="remove_ads_desc">ਐਪ ਦੇ ਅੰਦਰ ਸਾਰੇ ਬੈਨਰ ਇਸ਼ਤਿਹਾਰ ਸਥਾਈ ਤੌਰ \'ਤੇ ਹਟਾਉਣ ਲਈ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਕਰੋ।</string>
+    <string name="remove_ads_buy_btn">ਇਸ਼ਤਿਹਾਰ ਹਟਾਓ (%1$s)</string>
+    <string name="remove_ads_restore_btn">ਖਰੀਦਦਾਰੀ ਬਹਾਲ ਕਰੋ</string>
+    <string name="remove_ads_active_badge">ਇਸ਼ਤਿਹਾਰ-ਰਹਿਤ ਕਿਰਿਆਸ਼ੀਲ</string>
+    <string name="remove_ads_pending_note">ਭੁਗਤਾਨ ਬਕਾਇਆ ਹੈ। ਪੁਸ਼ਟੀ ਹੋਣ \'ਤੇ ਇਸ਼ਤਿਹਾਰ ਆਪਣੇ ਆਪ ਲੁਕ ਜਾਣਗੇ।</string>
+    <string name="remove_ads_offline_note">ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਮੋਡ: ਸਥਾਨਕ ਕੈਸ਼ ਤੋਂ ਇਸ਼ਤਿਹਾਰ-ਰਹਿਤ ਸਥਿਤੀ ਜਾਰੀ ਹੈ।</string>
+
+    <string name="billing_status_purchased">ਧੰਨਵਾਦ! ਹੁਣ ਇਸ਼ਤਿਹਾਰ ਹਟਾ ਦਿੱਤੇ ਗਏ ਹਨ।</string>
+    <string name="billing_status_restored">ਖਰੀਦਦਾਰੀ ਸਿੰਕ ਹੋ ਗਈ (ਇਸ਼ਤਿਹਾਰ-ਰਹਿਤ ਕਿਰਿਆਸ਼ੀਲ)।</string>
+    <string name="billing_status_not_found">ਕੋਈ ਕਿਰਿਆਸ਼ੀਲ ਖਰੀਦਦਾਰੀ ਨਹੀਂ ਮਿਲੀ।</string>
+    <string name="billing_status_pending">ਭੁਗਤਾਨ ਪੁਸ਼ਟੀ ਬਕਾਇਆ ਹੈ।</string>
+    <string name="billing_status_canceled">ਖਰੀਦਦਾਰੀ ਰੱਦ ਕੀਤੀ ਗਈ।</string>
+    <string name="billing_status_failed">ਖਰੀਦਦਾਰੀ ਅਸਫਲ ਰਹੀ (%1$s)। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+
+    <string name="language_section_title">ਭਾਸ਼ਾ</string>
+    <string name="language_system_default">ਸਿਸਟਮ</string>
+    <string name="language_more_btn">ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ</string>
+    <string name="language_picker_title">ਐਪ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ</string>
+    <string name="language_search_placeholder">ਭਾਸ਼ਾ ਖੋਜੋ…</string>
+    <string name="legal_section_title">ਗੋਪਨੀਯਤਾ ਅਤੇ ਕਾਨੂੰਨੀ</string>
+    <string name="btn_privacy_policy">ਗੋਪਨੀਯਤਾ ਨੀਤੀ</string>
+    <string name="btn_tokushoho">ਕਾਨੂੰਨੀ ਸੂਚਨਾ (ਜਾਪਾਨ)</string>
+    <string name="btn_ad_privacy_options">ਇਸ਼ਤਿਹਾਰ ਗੋਪਨੀਯਤਾ ਵਿਕਲਪ</string>
+    <string name="data_source_attribution">ਡੇਟਾ ਸਰੋਤ: MLIT ਰਾਸ਼ਟਰੀ ਭੂਮੀ ਸੰਖਿਆਤਮਕ ਜਾਣਕਾਰੀ (ਰੇਲਵੇ N02 ਅਤੇ ਪ੍ਰਸ਼ਾਸਕੀ ਖੇਤਰ N03), CC BY 4.0 ਅਧੀਨ ਪ੍ਰੋਸੈਸ ਕੀਤੀ ਗਈ, ODPT ਅਤੇ Wikidata (CC0)।</string>
+
+    <string name="sort_tab_cheapest">ਸਭ ਤੋਂ ਸਸਤਾ</string>
+    <string name="sort_tab_fastest">ਸਭ ਤੋਂ ਤੇਜ਼</string>
+    <string name="sort_tab_easiest">ਬਦਲਾਅ</string>
+    <string name="btn_back_to_route_list">ਰਸਤਿਆਂ \'ਤੇ ਵਾਪਸ</string>
+    <string name="results_candidate_count">%1$d ਰਸਤੇ</string>
+    <string name="results_time_estimate_short">ਅੰਦਾਜ਼ਨ ਸਮਾਂ</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d ਬਦਲਾਅ</string>
+    <string name="route_list_walk_short">ਪੈਦਲ</string>
+    <string name="route_list_surcharge_tag">ਐਕਸਪ੍ਰੈਸ ਫੀਸ</string>
+    <string name="cd_sort_by">%1$s ਅਨੁਸਾਰ ਕ੍ਰਮਬੱਧ ਕਰੋ</string>
+    <string name="cd_route_list_item">ਵਿਕਲਪ %1$d, %2$s ਤੋਂ %3$s, %4$d ਮਿੰਟ, %5$s, %6$d ਬਦਲਾਅ, ਵੇਰਵੇ ਵੇਖੋ</string>
+</resources>

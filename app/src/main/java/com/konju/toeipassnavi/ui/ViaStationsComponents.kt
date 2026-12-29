@@ -61,7 +61,7 @@ fun ViaStationsSection(
                     color = SlateMuted,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.width(42.dp)
+                    modifier = Modifier.width(56.dp)
                 )
                 StationSelectorBox(
                     stationName = stationName,
@@ -87,7 +87,7 @@ fun ViaStationsSection(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Spacer(Modifier.width(50.dp))
+                Spacer(Modifier.width(64.dp))
                 OutlinedButton(
                     onClick = onAddVia,
                     shape = RoundedCornerShape(10.dp),

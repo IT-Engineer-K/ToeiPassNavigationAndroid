@@ -3,7 +3,6 @@
     <string name="app_name">ToeiPassNavi</string>
     <string name="header_badge_toei">Toei Free Pass</string>
     <string name="header_badge_standard">Standard Fare</string>
-    <string name="header_title">ToeiPassNavi</string>
     <string name="header_subtitle">Toei Free Pass (¥0) + Commuter Pass + JR / Metro / Private Rail</string>
     <string name="cd_settings_billing">Settings, Remove Ads &amp; Language</string>
 
@@ -17,11 +16,11 @@
     <string name="label_via">Via %1$d</string>
     <string name="via_summary_prefix">Via</string>
     <string name="via_summary_format">%1$s → (Via: %2$s) → %3$s</string>
-    <string name="btn_add_via">Add stopover</string>
-    <string name="picker_via_title">Select Stopover Station</string>
-    <string name="cd_remove_via">Remove stopover</string>
-    <string name="via_error_max_limit">You can add up to %1$d stopovers.</string>
-    <string name="via_error_same_endpoint">Departure or arrival station cannot be added as a stopover.</string>
+    <string name="btn_add_via">Add via station</string>
+    <string name="picker_via_title">Select Via Station</string>
+    <string name="cd_remove_via">Remove via station</string>
+    <string name="via_error_max_limit">You can add up to %1$d via stations.</string>
+    <string name="via_error_same_endpoint">Departure or arrival station cannot be added as a via station.</string>
     <string name="btn_back_to_search">Back to search</string>
     <string name="results_condition_meta_time">%2$s %1$s</string>
     <string name="results_meta_time_dep_suffix">Dep</string>
@@ -36,7 +35,7 @@
     <string name="pass_mode_label">Pass Mode</string>
     <string name="pass_mode_toei">Toei Pass (¥0)</string>
     <string name="pass_mode_none">No Pass</string>
-    <string name="option_accessible_transfer">Easy Transfer</string>
+    <string name="option_accessible_transfer">Accessible Transfer</string>
     <string name="option_toei_bus">Toei Bus</string>
     <string name="btn_search_routes">Search Routes</string>
 
@@ -53,7 +52,7 @@
     <string name="picker_from_title">Select Departure Station</string>
     <string name="picker_to_title">Select Arrival Station</string>
 
-    <string name="station_search_placeholder">Search by station, kana, or area</string>
+    <string name="station_search_placeholder">Search by station, reading, or area</string>
     <string name="cd_clear">Clear</string>
     <string name="station_not_found">No matching stations found</string>
 
@@ -89,7 +88,7 @@
     <string name="mode_badge_fastest">Fast</string>
     <string name="mode_badge_easiest">Easy</string>
     <string name="mode_badge_balanced">Std</string>
-    <string name="mode_label_cheapest">Cheapest (Prioritize Pass Lines)</string>
+    <string name="mode_label_cheapest">Cheapest (Prioritise Pass Lines)</string>
     <string name="mode_label_fastest">Fastest (Shortest Travel Time)</string>
     <string name="mode_label_easiest">Fewest Transfers</string>
     <string name="mode_label_balanced">Balanced Time &amp; Fare</string>
@@ -131,7 +130,6 @@
     <string name="remove_ads_banner_cta">Remove Ads</string>
     <string name="remove_ads_title">Remove Ads (One-Time Purchase)</string>
     <string name="remove_ads_desc">Pay once to permanently remove all banner ads inside the app.</string>
-    <string name="remove_ads_default_price">¥320</string>
     <string name="remove_ads_buy_btn">Remove Ads (%1$s)</string>
     <string name="remove_ads_restore_btn">Restore Purchases</string>
     <string name="remove_ads_active_badge">Ad-Free Active</string>
@@ -142,13 +140,17 @@
     <string name="billing_status_restored">Purchases synced (Ad-Free active).</string>
     <string name="billing_status_not_found">No active purchases were found.</string>
     <string name="billing_status_pending">Payment pending confirmation.</string>
-    <string name="billing_status_canceled">Purchase canceled.</string>
+    <string name="billing_status_canceled">Purchase cancelled.</string>
     <string name="billing_status_failed">Purchase failed (%1$s). Please check your connection and try again.</string>
 
     <string name="language_section_title">Language</string>
+    <string name="language_system_default">System</string>
+    <string name="language_more_btn">All languages</string>
+    <string name="language_picker_title">Select App Language</string>
+    <string name="language_search_placeholder">Search language…</string>
     <string name="legal_section_title">Privacy &amp; Legal</string>
     <string name="btn_privacy_policy">Privacy Policy</string>
-    <string name="btn_tokushoho">Specified Commercial Transactions Act</string>
+    <string name="btn_tokushoho">Legal Notice (Japan)</string>
     <string name="btn_ad_privacy_options">Ad Privacy Settings</string>
     <string name="data_source_attribution">Data source: MLIT National Land Numerical Information (Railway N02 &amp; Administrative Areas N03), processed under CC BY 4.0, ODPT, and Wikidata (CC0).</string>
 

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei-dagskort</string>
+    <string name="header_badge_standard">Normaltakst</string>
+    <string name="header_subtitle">Toei-pas (0 ¥) + Periodekort + JR / Metro / Privatbane</string>
+    <string name="cd_settings_billing">Indstillinger, fjern reklamer og sprog</string>
+
+    <string name="loading_transit_data">Indlæser trafikdata…</string>
+    <string name="error_load_data">Kunne ikke indlæse trafikdata: %1$s</string>
+    <string name="empty_same_station">Vælg venligst forskellige afgangs- og ankomststationer.</string>
+    <string name="empty_no_routes">Ingen matchende ruter fundet.</string>
+
+    <string name="label_from">Fra</string>
+    <string name="label_to">Til</string>
+    <string name="label_via">Via %1$d</string>
+    <string name="via_summary_prefix">Via</string>
+    <string name="via_summary_format">%1$s → (Via: %2$s) → %3$s</string>
+    <string name="btn_add_via">Tilføj mellemstation</string>
+    <string name="picker_via_title">Vælg mellemstation</string>
+    <string name="cd_remove_via">Fjern mellemstation</string>
+    <string name="via_error_max_limit">Du kan tilføje op til %1$d mellemstationer.</string>
+    <string name="via_error_same_endpoint">Afgangs- eller ankomststationen kan ikke tilføjes som mellemstation.</string>
+    <string name="btn_back_to_search">Tilbage til søgning</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Afg.</string>
+    <string name="results_meta_time_arr_suffix">Ank.</string>
+    <string name="btn_swap">Byt</string>
+    <string name="cd_search_station">Søg station</string>
+    <string name="cd_select_time">Vælg tidspunkt</string>
+    <string name="time_mode_departure">Afgang</string>
+    <string name="time_mode_arrival">Ankomst</string>
+    <string name="btn_now">Nu</string>
+
+    <string name="pass_mode_label">Korttilstand</string>
+    <string name="pass_mode_toei">Toei-pas (0 ¥)</string>
+    <string name="pass_mode_none">Intet kort</string>
+    <string name="option_accessible_transfer">Tilgængeligt skift</string>
+    <string name="option_toei_bus">Toei-bus</string>
+    <string name="btn_search_routes">Søg ruter</string>
+
+    <string name="commuter_none">Angiv periodekort (ingen)</string>
+    <string name="commuter_multi">Periodekort (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Periodekort (%1$d på pause)</string>
+    <string name="commuter_single">Periodekort (%1$s↔%2$s)</string>
+    <string name="commuter_count">Periodekort (%1$d)</string>
+    <string name="commuter_register">Tilføj</string>
+    <string name="commuter_settings">Rediger</string>
+
+    <string name="presets_title">Populære og seneste ruter (tryk)</string>
+    <string name="btn_clear_history">Ryd</string>
+    <string name="picker_from_title">Vælg afgangsstation</string>
+    <string name="picker_to_title">Vælg ankomststation</string>
+
+    <string name="station_search_placeholder">Søg efter station, læsemåde eller område</string>
+    <string name="cd_clear">Ryd</string>
+    <string name="station_not_found">Ingen matchende stationer fundet</string>
+
+    <string name="route_tab_title">Rute %1$d</string>
+    <string name="fare_yen">%1$d ¥</string>
+    <string name="fare_yen_approx">~%1$d ¥</string>
+    <string name="tab_approx_tag">Skøn</string>
+    <string name="tab_express_surcharge_suffix"> · Eksprestillæg</string>
+    <string name="fare_headline_approx_and_surcharge">Inkl. anslået takst · Shinkansen-tillæg ekstra</string>
+    <string name="fare_headline_approx_only">Anslået billetpris inkluderet</string>
+    <string name="fare_headline_surcharge_only">Kun grundtakst (Shinkansen-tillæg ekstra)</string>
+    <string name="fare_notice_approx">Strækninger med „Anslået“ viser vejledende priser ud fra standardafstandstabeller eller ikke-understøttede tillæg. Faktiske priser kan afvige.</string>
+    <string name="fare_notice_shinkansen">Shinkansen-beløb viser kun grundtaksten. Eksprestillæg (reserveret eller fri plads) betales særskilt.</string>
+    <string name="route_time_notice">Afgangs-/ankomsttider og rejsetider er standardestimater og kan afvige fra faktiske køreplaner.</string>
+    <string name="segment_badge_approx">Anslået</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Tillæg ekstra</string>
+    <string name="fare_free">0 ¥</string>
+    <string name="fare_through">Gennemg.</string>
+    <string name="route_summary_short">%1$d min · %2$d skift</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Kørsel %1$d min</string>
+    <string name="transfer_count_margin">Skift %1$d (%2$d min pr. skift)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Skiftetid ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d stop</string>
+    <string name="cd_segment_stops_expand">Vis %1$d stop (%2$d mellemliggende)</string>
+    <string name="cd_segment_stops_collapse">Skjul %1$d stop (%2$d mellemliggende)</string>
+    <string name="segment_direct">Direkte (1 stop)</string>
+
+    <string name="mode_badge_cheapest">Billigst</string>
+    <string name="mode_badge_fastest">Hurtigst</string>
+    <string name="mode_badge_easiest">Lettest</string>
+    <string name="mode_badge_balanced">Std</string>
+    <string name="mode_label_cheapest">Billigst (prioriter paslinjer)</string>
+    <string name="mode_label_fastest">Hurtigst (korteste rejsetid)</string>
+    <string name="mode_label_easiest">Færrest skift</string>
+    <string name="mode_label_balanced">Balance mellem tid og pris</string>
+
+    <string name="fare_label_toei_free">Toei-dagskort</string>
+    <string name="fare_label_commuter">Periodekort</string>
+    <string name="fare_label_commuter_out">%1$s Ekstra (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Gennemgående</string>
+    <string name="fare_label_commuter_through">%1$s Gennemgående (Kort)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Tilbage</string>
+    <string name="commuter_back_label">Tilbage til periodekort</string>
+    <string name="commuter_pick_from">Kort: vælg afgang</string>
+    <string name="commuter_pick_to">Kort: vælg ankomst</string>
+    <string name="commuter_pick_via">Kort: vælg mellemstation</string>
+    <string name="commuter_sheet_title">Periodekort</string>
+    <string name="btn_close">Luk</string>
+    <string name="commuter_sheet_desc">Dækkede strækninger beregnes som 0 ¥ (kun strækninger uden for kortet opkræves).</string>
+    <string name="commuter_empty">Ingen periodekort gemt endnu. Tilføj et nedenfor.</string>
+    <string name="commuter_registered_count">Gemte kort (%1$d)</string>
+    <string name="commuter_add_title">Tilføj nyt periodekort</string>
+    <string name="commuter_from_label">Fra</string>
+    <string name="commuter_to_label">Til</string>
+    <string name="commuter_via_label">Via %1$d</string>
+    <string name="commuter_add_via">Tilføj mellemstation (valgfrit)</string>
+    <string name="commuter_via_summary">Via: %1$s</string>
+    <string name="commuter_no_candidates">Ingen rute fundet via de valgte mellemstationer.</string>
+    <string name="commuter_select_station">Vælg en station</string>
+    <string name="commuter_same_station_error">Vælg venligst forskellige stationer.</string>
+    <string name="commuter_select_route">Vælg kortstrækning</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Gem dette periodekort</string>
+    <string name="cd_delete">Slet</string>
+    <string name="status_commuter_added">Periodekort tilføjet (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Periodekort fjernet.</string>
+
+    <string name="settings_sheet_title">Indstillinger, fjern reklamer og sprog</string>
+    <string name="remove_ads_banner_cta">Reklamefri</string>
+    <string name="remove_ads_title">Fjern reklamer (engangskøb)</string>
+    <string name="remove_ads_desc">Betal én gang for permanent at fjerne alle bannerreklamer i appen.</string>
+    <string name="remove_ads_buy_btn">Fjern reklamer (%1$s)</string>
+    <string name="remove_ads_restore_btn">Gendan køb</string>
+    <string name="remove_ads_active_badge">Reklamefri aktiv</string>
+    <string name="remove_ads_pending_note">Betaling afventer. Reklamer skjules automatisk efter bekræftelse.</string>
+    <string name="remove_ads_offline_note">Offlinetilstand: reklamefri status bevares fra lokal cache.</string>
+
+    <string name="billing_status_purchased">Tak! Reklamer er nu fjernet.</string>
+    <string name="billing_status_restored">Køb synkroniseret (reklamefri aktiv).</string>
+    <string name="billing_status_not_found">Ingen aktive køb fundet.</string>
+    <string name="billing_status_pending">Betaling afventer bekræftelse.</string>
+    <string name="billing_status_canceled">Køb annulleret.</string>
+    <string name="billing_status_failed">Køb mislykkedes (%1$s). Tjek din forbindelse, og prøv igen.</string>
+
+    <string name="language_section_title">Sprog</string>
+    <string name="language_system_default">System</string>
+    <string name="language_more_btn">Alle sprog</string>
+    <string name="language_picker_title">Vælg appsprog</string>
+    <string name="language_search_placeholder">Søg sprog…</string>
+    <string name="legal_section_title">Privatliv og jura</string>
+    <string name="btn_privacy_policy">Privatlivspolitik</string>
+    <string name="btn_tokushoho">Juridisk meddelelse (Japan)</string>
+    <string name="btn_ad_privacy_options">Annonceindstillinger for privatliv</string>
+    <string name="data_source_attribution">Datakilder: MLIT National Land Numerical Information (Jernbaner N02 &amp; Administrative områder N03), bearbejdet under CC BY 4.0, ODPT og Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Billigst</string>
+    <string name="sort_tab_fastest">Hurtigst</string>
+    <string name="sort_tab_easiest">Skift</string>
+    <string name="btn_back_to_route_list">Tilbage til ruter</string>
+    <string name="results_candidate_count">%1$d ruter</string>
+    <string name="results_time_estimate_short">Anslåede tider</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d skift</string>
+    <string name="route_list_walk_short">Gang</string>
+    <string name="route_list_surcharge_tag">Tillæg</string>
+    <string name="cd_sort_by">Sortér efter %1$s</string>
+    <string name="cd_route_list_item">Valg %1$d, %2$s til %3$s, %4$d min, %5$s, %6$d skift, se detaljer</string>
+</resources>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei ফ্রি পাস</string>
+    <string name="header_badge_standard">সাধারণ ভাড়া</string>
+    <string name="header_subtitle">Toei ফ্রি পাস (¥0) + কমিউটার পাস + JR / মেট্রো / বেসরকারি রেল</string>
+    <string name="cd_settings_billing">সেটিংস, বিজ্ঞাপন সরানো ও ভাষা</string>
+
+    <string name="loading_transit_data">যাতায়াত তথ্য লোড হচ্ছে…</string>
+    <string name="error_load_data">যাতায়াত তথ্য লোড করা যায়নি: %1$s</string>
+    <string name="empty_same_station">অনুগ্রহ করে আলাদা প্রস্থান এবং গন্তব্য স্টেশন নির্বাচন করুন।</string>
+    <string name="empty_no_routes">কোনো উপযুক্ত রুট পাওয়া যায়নি।</string>
+
+    <string name="label_from">প্রস্থান</string>
+    <string name="label_to">গন্তব্য</string>
+    <string name="label_via">ভায়া %1$d</string>
+    <string name="via_summary_prefix">ভায়া</string>
+    <string name="via_summary_format">%1$s → (ভায়া: %2$s) → %3$s</string>
+    <string name="btn_add_via">মধ্যবর্তী স্টেশন যোগ করুন</string>
+    <string name="picker_via_title">মধ্যবর্তী স্টেশন বাছুন</string>
+    <string name="cd_remove_via">মধ্যবর্তী স্টেশন সরান</string>
+    <string name="via_error_max_limit">আপনি সর্বোচ্চ %1$dটি মধ্যবর্তী স্টেশন যোগ করতে পারেন।</string>
+    <string name="via_error_same_endpoint">প্রস্থান বা গন্তব্য স্টেশনকে মধ্যবর্তী স্টেশন হিসেবে যোগ করা যাবে না।</string>
+    <string name="btn_back_to_search">অনুসন্ধানে ফিরুন</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">ছাড়বে</string>
+    <string name="results_meta_time_arr_suffix">পৌঁছাবে</string>
+    <string name="btn_swap">অদলবদল</string>
+    <string name="cd_search_station">স্টেশন খুঁজুন</string>
+    <string name="cd_select_time">সময় বাছুন</string>
+    <string name="time_mode_departure">প্রস্থান</string>
+    <string name="time_mode_arrival">আগমন</string>
+    <string name="btn_now">এখন</string>
+
+    <string name="pass_mode_label">পাস মোড</string>
+    <string name="pass_mode_toei">Toei পাস (¥0)</string>
+    <string name="pass_mode_none">পাস ছাড়া</string>
+    <string name="option_accessible_transfer">সহজ পরিবর্তন</string>
+    <string name="option_toei_bus">Toei বাস</string>
+    <string name="btn_search_routes">রুট খুঁজুন</string>
+
+    <string name="commuter_none">কমিউটার পাস সেট করুন (নেই)</string>
+    <string name="commuter_multi">কমিউটার পাস (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">কমিউটার পাস (%1$dটি বিরতিতে)</string>
+    <string name="commuter_single">কমিউটার পাস (%1$s↔%2$s)</string>
+    <string name="commuter_count">কমিউটার পাস (%1$d)</string>
+    <string name="commuter_register">যোগ করুন</string>
+    <string name="commuter_settings">সম্পাদনা</string>
+
+    <string name="presets_title">জনপ্রিয় ও সাম্প্রতিক রুট (খুঁজতে ট্যাপ করুন)</string>
+    <string name="btn_clear_history">মুছুন</string>
+    <string name="picker_from_title">প্রস্থান স্টেশন বাছুন</string>
+    <string name="picker_to_title">গন্তব্য স্টেশন বাছুন</string>
+
+    <string name="station_search_placeholder">স্টেশন নাম, উচ্চারণ বা এলাকা দিয়ে খুঁজুন</string>
+    <string name="cd_clear">মুছুন</string>
+    <string name="station_not_found">কোনো স্টেশন পাওয়া যায়নি</string>
+
+    <string name="route_tab_title">রুট %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">আনুমানিক</string>
+    <string name="tab_express_surcharge_suffix"> · এক্সপ্রেস অতিরিক্ত</string>
+    <string name="fare_headline_approx_and_surcharge">আনুমানিক ভাড়া অন্তর্ভুক্ত · শিনকানসেন সারচার্জ আলাদা</string>
+    <string name="fare_headline_approx_only">আনুমানিক ভাড়া অন্তর্ভুক্ত</string>
+    <string name="fare_headline_surcharge_only">শুধু মূল ভাড়া (শিনকানসেন সারচার্জ আলাদা)</string>
+    <string name="fare_notice_approx">“আনুমানিক ভাড়া” চিহ্নিত অংশগুলো সাধারণ দূরত্ব তালিকা বা অসমর্থিত সারচার্জ/ব্যতিক্রমের ওপর ভিত্তি করে দেখানো হয়েছে। আসল ভাড়া ভিন্ন হতে পারে।</string>
+    <string name="fare_notice_shinkansen">শিনকানসেনের অঙ্কে শুধু মূল ভাড়া দেখানো হয়। এক্সপ্রেস সারচার্জ (সংরক্ষিত বা অসংরক্ষিত আসন) আলাদাভাবে দিতে হবে।</string>
+    <string name="route_time_notice">ছাড়া/পৌঁছানোর সময় এবং ভ্রমণের সময়কাল সাধারণ অনুমান মাত্র এবং প্রকৃত সময়সূচির সাথে নাও মিলতে পারে।</string>
+    <string name="segment_badge_approx">আনুমানিক ভাড়া</string>
+    <string name="segment_badge_shinkansen_surcharge">শিনকানসেন · সারচার্জ আলাদা</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">সংযুক্ত যাত্রা</string>
+    <string name="route_summary_short">%1$d মি · %2$d বদল</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d মি</string>
+    <string name="ride_minutes">যাত্রা %1$d মি</string>
+    <string name="transfer_count_margin">বদল %1$d (প্রতি %2$d মি)</string>
+    <string name="distance_km">%1$.1f কিমি</string>
+    <string name="transfer_wait_minutes">বদলের সময় ~%1$d মি</string>
+    <string name="segment_ride_km">%1$d মি (%2$.1f কিমি)</string>
+    <string name="segment_stops_short">%1$d স্টপেজ</string>
+    <string name="cd_segment_stops_expand">%1$dটি স্টপেজ দেখুন (%2$dটি মধ্যবর্তী)</string>
+    <string name="cd_segment_stops_collapse">%1$dটি স্টপেজ লুকান (%2$dটি মধ্যবর্তী)</string>
+    <string name="segment_direct">সরাসরি (1 স্টপেজ)</string>
+
+    <string name="mode_badge_cheapest">সাশ্রয়ী</string>
+    <string name="mode_badge_fastest">দ্রুত</string>
+    <string name="mode_badge_easiest">সহজ</string>
+    <string name="mode_badge_balanced">সুষম</string>
+    <string name="mode_label_cheapest">সবচেয়ে কম খরচ (পাস লাইন অগ্রাধিকার)</string>
+    <string name="mode_label_fastest">সবচেয়ে দ্রুত (কম সময়)</string>
+    <string name="mode_label_easiest">সবচেয়ে কম বদল</string>
+    <string name="mode_label_balanced">সময় ও ভাড়ার ভারসাম্য</string>
+
+    <string name="fare_label_toei_free">Toei ফ্রি পাস</string>
+    <string name="fare_label_commuter">কমিউটার পাস</string>
+    <string name="fare_label_commuter_out">%1$s অতিরিক্ত (%2$.1f কিমি)</string>
+    <string name="fare_label_through">%1$s সংযুক্ত</string>
+    <string name="fare_label_commuter_through">%1$s সংযুক্ত (পাস)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f কিমি)</string>
+
+    <string name="cd_back">ফিরুন</string>
+    <string name="commuter_back_label">কমিউটার পাসে ফিরুন</string>
+    <string name="commuter_pick_from">পাস: প্রস্থান বাছুন</string>
+    <string name="commuter_pick_to">পাস: গন্তব্য বাছুন</string>
+    <string name="commuter_pick_via">পাস: মধ্যবর্তী স্টেশন বাছুন</string>
+    <string name="commuter_sheet_title">কমিউটার পাস</string>
+    <string name="btn_close">বন্ধ করুন</string>
+    <string name="commuter_sheet_desc">আওতাভুক্ত অংশ ¥0 হিসেবে গণনা করা হয় (শুধু পাসের বাইরের অংশের ভাড়া যোগ হয়)।</string>
+    <string name="commuter_empty">এখনো কোনো কমিউটার পাস নিবন্ধিত হয়নি। নিচে যোগ করুন।</string>
+    <string name="commuter_registered_count">নিবন্ধিত পাস (%1$d)</string>
+    <string name="commuter_add_title">নতুন কমিউটার পাস যোগ করুন</string>
+    <string name="commuter_from_label">থেকে</string>
+    <string name="commuter_to_label">পর্যন্ত</string>
+    <string name="commuter_via_label">ভায়া %1$d</string>
+    <string name="commuter_add_via">মধ্যবর্তী স্টেশন যোগ করুন (ঐচ্ছিক)</string>
+    <string name="commuter_via_summary">ভায়া: %1$s</string>
+    <string name="commuter_no_candidates">নির্বাচিত মধ্যবর্তী স্টেশন দিয়ে যাওয়ার কোনো রুট পাওয়া যায়নি।</string>
+    <string name="commuter_select_station">একটি স্টেশন বাছুন</string>
+    <string name="commuter_same_station_error">অনুগ্রহ করে আলাদা স্টেশন নির্বাচন করুন।</string>
+    <string name="commuter_select_route">পাসের রুট বাছুন</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f কিমি · ~%3$d মি</string>
+    <string name="commuter_add_button">এই কমিউটার পাস নিবন্ধন করুন</string>
+    <string name="cd_delete">মুছুন</string>
+    <string name="status_commuter_added">কমিউটার পাস যোগ হয়েছে (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">কমিউটার পাস সরানো হয়েছে।</string>
+
+    <string name="settings_sheet_title">সেটিংস, বিজ্ঞাপন সরানো ও ভাষা</string>
+    <string name="remove_ads_banner_cta">বিজ্ঞাপন সরান</string>
+    <string name="remove_ads_title">বিজ্ঞাপন সরান (এককালীন ক্রয়)</string>
+    <string name="remove_ads_desc">অ্যাপের ভেতরের সব ব্যানার বিজ্ঞাপন স্থায়ীভাবে সরাতে একবার পেমেন্ট করুন।</string>
+    <string name="remove_ads_buy_btn">বিজ্ঞাপন সরান (%1$s)</string>
+    <string name="remove_ads_restore_btn">ক্রয় পুনরুদ্ধার</string>
+    <string name="remove_ads_active_badge">বিজ্ঞাপন-মুক্ত সক্রিয়</string>
+    <string name="remove_ads_pending_note">পেমেন্ট অপেক্ষমাণ রয়েছে। নিশ্চিত হলে বিজ্ঞাপন স্বয়ংক্রিয়ভাবে লুকানো হবে।</string>
+    <string name="remove_ads_offline_note">অফলাইন মোড: স্থানীয় ক্যাশ থেকে বিজ্ঞাপন-মুক্ত অবস্থা বজায় আছে।</string>
+
+    <string name="billing_status_purchased">ধন্যবাদ! বিজ্ঞাপন এখন সরানো হয়েছে।</string>
+    <string name="billing_status_restored">ক্রয় সিঙ্ক হয়েছে (বিজ্ঞাপন-মুক্ত সক্রিয়)।</string>
+    <string name="billing_status_not_found">কোনো সক্রিয় ক্রয় পাওয়া যায়নি।</string>
+    <string name="billing_status_pending">পেমেন্ট নিশ্চিতকরণের অপেক্ষায়।</string>
+    <string name="billing_status_canceled">ক্রয় বাতিল করা হয়েছে।</string>
+    <string name="billing_status_failed">ক্রয় ব্যর্থ হয়েছে (%1$s)। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+
+    <string name="language_section_title">ভাষা</string>
+    <string name="language_system_default">সিস্টেম</string>
+    <string name="language_more_btn">সব ভাষা</string>
+    <string name="language_picker_title">অ্যাপের ভাষা বাছুন</string>
+    <string name="language_search_placeholder">ভাষা খুঁজুন…</string>
+    <string name="legal_section_title">গোপনীয়তা ও আইনি তথ্য</string>
+    <string name="btn_privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="btn_tokushoho">আইনি বিজ্ঞপ্তি (জাপান)</string>
+    <string name="btn_ad_privacy_options">বিজ্ঞাপন গোপনীয়তা সেটিংস</string>
+    <string name="data_source_attribution">তথ্য সূত্র: MLIT ন্যাশনাল ল্যান্ড নিউমেরিক্যাল ইনফরমেশন (রেলওয়ে N02 ও প্রশাসনিক এলাকা N03), CC BY 4.0 এর অধীনে প্রক্রিয়াজাত, ODPT এবং Wikidata (CC0)।</string>
+
+    <string name="sort_tab_cheapest">সবচেয়ে সস্তা</string>
+    <string name="sort_tab_fastest">সবচেয়ে দ্রুত</string>
+    <string name="sort_tab_easiest">বদল</string>
+    <string name="btn_back_to_route_list">রুট তালিকায় ফিরুন</string>
+    <string name="results_candidate_count">%1$dটি রুট</string>
+    <string name="results_time_estimate_short">আনুমানিক সময়</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d বদল</string>
+    <string name="route_list_walk_short">হাঁটা</string>
+    <string name="route_list_surcharge_tag">এক্সপ্রেস ফি</string>
+    <string name="cd_sort_by">%1$s অনুযায়ী সাজান</string>
+    <string name="cd_route_list_item">বিকল্প %1$d, %2$s থেকে %3$s, %4$d মি, %5$s, %6$d বদল, বিস্তারিত দেখুন</string>
+</resources>

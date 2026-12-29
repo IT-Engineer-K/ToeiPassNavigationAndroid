@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei bezmaksas karte</string>
+    <string name="header_badge_standard">Parastā cena</string>
+    <string name="header_subtitle">Toei bezmaksas karte (¥0) + abonements + JR / Metro / privātā dzelzceļa līnijas</string>
+    <string name="cd_settings_billing">Iestatījumi, reklāmu noņemšana un valoda</string>
+
+    <string name="loading_transit_data">Ielādē transporta datus…</string>
+    <string name="error_load_data">Neizdevās ielādēt transporta datus: %1$s</string>
+    <string name="empty_same_station">Lūdzu, atlasiet atšķirīgu izbraukšanas un ierašanās staciju.</string>
+    <string name="empty_no_routes">Atbilstoši maršruti netika atrasti.</string>
+
+    <string name="label_from">No</string>
+    <string name="label_to">Uz</string>
+    <string name="label_via">Caur %1$d</string>
+    <string name="via_summary_prefix">Caur</string>
+    <string name="via_summary_format">%1$s → (Caur: %2$s) → %3$s</string>
+    <string name="btn_add_via">Pievienot starpstaciju</string>
+    <string name="picker_via_title">Atlasiet starpstaciju</string>
+    <string name="cd_remove_via">Noņemt starpstaciju</string>
+    <string name="via_error_max_limit">Varat pievienot ne vairāk kā %1$d starpstacijas.</string>
+    <string name="via_error_same_endpoint">Izbraukšanas vai ierašanās staciju nevar pievienot kā starpstaciju.</string>
+    <string name="btn_back_to_search">Atpakaļ uz meklēšanu</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Izb.</string>
+    <string name="results_meta_time_arr_suffix">Ier.</string>
+    <string name="btn_swap">Apmainīt</string>
+    <string name="cd_search_station">Meklēt staciju</string>
+    <string name="cd_select_time">Atlasīt laiku</string>
+    <string name="time_mode_departure">Izbraukšana</string>
+    <string name="time_mode_arrival">Ierašanās</string>
+    <string name="btn_now">Tagad</string>
+
+    <string name="pass_mode_label">Kartes režīms</string>
+    <string name="pass_mode_toei">Toei karte (¥0)</string>
+    <string name="pass_mode_none">Bez kartes</string>
+    <string name="option_accessible_transfer">Ērta pārsēšanās</string>
+    <string name="option_toei_bus">Toei autobuss</string>
+    <string name="btn_search_routes">Meklēt maršrutus</string>
+
+    <string name="commuter_none">Iestatīt abonementu (nav)</string>
+    <string name="commuter_multi">Abonements (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Abonements (%1$d apturēti)</string>
+    <string name="commuter_single">Abonements (%1$s↔%2$s)</string>
+    <string name="commuter_count">Abonements (%1$d)</string>
+    <string name="commuter_register">Pievienot</string>
+    <string name="commuter_settings">Rediģēt</string>
+
+    <string name="presets_title">Populārie un nesenie maršruti (pieskarieties meklēšanai)</string>
+    <string name="btn_clear_history">Notīrīt</string>
+    <string name="picker_from_title">Atlasiet izbraukšanas staciju</string>
+    <string name="picker_to_title">Atlasiet ierašanās staciju</string>
+
+    <string name="station_search_placeholder">Meklēt pēc stacijas, lasījuma vai rajona</string>
+    <string name="cd_clear">Notīrīt</string>
+    <string name="station_not_found">Atbilstošas stacijas netika atrastas</string>
+
+    <string name="route_tab_title">Maršruts %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Aptuveni</string>
+    <string name="tab_express_surcharge_suffix"> · Ekspresa piemaksa</string>
+    <string name="fare_headline_approx_and_surcharge">Iekļauta aptuvenā maksa · Shinkansen piemaksa atsevišķi</string>
+    <string name="fare_headline_approx_only">Iekļauta aptuvenā braukšanas maksa</string>
+    <string name="fare_headline_surcharge_only">Tikai pamatmaksa (Shinkansen piemaksa atsevišķi)</string>
+    <string name="fare_notice_approx">Posmi ar atzīmi \"Aptuv. maksa\" rāda orientējošas cenas pēc standarta attāluma tabulām vai neatbalstītām piemaksām/izņēmumiem. Faktiskā cena var atšķirties.</string>
+    <string name="fare_notice_shinkansen">Shinkansen summās norādīta tikai pamatmaksa. Ekspresa piemaksa (rezervēta vai brīva sēdvieta) jāapmaksā atsevišķi.</string>
+    <string name="route_time_notice">Izbraukšanas/ierašanās laiki un brauciena ilgums ir standarta aprēķini un var atšķirties no faktiskā kustības saraksta.</string>
+    <string name="segment_badge_approx">Aptuv. maksa</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Piemaksa atsevišķi</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Tiešais tarifs</string>
+    <string name="route_summary_short">%1$d min · %2$d pārs.</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Brauciens %1$d min</string>
+    <string name="transfer_count_margin">Pārsēšanās %1$d (%2$d min katra)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Pārsēšanās laiks ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d piet.</string>
+    <string name="cd_segment_stops_expand">Rādīt %1$d pieturas (%2$d starppieturas)</string>
+    <string name="cd_segment_stops_collapse">Paslēpt %1$d pieturas (%2$d starppieturas)</string>
+    <string name="segment_direct">Tiešais (1 pietura)</string>
+
+    <string name="mode_badge_cheapest">Lēti</string>
+    <string name="mode_badge_fastest">Ātri</string>
+    <string name="mode_badge_easiest">Viegli</string>
+    <string name="mode_badge_balanced">Stand.</string>
+    <string name="mode_label_cheapest">Lētākais (priekšroka kartes līnijām)</string>
+    <string name="mode_label_fastest">Ātrākais (īsākais brauciens)</string>
+    <string name="mode_label_easiest">Vismazāk pārsēšanos</string>
+    <string name="mode_label_balanced">Sabalanēts laiks un cena</string>
+
+    <string name="fare_label_toei_free">Toei bezmaksas karte</string>
+    <string name="fare_label_commuter">Abonements</string>
+    <string name="fare_label_commuter_out">%1$s piemaksa (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s tiešais</string>
+    <string name="fare_label_commuter_through">%1$s tiešais (karte)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Atpakaļ</string>
+    <string name="commuter_back_label">Atpakaļ uz abonementiem</string>
+    <string name="commuter_pick_from">Karte: atlasīt izbraukšanu</string>
+    <string name="commuter_pick_to">Karte: atlasīt ierašanos</string>
+    <string name="commuter_pick_via">Karte: atlasīt starpstaciju</string>
+    <string name="commuter_sheet_title">Abonementi</string>
+    <string name="btn_close">Aizvērt</string>
+    <string name="commuter_sheet_desc">Segtie posmi tiek aprēķināti kā ¥0 (maksa tiek piemērota tikai posmiem ārpus kartes).</string>
+    <string name="commuter_empty">Nav reģistrētu abonementu. Pievienojiet vienu zemāk.</string>
+    <string name="commuter_registered_count">Reģistrētie abonementi (%1$d)</string>
+    <string name="commuter_add_title">Pievienot jaunu abonementu</string>
+    <string name="commuter_from_label">No</string>
+    <string name="commuter_to_label">Uz</string>
+    <string name="commuter_via_label">Caur %1$d</string>
+    <string name="commuter_add_via">Pievienot starpstaciju (neobligāti)</string>
+    <string name="commuter_via_summary">Caur: %1$s</string>
+    <string name="commuter_no_candidates">Netika atrasts neviens maršruts caur atlasītajām starpstacijām.</string>
+    <string name="commuter_select_station">Atlasiet staciju</string>
+    <string name="commuter_same_station_error">Lūdzu, atlasiet atšķirīgas stacijas.</string>
+    <string name="commuter_select_route">Atlasiet kartes maršrutu</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Reģistrēt šo abonementu</string>
+    <string name="cd_delete">Dzēst</string>
+    <string name="status_commuter_added">Abonements pievienots (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Abonements noņemts.</string>
+
+    <string name="settings_sheet_title">Iestatījumi, reklāmu noņemšana un valoda</string>
+    <string name="remove_ads_banner_cta">Noņemt reklāmas</string>
+    <string name="remove_ads_title">Noņemt reklāmas (vienreizējs pirkums)</string>
+    <string name="remove_ads_desc">Maksājiet vienreiz, lai neatgriezeniski noņemtu visas reklāmkarogu reklāmas lietotnē.</string>
+    <string name="remove_ads_buy_btn">Noņemt reklāmas (%1$s)</string>
+    <string name="remove_ads_restore_btn">Atjaunot pirkumus</string>
+    <string name="remove_ads_active_badge">Bez reklāmām aktīvs</string>
+    <string name="remove_ads_pending_note">Maksājums gaida apstiprinājumu. Reklāmas tiks paslēptas automātiski pēc apstiprināšanas.</string>
+    <string name="remove_ads_offline_note">Bezsaistes režīms: statuss bez reklāmām tiek saglabāts no lokālās kešatmiņas.</string>
+
+    <string name="billing_status_purchased">Paldies! Reklāmas tagad ir noņemtas.</string>
+    <string name="billing_status_restored">Pirkumi sinhronizēti (bez reklāmām aktīvs).</string>
+    <string name="billing_status_not_found">Aktīvi pirkumi netika atrasti.</string>
+    <string name="billing_status_pending">Maksājums gaida apstiprinājumu.</string>
+    <string name="billing_status_canceled">Pirkums atcelts.</string>
+    <string name="billing_status_failed">Pirkums neizdevās (%1$s). Lūdzu, pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+
+    <string name="language_section_title">Valoda</string>
+    <string name="language_system_default">Sistēmas</string>
+    <string name="language_more_btn">Visas valodas</string>
+    <string name="language_picker_title">Atlasiet lietotnes valodu</string>
+    <string name="language_search_placeholder">Meklēt valodu…</string>
+    <string name="legal_section_title">Konfidencialitāte un juridiskā informācija</string>
+    <string name="btn_privacy_policy">Konfidencialitātes politika</string>
+    <string name="btn_tokushoho">Juridiskais paziņojums (Japāna)</string>
+    <string name="btn_ad_privacy_options">Reklāmu konfidencialitātes iestatījumi</string>
+    <string name="data_source_attribution">Datu avots: MLIT Nacionālā zemes skaitliskā informācija (dzelzceļš N02 un administratīvās teritorijas N03), apstrādāta saskaņā ar CC BY 4.0, ODPT un Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Lētākais</string>
+    <string name="sort_tab_fastest">Ātrākais</string>
+    <string name="sort_tab_easiest">Pārsēšanās</string>
+    <string name="btn_back_to_route_list">Atpakaļ uz maršrutiem</string>
+    <string name="results_candidate_count">%1$d maršruti</string>
+    <string name="results_time_estimate_short">Aptuv. laiki</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d pārs.</string>
+    <string name="route_list_walk_short">Kājām</string>
+    <string name="route_list_surcharge_tag">Ekspresa maksa</string>
+    <string name="cd_sort_by">Kārtot pēc: %1$s</string>
+    <string name="cd_route_list_item">Variants %1$d, no %2$s uz %3$s, %4$d min, %5$s, %6$d pārsēšanās, skatīt informāciju</string>
+</resources>

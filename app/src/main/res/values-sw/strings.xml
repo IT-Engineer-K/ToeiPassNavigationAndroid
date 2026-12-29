@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Pasi ya Bure ya Toei</string>
+    <string name="header_badge_standard">Nauli ya Kawaida</string>
+    <string name="header_subtitle">Pasi ya Bure ya Toei (¥0) + Pasi ya Msafiri + JR / Metro / Reli Binafsi</string>
+    <string name="cd_settings_billing">Mipangilio, Ondoa Matangazo &amp; Lugha</string>
+
+    <string name="loading_transit_data">Inapakia data ya usafiri…</string>
+    <string name="error_load_data">Imeshindwa kupakia data ya usafiri: %1$s</string>
+    <string name="empty_same_station">Tafadhali chagua vituo tofauti vya kuondoka na kufika.</string>
+    <string name="empty_no_routes">Hakuna njia zinazolingana zilizopatikana.</string>
+
+    <string name="label_from">Kutoka</string>
+    <string name="label_to">Kwenda</string>
+    <string name="label_via">Kupitia %1$d</string>
+    <string name="via_summary_prefix">Kupitia</string>
+    <string name="via_summary_format">%1$s → (Kupitia: %2$s) → %3$s</string>
+    <string name="btn_add_via">Ongeza kituo cha kupitia</string>
+    <string name="picker_via_title">Chagua Kituo cha Kupitia</string>
+    <string name="cd_remove_via">Ondoa kituo cha kupitia</string>
+    <string name="via_error_max_limit">Unaweza kuongeza hadi vituo %1$d vya kupitia.</string>
+    <string name="via_error_same_endpoint">Kituo cha kuondoka au kufika hakiwezi kuongezwa kama kituo cha kupitia.</string>
+    <string name="btn_back_to_search">Rudi kwenye utafutaji</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Ond.</string>
+    <string name="results_meta_time_arr_suffix">Fik.</string>
+    <string name="btn_swap">Badilisha</string>
+    <string name="cd_search_station">Tafuta kituo</string>
+    <string name="cd_select_time">Chagua muda</string>
+    <string name="time_mode_departure">Ondoka</string>
+    <string name="time_mode_arrival">Fika</string>
+    <string name="btn_now">Sasa</string>
+
+    <string name="pass_mode_label">Hali ya Pasi</string>
+    <string name="pass_mode_toei">Pasi ya Toei (¥0)</string>
+    <string name="pass_mode_none">Hakuna Pasi</string>
+    <string name="option_accessible_transfer">Uhamisho wa Ufikivu</string>
+    <string name="option_toei_bus">Basi la Toei</string>
+    <string name="btn_search_routes">Tafuta Njia</string>
+
+    <string name="commuter_none">Weka Pasi ya Msafiri (Hakuna)</string>
+    <string name="commuter_multi">Pasi ya Msafiri (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Pasi ya Msafiri (%1$d imesimamishwa)</string>
+    <string name="commuter_single">Pasi ya Msafiri (%1$s↔%2$s)</string>
+    <string name="commuter_count">Pasi ya Msafiri (%1$d)</string>
+    <string name="commuter_register">Ongeza</string>
+    <string name="commuter_settings">Hariri</string>
+
+    <string name="presets_title">Njia Maarufu &amp; za Hivi Karibuni (Gusa Kutafuta)</string>
+    <string name="btn_clear_history">Futa</string>
+    <string name="picker_from_title">Chagua Kituo cha Kuondoka</string>
+    <string name="picker_to_title">Chagua Kituo cha Kufika</string>
+
+    <string name="station_search_placeholder">Tafuta kwa jina la kituo, matamshi au eneo</string>
+    <string name="cd_clear">Futa</string>
+    <string name="station_not_found">Hakuna vituo vinavyolingana vilivyopatikana</string>
+
+    <string name="route_tab_title">Njia %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Kad.</string>
+    <string name="tab_express_surcharge_suffix"> · Ziada ya haraka</string>
+    <string name="fare_headline_approx_and_surcharge">Inajumuisha nauli ya kad. · Ziada ya Shinkansen ni tofauti</string>
+    <string name="fare_headline_approx_only">Nauli inayokadiriwa imejumuishwa</string>
+    <string name="fare_headline_surcharge_only">Nauli ya msingi pekee (Ziada ya Shinkansen ni tofauti)</string>
+    <string name="fare_notice_approx">Sehemu zilizoandikwa \"Nauli Kad.\" zinaonyesha nauli za marejeleo kulingana na majedwali ya umbali wa kawaida au ada za ziada/matukio maalum yasiyotumika. Nauli halisi inaweza kutofautiana.</string>
+    <string name="fare_notice_shinkansen">Viwango vya Shinkansen vinaonyesha nauli ya msingi pekee. Ada za ziada za treni ya haraka (kiti kilichohifadhiwa au kisichohifadhiwa) zinahitajika kando.</string>
+    <string name="route_time_notice">Nyakati za kuondoka/kufika na muda wa safari ni makadirio ya kawaida na zinaweza kutofautiana na ratiba halisi.</string>
+    <string name="segment_badge_approx">Nauli Kad.</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Ziada tofauti</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Muunganisho</string>
+    <string name="route_summary_short">%1$d dak · uhamisho %2$d</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d dak</string>
+    <string name="ride_minutes">Safari dak %1$d</string>
+    <string name="transfer_count_margin">Uhamisho %1$d (dak %2$d kila moja)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Muda wa uhamisho ~dak %1$d</string>
+    <string name="segment_ride_km">%1$d dak (%2$.1f km)</string>
+    <string name="segment_stops_short">vituo %1$d</string>
+    <string name="cd_segment_stops_expand">Onyesha vituo %1$d (%2$d vya kati)</string>
+    <string name="cd_segment_stops_collapse">Ficha vituo %1$d (%2$d vya kati)</string>
+    <string name="segment_direct">Moja kwa moja (kituo 1)</string>
+
+    <string name="mode_badge_cheapest">Nafuu</string>
+    <string name="mode_badge_fastest">Haraka</string>
+    <string name="mode_badge_easiest">Rahisi</string>
+    <string name="mode_badge_balanced">Kawaida</string>
+    <string name="mode_label_cheapest">Nafuu Zaidi (Tanguliza Njia za Pasi)</string>
+    <string name="mode_label_fastest">Haraka Zaidi (Muda Mfupi wa Safari)</string>
+    <string name="mode_label_easiest">Uhamisho Mchache Zaidi</string>
+    <string name="mode_label_balanced">Uwiano wa Muda &amp; Nauli</string>
+
+    <string name="fare_label_toei_free">Pasi ya Bure ya Toei</string>
+    <string name="fare_label_commuter">Pasi ya Msafiri</string>
+    <string name="fare_label_commuter_out">%1$s Ziada (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Muunganisho</string>
+    <string name="fare_label_commuter_through">%1$s Muunganisho (Pasi)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Rudi</string>
+    <string name="commuter_back_label">Rudi kwenye Pasi za Msafiri</string>
+    <string name="commuter_pick_from">Pasi: Chagua Kuondoka</string>
+    <string name="commuter_pick_to">Pasi: Chagua Kufika</string>
+    <string name="commuter_pick_via">Pasi: Chagua Kituo cha Kupitia</string>
+    <string name="commuter_sheet_title">Pasi za Msafiri</string>
+    <string name="btn_close">Funga</string>
+    <string name="commuter_sheet_desc">Sehemu zilizofunikwa zinahesabiwa kama ¥0 (sehemu zilizo nje ya pasi pekee ndizo zinazotozwa).</string>
+    <string name="commuter_empty">Hakuna pasi za msafiri zilizosajiliwa bado. Ongeza moja hapa chini.</string>
+    <string name="commuter_registered_count">Pasi Zilizosajiliwa (%1$d)</string>
+    <string name="commuter_add_title">Ongeza Pasi Mpya ya Msafiri</string>
+    <string name="commuter_from_label">Kutoka</string>
+    <string name="commuter_to_label">Kwenda</string>
+    <string name="commuter_via_label">Kupitia %1$d</string>
+    <string name="commuter_add_via">Ongeza kituo cha kupitia (si lazima)</string>
+    <string name="commuter_via_summary">Kupitia: %1$s</string>
+    <string name="commuter_no_candidates">Hakuna njia iliyopatikana ikipitia vituo vilivyochaguliwa.</string>
+    <string name="commuter_select_station">Chagua kituo</string>
+    <string name="commuter_same_station_error">Tafadhali chagua vituo tofauti.</string>
+    <string name="commuter_select_route">Chagua Njia ya Pasi</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d dak</string>
+    <string name="commuter_add_button">Sajili Pasi Hii ya Msafiri</string>
+    <string name="cd_delete">Futa</string>
+    <string name="status_commuter_added">Pasi ya msafiri imeongezwa (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Pasi ya msafiri imeondolewa.</string>
+
+    <string name="settings_sheet_title">Mipangilio, Ondoa Matangazo &amp; Lugha</string>
+    <string name="remove_ads_banner_cta">Ondoa Matangazo</string>
+    <string name="remove_ads_title">Ondoa Matangazo (Ununuzi wa Mara Moja)</string>
+    <string name="remove_ads_desc">Lipa mara moja ili kuondoa kabisa matangazo yote ya bango ndani ya programu.</string>
+    <string name="remove_ads_buy_btn">Ondoa Matangazo (%1$s)</string>
+    <string name="remove_ads_restore_btn">Rejesha Manunuzi</string>
+    <string name="remove_ads_active_badge">Bila Matangazo Inatumika</string>
+    <string name="remove_ads_pending_note">Malipo yanasubiri. Matangazo yatafichwa kiotomatiki yakishathibitishwa.</string>
+    <string name="remove_ads_offline_note">Hali ya nje ya mtandao: inatunza hali ya bila matangazo kutoka hifadhi ya ndani.</string>
+
+    <string name="billing_status_purchased">Asante! Matangazo yameondolewa sasa.</string>
+    <string name="billing_status_restored">Manunuzi yamesawazishwa (Bila Matangazo inatumika).</string>
+    <string name="billing_status_not_found">Hakuna manunuzi yanayotumika yaliyopatikana.</string>
+    <string name="billing_status_pending">Malipo yanasubiri uthibitisho.</string>
+    <string name="billing_status_canceled">Ununuzi umeghairiwa.</string>
+    <string name="billing_status_failed">Ununuzi umeshindwa (%1$s). Tafadhali angalia muunganisho wako na ujaribu tena.</string>
+
+    <string name="language_section_title">Lugha</string>
+    <string name="language_system_default">Mfumo</string>
+    <string name="language_more_btn">Lugha zote</string>
+    <string name="language_picker_title">Chagua Lugha ya Programu</string>
+    <string name="language_search_placeholder">Tafuta lugha…</string>
+    <string name="legal_section_title">Faragha &amp; Sheria</string>
+    <string name="btn_privacy_policy">Sera ya Faragha</string>
+    <string name="btn_tokushoho">Ilani ya Kisheria (Japani)</string>
+    <string name="btn_ad_privacy_options">Mipangilio ya Faragha ya Matangazo</string>
+    <string name="data_source_attribution">Chanzo cha data: Taarifa za Nambari za Ardhi za Kitaifa za MLIT (Reli N02 &amp; Maeneo ya Utawala N03), zimechakatwa chini ya CC BY 4.0, ODPT na Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Nafuu Zaidi</string>
+    <string name="sort_tab_fastest">Haraka Zaidi</string>
+    <string name="sort_tab_easiest">Uhamisho</string>
+    <string name="btn_back_to_route_list">Rudi kwenye njia</string>
+    <string name="results_candidate_count">njia %1$d</string>
+    <string name="results_time_estimate_short">Makadirio ya muda</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">uhamisho %1$d</string>
+    <string name="route_list_walk_short">Tembea</string>
+    <string name="route_list_surcharge_tag">Ada ya haraka</string>
+    <string name="cd_sort_by">Panga kwa %1$s</string>
+    <string name="cd_route_list_item">Chaguo %1$d, %2$s hadi %3$s, dak %4$d, %5$s, uhamisho %6$d, tazama maelezo</string>
+</resources>

@@ -38,6 +38,7 @@ import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.RouteResult
 import com.konju.toeipassnavi.engine.TransitDataset
+import com.konju.toeipassnavi.engine.TransitLocale
 import com.konju.toeipassnavi.ui.theme.AccentBlue
 import com.konju.toeipassnavi.ui.theme.SlateBorder
 import com.konju.toeipassnavi.ui.theme.SlateMuted
@@ -112,7 +113,8 @@ internal fun CommuterPassCandidateCard(
             Spacer(Modifier.width(4.dp))
             Column(modifier = Modifier.weight(1f)) {
                 if (highlightViaIds.isNotEmpty()) {
-                    val viaNames = highlightViaIds.joinToString("・") { id ->
+                    val viaSep = if (TransitLocale.isJapanese(locale)) "・" else ", "
+                    val viaNames = highlightViaIds.joinToString(viaSep) { id ->
                         dataset.getStationName(id, locale)
                     }
                     Text(

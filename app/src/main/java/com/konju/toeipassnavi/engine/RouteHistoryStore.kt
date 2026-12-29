@@ -64,14 +64,15 @@ object RouteHistoryCodec {
         viaStationIds: List<String>,
         toStationId: String,
         getStationName: (String) -> String,
-        viaPrefix: String = "経由"
+        viaPrefix: String = "経由",
+        viaSeparator: String = "・"
     ): String {
         val fromName = getStationName(fromStationId)
         val toName = getStationName(toStationId)
         if (viaStationIds.isEmpty()) {
             return "$fromName → $toName"
         }
-        val viaNames = viaStationIds.joinToString("・") { getStationName(it) }
+        val viaNames = viaStationIds.joinToString(viaSeparator) { getStationName(it) }
         return "$fromName → ($viaPrefix: $viaNames) → $toName"
     }
 
@@ -195,7 +196,8 @@ object RouteHistoryCodec {
         history: List<RouteHistoryEntry>,
         presets: List<PresetQuery>,
         getStationName: (String) -> String,
-        viaPrefix: String = "経由"
+        viaPrefix: String = "経由",
+        viaSeparator: String = "・"
     ): List<QuickRouteQuery> {
         val seen = HashSet<String>()
         val merged = ArrayList<QuickRouteQuery>(history.size + presets.size)
@@ -211,7 +213,7 @@ object RouteHistoryCodec {
                 QuickRouteQuery(
                     fromStationId = from,
                     toStationId = to,
-                    label = formatRouteLabel(from, via, to, getStationName, viaPrefix),
+                    label = formatRouteLabel(from, via, to, getStationName, viaPrefix, viaSeparator),
                     isHistory = true,
                     updatedAtMs = item.updatedAtMs,
                     viaStationIds = via
@@ -229,9 +231,9 @@ object RouteHistoryCodec {
             val fromName = getStationName(from)
             val toName = getStationName(to)
             val label = if (fromName != from || toName != to || via.isNotEmpty()) {
-                formatRouteLabel(from, via, to, getStationName, viaPrefix)
+                formatRouteLabel(from, via, to, getStationName, viaPrefix, viaSeparator)
             } else {
-                preset.label.ifBlank { formatRouteLabel(from, via, to, getStationName, viaPrefix) }
+                preset.label.ifBlank { formatRouteLabel(from, via, to, getStationName, viaPrefix, viaSeparator) }
             }
             merged.add(
                 QuickRouteQuery(

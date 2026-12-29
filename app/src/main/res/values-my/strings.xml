@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei အခမဲ့လက်မှတ်</string>
+    <string name="header_badge_standard">ပုံမှန်ယာဉ်စီးခ</string>
+    <string name="header_subtitle">Toei အခမဲ့လက်မှတ် (¥0) + လစဉ်လက်မှတ် + JR / Metro / ပုဂ္ဂလိကရထား</string>
+    <string name="cd_settings_billing">ဆက်တင်များ၊ ကြော်ငြာဖယ်ရှားခြင်းနှင့် ဘာသာစကား</string>
+
+    <string name="loading_transit_data">လမ်းကြောင်းဒေတာကို ဖွင့်နေသည်…</string>
+    <string name="error_load_data">လမ်းကြောင်းဒေတာ ဖွင့်မရပါ- %1$s</string>
+    <string name="empty_same_station">ထွက်ခွာမည့်ဘူတာနှင့် ဆိုက်ရောက်မည့်ဘူတာကို မတူညီအောင် ရွေးချယ်ပါ။</string>
+    <string name="empty_no_routes">ကိုက်ညီသော လမ်းကြောင်းများ မတွေ့ပါ။</string>
+
+    <string name="label_from">မှ</string>
+    <string name="label_to">သို့</string>
+    <string name="label_via">ဖြတ်သန်း %1$d</string>
+    <string name="via_summary_prefix">ဖြတ်သန်း</string>
+    <string name="via_summary_format">%1$s → (ဖြတ်သန်း- %2$s) → %3$s</string>
+    <string name="btn_add_via">ဖြတ်သန်းဘူတာ ထည့်မည်</string>
+    <string name="picker_via_title">ဖြတ်သန်းဘူတာ ရွေးချယ်ရန်</string>
+    <string name="cd_remove_via">ဖြတ်သန်းဘူတာ ဖယ်ရှားရန်</string>
+    <string name="via_error_max_limit">ဖြတ်သန်းဘူတာ အများဆုံး %1$d ခုအထိ ထည့်နိုင်သည်။</string>
+    <string name="via_error_same_endpoint">ထွက်ခွာဘူတာ သို့မဟုတ် ဆိုက်ရောက်ဘူတာကို ဖြတ်သန်းဘူတာအဖြစ် ထည့်၍မရပါ။</string>
+    <string name="btn_back_to_search">ရှာဖွေမှုသို့ ပြန်သွားရန်</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">ထွက်</string>
+    <string name="results_meta_time_arr_suffix">ဆိုက်</string>
+    <string name="btn_swap">လဲလှယ်</string>
+    <string name="cd_search_station">ဘူတာ ရှာဖွေရန်</string>
+    <string name="cd_select_time">အချိန် ရွေးချယ်ရန်</string>
+    <string name="time_mode_departure">ထွက်ခွာချိန်</string>
+    <string name="time_mode_arrival">ဆိုက်ရောက်ချိန်</string>
+    <string name="btn_now">ယခု</string>
+
+    <string name="pass_mode_label">လက်မှတ်မုဒ်</string>
+    <string name="pass_mode_toei">Toei လက်မှတ် (¥0)</string>
+    <string name="pass_mode_none">လက်မှတ်မပါ</string>
+    <string name="option_accessible_transfer">အချိန်ပိုယူ၍ ပြောင်းစီးခြင်း</string>
+    <string name="option_toei_bus">Toei ဘတ်စ်ကား</string>
+    <string name="btn_search_routes">လမ်းကြောင်း ရှာဖွေမည်</string>
+
+    <string name="commuter_none">လစဉ်လက်မှတ် သတ်မှတ်ရန် (မရှိသေး)</string>
+    <string name="commuter_multi">လစဉ်လက်မှတ် (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">လစဉ်လက်မှတ် (%1$d ခု ရပ်ထား)</string>
+    <string name="commuter_single">လစဉ်လက်မှတ် (%1$s↔%2$s)</string>
+    <string name="commuter_count">လစဉ်လက်မှတ် (%1$d)</string>
+    <string name="commuter_register">ထည့်မည်</string>
+    <string name="commuter_settings">ပြင်မည်</string>
+
+    <string name="presets_title">လူသုံးများသောနှင့် လတ်တလောလမ်းကြောင်းများ (နှိပ်၍ရှာပါ)</string>
+    <string name="btn_clear_history">ရှင်းလင်းမည်</string>
+    <string name="picker_from_title">ထွက်ခွာမည့်ဘူတာ ရွေးချယ်ရန်</string>
+    <string name="picker_to_title">ဆိုက်ရောက်မည့်ဘူတာ ရွေးချယ်ရန်</string>
+
+    <string name="station_search_placeholder">ဘူတာအမည်၊ အသံထွက် သို့မဟုတ် ဒေသဖြင့် ရှာပါ</string>
+    <string name="cd_clear">ရှင်းလင်းရန်</string>
+    <string name="station_not_found">ကိုက်ညီသော ဘူတာမတွေ့ပါ</string>
+
+    <string name="route_tab_title">လမ်းကြောင်း %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">ခန့်မှန်း</string>
+    <string name="tab_express_surcharge_suffix"> · အမြန်ရထားခ သီးသန့်</string>
+    <string name="fare_headline_approx_and_surcharge">ခန့်မှန်းယာဉ်စီးခ ပါဝင်သည် · Shinkansen အပိုကြေး သီးသန့်</string>
+    <string name="fare_headline_approx_only">ခန့်မှန်းယာဉ်စီးခ ပါဝင်သည်</string>
+    <string name="fare_headline_surcharge_only">အခြေခံယာဉ်စီးခသာ (Shinkansen အပိုကြေး သီးသန့်)</string>
+    <string name="fare_notice_approx">\"ခန့်မှန်းစီးခ\" ဟု ဖော်ပြထားသော အပိုင်းများသည် စံအကွာအဝေးဇယား သို့မဟုတ် မပံ့ပိုးသေးသော အပိုကြေး/ခြွင်းချက်များအပေါ် အခြေခံသည့် ရည်ညွှန်းဈေးနှုန်းများ ဖြစ်သည်။ အမှန်တကယ် ယာဉ်စီးခနှင့် ကွာခြားနိုင်သည်။</string>
+    <string name="fare_notice_shinkansen">Shinkansen ပမာဏသည် အခြေခံယာဉ်စီးခသာ ဖြစ်သည်။ အမြန်ရထား အပိုကြေး (နေရာကြိုတင်မှာယူခြင်း သို့မဟုတ် သာမန်ထိုင်ခုံ) ကို သီးသန့်ပေးချေရမည်။</string>
+    <string name="route_time_notice">ထွက်ခွာ/ဆိုက်ရောက်ချိန်နှင့် ကြာချိန်များသည် စံခန့်မှန်းချက်များသာ ဖြစ်ပြီး အမှန်တကယ် အချိန်ဇယားနှင့် ကွာခြားနိုင်သည်။</string>
+    <string name="segment_badge_approx">ခန့်မှန်းစီးခ</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · အပိုကြေး သီးသန့်</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">ဆက်တွဲတွက်</string>
+    <string name="route_summary_short">%1$d မိနစ် · %2$d ကြိမ်ပြောင်း</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d မိနစ်</string>
+    <string name="ride_minutes">စီးနင်းချိန် %1$d မိနစ်</string>
+    <string name="transfer_count_margin">ပြောင်းစီး %1$d ကြိမ် (တစ်ကြိမ် %2$d မိနစ်)</string>
+    <string name="distance_km">%1$.1f ကီလို</string>
+    <string name="transfer_wait_minutes">ပြောင်းစီးချိန်ခန့်မှန်း ~%1$d မိနစ်</string>
+    <string name="segment_ride_km">%1$d မိနစ် (%2$.1f ကီလို)</string>
+    <string name="segment_stops_short">%1$d ဘူတာ</string>
+    <string name="cd_segment_stops_expand">ဘူတာ %1$d ခု ပြရန် (ကြား %2$d ခု)</string>
+    <string name="cd_segment_stops_collapse">ဘူတာ %1$d ခု ဝှက်ရန် (ကြား %2$d ခု)</string>
+    <string name="segment_direct">တိုက်ရိုက် (၁ ပိုင်း)</string>
+
+    <string name="mode_badge_cheapest">သက်သာ</string>
+    <string name="mode_badge_fastest">အမြန်</string>
+    <string name="mode_badge_easiest">လွယ်ကူ</string>
+    <string name="mode_badge_balanced">ပုံမှန်</string>
+    <string name="mode_label_cheapest">ဈေးအသက်သာဆုံး (လက်မှတ်လိုင်း ဦးစားပေး)</string>
+    <string name="mode_label_fastest">အမြန်ဆုံး (ခရီးချိန် အတိုဆုံး)</string>
+    <string name="mode_label_easiest">ပြောင်းစီးမှု အနည်းဆုံး</string>
+    <string name="mode_label_balanced">အချိန်နှင့် ယာဉ်စီးခ မျှတမှု</string>
+
+    <string name="fare_label_toei_free">Toei အခမဲ့လက်မှတ်</string>
+    <string name="fare_label_commuter">လစဉ်လက်မှတ်</string>
+    <string name="fare_label_commuter_out">%1$s နယ်ပယ်ပြင်ပ (%2$.1f ကီလို)</string>
+    <string name="fare_label_through">%1$s ဆက်တွဲ</string>
+    <string name="fare_label_commuter_through">%1$s ဆက်တွဲ (လက်မှတ်)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f ကီလို)</string>
+
+    <string name="cd_back">နောက်သို့</string>
+    <string name="commuter_back_label">လစဉ်လက်မှတ်များသို့ ပြန်သွားရန်</string>
+    <string name="commuter_pick_from">လက်မှတ်- ထွက်ခွာဘူတာ ရွေးရန်</string>
+    <string name="commuter_pick_to">လက်မှတ်- ဆိုက်ရောက်ဘူတာ ရွေးရန်</string>
+    <string name="commuter_pick_via">လက်မှတ်- ဖြတ်သန်းဘူတာ ရွေးရန်</string>
+    <string name="commuter_sheet_title">လစဉ်လက်မှတ်များ</string>
+    <string name="btn_close">ပိတ်မည်</string>
+    <string name="commuter_sheet_desc">အကျုံးဝင်သော အပိုင်းများကို ¥0 အဖြစ် တွက်ချက်သည် (လက်မှတ်နယ်ပယ် ပြင်ပအပိုင်းများကိုသာ ယာဉ်စီးခ ကောက်ခံသည်)။</string>
+    <string name="commuter_empty">မှတ်ပုံတင်ထားသော လစဉ်လက်မှတ် မရှိသေးပါ။ အောက်တွင် ထည့်သွင်းပါ။</string>
+    <string name="commuter_registered_count">မှတ်ပုံတင်ထားသော လက်မှတ် (%1$d)</string>
+    <string name="commuter_add_title">လစဉ်လက်မှတ်အသစ် ထည့်မည်</string>
+    <string name="commuter_from_label">မှ</string>
+    <string name="commuter_to_label">သို့</string>
+    <string name="commuter_via_label">ဖြတ်သန်း %1$d</string>
+    <string name="commuter_add_via">ဖြတ်သန်းဘူတာ ထည့်မည် (ရွေးချယ်နိုင်)</string>
+    <string name="commuter_via_summary">ဖြတ်သန်း- %1$s</string>
+    <string name="commuter_no_candidates">ရွေးချယ်ထားသော ဖြတ်သန်းဘူတာများမှ ဖြတ်သွားသည့် လမ်းကြောင်းမတွေ့ပါ။</string>
+    <string name="commuter_select_station">ဘူတာ ရွေးချယ်ပါ</string>
+    <string name="commuter_same_station_error">မတူညီသော ဘူတာများကို ရွေးချယ်ပါ။</string>
+    <string name="commuter_select_route">လက်မှတ်လမ်းကြောင်း ရွေးချယ်ပါ</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f ကီလို · ~%3$d မိနစ်</string>
+    <string name="commuter_add_button">ဤလစဉ်လက်မှတ်ကို မှတ်ပုံတင်မည်</string>
+    <string name="cd_delete">ဖျက်ရန်</string>
+    <string name="status_commuter_added">လစဉ်လက်မှတ် ထည့်ပြီးပါပြီ (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">လစဉ်လက်မှတ်ကို ဖယ်ရှားပြီးပါပြီ။</string>
+
+    <string name="settings_sheet_title">ဆက်တင်များ၊ ကြော်ငြာဖယ်ရှားခြင်းနှင့် ဘာသာစကား</string>
+    <string name="remove_ads_banner_cta">ကြော်ငြာဖယ်ရှား</string>
+    <string name="remove_ads_title">ကြော်ငြာဖယ်ရှားရန် (တစ်ကြိမ်သာ ဝယ်ယူမှု)</string>
+    <string name="remove_ads_desc">အက်ပ်အတွင်းရှိ နဖူးစည်းကြော်ငြာအားလုံးကို အပြီးတိုင်ဖယ်ရှားရန် တစ်ကြိမ်သာ ပေးချေပါ။</string>
+    <string name="remove_ads_buy_btn">ကြော်ငြာဖယ်ရှားမည် (%1$s)</string>
+    <string name="remove_ads_restore_btn">ဝယ်ယူမှု ပြန်ယူမည်</string>
+    <string name="remove_ads_active_badge">ကြော်ငြာမဲ့စနစ် ဖွင့်ထားသည်</string>
+    <string name="remove_ads_pending_note">ငွေပေးချေမှု စောင့်ဆိုင်းနေပါသည်။ အတည်ပြုပြီးသည်နှင့် ကြော်ငြာများ အလိုအလျောက် ပျောက်သွားပါမည်။</string>
+    <string name="remove_ads_offline_note">အော့ဖ်လိုင်းမုဒ်- စက်အတွင်းရှိ မှတ်ဉာဏ်မှ ကြော်ငြာမဲ့အခြေအနေကို ထိန်းသိမ်းထားသည်။</string>
+
+    <string name="billing_status_purchased">ကျေးဇူးတင်ပါသည်! ကြော်ငြာများကို ဖယ်ရှားပြီးပါပြီ။</string>
+    <string name="billing_status_restored">ဝယ်ယူမှုများ ချိတ်ဆက်ပြီးပါပြီ (ကြော်ငြာမဲ့စနစ် အသက်ဝင်နေသည်)။</string>
+    <string name="billing_status_not_found">အသက်ဝင်နေသော ဝယ်ယူမှု မတွေ့ပါ။</string>
+    <string name="billing_status_pending">ငွေပေးချေမှု အတည်ပြုချက် စောင့်ဆိုင်းနေသည်။</string>
+    <string name="billing_status_canceled">ဝယ်ယူမှုကို ပယ်ဖျက်လိုက်သည်။</string>
+    <string name="billing_status_failed">ဝယ်ယူမှု မအောင်မြင်ပါ (%1$s)။ သင်၏ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</string>
+
+    <string name="language_section_title">ဘာသာစကား</string>
+    <string name="language_system_default">စနစ်အတိုင်း</string>
+    <string name="language_more_btn">ဘာသာစကားအားလုံး</string>
+    <string name="language_picker_title">အက်ပ်ဘာသာစကား ရွေးချယ်ရန်</string>
+    <string name="language_search_placeholder">ဘာသာစကား ရှာရန်…</string>
+    <string name="legal_section_title">ကိုယ်ရေးလုံခြုံမှုနှင့် ဥပဒေဆိုင်ရာ</string>
+    <string name="btn_privacy_policy">ကိုယ်ရေးလုံခြုံမှု မူဝါဒ</string>
+    <string name="btn_tokushoho">ဥပဒေရေးရာ အသိပေးချက် (ဂျပန်)</string>
+    <string name="btn_ad_privacy_options">ကြော်ငြာ ကိုယ်ရေးလုံခြုံမှု ဆက်တင်များ</string>
+    <string name="data_source_attribution">ဒေတာအရင်းအမြစ်- MLIT အမျိုးသားမြေယာကိန်းဂဏန်းအချက်အလက် (ရထားလမ်း N02 နှင့် အုပ်ချုပ်ရေးနယ်မြေ N03) ကို CC BY 4.0၊ ODPT နှင့် Wikidata (CC0) အောက်တွင် ပြုပြင်ဖန်တီးထားသည်။</string>
+
+    <string name="sort_tab_cheapest">အသက်သာဆုံး</string>
+    <string name="sort_tab_fastest">အမြန်ဆုံး</string>
+    <string name="sort_tab_easiest">ပြောင်းစီးမှု</string>
+    <string name="btn_back_to_route_list">လမ်းကြောင်းစာရင်းသို့</string>
+    <string name="results_candidate_count">လမ်းကြောင်း %1$d ခု</string>
+    <string name="results_time_estimate_short">ခန့်မှန်းချိန်</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d ပြောင်း</string>
+    <string name="route_list_walk_short">လမ်းလျှောက်</string>
+    <string name="route_list_surcharge_tag">အမြန်ခ သီးသန့်</string>
+    <string name="cd_sort_by">%1$s အလိုက် စီရန်</string>
+    <string name="cd_route_list_item">ရွေးချယ်စရာ %1$d၊ %2$s မှ %3$s သို့၊ %4$d မိနစ်၊ %5$s၊ %6$d ကြိမ်ပြောင်း၊ အသေးစိတ်ကြည့်ရန်</string>
+</resources>

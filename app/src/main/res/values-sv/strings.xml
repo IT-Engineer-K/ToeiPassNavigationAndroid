@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei-dagskort</string>
+    <string name="header_badge_standard">Normaltaxa</string>
+    <string name="header_subtitle">Toei-kort (0 ¥) + Periodkort + JR / Metro / Privatbana</string>
+    <string name="cd_settings_billing">Inställningar, reklamfritt och språk</string>
+
+    <string name="loading_transit_data">Läser in trafikdata…</string>
+    <string name="error_load_data">Det gick inte att läsa in trafikdata: %1$s</string>
+    <string name="empty_same_station">Välj olika avgångs- och ankomststationer.</string>
+    <string name="empty_no_routes">Inga matchande resvägar hittades.</string>
+
+    <string name="label_from">Från</string>
+    <string name="label_to">Till</string>
+    <string name="label_via">Via %1$d</string>
+    <string name="via_summary_prefix">Via</string>
+    <string name="via_summary_format">%1$s → (Via: %2$s) → %3$s</string>
+    <string name="btn_add_via">Lägg till mellanstation</string>
+    <string name="picker_via_title">Välj mellanstation</string>
+    <string name="cd_remove_via">Ta bort mellanstation</string>
+    <string name="via_error_max_limit">Du kan lägga till högst %1$d mellanstationer.</string>
+    <string name="via_error_same_endpoint">Avgångs- eller ankomststationen kan inte läggas till som mellanstation.</string>
+    <string name="btn_back_to_search">Tillbaka till sökning</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Avg.</string>
+    <string name="results_meta_time_arr_suffix">Ank.</string>
+    <string name="btn_swap">Byt</string>
+    <string name="cd_search_station">Sök station</string>
+    <string name="cd_select_time">Välj tid</string>
+    <string name="time_mode_departure">Avgång</string>
+    <string name="time_mode_arrival">Ankomst</string>
+    <string name="btn_now">Nu</string>
+
+    <string name="pass_mode_label">Kortläge</string>
+    <string name="pass_mode_toei">Toei-kort (0 ¥)</string>
+    <string name="pass_mode_none">Inget kort</string>
+    <string name="option_accessible_transfer">Tillgängligt byte</string>
+    <string name="option_toei_bus">Toei-buss</string>
+    <string name="btn_search_routes">Sök resor</string>
+
+    <string name="commuter_none">Ange periodkort (inget)</string>
+    <string name="commuter_multi">Periodkort (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Periodkort (%1$d pausat)</string>
+    <string name="commuter_single">Periodkort (%1$s↔%2$s)</string>
+    <string name="commuter_count">Periodkort (%1$d)</string>
+    <string name="commuter_register">Lägg till</string>
+    <string name="commuter_settings">Redigera</string>
+
+    <string name="presets_title">Populära och senaste resor (tryck)</string>
+    <string name="btn_clear_history">Rensa</string>
+    <string name="picker_from_title">Välj avgångsstation</string>
+    <string name="picker_to_title">Välj ankomststation</string>
+
+    <string name="station_search_placeholder">Sök på station, uttal eller område</string>
+    <string name="cd_clear">Rensa</string>
+    <string name="station_not_found">Inga matchande stationer hittades</string>
+
+    <string name="route_tab_title">Rutt %1$d</string>
+    <string name="fare_yen">%1$d ¥</string>
+    <string name="fare_yen_approx">~%1$d ¥</string>
+    <string name="tab_approx_tag">Uppsk.</string>
+    <string name="tab_express_surcharge_suffix"> · Expresstillägg</string>
+    <string name="fare_headline_approx_and_surcharge">Inkl. uppskattat pris · Shinkansen-tillägg extra</string>
+    <string name="fare_headline_approx_only">Uppskattat biljettpris ingår</string>
+    <string name="fare_headline_surcharge_only">Endast grundtaxa (Shinkansen-tillägg extra)</string>
+    <string name="fare_notice_approx">Sträckor märkta ”Uppsk. pris” visar riktpriser utifrån standardavståndstabeller eller tillägg som inte stöds. Faktiskt pris kan skilja sig.</string>
+    <string name="fare_notice_shinkansen">Shinkansen-belopp visar endast grundbiljetten. Expresstillägg (reserverad eller fri sittplats) tillkommer separat.</string>
+    <string name="route_time_notice">Avgångs-/ankomsttider och restider är standarduppskattningar och kan skilja sig från faktiska tidtabeller.</string>
+    <string name="segment_badge_approx">Uppsk. pris</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Tillägg extra</string>
+    <string name="fare_free">0 ¥</string>
+    <string name="fare_through">Genomg.</string>
+    <string name="route_summary_short">%1$d min · %2$d byten</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Restid %1$d min</string>
+    <string name="transfer_count_margin">Byten %1$d (%2$d min per byte)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Bytestid ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d stopp</string>
+    <string name="cd_segment_stops_expand">Visa %1$d stopp (%2$d mellanliggande)</string>
+    <string name="cd_segment_stops_collapse">Dölj %1$d stopp (%2$d mellanliggande)</string>
+    <string name="segment_direct">Direkt (1 stopp)</string>
+
+    <string name="mode_badge_cheapest">Billig</string>
+    <string name="mode_badge_fastest">Snabb</string>
+    <string name="mode_badge_easiest">Enkel</string>
+    <string name="mode_badge_balanced">Std</string>
+    <string name="mode_label_cheapest">Billigast (prioritera kortlinjer)</string>
+    <string name="mode_label_fastest">Snabbast (kortast restid)</string>
+    <string name="mode_label_easiest">Färst byten</string>
+    <string name="mode_label_balanced">Balans mellan tid och pris</string>
+
+    <string name="fare_label_toei_free">Toei-dagskort</string>
+    <string name="fare_label_commuter">Periodkort</string>
+    <string name="fare_label_commuter_out">%1$s Tillägg (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Genomgående</string>
+    <string name="fare_label_commuter_through">%1$s Genomgående (Kort)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Tillbaka</string>
+    <string name="commuter_back_label">Tillbaka till periodkort</string>
+    <string name="commuter_pick_from">Kort: välj avgång</string>
+    <string name="commuter_pick_to">Kort: välj ankomst</string>
+    <string name="commuter_pick_via">Kort: välj mellanstation</string>
+    <string name="commuter_sheet_title">Periodkort</string>
+    <string name="btn_close">Stäng</string>
+    <string name="commuter_sheet_desc">Sträckor inom kortet beräknas som 0 ¥ (endast sträckor utanför kortet debiteras).</string>
+    <string name="commuter_empty">Inga periodkort sparade ännu. Lägg till ett nedan.</string>
+    <string name="commuter_registered_count">Sparade kort (%1$d)</string>
+    <string name="commuter_add_title">Lägg till nytt periodkort</string>
+    <string name="commuter_from_label">Från</string>
+    <string name="commuter_to_label">Till</string>
+    <string name="commuter_via_label">Via %1$d</string>
+    <string name="commuter_add_via">Lägg till mellanstation (valfritt)</string>
+    <string name="commuter_via_summary">Via: %1$s</string>
+    <string name="commuter_no_candidates">Ingen resväg hittades via de valda mellanstationerna.</string>
+    <string name="commuter_select_station">Välj en station</string>
+    <string name="commuter_same_station_error">Välj olika stationer.</string>
+    <string name="commuter_select_route">Välj kortsträcka</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Spara detta periodkort</string>
+    <string name="cd_delete">Ta bort</string>
+    <string name="status_commuter_added">Periodkort tillagt (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Periodkort borttaget.</string>
+
+    <string name="settings_sheet_title">Inställningar, reklamfritt och språk</string>
+    <string name="remove_ads_banner_cta">Reklamfritt</string>
+    <string name="remove_ads_title">Ta bort reklam (engångsköp)</string>
+    <string name="remove_ads_desc">Betala en gång för att ta bort alla reklambanners i appen permanent.</string>
+    <string name="remove_ads_buy_btn">Ta bort reklam (%1$s)</string>
+    <string name="remove_ads_restore_btn">Återställ köp</string>
+    <string name="remove_ads_active_badge">Reklamfritt aktivt</string>
+    <string name="remove_ads_pending_note">Betalning väntar. Reklam döljs automatiskt när betalningen bekräftats.</string>
+    <string name="remove_ads_offline_note">Offlineläge: reklamfritt läge behålls från lokal cache.</string>
+
+    <string name="billing_status_purchased">Tack! Reklamen är nu borttagen.</string>
+    <string name="billing_status_restored">Köp synkroniserade (reklamfritt aktivt).</string>
+    <string name="billing_status_not_found">Inga aktiva köp hittades.</string>
+    <string name="billing_status_pending">Betalning väntar på bekräftelse.</string>
+    <string name="billing_status_canceled">Köpet avbröts.</string>
+    <string name="billing_status_failed">Köpet misslyckades (%1$s). Kontrollera din anslutning och försök igen.</string>
+
+    <string name="language_section_title">Språk</string>
+    <string name="language_system_default">System</string>
+    <string name="language_more_btn">Alla språk</string>
+    <string name="language_picker_title">Välj appspråk</string>
+    <string name="language_search_placeholder">Sök språk…</string>
+    <string name="legal_section_title">Integritet och juridik</string>
+    <string name="btn_privacy_policy">Integritetspolicy</string>
+    <string name="btn_tokushoho">Juridiskt meddelande (Japan)</string>
+    <string name="btn_ad_privacy_options">Sekretessinställningar för annonser</string>
+    <string name="data_source_attribution">Datakällor: MLIT National Land Numerical Information (järnväg N02 och administrativa områden N03), bearbetad under CC BY 4.0, ODPT och Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Billigast</string>
+    <string name="sort_tab_fastest">Snabbast</string>
+    <string name="sort_tab_easiest">Byten</string>
+    <string name="btn_back_to_route_list">Tillbaka till rutter</string>
+    <string name="results_candidate_count">%1$d rutter</string>
+    <string name="results_time_estimate_short">Uppsk. tider</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d byten</string>
+    <string name="route_list_walk_short">Gång</string>
+    <string name="route_list_surcharge_tag">Tillägg</string>
+    <string name="cd_sort_by">Sortera efter %1$s</string>
+    <string name="cd_route_list_item">Alternativ %1$d, %2$s till %3$s, %4$d min, %5$s, %6$d byten, visa detaljer</string>
+</resources>

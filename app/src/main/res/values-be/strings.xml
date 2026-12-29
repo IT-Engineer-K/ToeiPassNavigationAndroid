@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Праязны Toei</string>
+    <string name="header_badge_standard">Звычайны тарыф</string>
+    <string name="header_subtitle">Бясплатны праязны Toei (¥0) + абанемент + JR / метро / прыватныя чыгункі</string>
+    <string name="cd_settings_billing">Налады, выдаленне рэкламы і мова</string>
+
+    <string name="loading_transit_data">Загрузка транспартных даных…</string>
+    <string name="error_load_data">Не ўдалося загрузіць транспартныя даныя: %1$s</string>
+    <string name="empty_same_station">Выберыце розныя станцыі адпраўлення і прыбыцця.</string>
+    <string name="empty_no_routes">Падыходныя маршруты не знойдзены.</string>
+
+    <string name="label_from">Адкуль</string>
+    <string name="label_to">Куды</string>
+    <string name="label_via">Праз %1$d</string>
+    <string name="via_summary_prefix">Праз</string>
+    <string name="via_summary_format">%1$s → (Праз: %2$s) → %3$s</string>
+    <string name="btn_add_via">Дадаць прамежкавую станцыю</string>
+    <string name="picker_via_title">Выберыце прамежкавую станцыю</string>
+    <string name="cd_remove_via">Выдаліць прамежкавую станцыю</string>
+    <string name="via_error_max_limit">Можна дадаць да %1$d прамежкавых станцый.</string>
+    <string name="via_error_same_endpoint">Станцыю адпраўлення або прыбыцця нельга дадаць як прамежкавую.</string>
+    <string name="btn_back_to_search">Назад да пошуку</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Адпр.</string>
+    <string name="results_meta_time_arr_suffix">Прыб.</string>
+    <string name="btn_swap">Памяняць</string>
+    <string name="cd_search_station">Пошук станцыі</string>
+    <string name="cd_select_time">Выбраць час</string>
+    <string name="time_mode_departure">Адпраўленне</string>
+    <string name="time_mode_arrival">Прыбыццё</string>
+    <string name="btn_now">Зараз</string>
+
+    <string name="pass_mode_label">Рэжым праязнога</string>
+    <string name="pass_mode_toei">Праязны Toei (¥0)</string>
+    <string name="pass_mode_none">Без праязнога</string>
+    <string name="option_accessible_transfer">Зручная перасадка</string>
+    <string name="option_toei_bus">Аўтобус Toei</string>
+    <string name="btn_search_routes">Знайсці маршруты</string>
+
+    <string name="commuter_none">Абанемент (не зададзены)</string>
+    <string name="commuter_multi">Абанемент (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Абанемент (%1$d на паўзе)</string>
+    <string name="commuter_single">Абанемент (%1$s↔%2$s)</string>
+    <string name="commuter_count">Абанемент (%1$d)</string>
+    <string name="commuter_register">Дадаць</string>
+    <string name="commuter_settings">Змяніць</string>
+
+    <string name="presets_title">Папулярныя і нядаўнія маршруты (націсніце для пошуку)</string>
+    <string name="btn_clear_history">Ачысціць</string>
+    <string name="picker_from_title">Выберыце станцыю адпраўлення</string>
+    <string name="picker_to_title">Выберыце станцыю прыбыцця</string>
+
+    <string name="station_search_placeholder">Пошук па станцыі, чытанні або раёне</string>
+    <string name="cd_clear">Ачысціць</string>
+    <string name="station_not_found">Падыходныя станцыі не знойдзены</string>
+
+    <string name="route_tab_title">Маршрут %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Прыбл.</string>
+    <string name="tab_express_surcharge_suffix"> · Даплата за экспрэс</string>
+    <string name="fare_headline_approx_and_surcharge">Ёсць прыбл. тарыф · Даплата за Сінкансэн асобна</string>
+    <string name="fare_headline_approx_only">Уключае прыблізны тарыф</string>
+    <string name="fare_headline_surcharge_only">Толькі базавы тарыф (даплата за Сінкансэн асобна)</string>
+    <string name="fare_notice_approx">На ўчастках з пазнакай \"Прыбл. тарыф\" паказаны арыенціровачныя цэны па стандартных табліцах адлегласцяў або непадтрымліваемых даплатах/выключэннях. Фактычны кошт можа адрознівацца.</string>
+    <string name="fare_notice_shinkansen">Для Сінкансэна паказаны толькі базавы тарыф. Даплата за экспрэс (месца з бранёй або без) аплачваецца асобна.</string>
+    <string name="route_time_notice">Час адпраўлення/прыбыцця і працягласць паездкі з\'яўляюцца стандартнымі ацэнкамі і могуць адрознівацца ад рэальнага раскладу.</string>
+    <string name="segment_badge_approx">Прыбл. тарыф</string>
+    <string name="segment_badge_shinkansen_surcharge">Сінкансэн · Даплата асобна</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Скразны</string>
+    <string name="route_summary_short">%1$d хв · %2$d перас.</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d хв</string>
+    <string name="ride_minutes">У дарозе %1$d хв</string>
+    <string name="transfer_count_margin">Перасадкі: %1$d (па %2$d хв)</string>
+    <string name="distance_km">%1$.1f км</string>
+    <string name="transfer_wait_minutes">Запас на перасадку ~%1$d хв</string>
+    <string name="segment_ride_km">%1$d хв (%2$.1f км)</string>
+    <string name="segment_stops_short">%1$d прып.</string>
+    <string name="cd_segment_stops_expand">Паказаць %1$d прыпынкаў (%2$d прамежкавых)</string>
+    <string name="cd_segment_stops_collapse">Схаваць %1$d прыпынкаў (%2$d прамежкавых)</string>
+    <string name="segment_direct">Прамы (1 прыпынак)</string>
+
+    <string name="mode_badge_cheapest">Танна</string>
+    <string name="mode_badge_fastest">Хутка</string>
+    <string name="mode_badge_easiest">Зручна</string>
+    <string name="mode_badge_balanced">Станд.</string>
+    <string name="mode_label_cheapest">Самы танны (прыярытэт праязнога)</string>
+    <string name="mode_label_fastest">Самы хуткі (найменшы час)</string>
+    <string name="mode_label_easiest">Найменш перасадак</string>
+    <string name="mode_label_balanced">Баланс часу і кошту</string>
+
+    <string name="fare_label_toei_free">Бясплатны праязны Toei</string>
+    <string name="fare_label_commuter">Абанемент</string>
+    <string name="fare_label_commuter_out">%1$s даплата (%2$.1f км)</string>
+    <string name="fare_label_through">%1$s скразны</string>
+    <string name="fare_label_commuter_through">%1$s скразны (абан.)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f км)</string>
+
+    <string name="cd_back">Назад</string>
+    <string name="commuter_back_label">Да абанементаў</string>
+    <string name="commuter_pick_from">Абанемент: станцыя адпраўлення</string>
+    <string name="commuter_pick_to">Абанемент: станцыя прыбыцця</string>
+    <string name="commuter_pick_via">Абанемент: прамежкавая станцыя</string>
+    <string name="commuter_sheet_title">Абанементы</string>
+    <string name="btn_close">Закрыць</string>
+    <string name="commuter_sheet_desc">Пакрытыя ўчасткі лічацца па ¥0 (аплачваюцца толькі ўчасткі па-за абанементам).</string>
+    <string name="commuter_empty">Абанементы яшчэ не дададзены. Дадайце ніжэй.</string>
+    <string name="commuter_registered_count">Захаваныя абанементы (%1$d)</string>
+    <string name="commuter_add_title">Дадаць новы абанемент</string>
+    <string name="commuter_from_label">Адкуль</string>
+    <string name="commuter_to_label">Куды</string>
+    <string name="commuter_via_label">Праз %1$d</string>
+    <string name="commuter_add_via">Дадаць прамежкавую станцыю (неабавязк.)</string>
+    <string name="commuter_via_summary">Праз: %1$s</string>
+    <string name="commuter_no_candidates">Не знойдзены маршрут праз выбраныя прамежкавыя станцыі.</string>
+    <string name="commuter_select_station">Выберыце станцыю</string>
+    <string name="commuter_same_station_error">Выберыце розныя станцыі.</string>
+    <string name="commuter_select_route">Выберыце маршрут абанемента</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f км · ~%3$d хв</string>
+    <string name="commuter_add_button">Зарэгістраваць гэты абанемент</string>
+    <string name="cd_delete">Выдаліць</string>
+    <string name="status_commuter_added">Абанемент дададзены (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Абанемент выдалены.</string>
+
+    <string name="settings_sheet_title">Налады, выдаленне рэкламы і мова</string>
+    <string name="remove_ads_banner_cta">Прыбраць рэкламу</string>
+    <string name="remove_ads_title">Прыбраць рэкламу (аднаразовая пакупка)</string>
+    <string name="remove_ads_desc">Аплаціце адзін раз, каб назаўсёды прыбраць усе рэкламныя банеры ў дадатку.</string>
+    <string name="remove_ads_buy_btn">Прыбраць рэкламу (%1$s)</string>
+    <string name="remove_ads_restore_btn">Аднавіць пакупкі</string>
+    <string name="remove_ads_active_badge">Без рэкламы актыўна</string>
+    <string name="remove_ads_pending_note">Чакаецца пацвярджэнне аплаты. Рэклама будзе схавана аўтаматычна пасля пацвярджэння.</string>
+    <string name="remove_ads_offline_note">Аўтаномны рэжым: статус без рэкламы захаваны з лакальнага кэша.</string>
+
+    <string name="billing_status_purchased">Дзякуй! Рэклама выдалена.</string>
+    <string name="billing_status_restored">Пакупкі сінхранізаваны (без рэкламы актыўна).</string>
+    <string name="billing_status_not_found">Актыўныя пакупкі не знойдзены.</string>
+    <string name="billing_status_pending">Плацеж чакае пацвярджэння.</string>
+    <string name="billing_status_canceled">Пакупка адменена.</string>
+    <string name="billing_status_failed">Памылка пакупкі (%1$s). Праверце падключэнне і паспрабуйце зноў.</string>
+
+    <string name="language_section_title">Мова</string>
+    <string name="language_system_default">Сістэмная</string>
+    <string name="language_more_btn">Усе мовы</string>
+    <string name="language_picker_title">Выберыце мову праграмы</string>
+    <string name="language_search_placeholder">Пошук мовы…</string>
+    <string name="legal_section_title">Канфідэнцыяльнасць і прававая інфармацыя</string>
+    <string name="btn_privacy_policy">Палітыка канфідэнцыяльнасці</string>
+    <string name="btn_tokushoho">Прававое паведамленне (Японія)</string>
+    <string name="btn_ad_privacy_options">Налады канфідэнцыяльнасці рэкламы</string>
+    <string name="data_source_attribution">Крыніцы даных: MLIT National Land Numerical Information (чыгунка N02 і адм. межы N03), апрацавана па ліцэнзіі CC BY 4.0, ODPT і Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Танней</string>
+    <string name="sort_tab_fastest">Хутчэй</string>
+    <string name="sort_tab_easiest">Перасадкі</string>
+    <string name="btn_back_to_route_list">Да спіса маршрутаў</string>
+    <string name="results_candidate_count">%1$d маршр.</string>
+    <string name="results_time_estimate_short">Арыент. час</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d перас.</string>
+    <string name="route_list_walk_short">Пешшу</string>
+    <string name="route_list_surcharge_tag">Дапл. экспрэс</string>
+    <string name="cd_sort_by">Сартаваць: %1$s</string>
+    <string name="cd_route_list_item">Варыянт %1$d, ад %2$s да %3$s, %4$d хв, %5$s, перасадак: %6$d, падрабязней</string>
+</resources>

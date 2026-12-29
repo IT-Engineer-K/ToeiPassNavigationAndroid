@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei акысыз билети</string>
+    <string name="header_badge_standard">Кадимки тариф</string>
+    <string name="header_subtitle">Toei акысыз билети (¥0) + абонемент + JR / метро / жеке темир жолдор</string>
+    <string name="cd_settings_billing">Жөндөөлөр, жарнаманы өчүрүү жана тил</string>
+
+    <string name="loading_transit_data">Транспорт маалыматтары жүктөлүүдө…</string>
+    <string name="error_load_data">Транспорт маалыматтарын жүктөө ишке ашкан жок: %1$s</string>
+    <string name="empty_same_station">Жөнөө жана баруу станцияларын башкача тандаңыз.</string>
+    <string name="empty_no_routes">Туура келген каттамдар табылган жок.</string>
+
+    <string name="label_from">Кайдан</string>
+    <string name="label_to">Кайда</string>
+    <string name="label_via">Аркылуу %1$d</string>
+    <string name="via_summary_prefix">Аркылуу</string>
+    <string name="via_summary_format">%1$s → (Аркылуу: %2$s) → %3$s</string>
+    <string name="btn_add_via">Аралык станция кошуу</string>
+    <string name="picker_via_title">Аралык станцияны тандоо</string>
+    <string name="cd_remove_via">Аралык станцияны өчүрүү</string>
+    <string name="via_error_max_limit">Эң көп %1$d аралык станция кошо аласыз.</string>
+    <string name="via_error_same_endpoint">Жөнөө же баруу станциясын аралык станция катары кошууга болбойт.</string>
+    <string name="btn_back_to_search">Издөөгө кайтуу</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Жөн.</string>
+    <string name="results_meta_time_arr_suffix">Кел.</string>
+    <string name="btn_swap">Алмаштыруу</string>
+    <string name="cd_search_station">Станция издөө</string>
+    <string name="cd_select_time">Убакыт тандоо</string>
+    <string name="time_mode_departure">Жөнөө</string>
+    <string name="time_mode_arrival">Келүү</string>
+    <string name="btn_now">Азыр</string>
+
+    <string name="pass_mode_label">Билет режими</string>
+    <string name="pass_mode_toei">Toei билети (¥0)</string>
+    <string name="pass_mode_none">Билетсиз</string>
+    <string name="option_accessible_transfer">Ыңгайлуу которулуу</string>
+    <string name="option_toei_bus">Toei автобусу</string>
+    <string name="btn_search_routes">Каттам издөө</string>
+
+    <string name="commuter_none">Абонемент коюу (жок)</string>
+    <string name="commuter_multi">Абонемент (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Абонемент (%1$d тындырылды)</string>
+    <string name="commuter_single">Абонемент (%1$s↔%2$s)</string>
+    <string name="commuter_count">Абонемент (%1$d)</string>
+    <string name="commuter_register">Кошуу</string>
+    <string name="commuter_settings">Өзгөртүү</string>
+
+    <string name="presets_title">Популярдуу жана акыркы каттамдар (издөө үчүн басыңыз)</string>
+    <string name="btn_clear_history">Тазалоо</string>
+    <string name="picker_from_title">Жөнөө станциясын тандаңыз</string>
+    <string name="picker_to_title">Баруу станциясын тандаңыз</string>
+
+    <string name="station_search_placeholder">Станция, окулушу же аймак боюнча издөө</string>
+    <string name="cd_clear">Тазалоо</string>
+    <string name="station_not_found">Туура келген станциялар табылган жок</string>
+
+    <string name="route_tab_title">Каттам %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Болж.</string>
+    <string name="tab_express_surcharge_suffix"> · Экспресс акысы бөлөк</string>
+    <string name="fare_headline_approx_and_surcharge">Болжолдуу тариф камтылган · Синкансэн кошумча акысы бөлөк</string>
+    <string name="fare_headline_approx_only">Болжолдуу жол акысы камтылган</string>
+    <string name="fare_headline_surcharge_only">Негизги тариф гана (Синкансэн кошумча акысы бөлөк)</string>
+    <string name="fare_notice_approx">\"Болж. тариф\" деп белгиленген бөлүктөр стандарттык аралык таблицаларына же колдоого алынбаган кошумча акыларга/өзгөчөлүктөргө негизделген болжолдуу бааларды көрсөтөт. Чыныгы баасы айырмаланышы мүмкүн.</string>
+    <string name="fare_notice_shinkansen">Синкансэн суммалары негизги билет баасын гана көрсөтөт. Экспресс кошумча акысы (брондолгон же эркин орун) өзүнчө төлөнөт.</string>
+    <string name="route_time_notice">Жөнөө/келүү убакыттары жана жол узактыгы стандарттык эсептер болуп саналат жана чыныгы жүгүртмөдөн айырмаланышы мүмкүн.</string>
+    <string name="segment_badge_approx">Болж. тариф</string>
+    <string name="segment_badge_shinkansen_surcharge">Синкансэн · Кошумча акы бөлөк</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Түз өтмө</string>
+    <string name="route_summary_short">%1$d мүн · %2$d кот.</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d мүн</string>
+    <string name="ride_minutes">Жолдо %1$d мүн</string>
+    <string name="transfer_count_margin">Которулуу %1$d (ар бири %2$d мүн)</string>
+    <string name="distance_km">%1$.1f км</string>
+    <string name="transfer_wait_minutes">Которулуу запасы ~%1$d мүн</string>
+    <string name="segment_ride_km">%1$d мүн (%2$.1f км)</string>
+    <string name="segment_stops_short">%1$d аялд.</string>
+    <string name="cd_segment_stops_expand">%1$d аялдаманы көрсөтүү (%2$d аралык)</string>
+    <string name="cd_segment_stops_collapse">%1$d аялдаманы жашыруу (%2$d аралык)</string>
+    <string name="segment_direct">Түз (1 аялдама)</string>
+
+    <string name="mode_badge_cheapest">Арзан</string>
+    <string name="mode_badge_fastest">Ылдам</string>
+    <string name="mode_badge_easiest">Оңой</string>
+    <string name="mode_badge_balanced">Кад.</string>
+    <string name="mode_label_cheapest">Эң арзан (билет багыттарына артыкчылык)</string>
+    <string name="mode_label_fastest">Эң ылдам (эң кыска убакыт)</string>
+    <string name="mode_label_easiest">Эң аз которулуу</string>
+    <string name="mode_label_balanced">Убакыт менен баа тең салмагы</string>
+
+    <string name="fare_label_toei_free">Toei акысыз билети</string>
+    <string name="fare_label_commuter">Абонемент</string>
+    <string name="fare_label_commuter_out">%1$s кошумча (%2$.1f км)</string>
+    <string name="fare_label_through">%1$s өтмө</string>
+    <string name="fare_label_commuter_through">%1$s өтмө (абон.)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f км)</string>
+
+    <string name="cd_back">Артка</string>
+    <string name="commuter_back_label">Абонементтерге кайтуу</string>
+    <string name="commuter_pick_from">Билет: жөнөөнү тандоо</string>
+    <string name="commuter_pick_to">Билет: келүүнү тандоо</string>
+    <string name="commuter_pick_via">Билет: аралык станцияны тандоо</string>
+    <string name="commuter_sheet_title">Абонементтер</string>
+    <string name="btn_close">Жабуу</string>
+    <string name="commuter_sheet_desc">Камтылган бөлүктөр ¥0 катары эсептелет (билеттен тышкары бөлүктөр гана төлөнөт).</string>
+    <string name="commuter_empty">Азырынча катталган абонементтер жок. Төмөндөн кошуңуз.</string>
+    <string name="commuter_registered_count">Катталган абонементтер (%1$d)</string>
+    <string name="commuter_add_title">Жаңы абонемент кошуу</string>
+    <string name="commuter_from_label">Кайдан</string>
+    <string name="commuter_to_label">Кайда</string>
+    <string name="commuter_via_label">Аркылуу %1$d</string>
+    <string name="commuter_add_via">Аралык станция кошуу (милдеттүү эмес)</string>
+    <string name="commuter_via_summary">Аркылуу: %1$s</string>
+    <string name="commuter_no_candidates">Тандалган аралык станциялар аркылуу өткөн каттам табылган жок.</string>
+    <string name="commuter_select_station">Станция таңдаңыз</string>
+    <string name="commuter_same_station_error">Башка станцияларды таңдаңыз.</string>
+    <string name="commuter_select_route">Абонемент каттамын тандоо</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f км · ~%3$d мүн</string>
+    <string name="commuter_add_button">Бул абонементти каттоо</string>
+    <string name="cd_delete">Өчүрүү</string>
+    <string name="status_commuter_added">Абонемент кошулду (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Абонемент өчүрүлдү.</string>
+
+    <string name="settings_sheet_title">Жөндөөлөр, жарнаманы өчүрүү жана тил</string>
+    <string name="remove_ads_banner_cta">Жарнаманы өчүрүү</string>
+    <string name="remove_ads_title">Жарнаманы өчүрүү (бир жолку сатып алуу)</string>
+    <string name="remove_ads_desc">Колдонмодогу бардык баннердик жарнамаларды биротоло өчүрүү үчүн бир жолу төлөңүз.</string>
+    <string name="remove_ads_buy_btn">Жарнаманы өчүрүү (%1$s)</string>
+    <string name="remove_ads_restore_btn">Сатып алууларды калыбына келтирүү</string>
+    <string name="remove_ads_active_badge">Жарнамасыз режим күйгүзүлгөн</string>
+    <string name="remove_ads_pending_note">Төлөм ырастоону күтүүдө. Ырасталгандан кийин жарнамалар автоматтык түрдө жашырылат.</string>
+    <string name="remove_ads_offline_note">Офлайн режими: жарнамасыз абалы жергиликтүү кэштен сакталууда.</string>
+
+    <string name="billing_status_purchased">Рахмат! Жарнамалар эми өчүрүлдү.</string>
+    <string name="billing_status_restored">Сатып алулар шайкештештирилди (жарнамасыз режим күйгүзүлгөн).</string>
+    <string name="billing_status_not_found">Активдүү сатып алуулар табылган жок.</string>
+    <string name="billing_status_pending">Төлөм ырастоону күтүүдө.</string>
+    <string name="billing_status_canceled">Сатып алуу жокко чыгарылды.</string>
+    <string name="billing_status_failed">Сатып алуу ишке ашкан жок (%1$s). Байланышты текшерип, кайра аракет кылыңыз.</string>
+
+    <string name="language_section_title">Тил</string>
+    <string name="language_system_default">Тутумдук</string>
+    <string name="language_more_btn">Бардык тилдер</string>
+    <string name="language_picker_title">Колдонмо тилин тандоо</string>
+    <string name="language_search_placeholder">Тил издөө…</string>
+    <string name="legal_section_title">Купуялык жана укуктук маалымат</string>
+    <string name="btn_privacy_policy">Купуялык саясаты</string>
+    <string name="btn_tokushoho">Укуктук билдирүү (Япония)</string>
+    <string name="btn_ad_privacy_options">Жарнама купуялыгы жөндөөлөрү</string>
+    <string name="data_source_attribution">Маалымат булагы: MLIT Улуттук жер санарип маалыматы (темир жол N02 жана административдик аймактар N03), CC BY 4.0 боюнча иштелген, ODPT жана Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Эң арзан</string>
+    <string name="sort_tab_fastest">Эң ылдам</string>
+    <string name="sort_tab_easiest">Которулуу</string>
+    <string name="btn_back_to_route_list">Каттамдарга кайтуу</string>
+    <string name="results_candidate_count">%1$d каттам</string>
+    <string name="results_time_estimate_short">Болж. убакыт</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d кот.</string>
+    <string name="route_list_walk_short">Жөө</string>
+    <string name="route_list_surcharge_tag">Экспр. акы</string>
+    <string name="cd_sort_by">Иреттөө: %1$s</string>
+    <string name="cd_route_list_item">Вариант %1$d, %2$s — %3$s, %4$d мүн, %5$s, %6$d которулуу, толугураак көрүү</string>
+</resources>

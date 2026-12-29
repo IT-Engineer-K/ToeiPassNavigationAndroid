@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei-päivälippu</string>
+    <string name="header_badge_standard">Normaalihinta</string>
+    <string name="header_subtitle">Toei-lippu (0 ¥) + Kausilippu + JR / Metro / Yksityisradat</string>
+    <string name="cd_settings_billing">Asetukset, mainosten poisto ja kieli</string>
+
+    <string name="loading_transit_data">Ladataan liikennetietoja…</string>
+    <string name="error_load_data">Liikennetietojen lataus epäonnistui: %1$s</string>
+    <string name="empty_same_station">Valitse eri lähtö- ja saapumisasema.</string>
+    <string name="empty_no_routes">Vastaavia reittejä ei löytynyt.</string>
+
+    <string name="label_from">Lähtö</string>
+    <string name="label_to">Määränpää</string>
+    <string name="label_via">Kautta %1$d</string>
+    <string name="via_summary_prefix">Kautta</string>
+    <string name="via_summary_format">%1$s → (Kautta: %2$s) → %3$s</string>
+    <string name="btn_add_via">Lisää väliasema</string>
+    <string name="picker_via_title">Valitse väliasema</string>
+    <string name="cd_remove_via">Poista väliasema</string>
+    <string name="via_error_max_limit">Voit lisätä enintään %1$d väliasemaa.</string>
+    <string name="via_error_same_endpoint">Lähtö- tai saapumisasemaa ei voi lisätä väliasemaksi.</string>
+    <string name="btn_back_to_search">Takaisin hakuun</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Lähtö</string>
+    <string name="results_meta_time_arr_suffix">Saap.</string>
+    <string name="btn_swap">Vaihda</string>
+    <string name="cd_search_station">Hae asemaa</string>
+    <string name="cd_select_time">Valitse aika</string>
+    <string name="time_mode_departure">Lähtö</string>
+    <string name="time_mode_arrival">Saapuminen</string>
+    <string name="btn_now">Nyt</string>
+
+    <string name="pass_mode_label">Lipputila</string>
+    <string name="pass_mode_toei">Toei-lippu (0 ¥)</string>
+    <string name="pass_mode_none">Ei lippua</string>
+    <string name="option_accessible_transfer">Esteetön vaihto</string>
+    <string name="option_toei_bus">Toei-bussi</string>
+    <string name="btn_search_routes">Hae reitit</string>
+
+    <string name="commuter_none">Aseta kausilippu (ei mitään)</string>
+    <string name="commuter_multi">Kausilippu (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Kausilippu (%1$d tauolla)</string>
+    <string name="commuter_single">Kausilippu (%1$s↔%2$s)</string>
+    <string name="commuter_count">Kausilippu (%1$d)</string>
+    <string name="commuter_register">Lisää</string>
+    <string name="commuter_settings">Muokkaa</string>
+
+    <string name="presets_title">Suositut ja viimeisimmät reitit (napauta)</string>
+    <string name="btn_clear_history">Tyhjennä</string>
+    <string name="picker_from_title">Valitse lähtöasema</string>
+    <string name="picker_to_title">Valitse saapumisasema</string>
+
+    <string name="station_search_placeholder">Hae asemalla, lukutavalla tai alueella</string>
+    <string name="cd_clear">Tyhjennä</string>
+    <string name="station_not_found">Asemia ei löytynyt</string>
+
+    <string name="route_tab_title">Reitti %1$d</string>
+    <string name="fare_yen">%1$d ¥</string>
+    <string name="fare_yen_approx">~%1$d ¥</string>
+    <string name="tab_approx_tag">Arvio</string>
+    <string name="tab_express_surcharge_suffix"> · Pikalisä</string>
+    <string name="fare_headline_approx_and_surcharge">Sis. arvioidun hinnan · Shinkansen-lisä erikseen</string>
+    <string name="fare_headline_approx_only">Arvioitu hinta sisältyy</string>
+    <string name="fare_headline_surcharge_only">Vain peruslippu (Shinkansen-lisä erikseen)</string>
+    <string name="fare_notice_approx">”Arvio”-merkityt osuudet näyttävät suuntaa antavan hinnan etäisyystaulukoista tai puuttuvista lisämaksuista johtuen. Todellinen hinta voi vaihdella.</string>
+    <string name="fare_notice_shinkansen">Shinkansen-summat sisältävät vain peruslipun. Pikajunalisät (paikkavaraus tai vapaa paikka) maksetaan erikseen.</string>
+    <string name="route_time_notice">Lähtö-/saapumisajat ja matka-ajat ovat vakioarvioita ja voivat poiketa todellisista aikatauluista.</string>
+    <string name="segment_badge_approx">Arviohinta</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Lisämaksu erikseen</string>
+    <string name="fare_free">0 ¥</string>
+    <string name="fare_through">Läpikulku</string>
+    <string name="route_summary_short">%1$d min · %2$d vaihtoa</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Ajoaika %1$d min</string>
+    <string name="transfer_count_margin">Vaihdot %1$d (%2$d min/vaihto)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Vaihtovara ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d pysäkkiä</string>
+    <string name="cd_segment_stops_expand">Näytä %1$d pysäkkiä (%2$d väliasemaa)</string>
+    <string name="cd_segment_stops_collapse">Piilota %1$d pysäkkiä (%2$d väliasemaa)</string>
+    <string name="segment_direct">Suora (1 pysäkki)</string>
+
+    <string name="mode_badge_cheapest">Halvin</string>
+    <string name="mode_badge_fastest">Nopein</string>
+    <string name="mode_badge_easiest">Helpoin</string>
+    <string name="mode_badge_balanced">Vakio</string>
+    <string name="mode_label_cheapest">Halvin (suosi lippulinjoja)</string>
+    <string name="mode_label_fastest">Nopein (lyhin matka-aika)</string>
+    <string name="mode_label_easiest">Vähiten vaihtoja</string>
+    <string name="mode_label_balanced">Tasapainoinen aika ja hinta</string>
+
+    <string name="fare_label_toei_free">Toei-päivälippu</string>
+    <string name="fare_label_commuter">Kausilippu</string>
+    <string name="fare_label_commuter_out">%1$s Lisäosuus (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Läpikulku</string>
+    <string name="fare_label_commuter_through">%1$s Läpikulku (Lippu)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Takaisin</string>
+    <string name="commuter_back_label">Takaisin kausilippuihin</string>
+    <string name="commuter_pick_from">Kausilippu: valitse lähtö</string>
+    <string name="commuter_pick_to">Kausilippu: valitse määränpää</string>
+    <string name="commuter_pick_via">Kausilippu: valitse väliasema</string>
+    <string name="commuter_sheet_title">Kausiliput</string>
+    <string name="btn_close">Sulje</string>
+    <string name="commuter_sheet_desc">Katetut osuudet lasketaan 0 ¥ hintaan (vain kausilipun ulkopuolisista osuuksista veloitetaan).</string>
+    <string name="commuter_empty">Ei vielä tallennettuja kausilippuja. Lisää alta.</string>
+    <string name="commuter_registered_count">Tallennetut liput (%1$d)</string>
+    <string name="commuter_add_title">Lisää uusi kausilippu</string>
+    <string name="commuter_from_label">Lähtö</string>
+    <string name="commuter_to_label">Määränpää</string>
+    <string name="commuter_via_label">Kautta %1$d</string>
+    <string name="commuter_add_via">Lisää väliasema (valinnainen)</string>
+    <string name="commuter_via_summary">Kautta: %1$s</string>
+    <string name="commuter_no_candidates">Valittujen väliasemien kautta ei löytynyt reittiä.</string>
+    <string name="commuter_select_station">Valitse asema</string>
+    <string name="commuter_same_station_error">Valitse eri asemat.</string>
+    <string name="commuter_select_route">Valitse kausilipun reitti</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Tallenna tämä kausilippu</string>
+    <string name="cd_delete">Poista</string>
+    <string name="status_commuter_added">Kausilippu lisätty (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Kausilippu poistettu.</string>
+
+    <string name="settings_sheet_title">Asetukset, mainosten poisto ja kieli</string>
+    <string name="remove_ads_banner_cta">Ei mainoksia</string>
+    <string name="remove_ads_title">Poista mainokset (kertaostos)</string>
+    <string name="remove_ads_desc">Maksa kerran ja poista kaikki bannerimainokset sovelluksesta pysyvästi.</string>
+    <string name="remove_ads_buy_btn">Poista mainokset (%1$s)</string>
+    <string name="remove_ads_restore_btn">Palauta ostokset</string>
+    <string name="remove_ads_active_badge">Mainokseton käytössä</string>
+    <string name="remove_ads_pending_note">Maksu odottaa vahvistusta. Mainokset piilotetaan vahvistuksen jälkeen.</string>
+    <string name="remove_ads_offline_note">Offline-tila: mainokseton tila säilytetään paikallisesta välimuistista.</string>
+
+    <string name="billing_status_purchased">Kiitos! Mainokset on nyt poistettu.</string>
+    <string name="billing_status_restored">Ostokset synkronoitu (mainokseton käytössä).</string>
+    <string name="billing_status_not_found">Aktiivisia ostoksia ei löytynyt.</string>
+    <string name="billing_status_pending">Maksu odottaa vahvistusta.</string>
+    <string name="billing_status_canceled">Ostos peruttu.</string>
+    <string name="billing_status_failed">Ostos epäonnistui (%1$s). Tarkista yhteys ja yritä uudelleen.</string>
+
+    <string name="language_section_title">Kieli</string>
+    <string name="language_system_default">Järjestelmä</string>
+    <string name="language_more_btn">Kaikki kielet</string>
+    <string name="language_picker_title">Valitse sovelluksen kieli</string>
+    <string name="language_search_placeholder">Hae kieltä…</string>
+    <string name="legal_section_title">Tietosuoja ja oikeudelliset tiedot</string>
+    <string name="btn_privacy_policy">Tietosuojakäytäntö</string>
+    <string name="btn_tokushoho">Oikeudellinen ilmoitus (Japani)</string>
+    <string name="btn_ad_privacy_options">Mainosten tietosuoja-asetukset</string>
+    <string name="data_source_attribution">Tietolähteet: MLIT National Land Numerical Information (rautatiedata N02 ja hallintoalueet N03), käsitelty CC BY 4.0 -lisenssillä, ODPT ja Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Halvin</string>
+    <string name="sort_tab_fastest">Nopein</string>
+    <string name="sort_tab_easiest">Vaihdot</string>
+    <string name="btn_back_to_route_list">Takaisin reitteihin</string>
+    <string name="results_candidate_count">%1$d reittiä</string>
+    <string name="results_time_estimate_short">Arvioajat</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d vaihtoa</string>
+    <string name="route_list_walk_short">Kävely</string>
+    <string name="route_list_surcharge_tag">Lisäm.</string>
+    <string name="cd_sort_by">Järjestä: %1$s</string>
+    <string name="cd_route_list_item">Vaihtoehto %1$d, %2$s – %3$s, %4$d min, %5$s, %6$d vaihtoa, näytä tiedot</string>
+</resources>

@@ -5,6 +5,7 @@ import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.engine.CommuterPass
 import com.konju.toeipassnavi.engine.RouteResult
 import com.konju.toeipassnavi.engine.TransitDataset
+import com.konju.toeipassnavi.engine.TransitLocale
 import com.konju.toeipassnavi.engine.TransitRouter
 import java.util.Locale
 import java.util.UUID
@@ -34,15 +35,16 @@ internal object ToeiPassCommuterSupport {
         }
         val highlightViaIds = extractRouteHighlightViaStationIds(route, viaStationIds)
         val fullSummary = if (highlightViaIds.isNotEmpty()) {
-            val viaNames = highlightViaIds.joinToString("・") { id ->
+            val viaSep = if (TransitLocale.isJapanese(locale)) "・" else ", "
+            val viaNames = highlightViaIds.joinToString(viaSep) { id ->
                 dataset?.getStationName(id, locale) ?: id
             }
             val viaText = if (application.resources != null) {
                 runCatching { application.getString(R.string.commuter_via_summary, viaNames) }.getOrNull()
             } else {
                 null
-            } ?: "経由：$viaNames"
-            "$lineSummary（$viaText）"
+            } ?: if (TransitLocale.isJapanese(locale)) "経由：$viaNames" else "Via: $viaNames"
+            if (TransitLocale.isJapanese(locale)) "$lineSummary（$viaText）" else "$lineSummary ($viaText)"
         } else {
             lineSummary
         }

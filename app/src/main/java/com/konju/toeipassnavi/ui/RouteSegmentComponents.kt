@@ -49,6 +49,7 @@ import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.engine.FareLabelType
 import com.konju.toeipassnavi.engine.RouteSegment
 import com.konju.toeipassnavi.engine.TransitDataset
+import com.konju.toeipassnavi.engine.TransitLocale
 import com.konju.toeipassnavi.ui.theme.AccentBlue
 import com.konju.toeipassnavi.ui.theme.SlateBorder
 import com.konju.toeipassnavi.ui.theme.SlateMuted
@@ -142,8 +143,9 @@ fun SegmentBarRow(
                 Spacer(Modifier.height(2.dp))
                 val rideText = stringResource(R.string.segment_ride_km, segment.minutes, segment.km)
                 val localizedDirHint = dataset.getLineDirHint(segment.lineId, locale)
+                val subSep = if (TransitLocale.isJapanese(locale)) "・" else " · "
                 val subText = if (localizedDirHint.isNotEmpty()) {
-                    "$localizedDirHint・$rideText"
+                    "$localizedDirHint$subSep$rideText"
                 } else {
                     rideText
                 }
@@ -155,6 +157,7 @@ fun SegmentBarRow(
                 )
 
                 if (intermediateStops.isNotEmpty()) {
+                    val bulletPrefix = if (TransitLocale.isJapanese(locale)) "・" else "• "
                     AnimatedVisibility(visible = expanded) {
                         Column(
                             modifier = Modifier
@@ -165,7 +168,7 @@ fun SegmentBarRow(
                         ) {
                             intermediateStops.forEach { stop ->
                                 Text(
-                                    text = "・${dataset.getStationName(stop.stationId, locale)}",
+                                    text = "$bulletPrefix${dataset.getStationName(stop.stationId, locale)}",
                                     fontSize = 11.sp,
                                     color = SlateMuted
                                 )

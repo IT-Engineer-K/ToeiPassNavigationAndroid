@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei-gratispas</string>
+    <string name="header_badge_standard">Standaardtarief</string>
+    <string name="header_subtitle">Toei-gratispas (¥0) + Pendelaarspas + JR / Metro / Privaatspoor</string>
+    <string name="cd_settings_billing">Instellings, Verwyder Advertensies &amp; Taal</string>
+
+    <string name="loading_transit_data">Laai vervoerdata…</string>
+    <string name="error_load_data">Kon nie vervoerdata laai nie: %1$s</string>
+    <string name="empty_same_station">Kies asseblief verskillende vertrek- en aankomsstasies.</string>
+    <string name="empty_no_routes">Geen passende roetes gevind nie.</string>
+
+    <string name="label_from">Van</string>
+    <string name="label_to">Na</string>
+    <string name="label_via">Via %1$d</string>
+    <string name="via_summary_prefix">Via</string>
+    <string name="via_summary_format">%1$s → (Via: %2$s) → %3$s</string>
+    <string name="btn_add_via">Voeg via-stasie by</string>
+    <string name="picker_via_title">Kies via-stasie</string>
+    <string name="cd_remove_via">Verwyder via-stasie</string>
+    <string name="via_error_max_limit">Jy kan tot %1$d via-stasies byvoeg.</string>
+    <string name="via_error_same_endpoint">Vertrek- of aankomsstasie kan nie as \'n via-stasie bygevoeg word nie.</string>
+    <string name="btn_back_to_search">Terug na soektog</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Vertr.</string>
+    <string name="results_meta_time_arr_suffix">Aank.</string>
+    <string name="btn_swap">Ruil om</string>
+    <string name="cd_search_station">Soek stasie</string>
+    <string name="cd_select_time">Kies tyd</string>
+    <string name="time_mode_departure">Vertrek</string>
+    <string name="time_mode_arrival">Aankoms</string>
+    <string name="btn_now">Nou</string>
+
+    <string name="pass_mode_label">Pasmodus</string>
+    <string name="pass_mode_toei">Toei-pas (¥0)</string>
+    <string name="pass_mode_none">Geen pas</string>
+    <string name="option_accessible_transfer">Toeganklike Oorstap</string>
+    <string name="option_toei_bus">Toei-bus</string>
+    <string name="btn_search_routes">Soek roetes</string>
+
+    <string name="commuter_none">Stel pendelaarspas (Geen)</string>
+    <string name="commuter_multi">Pendelaarspas (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Pendelaarspas (%1$d onderbreek)</string>
+    <string name="commuter_single">Pendelaarspas (%1$s↔%2$s)</string>
+    <string name="commuter_count">Pendelaarspas (%1$d)</string>
+    <string name="commuter_register">Voeg by</string>
+    <string name="commuter_settings">Wysig</string>
+
+    <string name="presets_title">Gewilde &amp; Onlangse Roetes (Tik om te Soek)</string>
+    <string name="btn_clear_history">Maak skoon</string>
+    <string name="picker_from_title">Kies vertrekstasie</string>
+    <string name="picker_to_title">Kies aankomsstasie</string>
+
+    <string name="station_search_placeholder">Soek volgens stasie, uitspraak of area</string>
+    <string name="cd_clear">Maak skoon</string>
+    <string name="station_not_found">Geen passende stasies gevind nie</string>
+
+    <string name="route_tab_title">Roete %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Ber.</string>
+    <string name="tab_express_surcharge_suffix"> · Sneltrein ekstra</string>
+    <string name="fare_headline_approx_and_surcharge">Sluit ber. tarief in · Shinkansen-toeslag ekstra</string>
+    <string name="fare_headline_approx_only">Beraamde tarief ingesluit</string>
+    <string name="fare_headline_surcharge_only">Slegs basistarief (Shinkansen-toeslag ekstra)</string>
+    <string name="fare_notice_approx">Segmente gemerk as \"Ber. Tarief\" toon verwysingstariewe gegrond op standaard afstandstabelle of onondersteunde toeslae/uitsonderings. Werklike tariewe kan verskil.</string>
+    <string name="fare_notice_shinkansen">Shinkansen-bedrae toon slegs die basistarief. Sneltreintoeslae (gereserveerde of ongereserveerde sitplek) word afsonderlik vereis.</string>
+    <string name="route_time_notice">Vertrek-/aankomstye en reistye is standaardberamings en kan van werklike roosterstye verskil.</string>
+    <string name="segment_badge_approx">Ber. Tarief</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Toeslag ekstra</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Deurlopend</string>
+    <string name="route_summary_short">%1$d min · %2$d oorstap</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Rit %1$d min</string>
+    <string name="transfer_count_margin">Oorstappe %1$d (%2$d min elk)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Oorstaptyd ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d haltes</string>
+    <string name="cd_segment_stops_expand">Wys %1$d haltes (%2$d tussenin)</string>
+    <string name="cd_segment_stops_collapse">Versteek %1$d haltes (%2$d tussenin)</string>
+    <string name="segment_direct">Direk (1 halte)</string>
+
+    <string name="mode_badge_cheapest">Goedk.</string>
+    <string name="mode_badge_fastest">Vinnig</string>
+    <string name="mode_badge_easiest">Maklik</string>
+    <string name="mode_badge_balanced">Std.</string>
+    <string name="mode_label_cheapest">Goedkoopste (Prioritiseer Paslyne)</string>
+    <string name="mode_label_fastest">Vinnigste (Kortste Reistyd)</string>
+    <string name="mode_label_easiest">Minste Oorstappe</string>
+    <string name="mode_label_balanced">Gebalanseerde Tyd &amp; Tarief</string>
+
+    <string name="fare_label_toei_free">Toei-gratispas</string>
+    <string name="fare_label_commuter">Pendelaarspas</string>
+    <string name="fare_label_commuter_out">%1$s Ekstra (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Deurlopend</string>
+    <string name="fare_label_commuter_through">%1$s Deurlopend (Pas)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Terug</string>
+    <string name="commuter_back_label">Terug na pendelaarspasse</string>
+    <string name="commuter_pick_from">Pas: Kies vertrekstasie</string>
+    <string name="commuter_pick_to">Pas: Kies aankomsstasie</string>
+    <string name="commuter_pick_via">Pas: Kies via-stasie</string>
+    <string name="commuter_sheet_title">Pendelaarspasse</string>
+    <string name="btn_close">Sluit</string>
+    <string name="commuter_sheet_desc">Gedekte gedeeltes word as ¥0 bereken (slegs segmente buite die pas word gehef).</string>
+    <string name="commuter_empty">Nog geen pendelaarspasse geregistreer nie. Voeg een hieronder by.</string>
+    <string name="commuter_registered_count">Geregistreerde passe (%1$d)</string>
+    <string name="commuter_add_title">Voeg nuwe pendelaarspas by</string>
+    <string name="commuter_from_label">Van</string>
+    <string name="commuter_to_label">Na</string>
+    <string name="commuter_via_label">Via %1$d</string>
+    <string name="commuter_add_via">Voeg via-stasie by (opsioneel)</string>
+    <string name="commuter_via_summary">Via: %1$s</string>
+    <string name="commuter_no_candidates">Geen roete gevind wat deur die gekose via-stasies gaan nie.</string>
+    <string name="commuter_select_station">Kies \'n stasie</string>
+    <string name="commuter_same_station_error">Kies asseblief verskillende stasies.</string>
+    <string name="commuter_select_route">Kies pasroete</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Registreer hierdie pendelaarspas</string>
+    <string name="cd_delete">Skrap</string>
+    <string name="status_commuter_added">Pendelaarspas bygevoeg (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Pendelaarspas verwyder.</string>
+
+    <string name="settings_sheet_title">Instellings, Verwyder Advertensies &amp; Taal</string>
+    <string name="remove_ads_banner_cta">Verwyder advertensies</string>
+    <string name="remove_ads_title">Verwyder advertensies (Eenmalige aankoop)</string>
+    <string name="remove_ads_desc">Betaal een keer om alle banieradvertensies permanent in die toepassing te verwyder.</string>
+    <string name="remove_ads_buy_btn">Verwyder advertensies (%1$s)</string>
+    <string name="remove_ads_restore_btn">Herstel aankope</string>
+    <string name="remove_ads_active_badge">Advertensievry Aktief</string>
+    <string name="remove_ads_pending_note">Betaling hangend. Advertensies word outomaties versteek sodra dit bevestig is.</string>
+    <string name="remove_ads_offline_note">Aflynmodus: behou advertensievrye status vanaf plaaslike kas.</string>
+
+    <string name="billing_status_purchased">Dankie! Advertensies is nou verwyder.</string>
+    <string name="billing_status_restored">Aankope gesinchroniseer (Advertensievry aktief).</string>
+    <string name="billing_status_not_found">Geen aktiewe aankope gevind nie.</string>
+    <string name="billing_status_pending">Betaling wag op bevestiging.</string>
+    <string name="billing_status_canceled">Aankoop gekanselleer.</string>
+    <string name="billing_status_failed">Aankoop het misluk (%1$s). Gaan jou verbinding na en probeer weer.</string>
+
+    <string name="language_section_title">Taal</string>
+    <string name="language_system_default">Stelsel</string>
+    <string name="language_more_btn">Alle tale</string>
+    <string name="language_picker_title">Kies toepassingstaal</string>
+    <string name="language_search_placeholder">Soek taal…</string>
+    <string name="legal_section_title">Privaatheid &amp; Regskennisgewings</string>
+    <string name="btn_privacy_policy">Privaatheidsbeleid</string>
+    <string name="btn_tokushoho">Regskennisgewing (Japan)</string>
+    <string name="btn_ad_privacy_options">Advertensie-privaatheidinstellings</string>
+    <string name="data_source_attribution">Databron: MLIT Nasionale Grond-numeriese Inligting (Spoorweg N02 &amp; Administratiewe Gebiede N03), verwerk onder CC BY 4.0, ODPT en Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Goedkoopste</string>
+    <string name="sort_tab_fastest">Vinnigste</string>
+    <string name="sort_tab_easiest">Oorstappe</string>
+    <string name="btn_back_to_route_list">Terug na roetes</string>
+    <string name="results_candidate_count">%1$d roetes</string>
+    <string name="results_time_estimate_short">Ber. tye</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d oorstap</string>
+    <string name="route_list_walk_short">Stap</string>
+    <string name="route_list_surcharge_tag">Ekstra fooi</string>
+    <string name="cd_sort_by">Sorteer volgens %1$s</string>
+    <string name="cd_route_list_item">Opsie %1$d, %2$s na %3$s, %4$d min, %5$s, %6$d oorstappe, bekyk besonderhede</string>
+</resources>

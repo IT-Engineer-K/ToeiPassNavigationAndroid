@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei സൗജന്യ പാസ്</string>
+    <string name="header_badge_standard">സാധാരണ നിരക്ക്</string>
+    <string name="header_subtitle">Toei സൗജന്യ പാസ് (¥0) + യാത്രാ പാസ് + JR / മെട്രോ / സ്വകാര്യ റെയിൽ</string>
+    <string name="cd_settings_billing">ക്രമീകരണങ്ങൾ, പരസ്യം നീക്കൽ &amp; ഭാഷ</string>
+
+    <string name="loading_transit_data">യാത്രാ വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു…</string>
+    <string name="error_load_data">യാത്രാ വിവരങ്ങൾ ലോഡ് ചെയ്യാനായില്ല: %1$s</string>
+    <string name="empty_same_station">പുറപ്പെടുന്നതും എത്തിച്ചേരുന്നതുമായ സ്റ്റേഷനുകൾ വ്യത്യസ്തമായി തിരഞ്ഞെടുക്കുക.</string>
+    <string name="empty_no_routes">അനുയോജ്യമായ വഴികളൊന്നും കണ്ടെത്തിയില്ല.</string>
+
+    <string name="label_from">പുറപ്പെടൽ</string>
+    <string name="label_to">എത്തിച്ചേരൽ</string>
+    <string name="label_via">വഴി %1$d</string>
+    <string name="via_summary_prefix">വഴി</string>
+    <string name="via_summary_format">%1$s → (വഴി: %2$s) → %3$s</string>
+    <string name="btn_add_via">ഇടയ്ക്കുള്ള സ്റ്റേഷൻ ചേർക്കുക</string>
+    <string name="picker_via_title">ഇടയ്ക്കുള്ള സ്റ്റേഷൻ തിരഞ്ഞെടുക്കുക</string>
+    <string name="cd_remove_via">ഇടയ്ക്കുള്ള സ്റ്റേഷൻ നീക്കുക</string>
+    <string name="via_error_max_limit">പരമാവധി %1$d ഇടയ്ക്കുള്ള സ്റ്റേഷനുകൾ മാത്രമേ ചേർക്കാനാകൂ.</string>
+    <string name="via_error_same_endpoint">പുറപ്പെടുന്നതോ എത്തിച്ചേരുന്നതോ ആയ സ്റ്റേഷൻ ഇടയ്ക്കുള്ള സ്റ്റേഷനായി ചേർക്കാനാകില്ല.</string>
+    <string name="btn_back_to_search">തിരയലിലേക്ക് മടങ്ങുക</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">പുറപ്പെടൽ</string>
+    <string name="results_meta_time_arr_suffix">എത്തിച്ചേരൽ</string>
+    <string name="btn_swap">മാറ്റുക</string>
+    <string name="cd_search_station">സ്റ്റേഷൻ തിരയുക</string>
+    <string name="cd_select_time">സമയം തിരഞ്ഞെടുക്കുക</string>
+    <string name="time_mode_departure">പുറപ്പെടുന്ന സമയം</string>
+    <string name="time_mode_arrival">എത്തുന്ന സമയം</string>
+    <string name="btn_now">ഇപ്പോൾ</string>
+
+    <string name="pass_mode_label">പാസ് രീതി</string>
+    <string name="pass_mode_toei">Toei പാസ് (¥0)</string>
+    <string name="pass_mode_none">പാസ് ഇല്ല</string>
+    <string name="option_accessible_transfer">സൗകര്യപ്രദമായ മാറ്റം</string>
+    <string name="option_toei_bus">Toei ബസ്</string>
+    <string name="btn_search_routes">വഴികൾ തിരയുക</string>
+
+    <string name="commuter_none">യാത്രാ പാസ് സജ്ജമാക്കുക (ഒന്നുമില്ല)</string>
+    <string name="commuter_multi">യാത്രാ പാസ് (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">യാത്രാ പാസ് (%1$d നിർത്തിവച്ചത്)</string>
+    <string name="commuter_single">യാത്രാ പാസ് (%1$s↔%2$s)</string>
+    <string name="commuter_count">യാത്രാ പാസ് (%1$d)</string>
+    <string name="commuter_register">ചേർക്കുക</string>
+    <string name="commuter_settings">തിരുത്തുക</string>
+
+    <string name="presets_title">പ്രശസ്തവും സമീപകാലവുമായ വഴികൾ (തിരയാൻ ടാപ്പ് ചെയ്യുക)</string>
+    <string name="btn_clear_history">മായ്ക്കുക</string>
+    <string name="picker_from_title">പുറപ്പെടുന്ന സ്റ്റേഷൻ തിരഞ്ഞെടുക്കുക</string>
+    <string name="picker_to_title">എത്തിച്ചേരുന്ന സ്റ്റേഷൻ തിരഞ്ഞെടുക്കുക</string>
+
+    <string name="station_search_placeholder">സ്റ്റേഷൻ പേര്, ഉച്ചാരണം അല്ലെങ്കിൽ പ്രദേശം വഴി തിരയുക</string>
+    <string name="cd_clear">മായ്ക്കുക</string>
+    <string name="station_not_found">അനുയോജ്യമായ സ്റ്റേഷനുകൾ കണ്ടെത്തിയില്ല</string>
+
+    <string name="route_tab_title">വഴി %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">ഏകദേശം</string>
+    <string name="tab_express_surcharge_suffix"> · എക്സ്പ്രസ് അധികം</string>
+    <string name="fare_headline_approx_and_surcharge">ഏകദേശ നിരക്ക് ഉൾപ്പെടുന്നു · ഷിൻകാൻസെൻ അധിക ചാർജ് വേറെ</string>
+    <string name="fare_headline_approx_only">ഏകദേശ നിരക്ക് ഉൾപ്പെടുന്നു</string>
+    <string name="fare_headline_surcharge_only">അടിസ്ഥാന നിരക്ക് മാത്രം (ഷിൻകാൻസെൻ അധിക ചാർജ് വേറെ)</string>
+    <string name="fare_notice_approx">“ഏകദേശ നിരക്ക്” എന്ന് അടയാളപ്പെടുത്തിയ ഭാഗങ്ങൾ സാധാരണ ദൂര പട്ടികകളെയോ പിന്തുണയ്ക്കാത്ത അധിക ചാർജുകളെയോ/ഒഴിവുകളെയോ അടിസ്ഥാനമാക്കിയുള്ള സൂചനാ നിരക്കാണ് കാണിക്കുന്നത്. യഥാർത്ഥ നിരക്ക് വ്യത്യാസപ്പെടാം.</string>
+    <string name="fare_notice_shinkansen">ഷിൻകാൻസെൻ തുക അടിസ്ഥാന നിരക്ക് മാത്രമാണ് കാണിക്കുന്നത്. എക്സ്പ്രസ് അധിക ചാർജ് (റിസർവ്ഡ് അല്ലെങ്കിൽ അൺറിസർവ്ഡ് സീറ്റ്) പ്രത്യേകം നൽകണം.</string>
+    <string name="route_time_notice">പുറപ്പെടൽ/എത്തിച്ചേരൽ സമയങ്ങളും യാത്രാ ദൈർഘ്യവും സാധാരണ ഏകദേശ കണക്കുകളാണ്; യഥാർത്ഥ സമയക്രമത്തിൽ നിന്ന് വ്യത്യാസപ്പെടാം.</string>
+    <string name="segment_badge_approx">ഏകദേശ നിരക്ക്</string>
+    <string name="segment_badge_shinkansen_surcharge">ഷിൻകാൻസെൻ · ചാർജ് വേറെ</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">തുടർ യാത്ര</string>
+    <string name="route_summary_short">%1$d മിനി · %2$d മാറ്റം</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d മിനി</string>
+    <string name="ride_minutes">യാത്ര %1$d മിനി</string>
+    <string name="transfer_count_margin">മാറ്റങ്ങൾ %1$d (ഓരോന്നും %2$d മിനി)</string>
+    <string name="distance_km">%1$.1f കി.മീ</string>
+    <string name="transfer_wait_minutes">മാറാനുള്ള സമയം ~%1$d മിനി</string>
+    <string name="segment_ride_km">%1$d മിനി (%2$.1f കി.മീ)</string>
+    <string name="segment_stops_short">%1$d സ്റ്റോപ്പുകൾ</string>
+    <string name="cd_segment_stops_expand">%1$d സ്റ്റോപ്പുകൾ കാണിക്കുക (%2$d ഇടയ്ക്ക്)</string>
+    <string name="cd_segment_stops_collapse">%1$d സ്റ്റോപ്പുകൾ മറയ്ക്കുക (%2$d ഇടയ്ക്ക്)</string>
+    <string name="segment_direct">നേരിട്ട് (1 സ്റ്റോപ്പ്)</string>
+
+    <string name="mode_badge_cheapest">കുറവ്</string>
+    <string name="mode_badge_fastest">വേഗം</string>
+    <string name="mode_badge_easiest">എളുപ്പം</string>
+    <string name="mode_badge_balanced">സന്തുലിതം</string>
+    <string name="mode_label_cheapest">ഏറ്റവും കുറഞ്ഞ നിരക്ക് (പാസ് ലൈനുകൾക്ക് മുൻഗണന)</string>
+    <string name="mode_label_fastest">ഏറ്റവും വേഗത്തിൽ (കുറഞ്ഞ സമയം)</string>
+    <string name="mode_label_easiest">കുറഞ്ഞ മാറ്റങ്ങൾ</string>
+    <string name="mode_label_balanced">സമയവും നിരക്കും സന്തുലിതം</string>
+
+    <string name="fare_label_toei_free">Toei സൗജന്യ പാസ്</string>
+    <string name="fare_label_commuter">യാത്രാ പാസ്</string>
+    <string name="fare_label_commuter_out">%1$s അധികം (%2$.1f കി.മീ)</string>
+    <string name="fare_label_through">%1$s തുടർച്ച</string>
+    <string name="fare_label_commuter_through">%1$s തുടർച്ച (പാസ്)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f കി.മീ)</string>
+
+    <string name="cd_back">പിന്നോട്ട്</string>
+    <string name="commuter_back_label">യാത്രാ പാസുകളിലേക്ക് മടങ്ങുക</string>
+    <string name="commuter_pick_from">പാസ്: പുറപ്പെടൽ തിരഞ്ഞെടുക്കുക</string>
+    <string name="commuter_pick_to">പാസ്: എത്തിച്ചേരൽ തിരഞ്ഞെടുക്കുക</string>
+    <string name="commuter_pick_via">പാസ്: ഇടയ്ക്കുള്ള സ്റ്റേഷൻ തിരഞ്ഞെടുക്കുക</string>
+    <string name="commuter_sheet_title">യാത്രാ പാസുകൾ</string>
+    <string name="btn_close">അടയ്ക്കുക</string>
+    <string name="commuter_sheet_desc">ഉൾപ്പെട്ട ഭാഗങ്ങൾ ¥0 ആയി കണക്കാക്കുന്നു (പാസിന് പുറത്തുള്ള ഭാഗങ്ങൾക്ക് മാത്രമേ നിരക്കുള്ളൂ).</string>
+    <string name="commuter_empty">ഇതുവരെ യാത്രാ പാസുകളൊന്നും രജിസ്റ്റർ ചെയ്തിട്ടില്ല. താഴെ ചേർക്കുക.</string>
+    <string name="commuter_registered_count">രജിസ്റ്റർ ചെയ്ത പാസുകൾ (%1$d)</string>
+    <string name="commuter_add_title">പുതിയ യാത്രാ പാസ് ചേർക്കുക</string>
+    <string name="commuter_from_label">മുതൽ</string>
+    <string name="commuter_to_label">വരെ</string>
+    <string name="commuter_via_label">വഴി %1$d</string>
+    <string name="commuter_add_via">ഇടയ്ക്കുള്ള സ്റ്റേഷൻ ചേർക്കുക (ഐച്ഛികം)</string>
+    <string name="commuter_via_summary">വഴി: %1$s</string>
+    <string name="commuter_no_candidates">തിരഞ്ഞെടുത്ത ഇടയ്ക്കുള്ള സ്റ്റേഷനുകളിലൂടെ കടന്നുപോകുന്ന വഴി കണ്ടെത്തിയില്ല.</string>
+    <string name="commuter_select_station">സ്റ്റേഷൻ തിരഞ്ഞെടുക്കുക</string>
+    <string name="commuter_same_station_error">ദയവായി വ്യത്യസ്ത സ്റ്റേഷനുകൾ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="commuter_select_route">പാസ് വഴി തിരഞ്ഞെടുക്കുക</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f കി.മീ · ~%3$d മിനി</string>
+    <string name="commuter_add_button">ഈ യാത്രാ പാസ് രജിസ്റ്റർ ചെയ്യുക</string>
+    <string name="cd_delete">നീക്കം ചെയ്യുക</string>
+    <string name="status_commuter_added">യാത്രാ പാസ് ചേർത്തു (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">യാത്രാ പാസ് നീക്കം ചെയ്തു.</string>
+
+    <string name="settings_sheet_title">ക്രമീകരണങ്ങൾ, പരസ്യം നീക്കൽ &amp; ഭാഷ</string>
+    <string name="remove_ads_banner_cta">പരസ്യങ്ങൾ നീക്കുക</string>
+    <string name="remove_ads_title">പരസ്യങ്ങൾ നീക്കുക (ഒറ്റത്തവണ വാങ്ങൽ)</string>
+    <string name="remove_ads_desc">ആപ്പിലെ എല്ലാ ബാനർ പരസ്യങ്ങളും സ്ഥിരമായി നീക്കം ചെയ്യാൻ ഒരിക്കൽ പണമടയ്ക്കുക.</string>
+    <string name="remove_ads_buy_btn">പരസ്യങ്ങൾ നീക്കുക (%1$s)</string>
+    <string name="remove_ads_restore_btn">വാങ്ങലുകൾ പുനഃസ്ഥാപിക്കുക</string>
+    <string name="remove_ads_active_badge">പരസ്യരഹിതം സജീവം</string>
+    <string name="remove_ads_pending_note">പേയ്‌മെന്റ് തീർപ്പാക്കിയിട്ടില്ല. സ്ഥിരീകരിച്ചാലുടൻ പരസ്യങ്ങൾ സ്വയമേവ മറയും.</string>
+    <string name="remove_ads_offline_note">ഓഫ്‌ലൈൻ മോഡ്: പ്രാദേശിക കാഷിൽ നിന്ന് പരസ്യരഹിത നില തുടരുന്നു.</string>
+
+    <string name="billing_status_purchased">നന്ദി! പരസ്യങ്ങൾ ഇപ്പോൾ നീക്കം ചെയ്തിരിക്കുന്നു.</string>
+    <string name="billing_status_restored">വാങ്ങലുകൾ സമന്വയിപ്പിച്ചു (പരസ്യരഹിതം സജീവം).</string>
+    <string name="billing_status_not_found">സജീവ വാങ്ങലുകളൊന്നും കണ്ടെത്തിയില്ല.</string>
+    <string name="billing_status_pending">പേയ്‌മെന്റ് സ്ഥിരീകരണം കാത്തിരിക്കുന്നു.</string>
+    <string name="billing_status_canceled">വാങ്ങൽ റദ്ദാക്കി.</string>
+    <string name="billing_status_failed">വാങ്ങൽ പരാജയപ്പെട്ടു (%1$s). കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+
+    <string name="language_section_title">ഭാഷ</string>
+    <string name="language_system_default">സിസ്റ്റം</string>
+    <string name="language_more_btn">എല്ലാ ഭാഷകളും</string>
+    <string name="language_picker_title">ആപ്പ് ഭാಷ തിരഞ്ഞെടുക്കുക</string>
+    <string name="language_search_placeholder">ഭാഷ തിരയുക…</string>
+    <string name="legal_section_title">സ്വകാര്യത &amp; നിയമപരം</string>
+    <string name="btn_privacy_policy">സ്വകാര്യതാ നയം</string>
+    <string name="btn_tokushoho">നിയമപരമായ അറിയിപ്പ് (ജപ്പാൻ)</string>
+    <string name="btn_ad_privacy_options">പരസ്യ സ്വകാര്യതാ ക്രമീകരണങ്ങൾ</string>
+    <string name="data_source_attribution">ഡാറ്റ ഉറവിടം: MLIT നാഷണൽ ലാൻഡ് ന്യൂമറിക്കൽ ഇൻഫർമേഷൻ (റെയിൽവേ N02 &amp; ഭരണ മേഖലകൾ N03), CC BY 4.0 പ്രകാരം പ്രോസസ്സ് ചെയ്തത്, ODPT, Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">കുറഞ്ഞ നിരക്ക്</string>
+    <string name="sort_tab_fastest">വേഗതയേറിയത്</string>
+    <string name="sort_tab_easiest">മാറ്റങ്ങൾ</string>
+    <string name="btn_back_to_route_list">വഴികളിലേക്ക് മടങ്ങുക</string>
+    <string name="results_candidate_count">%1$d വഴികൾ</string>
+    <string name="results_time_estimate_short">ഏകദേശ സമയം</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d മാറ്റം</string>
+    <string name="route_list_walk_short">നടത്തം</string>
+    <string name="route_list_surcharge_tag">എക്സ്പ്രസ് ഫീസ്</string>
+    <string name="cd_sort_by">%1$s പ്രകാരം അടുക്കുക</string>
+    <string name="cd_route_list_item">ഓപ്ഷൻ %1$d, %2$s മുതൽ %3$s വരെ, %4$d മിനി, %5$s, %6$d മാറ്റങ്ങൾ, വിശദാംശങ്ങൾ കാണുക</string>
+</resources>

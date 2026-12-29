@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei-frípassi</string>
+    <string name="header_badge_standard">Venjulegt fargjald</string>
+    <string name="header_subtitle">Toei-passi (0 ¥) + Ferðakort + JR / Neðanjarðarlest / Einkalínur</string>
+    <string name="cd_settings_billing">Stillingar, fjarlægja auglýsingar og tungumál</string>
+
+    <string name="loading_transit_data">Hleður samgöngugögnum…</string>
+    <string name="error_load_data">Ekki tókst að hlaða gögnum: %1$s</string>
+    <string name="empty_same_station">Veldu mismunandi brottfarar- og komustöðvar.</string>
+    <string name="empty_no_routes">Engar samsvarandi leiðir fundust.</string>
+
+    <string name="label_from">Frá</string>
+    <string name="label_to">Til</string>
+    <string name="label_via">Um %1$d</string>
+    <string name="via_summary_prefix">Um</string>
+    <string name="via_summary_format">%1$s → (Um: %2$s) → %3$s</string>
+    <string name="btn_add_via">Bæta við millistöð</string>
+    <string name="picker_via_title">Veldu millistöð</string>
+    <string name="cd_remove_via">Fjarlægja millistöð</string>
+    <string name="via_error_max_limit">Þú getur bætt við allt að %1$d millistöðvum.</string>
+    <string name="via_error_same_endpoint">Ekki er hægt að bæta brottfarar- eða komustöð við sem millistöð.</string>
+    <string name="btn_back_to_search">Til baka í leit</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Brottf.</string>
+    <string name="results_meta_time_arr_suffix">Koma</string>
+    <string name="btn_swap">Víxla</string>
+    <string name="cd_search_station">Leita að stöð</string>
+    <string name="cd_select_time">Velja tíma</string>
+    <string name="time_mode_departure">Brottför</string>
+    <string name="time_mode_arrival">Koma</string>
+    <string name="btn_now">Núna</string>
+
+    <string name="pass_mode_label">Passastilling</string>
+    <string name="pass_mode_toei">Toei-passi (0 ¥)</string>
+    <string name="pass_mode_none">Enginn passi</string>
+    <string name="option_accessible_transfer">Aðgengileg skipti</string>
+    <string name="option_toei_bus">Toei-strætó</string>
+    <string name="btn_search_routes">Leita að leiðum</string>
+
+    <string name="commuter_none">Stilla ferðakort (ekkert)</string>
+    <string name="commuter_multi">Ferðakort (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Ferðakort (%1$d í bið)</string>
+    <string name="commuter_single">Ferðakort (%1$s↔%2$s)</string>
+    <string name="commuter_count">Ferðakort (%1$d)</string>
+    <string name="commuter_register">Bæta við</string>
+    <string name="commuter_settings">Breyta</string>
+
+    <string name="presets_title">Vinsælar og nýlegar leiðir (ýttu til að leita)</string>
+    <string name="btn_clear_history">Hreinsa</string>
+    <string name="picker_from_title">Veldu brottfararstöð</string>
+    <string name="picker_to_title">Veldu komustöð</string>
+
+    <string name="station_search_placeholder">Leita eftir stöð, framburði eða svæði</string>
+    <string name="cd_clear">Hreinsa</string>
+    <string name="station_not_found">Engar stöðvar fundust</string>
+
+    <string name="route_tab_title">Leið %1$d</string>
+    <string name="fare_yen">%1$d ¥</string>
+    <string name="fare_yen_approx">~%1$d ¥</string>
+    <string name="tab_approx_tag">Áætl.</string>
+    <string name="tab_express_surcharge_suffix"> · Hraðgjald aukalega</string>
+    <string name="fare_headline_approx_and_surcharge">Áætlað gjald innifalið · Shinkansen-álag aukalega</string>
+    <string name="fare_headline_approx_only">Áætlað fargjald innifalið</string>
+    <string name="fare_headline_surcharge_only">Aðeins grunnfargjald (Shinkansen-álag aukalega)</string>
+    <string name="fare_notice_approx">Kaflar merktir „Áætl. gjald“ sýna viðmiðunargjöld samkvæmt hefðbundnum vegalengdartöflum eða óstuddum álögum. Raunverulegt gjald getur verið annað.</string>
+    <string name="fare_notice_shinkansen">Upphæðir fyrir Shinkansen sýna aðeins grunnfargjald. Hraðlestarálag (frátekið eða laust sæti) greiðist sérstaklega.</string>
+    <string name="route_time_notice">Brottfarar-/komutímar og ferðatími eru staðlaðar áætlanir og geta verið frábrugðnar raunverulegum áætlunum.</string>
+    <string name="segment_badge_approx">Áætl. gjald</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Álag aukalega</string>
+    <string name="fare_free">0 ¥</string>
+    <string name="fare_through">Áframh.</string>
+    <string name="route_summary_short">%1$d mín · %2$d skipti</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d mín</string>
+    <string name="ride_minutes">Ferð %1$d mín</string>
+    <string name="transfer_count_margin">Skipti %1$d (%2$d mín hvert)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Skiptitími ~%1$d mín</string>
+    <string name="segment_ride_km">%1$d mín (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d stopp</string>
+    <string name="cd_segment_stops_expand">Sýna %1$d stopp (%2$d millistöðvar)</string>
+    <string name="cd_segment_stops_collapse">Fela %1$d stopp (%2$d millistöðvar)</string>
+    <string name="segment_direct">Beint (1 stopp)</string>
+
+    <string name="mode_badge_cheapest">Ódýr</string>
+    <string name="mode_badge_fastest">Fljót</string>
+    <string name="mode_badge_easiest">Auðveld</string>
+    <string name="mode_badge_balanced">Hefðb.</string>
+    <string name="mode_label_cheapest">Ódýrast (forgangur á passalínur)</string>
+    <string name="mode_label_fastest">Fljótast (stysti ferðatími)</string>
+    <string name="mode_label_easiest">Fæst skipti</string>
+    <string name="mode_label_balanced">Jafnvægi milli tíma og verðs</string>
+
+    <string name="fare_label_toei_free">Toei-frípassi</string>
+    <string name="fare_label_commuter">Ferðakort</string>
+    <string name="fare_label_commuter_out">%1$s Aukalega (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Áframhaldandi</string>
+    <string name="fare_label_commuter_through">%1$s Áframhaldandi (Kort)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Til baka</string>
+    <string name="commuter_back_label">Til baka í ferðakort</string>
+    <string name="commuter_pick_from">Kort: velja brottför</string>
+    <string name="commuter_pick_to">Kort: velja komu</string>
+    <string name="commuter_pick_via">Kort: velja millistöð</string>
+    <string name="commuter_sheet_title">Ferðakort</string>
+    <string name="btn_close">Loka</string>
+    <string name="commuter_sheet_desc">Leiðir innan kortsins eru reiknaðar á 0 ¥ (aðeins kaflar utan kortsins eru rukkaðir).</string>
+    <string name="commuter_empty">Engin ferðakort skráð ennþá. Bættu við hér að neðan.</string>
+    <string name="commuter_registered_count">Skráð kort (%1$d)</string>
+    <string name="commuter_add_title">Bæta við nýju ferðakorti</string>
+    <string name="commuter_from_label">Frá</string>
+    <string name="commuter_to_label">Til</string>
+    <string name="commuter_via_label">Um %1$d</string>
+    <string name="commuter_add_via">Bæta við millistöð (valkvætt)</string>
+    <string name="commuter_via_summary">Um: %1$s</string>
+    <string name="commuter_no_candidates">Engin leið fannst um völdu millistöðvarnar.</string>
+    <string name="commuter_select_station">Veldu stöð</string>
+    <string name="commuter_same_station_error">Veldu mismunandi stöðvar.</string>
+    <string name="commuter_select_route">Veldu leið kortsins</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d mín</string>
+    <string name="commuter_add_button">Skrá þetta ferðakort</string>
+    <string name="cd_delete">Eyða</string>
+    <string name="status_commuter_added">Ferðakorti bætt við (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Ferðakort fjarlægt.</string>
+
+    <string name="settings_sheet_title">Stillingar, fjarlægja auglýsingar og tungumál</string>
+    <string name="remove_ads_banner_cta">Engar augl.</string>
+    <string name="remove_ads_title">Fjarlægja auglýsingar (einskiptiskaup)</string>
+    <string name="remove_ads_desc">Borgaðu einu sinni til að fjarlægja allar borðaauglýsingar varanlega úr appinu.</string>
+    <string name="remove_ads_buy_btn">Fjarlægja auglýsingar (%1$s)</string>
+    <string name="remove_ads_restore_btn">Endurheimta kaup</string>
+    <string name="remove_ads_active_badge">Auglýsingalaust virkt</string>
+    <string name="remove_ads_pending_note">Greiðsla í vinnslu. Auglýsingar hverfa sjálfkrafa við staðfestingu.</string>
+    <string name="remove_ads_offline_note">Ótengd stilling: auglýsingalaus staða varðveitt úr staðbundnu skyndiminni.</string>
+
+    <string name="billing_status_purchased">Takk fyrir! Auglýsingar hafa verið fjarlægðar.</string>
+    <string name="billing_status_restored">Kaup samstillt (auglýsingalaust virkt).</string>
+    <string name="billing_status_not_found">Engin virk kaup fundust.</string>
+    <string name="billing_status_pending">Greiðsla bíður staðfestingar.</string>
+    <string name="billing_status_canceled">Hætt við kaup.</string>
+    <string name="billing_status_failed">Kaup mistókust (%1$s). Athugaðu tenginguna og reyndu aftur.</string>
+
+    <string name="language_section_title">Tungumál</string>
+    <string name="language_system_default">Kerfi</string>
+    <string name="language_more_btn">Öll tungumál</string>
+    <string name="language_picker_title">Veldu tungumál appsins</string>
+    <string name="language_search_placeholder">Leita að tungumáli…</string>
+    <string name="legal_section_title">Persónuvernd og lagaleg atriði</string>
+    <string name="btn_privacy_policy">Persónuverndarstefna</string>
+    <string name="btn_tokushoho">Lagaleg tilkynning (Japan)</string>
+    <string name="btn_ad_privacy_options">Persónuverndarstillingar auglýsinga</string>
+    <string name="data_source_attribution">Gagnagjafar: MLIT National Land Numerical Information (járnbrautir N02 og stjórnsýslusvæði N03), unnið undir CC BY 4.0, ODPT og Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Ódýrast</string>
+    <string name="sort_tab_fastest">Fljótast</string>
+    <string name="sort_tab_easiest">Skipti</string>
+    <string name="btn_back_to_route_list">Til baka í leiðir</string>
+    <string name="results_candidate_count">%1$d leiðir</string>
+    <string name="results_time_estimate_short">Áætlaðir tímar</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d skipti</string>
+    <string name="route_list_walk_short">Ganga</string>
+    <string name="route_list_surcharge_tag">Álag</string>
+    <string name="cd_sort_by">Raða eftir %1$s</string>
+    <string name="cd_route_list_item">Valkostur %1$d, %2$s til %3$s, %4$d mín, %5$s, %6$d skipti, skoða nánar</string>
+</resources>

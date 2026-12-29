@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Pas Percuma Toei</string>
+    <string name="header_badge_standard">Tambang Biasa</string>
+    <string name="header_subtitle">Pas Percuma Toei (¥0) + Pas Komuter + JR / Metro / Kereta Api Swasta</string>
+    <string name="cd_settings_billing">Tetapan, Alih Keluar Iklan &amp; Bahasa</string>
+
+    <string name="loading_transit_data">Memuatkan data laluan…</string>
+    <string name="error_load_data">Gagal memuatkan data laluan: %1$s</string>
+    <string name="empty_same_station">Sila pilih stesen berlepas dan stesen ketibaan yang berbeza.</string>
+    <string name="empty_no_routes">Tiada laluan yang sepadan ditemui.</string>
+
+    <string name="label_from">Dari</string>
+    <string name="label_to">Ke</string>
+    <string name="label_via">Melalui %1$d</string>
+    <string name="via_summary_prefix">Melalui</string>
+    <string name="via_summary_format">%1$s → (Melalui: %2$s) → %3$s</string>
+    <string name="btn_add_via">Tambah stesen perantaraan</string>
+    <string name="picker_via_title">Pilih Stesen Perantaraan</string>
+    <string name="cd_remove_via">Alih keluar stesen perantaraan</string>
+    <string name="via_error_max_limit">Anda boleh menambah sehingga %1$d stesen perantaraan.</string>
+    <string name="via_error_same_endpoint">Stesen berlepas atau ketibaan tidak boleh ditambah sebagai stesen perantaraan.</string>
+    <string name="btn_back_to_search">Kembali ke carian</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Bertolak</string>
+    <string name="results_meta_time_arr_suffix">Tiba</string>
+    <string name="btn_swap">Tukar</string>
+    <string name="cd_search_station">Cari stesen</string>
+    <string name="cd_select_time">Pilih masa</string>
+    <string name="time_mode_departure">Bertolak</string>
+    <string name="time_mode_arrival">Tiba</string>
+    <string name="btn_now">Sekarang</string>
+
+    <string name="pass_mode_label">Mod Pas</string>
+    <string name="pass_mode_toei">Pas Toei (¥0)</string>
+    <string name="pass_mode_none">Tiada Pas</string>
+    <string name="option_accessible_transfer">Pertukaran Mesra Akses</string>
+    <string name="option_toei_bus">Bas Toei</string>
+    <string name="btn_search_routes">Cari Laluan</string>
+
+    <string name="commuter_none">Tetapkan Pas Komuter (Tiada)</string>
+    <string name="commuter_multi">Pas Komuter (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Pas Komuter (%1$d dijeda)</string>
+    <string name="commuter_single">Pas Komuter (%1$s↔%2$s)</string>
+    <string name="commuter_count">Pas Komuter (%1$d)</string>
+    <string name="commuter_register">Tambah</string>
+    <string name="commuter_settings">Sunting</string>
+
+    <string name="presets_title">Laluan Popular &amp; Terkini (Ketik untuk Cari)</string>
+    <string name="btn_clear_history">Padam</string>
+    <string name="picker_from_title">Pilih Stesen Berlepas</string>
+    <string name="picker_to_title">Pilih Stesen Ketibaan</string>
+
+    <string name="station_search_placeholder">Cari mengikut nama stesen, sebutan atau kawasan</string>
+    <string name="cd_clear">Padam</string>
+    <string name="station_not_found">Tiada stesen sepadan ditemui</string>
+
+    <string name="route_tab_title">Laluan %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Angg.</string>
+    <string name="tab_express_surcharge_suffix"> · Ekspres berasingan</string>
+    <string name="fare_headline_approx_and_surcharge">Termasuk tambang anggaran · Surcaj Shinkansen berasingan</string>
+    <string name="fare_headline_approx_only">Tambang anggaran disertakan</string>
+    <string name="fare_headline_surcharge_only">Tambang asas sahaja (surcaj Shinkansen berasingan)</string>
+    <string name="fare_notice_approx">Segmen bertanda \"Tambang Anggaran\" memaparkan tambang rujukan berdasarkan jadual jarak piawai atau surcaj/pengecualian yang belum disokong. Tambang sebenar mungkin berbeza.</string>
+    <string name="fare_notice_shinkansen">Jumlah Shinkansen menunjukkan tambang asas sahaja. Surcaj ekspres (tempat duduk ditempah atau tanpa tempahan) perlu dibayar berasingan.</string>
+    <string name="route_time_notice">Masa bertolak/tiba dan tempoh perjalanan ialah anggaran piawai dan mungkin berbeza daripada jadual waktu sebenar.</string>
+    <string name="segment_badge_approx">Tambang Anggaran</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Surcaj berasingan</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Tambang Terus</string>
+    <string name="route_summary_short">%1$d min · %2$d tukar</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Perjalanan %1$d min</string>
+    <string name="transfer_count_margin">Pertukaran %1$d kali (%2$d min setiap satu)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Masa menunggu pertukaran ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d hentian</string>
+    <string name="cd_segment_stops_expand">Tunjukkan %1$d hentian (%2$d pertengahan)</string>
+    <string name="cd_segment_stops_collapse">Sembunyikan %1$d hentian (%2$d pertengahan)</string>
+    <string name="segment_direct">Terus (1 segmen)</string>
+
+    <string name="mode_badge_cheapest">Murah</string>
+    <string name="mode_badge_fastest">Pantas</string>
+    <string name="mode_badge_easiest">Mudah</string>
+    <string name="mode_badge_balanced">Piawai</string>
+    <string name="mode_label_cheapest">Termurah (Utamakan Laluan Pas)</string>
+    <string name="mode_label_fastest">Terpantas (Tempoh Perjalanan Terpendek)</string>
+    <string name="mode_label_easiest">Paling Sedikit Pertukaran</string>
+    <string name="mode_label_balanced">Seimbang Masa &amp; Tambang</string>
+
+    <string name="fare_label_toei_free">Pas Percuma Toei</string>
+    <string name="fare_label_commuter">Pas Komuter</string>
+    <string name="fare_label_commuter_out">%1$s Luar Kawasan (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Tambang Terus</string>
+    <string name="fare_label_commuter_through">%1$s Tambang Terus (Pas)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Kembali</string>
+    <string name="commuter_back_label">Kembali ke Pas Komuter</string>
+    <string name="commuter_pick_from">Pas: Pilih Stesen Berlepas</string>
+    <string name="commuter_pick_to">Pas: Pilih Stesen Ketibaan</string>
+    <string name="commuter_pick_via">Pas: Pilih Stesen Perantaraan</string>
+    <string name="commuter_sheet_title">Pas Komuter</string>
+    <string name="btn_close">Tutup</string>
+    <string name="commuter_sheet_desc">Bahagian yang diliputi dikira sebagai ¥0 (hanya segmen di luar pas akan dicaj).</string>
+    <string name="commuter_empty">Tiada pas komuter berdaftar lagi. Tambah di bawah.</string>
+    <string name="commuter_registered_count">Pas Berdaftar (%1$d)</string>
+    <string name="commuter_add_title">Tambah Pas Komuter Baharu</string>
+    <string name="commuter_from_label">Dari</string>
+    <string name="commuter_to_label">Ke</string>
+    <string name="commuter_via_label">Melalui %1$d</string>
+    <string name="commuter_add_via">Tambah stesen perantaraan (pilihan)</string>
+    <string name="commuter_via_summary">Melalui: %1$s</string>
+    <string name="commuter_no_candidates">Tiada laluan ditemui melalui stesen perantaraan yang dipilih.</string>
+    <string name="commuter_select_station">Pilih stesen</string>
+    <string name="commuter_same_station_error">Sila pilih stesen yang berbeza.</string>
+    <string name="commuter_select_route">Pilih Laluan Pas</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Daftar Pas Komuter Ini</string>
+    <string name="cd_delete">Padam</string>
+    <string name="status_commuter_added">Pas komuter ditambah (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Pas komuter dipadamkan.</string>
+
+    <string name="settings_sheet_title">Tetapan, Alih Keluar Iklan &amp; Bahasa</string>
+    <string name="remove_ads_banner_cta">Alih Keluar Iklan</string>
+    <string name="remove_ads_title">Alih Keluar Iklan (Pembelian Sekali)</string>
+    <string name="remove_ads_desc">Bayar sekali untuk membuang semua iklan sepanduk dalam aplikasi secara kekal.</string>
+    <string name="remove_ads_buy_btn">Alih Keluar Iklan (%1$s)</string>
+    <string name="remove_ads_restore_btn">Pulihkan Pembelian</string>
+    <string name="remove_ads_active_badge">Mod Tanpa Iklan Aktif</string>
+    <string name="remove_ads_pending_note">Pembayaran belum selesai. Iklan akan disembunyikan secara automatik selepas disahkan.</string>
+    <string name="remove_ads_offline_note">Mod luar talian: mengekalkan status tanpa iklan daripada cache tempatan.</string>
+
+    <string name="billing_status_purchased">Terima kasih! Iklan telah dialih keluar.</string>
+    <string name="billing_status_restored">Pembelian disegerakkan (Tanpa Iklan aktif).</string>
+    <string name="billing_status_not_found">Tiada pembelian aktif ditemui.</string>
+    <string name="billing_status_pending">Pembayaran menunggu pengesahan.</string>
+    <string name="billing_status_canceled">Pembelian dibatalkan.</string>
+    <string name="billing_status_failed">Pembelian gagal (%1$s). Sila semak sambungan anda dan cuba lagi.</string>
+
+    <string name="language_section_title">Bahasa</string>
+    <string name="language_system_default">Sistem</string>
+    <string name="language_more_btn">Semua bahasa</string>
+    <string name="language_picker_title">Pilih Bahasa Aplikasi</string>
+    <string name="language_search_placeholder">Cari bahasa…</string>
+    <string name="legal_section_title">Privasi &amp; Perundangan</string>
+    <string name="btn_privacy_policy">Dasar Privasi</string>
+    <string name="btn_tokushoho">Notis Perundangan (Jepun)</string>
+    <string name="btn_ad_privacy_options">Tetapan Privasi Iklan</string>
+    <string name="data_source_attribution">Sumber data: Maklumat Berangka Tanah Negara MLIT (Kereta Api N02 &amp; Kawasan Pentadbiran N03), diproses di bawah CC BY 4.0, ODPT dan Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Termurah</string>
+    <string name="sort_tab_fastest">Terpantas</string>
+    <string name="sort_tab_easiest">Pertukaran</string>
+    <string name="btn_back_to_route_list">Kembali ke senarai</string>
+    <string name="results_candidate_count">%1$d laluan</string>
+    <string name="results_time_estimate_short">Anggaran masa</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d tukar</string>
+    <string name="route_list_walk_short">Jalan kaki</string>
+    <string name="route_list_surcharge_tag">Caj ekspres</string>
+    <string name="cd_sort_by">Isih mengikut %1$s</string>
+    <string name="cd_route_list_item">Pilihan %1$d, %2$s ke %3$s, %4$d min, %5$s, %6$d pertukaran, lihat butiran</string>
+</resources>

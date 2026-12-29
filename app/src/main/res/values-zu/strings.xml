@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Iphasi Yamahhala ye-Toei</string>
+    <string name="header_badge_standard">Imali Evamile</string>
+    <string name="header_subtitle">Iphasi Yamahhala ye-Toei (¥0) + Iphasi Yomgibeli + JR / Metro / Izitimela Zangasese</string>
+    <string name="cd_settings_billing">Izilungiselelo, Susa Izikhangiso &amp; Ulimi</string>
+
+    <string name="loading_transit_data">Ilayisha idatha yezokuthutha…</string>
+    <string name="error_load_data">Yehlulekile ukulayisha idatha yezokuthutha: %1$s</string>
+    <string name="empty_same_station">Sicela ukhethe iziteshi ezihlukene zokusuka nezokufika.</string>
+    <string name="empty_no_routes">Azikho izindlela ezifanayo ezitholiwe.</string>
+
+    <string name="label_from">Kusuka</string>
+    <string name="label_to">Kuya</string>
+    <string name="label_via">Dlula %1$d</string>
+    <string name="via_summary_prefix">Dlula</string>
+    <string name="via_summary_format">%1$s → (Dlula: %2$s) → %3$s</string>
+    <string name="btn_add_via">Engeza isiteshi sokudlula</string>
+    <string name="picker_via_title">Khetha Isiteshi Sokudlula</string>
+    <string name="cd_remove_via">Susa isiteshi sokudlula</string>
+    <string name="via_error_max_limit">Ungangeza kuze kube yiziteshi zokudlula ezingu-%1$d.</string>
+    <string name="via_error_same_endpoint">Isiteshi sokusuka noma sokufika ngeke singezwe njengesiteshi sokudlula.</string>
+    <string name="btn_back_to_search">Buyela ekusesheni</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Suka</string>
+    <string name="results_meta_time_arr_suffix">Fika</string>
+    <string name="btn_swap">Shintshanisa</string>
+    <string name="cd_search_station">Sesha isiteshi</string>
+    <string name="cd_select_time">Khetha isikhathi</string>
+    <string name="time_mode_departure">Suka</string>
+    <string name="time_mode_arrival">Fika</string>
+    <string name="btn_now">Manje</string>
+
+    <string name="pass_mode_label">Imodi Yephasi</string>
+    <string name="pass_mode_toei">Iphasi ye-Toei (¥0)</string>
+    <string name="pass_mode_none">Ayikho Iphasi</string>
+    <string name="option_accessible_transfer">Ukushintsha Okufinyelelekayo</string>
+    <string name="option_toei_bus">Ibhasi le-Toei</string>
+    <string name="btn_search_routes">Sesha Izindlela</string>
+
+    <string name="commuter_none">Setha Iphasi Yomgibeli (Ayikho)</string>
+    <string name="commuter_multi">Iphasi Yomgibeli (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Iphasi Yomgibeli (%1$d imisiwe)</string>
+    <string name="commuter_single">Iphasi Yomgibeli (%1$s↔%2$s)</string>
+    <string name="commuter_count">Iphasi Yomgibeli (%1$d)</string>
+    <string name="commuter_register">Engeza</string>
+    <string name="commuter_settings">Hlela</string>
+
+    <string name="presets_title">Izindlela Ezidumile Nezamuva (Thepha Ukuze Useshe)</string>
+    <string name="btn_clear_history">Sula</string>
+    <string name="picker_from_title">Khetha Isiteshi Sokusuka</string>
+    <string name="picker_to_title">Khetha Isiteshi Sokufika</string>
+
+    <string name="station_search_placeholder">Sesha ngesiteshi, ukuphinyiselwa noma indawo</string>
+    <string name="cd_clear">Sula</string>
+    <string name="station_not_found">Azikho iziteshi ezifanayo ezitholiwe</string>
+
+    <string name="route_tab_title">Indlela %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Isil.</string>
+    <string name="tab_express_surcharge_suffix"> · Okusheshayo okwengeziwe</string>
+    <string name="fare_headline_approx_and_surcharge">Kufaka imali elinganisiwe · Inkokhelo ye-Shinkansen yengeziwe</string>
+    <string name="fare_headline_approx_only">Imali elinganisiwe ifakiwe</string>
+    <string name="fare_headline_surcharge_only">Imali eyisisekelo kuphela (Inkokhelo ye-Shinkansen yengeziwe)</string>
+    <string name="fare_notice_approx">Izingxenye ezibhalwe \"Imali Eling.\" zibonisa imali eyisethenjwa ngokusekelwe kumathebula ebanga avamile noma izinkokhelo ezengeziwe/okungavamile okungasekelwe. Imali yangempela ingahluka.</string>
+    <string name="fare_notice_shinkansen">Amanani e-Shinkansen abonisa imali eyisisekelo kuphela. Izinkokhelo ezengeziwe zesitimela esisheshayo (isihlalo esigodliwe noma esingagodliwe) ziyadingeka ngokwehlukana.</string>
+    <string name="route_time_notice">Izikhathi zokusuka/zokufika nobude bohambo ziyizilinganiso ezivamile futhi zingahluka kumasheduli wangempela.</string>
+    <string name="segment_badge_approx">Imali Eling.</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Inkokhelo yengeziwe</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Ukudlula</string>
+    <string name="route_summary_short">%1$d imiz · ukushintsha %2$d</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d imiz</string>
+    <string name="ride_minutes">Uhambo %1$d imiz</string>
+    <string name="transfer_count_margin">Ukushintsha %1$d (%2$d imiz ngayinye)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Isikhathi sokushintsha ~%1$d imiz</string>
+    <string name="segment_ride_km">%1$d imiz (%2$.1f km)</string>
+    <string name="segment_stops_short">izitobhi %1$d</string>
+    <string name="cd_segment_stops_expand">Bonisa izitobhi ezingu-%1$d (%2$d eziphakathi)</string>
+    <string name="cd_segment_stops_collapse">Fihla izitobhi ezingu-%1$d (%2$d eziphakathi)</string>
+    <string name="segment_direct">Okuqondile (isitobhi esingu-1)</string>
+
+    <string name="mode_badge_cheapest">Shibhile</string>
+    <string name="mode_badge_fastest">Shesha</string>
+    <string name="mode_badge_easiest">Lula</string>
+    <string name="mode_badge_balanced">Jvam.</string>
+    <string name="mode_label_cheapest">Okushibhe Kakhulu (Beka Phambili Imigqa Yephasi)</string>
+    <string name="mode_label_fastest">Okushesha Kakhulu (Isikhathi Esifushane)</string>
+    <string name="mode_label_easiest">Ukushintsha Okumbalwa Kakhulu</string>
+    <string name="mode_label_balanced">Isikhathi Nemali Okulinganiselwe</string>
+
+    <string name="fare_label_toei_free">Iphasi Yamahhala ye-Toei</string>
+    <string name="fare_label_commuter">Iphasi Yomgibeli</string>
+    <string name="fare_label_commuter_out">%1$s Okwengeziwe (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Ukudlula</string>
+    <string name="fare_label_commuter_through">%1$s Ukudlula (Iphasi)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Emuva</string>
+    <string name="commuter_back_label">Buyela Emaphasini Omgibeli</string>
+    <string name="commuter_pick_from">Iphasi: Khetha Ukusuka</string>
+    <string name="commuter_pick_to">Iphasi: Khetha Ukufika</string>
+    <string name="commuter_pick_via">Iphasi: Khetha Isiteshi Sokudlula</string>
+    <string name="commuter_sheet_title">Amaphasi Omgibeli</string>
+    <string name="btn_close">Vala</string>
+    <string name="commuter_sheet_desc">Izingxenye ezimboziwe zibalwa njengo-¥0 (izingxenye ezingaphandle kwephasi kuphela ezikhokhiswayo).</string>
+    <string name="commuter_empty">Azikho iziphasi zomgibeli ezibhalisiwe okwamanje. Engeza eyodwa ngezansi.</string>
+    <string name="commuter_registered_count">Amaphasi Abhalisiwe (%1$d)</string>
+    <string name="commuter_add_title">Engeza Iphasi Entsha Yomgibeli</string>
+    <string name="commuter_from_label">Kusuka</string>
+    <string name="commuter_to_label">Kuya</string>
+    <string name="commuter_via_label">Dlula %1$d</string>
+    <string name="commuter_add_via">Engeza isiteshi sokudlula (okuzikhethela)</string>
+    <string name="commuter_via_summary">Dlula: %1$s</string>
+    <string name="commuter_no_candidates">Ayikho indlela etholakele edlula eziteshini zokudlula ezikhethiwe.</string>
+    <string name="commuter_select_station">Khetha isiteshi</string>
+    <string name="commuter_same_station_error">Sicela ukhethe iziteshi ezihlukene.</string>
+    <string name="commuter_select_route">Khetha Indlela Yephasi</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d imiz</string>
+    <string name="commuter_add_button">Bhalisa Le Phasi Yomgibeli</string>
+    <string name="cd_delete">Susa</string>
+    <string name="status_commuter_added">Iphasi yomgibeli yengeziwe (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Iphasi yomgibeli isusiwe.</string>
+
+    <string name="settings_sheet_title">Izilungiselelo, Susa Izikhangiso &amp; Ulimi</string>
+    <string name="remove_ads_banner_cta">Susa Izikhangiso</string>
+    <string name="remove_ads_title">Susa Izikhangiso (Ukuthenga Kanye)</string>
+    <string name="remove_ads_desc">Khokha kanye ukuze ususe unomphela zonke izikhangiso zebhena ngaphakathi kohlelo lokusebenza.</string>
+    <string name="remove_ads_buy_btn">Susa Izikhangiso (%1$s)</string>
+    <string name="remove_ads_restore_btn">Buyisela Okuthengiwe</string>
+    <string name="remove_ads_active_badge">Akukho Zikhangiso Kuyasebenza</string>
+    <string name="remove_ads_pending_note">Inkokhelo isalindile. Izikhangiso zizofihlwa ngokuzenzakalelayo uma seziqinisekisiwe.</string>
+    <string name="remove_ads_offline_note">Imodi engaxhunyiwe ku-inthanethi: igcina isimo esingenasikhangiso kusuka kunqolobane yasendaweni.</string>
+
+    <string name="billing_status_purchased">Siyabonga! Izikhangiso sezisusiwe manje.</string>
+    <string name="billing_status_restored">Okuthengiwe kuvumelanisiwe (Akukho Zikhangiso kuyasebenza).</string>
+    <string name="billing_status_not_found">Akukho okuthengiwe okusebenzayo okutholiwe.</string>
+    <string name="billing_status_pending">Inkokhelo ilinde ukuqinisekiswa.</string>
+    <string name="billing_status_canceled">Ukuthenga kukhanseliwe.</string>
+    <string name="billing_status_failed">Ukuthenga kwehlulekile (%1$s). Sicela uhlole uxhumano lwakho bese uzama futhi.</string>
+
+    <string name="language_section_title">Ulimi</string>
+    <string name="language_system_default">Isistimu</string>
+    <string name="language_more_btn">Zonke izilimi</string>
+    <string name="language_picker_title">Khetha Ulimi Lohlelo Lokusebenza</string>
+    <string name="language_search_placeholder">Sesha ulimi…</string>
+    <string name="legal_section_title">Ubumfihlo &amp; Ezomthetho</string>
+    <string name="btn_privacy_policy">Inqubomgomo Yobumfihlo</string>
+    <string name="btn_tokushoho">Isaziso Sezomthetho (e-Japan)</string>
+    <string name="btn_ad_privacy_options">Izilungiselelo Zobumfihlo Bezokukhangisa</string>
+    <string name="data_source_attribution">Umthombo wedatha: Ulwazi Lwezinombolo Zomhlaba Kazwelonke lwe-MLIT (Izitimela N02 &amp; Izindawo Zokuphatha N03), lucutshungulwe ngaphansi kwe-CC BY 4.0, ODPT ne-Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Okushibhe Kakhulu</string>
+    <string name="sort_tab_fastest">Okushesha Kakhulu</string>
+    <string name="sort_tab_easiest">Ukushintsha</string>
+    <string name="btn_back_to_route_list">Buyela ezindleleni</string>
+    <string name="results_candidate_count">izindlela ezingu-%1$d</string>
+    <string name="results_time_estimate_short">Izikhathi eziling.</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">ukushintsha %1$d</string>
+    <string name="route_list_walk_short">Hamba ngezinyawo</string>
+    <string name="route_list_surcharge_tag">Imali yokushesha</string>
+    <string name="cd_sort_by">Hlunga nge-%1$s</string>
+    <string name="cd_route_list_item">Inketho %1$d, %2$s kuya ku-%3$s, %4$d imiz, %5$s, ukushintsha %6$d, buka imininingwane</string>
+</resources>

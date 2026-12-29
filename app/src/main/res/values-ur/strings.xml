@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">ٹوئی فری پاس</string>
+    <string name="header_badge_standard">عام کرایہ</string>
+    <string name="header_subtitle">ٹوئی فری پاس (0 ین) + کمیوٹر پاس + JR، میٹرو اور نجی ریل</string>
+    <string name="cd_settings_billing">ترتیبات، اشتہارات ہٹائیں اور زبان</string>
+
+    <string name="loading_transit_data">ٹرانزٹ ڈیٹا لوڈ ہو رہا ہے…</string>
+    <string name="error_load_data">ٹرانزٹ ڈیٹا لوڈ کرنے میں ناکامی: %1$s</string>
+    <string name="empty_same_station">براہِ کرم روانگی اور آمد کے لیے مختلف اسٹیشن منتخب کریں۔</string>
+    <string name="empty_no_routes">کوئی مطابق راستہ نہیں ملا۔</string>
+
+    <string name="label_from">سے</string>
+    <string name="label_to">تک</string>
+    <string name="label_via">براستہ %1$d</string>
+    <string name="via_summary_prefix">براستہ</string>
+    <string name="via_summary_format">%1$s ← (براستہ: %2$s) ← %3$s</string>
+    <string name="btn_add_via">درمیانی اسٹیشن شامل کریں</string>
+    <string name="picker_via_title">درمیانی اسٹیشن منتخب کریں</string>
+    <string name="cd_remove_via">درمیانی اسٹیشن ہٹائیں</string>
+    <string name="via_error_max_limit">آپ زیادہ سے زیادہ %1$d درمیانی اسٹیشن شامل کر سکتے ہیں۔</string>
+    <string name="via_error_same_endpoint">روانگی یا آمد کے اسٹیشن کو درمیانی اسٹیشن کے طور پر شامل نہیں کیا جا سکتا۔</string>
+    <string name="btn_back_to_search">تلاش پر واپس جائیں</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">روانگی</string>
+    <string name="results_meta_time_arr_suffix">آمد</string>
+    <string name="btn_swap">تبدیل کریں</string>
+    <string name="cd_search_station">اسٹیشن تلاش کریں</string>
+    <string name="cd_select_time">وقت منتخب کریں</string>
+    <string name="time_mode_departure">روانگی</string>
+    <string name="time_mode_arrival">آمد</string>
+    <string name="btn_now">ابھی</string>
+
+    <string name="pass_mode_label">پاس موڈ</string>
+    <string name="pass_mode_toei">ٹوئی پاس (0 ین)</string>
+    <string name="pass_mode_none">کوئی پاس نہیں</string>
+    <string name="option_accessible_transfer">آسان ٹرانسفر</string>
+    <string name="option_toei_bus">ٹوئی بس</string>
+    <string name="btn_search_routes">راستے تلاش کریں</string>
+
+    <string name="commuter_none">کمیوٹر پاس مقرر کریں (کوئی نہیں)</string>
+    <string name="commuter_multi">کمیوٹر پاس (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">کمیوٹر پاس (%1$d موقوف)</string>
+    <string name="commuter_single">کمیوٹر پاس (%1$s↔%2$s)</string>
+    <string name="commuter_count">کمیوٹر پاس (%1$d)</string>
+    <string name="commuter_register">شامل کریں</string>
+    <string name="commuter_settings">ترمیم</string>
+
+    <string name="presets_title">مقبول اور حالیہ راستے (تلاش کے لیے ٹیپ کریں)</string>
+    <string name="btn_clear_history">صاف کریں</string>
+    <string name="picker_from_title">روانگی کا اسٹیشن منتخب کریں</string>
+    <string name="picker_to_title">آمد کا اسٹیشن منتخب کریں</string>
+
+    <string name="station_search_placeholder">اسٹیشن، تلفظ یا علاقے کے لحاظ سے تلاش کریں</string>
+    <string name="cd_clear">صاف کریں</string>
+    <string name="station_not_found">کوئی مطابق اسٹیشن نہیں ملا</string>
+
+    <string name="route_tab_title">راستہ %1$d</string>
+    <string name="fare_yen">%1$d ین</string>
+    <string name="fare_yen_approx">~%1$d ین</string>
+    <string name="tab_approx_tag">تخمینی</string>
+    <string name="tab_express_surcharge_suffix"> · ایکسپریس فیس الگ</string>
+    <string name="fare_headline_approx_and_surcharge">تخمینی کرایہ شامل ہے · شِنکانسن سرچارج الگ</string>
+    <string name="fare_headline_approx_only">تخمینی کرایہ شامل ہے</string>
+    <string name="fare_headline_surcharge_only">صرف بنیادی کرایہ (شِنکانسن سرچارج الگ)</string>
+    <string name="fare_notice_approx">\"تخمینی کرایہ\" کے نشان والے حصے معیاری فاصلہ جدول یا غیر معاون سرچارجز/استثنات پر مبنی حوالہ جاتی کرایے دکھاتے ہیں۔ اصل کرایہ مختلف ہو سکتا ہے۔</string>
+    <string name="fare_notice_shinkansen">شِنکانسن کی رقم صرف بنیادی کرایہ دکھاتی ہے۔ ایکسپریس سرچارج (محفوظ یا غیر محفوظ نشست) الگ سے ادا کرنا ہوگا۔</string>
+    <string name="route_time_notice">روانگی/آمد کے اوقات اور سفر کا دورانیہ معیاری تخمینے ہیں اور اصل ٹائم ٹیبل سے مختلف ہو سکتے ہیں۔</string>
+    <string name="segment_badge_approx">تخمینی کرایہ</string>
+    <string name="segment_badge_shinkansen_surcharge">شِنکانسن · سرچارج الگ</string>
+    <string name="fare_free">0 ین</string>
+    <string name="fare_through">مسلسل کرایہ</string>
+    <string name="route_summary_short">%1$d منٹ · %2$d تبدیلی</string>
+    <string name="route_depart_arrive">%1$s ← %2$s</string>
+    <string name="minutes_short">%1$d منٹ</string>
+    <string name="ride_minutes">سفر %1$d منٹ</string>
+    <string name="transfer_count_margin">تبدیلیاں %1$d (ہر ایک %2$d منٹ)</string>
+    <string name="distance_km">%1$.1f کلومیٹر</string>
+    <string name="transfer_wait_minutes">ٹرانسفر کا وقت ~%1$d منٹ</string>
+    <string name="segment_ride_km">%1$d منٹ (%2$.1f کلومیٹر)</string>
+    <string name="segment_stops_short">%1$d اسٹاپس</string>
+    <string name="cd_segment_stops_expand">%1$d اسٹاپس (%2$d درمیانی) دکھائیں</string>
+    <string name="cd_segment_stops_collapse">%1$d اسٹاپس (%2$d درمیانی) چھپائیں</string>
+    <string name="segment_direct">براہِ راست (1 اسٹاپ)</string>
+
+    <string name="mode_badge_cheapest">سستا</string>
+    <string name="mode_badge_fastest">تیز</string>
+    <string name="mode_badge_easiest">آسان</string>
+    <string name="mode_badge_balanced">متوازن</string>
+    <string name="mode_label_cheapest">سب سے سستا (پاس لائنوں کو ترجیح)</string>
+    <string name="mode_label_fastest">سب سے تیز (کم ترین سفر کا وقت)</string>
+    <string name="mode_label_easiest">کم ترین تبدیلیاں</string>
+    <string name="mode_label_balanced">وقت اور کرایے میں توازن</string>
+
+    <string name="fare_label_toei_free">ٹوئی فری پاس</string>
+    <string name="fare_label_commuter">کمیوٹر پاس</string>
+    <string name="fare_label_commuter_out">%1$s اضافی (%2$.1f کلومیٹر)</string>
+    <string name="fare_label_through">%1$s مسلسل</string>
+    <string name="fare_label_commuter_through">%1$s مسلسل (پاس)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f کلومیٹر)</string>
+
+    <string name="cd_back">واپس</string>
+    <string name="commuter_back_label">کمیوٹر پاسز پر واپس جائیں</string>
+    <string name="commuter_pick_from">پاس: روانگی منتخب کریں</string>
+    <string name="commuter_pick_to">پاس: آمد منتخب کریں</string>
+    <string name="commuter_pick_via">پاس: درمیانی اسٹیشن منتخب کریں</string>
+    <string name="commuter_sheet_title">کمیوٹر پاسز</string>
+    <string name="btn_close">بند کریں</string>
+    <string name="commuter_sheet_desc">شامل حصوں کا کرایہ 0 ین شمار ہوتا ہے (صرف پاس سے باہر کے حصوں کا کرایہ لیا جاتا ہے)۔</string>
+    <string name="commuter_empty">ابھی تک کوئی کمیوٹر پاس درج نہیں ہے۔ نیچے ایک شامل کریں۔</string>
+    <string name="commuter_registered_count">درج شدہ پاسز (%1$d)</string>
+    <string name="commuter_add_title">نیا کمیوٹر پاس شامل کریں</string>
+    <string name="commuter_from_label">سے</string>
+    <string name="commuter_to_label">تک</string>
+    <string name="commuter_via_label">براستہ %1$d</string>
+    <string name="commuter_add_via">درمیانی اسٹیشن شامل کریں (اختیاری)</string>
+    <string name="commuter_via_summary">براستہ: %1$s</string>
+    <string name="commuter_no_candidates">منتخب درمیانی اسٹیشنوں سے گزرنے والا کوئی راستہ نہیں ملا۔</string>
+    <string name="commuter_select_station">اسٹیشن منتخب کریں</string>
+    <string name="commuter_same_station_error">براہِ کرم مختلف اسٹیشن منتخب کریں۔</string>
+    <string name="commuter_select_route">پاس کا راستہ منتخب کریں</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f کلومیٹر · ~%3$d منٹ</string>
+    <string name="commuter_add_button">یہ کمیوٹر پاس درج کریں</string>
+    <string name="cd_delete">حذف کریں</string>
+    <string name="status_commuter_added">کمیوٹر پاس شامل کر دیا گیا (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">کمیوٹر پاس ہٹا دیا گیا۔</string>
+
+    <string name="settings_sheet_title">ترتیبات، اشتہارات ہٹائیں اور زبان</string>
+    <string name="remove_ads_banner_cta">اشتہارات ہٹائیں</string>
+    <string name="remove_ads_title">اشتہارات ہٹائیں (یک بار خریداری)</string>
+    <string name="remove_ads_desc">ایپ کے اندر تمام بینر اشتہارات مستقل طور پر ہٹانے کے لیے صرف ایک بار ادائیگی کریں۔</string>
+    <string name="remove_ads_buy_btn">اشتہارات ہٹائیں (%1$s)</string>
+    <string name="remove_ads_restore_btn">خریداری بحال کریں</string>
+    <string name="remove_ads_active_badge">اشتہارات کے بغیر موڈ فعال ہے</string>
+    <string name="remove_ads_pending_note">ادائیگی زیرِ التواء ہے۔ تصدیق کے بعد اشتہارات خودکار طور پر چھپ جائیں گے۔</string>
+    <string name="remove_ads_offline_note">آف لائن موڈ: مقامی کیش سے اشتہارات کے بغیر حالت برقرار رکھی جا رہی ہے۔</string>
+
+    <string name="billing_status_purchased">شکریہ! اب اشتہارات ہٹا دیے گئے ہیں۔</string>
+    <string name="billing_status_restored">خریداری ہم آہنگ ہو گئی (اشتہارات کے بغیر موڈ فعال ہے)۔</string>
+    <string name="billing_status_not_found">کوئی فعال خریداری نہیں ملی۔</string>
+    <string name="billing_status_pending">ادائیگی تصدیق کی منتظر ہے۔</string>
+    <string name="billing_status_canceled">خریداری منسوخ کر دی گئی۔</string>
+    <string name="billing_status_failed">خریداری ناکام ہو گئی (%1$s)۔ براہِ کرم اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+
+    <string name="language_section_title">زبان</string>
+    <string name="language_system_default">سسٹم</string>
+    <string name="language_more_btn">تمام زبانیں</string>
+    <string name="language_picker_title">ایپ کی زبان منتخب کریں</string>
+    <string name="language_search_placeholder">زبان تلاش کریں…</string>
+    <string name="legal_section_title">رازداری اور قانونی</string>
+    <string name="btn_privacy_policy">رازداری کی پالیسی</string>
+    <string name="btn_tokushoho">قانونی نوٹس (جاپان)</string>
+    <string name="btn_ad_privacy_options">اشتہاری رازداری کی ترتیبات</string>
+    <string name="data_source_attribution">ڈیٹا کا ماخذ: جاپان کی وزارتِ زمین، انفراسٹرکچر، ٹرانسپورٹ اور سیاحت کی قومی اراضی عددی معلومات (ریلوے N02 اور انتظامی علاقے N03)، CC BY 4.0 کے تحت تیار کردہ، نیز ODPT اور Wikidata (CC0)۔</string>
+
+    <string name="sort_tab_cheapest">سب سے سستا</string>
+    <string name="sort_tab_fastest">سب سے تیز</string>
+    <string name="sort_tab_easiest">تبدیلیاں</string>
+    <string name="btn_back_to_route_list">راستوں پر واپس جائیں</string>
+    <string name="results_candidate_count">%1$d راستے</string>
+    <string name="results_time_estimate_short">تخمینی اوقات</string>
+    <string name="route_list_time_range">%1$s ← %2$s</string>
+    <string name="route_list_transfer_count">%1$d تبدیلی</string>
+    <string name="route_list_walk_short">پیدل</string>
+    <string name="route_list_surcharge_tag">ایکسپریس فیس</string>
+    <string name="cd_sort_by">%1$s کے لحاظ سے ترتیب دیں</string>
+    <string name="cd_route_list_item">آپشن %1$d، %2$s سے %3$s، %4$d منٹ، %5$s، %6$d تبدیلیاں، تفصیلات دیکھیں</string>
+</resources>

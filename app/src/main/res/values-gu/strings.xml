@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei મફત પાસ</string>
+    <string name="header_badge_standard">સામાન્ય ભાડું</string>
+    <string name="header_subtitle">Toei મફત પાસ (¥0) + મુસાફરી પાસ + JR / મેટ્રો / ખાનગી રેલવે</string>
+    <string name="cd_settings_billing">વિકલ્પો, જાહેરાત દૂર કરો અને ભાષા</string>
+
+    <string name="loading_transit_data">પરિવહન ડેટા લોડ થઈ રહ્યો છે…</string>
+    <string name="error_load_data">પરિવહન ડેટા લોડ કરવામાં નિષ્ફળ: %1$s</string>
+    <string name="empty_same_station">કૃપા કરીને પ્રસ્થાન અને આગમન માટે અલગ-અલગ સ્ટેશન પસંદ કરો.</string>
+    <string name="empty_no_routes">કોઈ સુસંગત માર્ગ મળ્યા નથી.</string>
+
+    <string name="label_from">થી</string>
+    <string name="label_to">સુધી</string>
+    <string name="label_via">વાયા %1$d</string>
+    <string name="via_summary_prefix">વાયા</string>
+    <string name="via_summary_format">%1$s → (વાયા: %2$s) → %3$s</string>
+    <string name="btn_add_via">મધ્ય સ્ટેશન ઉમેરો</string>
+    <string name="picker_via_title">મધ્ય સ્ટેશન પસંદ કરો</string>
+    <string name="cd_remove_via">મધ્ય સ્ટેશન દૂર કરો</string>
+    <string name="via_error_max_limit">તમે વધુમાં વધુ %1$d મધ્ય સ્ટેશન ઉમેરી શકો છો.</string>
+    <string name="via_error_same_endpoint">પ્રસ્થાન અથવા આગમન સ્ટેશનને મધ્ય સ્ટેશન તરીકે ઉમેરી શકાતું નથી.</string>
+    <string name="btn_back_to_search">શોધ પર પાછા જાઓ</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">ઉપડવું</string>
+    <string name="results_meta_time_arr_suffix">પહોંચવું</string>
+    <string name="btn_swap">અદલાબદલી</string>
+    <string name="cd_search_station">સ્ટેશન શોધો</string>
+    <string name="cd_select_time">સમય પસંદ કરો</string>
+    <string name="time_mode_departure">પ્રસ્થાન</string>
+    <string name="time_mode_arrival">આગમન</string>
+    <string name="btn_now">હમણાં</string>
+
+    <string name="pass_mode_label">પાસ મોડ</string>
+    <string name="pass_mode_toei">Toei પાસ (¥0)</string>
+    <string name="pass_mode_none">પાસ વગર</string>
+    <string name="option_accessible_transfer">સરળ બદલી</string>
+    <string name="option_toei_bus">Toei બસ</string>
+    <string name="btn_search_routes">માર્ગો શોધો</string>
+
+    <string name="commuter_none">મુસાફરી પાસ સેટ કરો (કોઈ નહીં)</string>
+    <string name="commuter_multi">મુસાફરી પાસ (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">મુસાફરી પાસ (%1$d થોભાવેલા)</string>
+    <string name="commuter_single">મુસાફરી પાસ (%1$s↔%2$s)</string>
+    <string name="commuter_count">મુસાફરી પાસ (%1$d)</string>
+    <string name="commuter_register">ઉમેરો</string>
+    <string name="commuter_settings">ફેરફાર</string>
+
+    <string name="presets_title">લોકપ્રિય અને તાજેતરના માર્ગો (શોધવા માટે ટૅપ કરો)</string>
+    <string name="btn_clear_history">સાફ કરો</string>
+    <string name="picker_from_title">પ્રસ્થાન સ્ટેશન પસંદ કરો</string>
+    <string name="picker_to_title">આગમન સ્ટેશન પસંદ કરો</string>
+
+    <string name="station_search_placeholder">સ્ટેશન નામ, ઉચ્ચાર અથવા વિસ્તારથી શોધો</string>
+    <string name="cd_clear">સાફ કરો</string>
+    <string name="station_not_found">કોઈ સુસંગત સ્ટેશન મળ્યું નથી</string>
+
+    <string name="route_tab_title">માર્ગ %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">અંદાજ</string>
+    <string name="tab_express_surcharge_suffix"> · એક્સપ્રેસ વધારાનો</string>
+    <string name="fare_headline_approx_and_surcharge">અંદાજિત ભાડું સામેલ · શિન્કાનસેન સરચાર્જ અલગ</string>
+    <string name="fare_headline_approx_only">અંદાજિત ભાડું સામેલ</string>
+    <string name="fare_headline_surcharge_only">ફક્ત મૂળ ભાડું (શિન્કાનસેન સરચાર્જ અલગ)</string>
+    <string name="fare_notice_approx">“અંદાજિત ભાડું” ચિહ્નિત વિભાગો પ્રમાણભૂત અંતર કોષ્ટકો અથવા અસમર્થિત સરચાર્જ/અપવાદો પર આધારિત સંદર્ભ ભાડું દર્શાવે છે. વાસ્તવિક ભાડું અલગ હોઈ શકે છે.</string>
+    <string name="fare_notice_shinkansen">શિન્કાનસેન રકમ ફક્ત મૂળ ભાડું દર્શાવે છે. એક્સપ્રેસ સરચાર્જ (રિઝર્વ્ડ અથવા અનરિઝર્વ્ડ સીટ) અલગથી ચૂકવવો જરૂરી છે.</string>
+    <string name="route_time_notice">પ્રસ્થાન/આગમન સમય અને મુસાફરીનો સમયગાળો પ્રમાણભૂત અંદાજો છે અને વાસ્તવિક સમયપત્રકથી અલગ હોઈ શકે છે.</string>
+    <string name="segment_badge_approx">અંદાજિત ભાડું</string>
+    <string name="segment_badge_shinkansen_surcharge">શિન્કાનસેન · સરચાર્જ અલગ</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">સળંગ મુસાફરી</string>
+    <string name="route_summary_short">%1$d મિ · %2$d બદલી</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d મિ</string>
+    <string name="ride_minutes">મુસાફરી %1$d મિ</string>
+    <string name="transfer_count_margin">બદલી %1$d (દરેક %2$d મિ)</string>
+    <string name="distance_km">%1$.1f કિમી</string>
+    <string name="transfer_wait_minutes">બદલી સમય ~%1$d મિ</string>
+    <string name="segment_ride_km">%1$d મિ (%2$.1f કિમી)</string>
+    <string name="segment_stops_short">%1$d સ્ટોપ</string>
+    <string name="cd_segment_stops_expand">%1$d સ્ટોપ બતાવો (%2$d મધ્યવર્તી)</string>
+    <string name="cd_segment_stops_collapse">%1$d સ્ટોપ છુપાવો (%2$d મધ્યવર્તી)</string>
+    <string name="segment_direct">સીધું (1 સ્ટોપ)</string>
+
+    <string name="mode_badge_cheapest">સસ્તું</string>
+    <string name="mode_badge_fastest">ઝડપી</string>
+    <string name="mode_badge_easiest">સરળ</string>
+    <string name="mode_badge_balanced">સંતુલિત</string>
+    <string name="mode_label_cheapest">સૌથી સસ્તું (પાસ લાઇનોને પ્રાધાન્ય)</string>
+    <string name="mode_label_fastest">સૌથી ઝડપી (સૌથી ઓછો સમય)</string>
+    <string name="mode_label_easiest">સૌથી ઓછી બદલી</string>
+    <string name="mode_label_balanced">સમય અને ભાડાનું સંતુલન</string>
+
+    <string name="fare_label_toei_free">Toei મફત પાસ</string>
+    <string name="fare_label_commuter">મુસાફરી પાસ</string>
+    <string name="fare_label_commuter_out">%1$s વધારાનું (%2$.1f કિમી)</string>
+    <string name="fare_label_through">%1$s સળંગ</string>
+    <string name="fare_label_commuter_through">%1$s સળંગ (પાસ)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f કિમી)</string>
+
+    <string name="cd_back">પાછા</string>
+    <string name="commuter_back_label">મુસાફરી પાસ પર પાછા જાઓ</string>
+    <string name="commuter_pick_from">પાસ: પ્રસ્થાન પસંદ કરો</string>
+    <string name="commuter_pick_to">પાસ: આગમન પસંદ કરો</string>
+    <string name="commuter_pick_via">પાસ: મધ્ય સ્ટેશન પસંદ કરો</string>
+    <string name="commuter_sheet_title">મુસાફરી પાસ</string>
+    <string name="btn_close">બંધ કરો</string>
+    <string name="commuter_sheet_desc">આવરી લેવાયેલા વિભાગો ¥0 તરીકે ગણવામાં આવે છે (ફક્ત પાસની બહારના વિભાગોનો ચાર્જ લાગે છે).</string>
+    <string name="commuter_empty">હજુ સુધી કોઈ મુસાફરી પાસ નોંધાયેલ નથી. નીચે ઉમેરો.</string>
+    <string name="commuter_registered_count">નોંધાયેલા પાસ (%1$d)</string>
+    <string name="commuter_add_title">નવો મુસાફરી પાસ ઉમેરો</string>
+    <string name="commuter_from_label">થી</string>
+    <string name="commuter_to_label">સુધી</string>
+    <string name="commuter_via_label">વાયા %1$d</string>
+    <string name="commuter_add_via">મધ્ય સ્ટેશન ઉમેરો (વૈકલ્પિક)</string>
+    <string name="commuter_via_summary">વાયા: %1$s</string>
+    <string name="commuter_no_candidates">પસંદ કરેલા મધ્ય સ્ટેશનો પરથી પસાર થતો કોઈ માર્ગ મળ્યો નથી.</string>
+    <string name="commuter_select_station">સ્ટેશન પસંદ કરો</string>
+    <string name="commuter_same_station_error">કૃપા કરીને અલગ-અલગ સ્ટેશન પસંદ કરો.</string>
+    <string name="commuter_select_route">પાસ માર્ગ પસંદ કરો</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f કિમી · ~%3$d મિ</string>
+    <string name="commuter_add_button">આ મુસાફરી પાસ નોંધો</string>
+    <string name="cd_delete">દૂર કરો</string>
+    <string name="status_commuter_added">મુસાફરી પાસ ઉમેરાયો (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">મુસાફરી પાસ દૂર કરાયો.</string>
+
+    <string name="settings_sheet_title">વિકલ્પો, જાહેરાત દૂર કરો અને ભાષા</string>
+    <string name="remove_ads_banner_cta">જાહેરાતો દૂર કરો</string>
+    <string name="remove_ads_title">જાહેરાતો દૂર કરો (એક વખતની ખરીદી)</string>
+    <string name="remove_ads_desc">એપની અંદરની બધી બેનર જાહેરાતો કાયમી ધોરણે દૂર કરવા માટે એક વાર ચૂકવણી કરો.</string>
+    <string name="remove_ads_buy_btn">જાહેરાતો દૂર કરો (%1$s)</string>
+    <string name="remove_ads_restore_btn">ખરીદી પુનઃસ્થાપિત કરો</string>
+    <string name="remove_ads_active_badge">જાહેરાત-મુક્ત સક્રિય</string>
+    <string name="remove_ads_pending_note">ચુકવણી બાકી છે. પુષ્ટિ થતાં જ જાહેરાતો આપમેળે છુપાઈ જશે.</string>
+    <string name="remove_ads_offline_note">ઓફલાઇન મોડ: સ્થાનિક કેશમાંથી જાહેરાત-મુક્ત સ્થિતિ જળવાઈ રહી છે.</string>
+
+    <string name="billing_status_purchased">આભાર! હવે જાહેરાતો દૂર થઈ ગઈ છે.</string>
+    <string name="billing_status_restored">ખરીદી સિંક થઈ ગઈ (જાહેરાત-મુક્ત સક્રિય).</string>
+    <string name="billing_status_not_found">કોઈ સક્રિય ખરીદી મળી નથી.</string>
+    <string name="billing_status_pending">ચુકવણી પુષ્ટિ બાકી છે.</string>
+    <string name="billing_status_canceled">ખરીદી રદ કરવામાં આવી.</string>
+    <string name="billing_status_failed">ખરીદી નિષ્ફળ ગઈ (%1$s). કૃપા કરીને તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+
+    <string name="language_section_title">ભાષા</string>
+    <string name="language_system_default">સિસ્ટમ</string>
+    <string name="language_more_btn">બધી ભાષાઓ</string>
+    <string name="language_picker_title">એપની ભાષા પસંદ કરો</string>
+    <string name="language_search_placeholder">ભાષા શોધો…</string>
+    <string name="legal_section_title">ગોપનીયતા અને કાનૂની</string>
+    <string name="btn_privacy_policy">ગોપનીયતા નીતિ</string>
+    <string name="btn_tokushoho">કાનૂની સૂચના (જાપાન)</string>
+    <string name="btn_ad_privacy_options">જાહેરાત ગોપનીયતા સેટિંગ્સ</string>
+    <string name="data_source_attribution">ડેટા સ્ત્રોત: MLIT રાષ્ટ્રીય ભૂમિ સંખ્યાત્મક માહિતી (રેલવે N02 અને વહીવટી વિસ્તારો N03), CC BY 4.0 હેઠળ પ્રક્રિયા કરેલ, ODPT અને Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">સૌથી સસ્તું</string>
+    <string name="sort_tab_fastest">સૌથી ઝડપી</string>
+    <string name="sort_tab_easiest">બદલી</string>
+    <string name="btn_back_to_route_list">માર્ગો પર પાછા જાઓ</string>
+    <string name="results_candidate_count">%1$d માર્ગો</string>
+    <string name="results_time_estimate_short">અંદાજિત સમય</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d બદલી</string>
+    <string name="route_list_walk_short">ચાલવું</string>
+    <string name="route_list_surcharge_tag">એક્સપ્રેસ ફી</string>
+    <string name="cd_sort_by">%1$s મુજબ ગોઠવો</string>
+    <string name="cd_route_list_item">વિકલ્પ %1$d, %2$s થી %3$s, %4$d મિ, %5$s, %6$d બદલી, વિગતો જુઓ</string>
+</resources>

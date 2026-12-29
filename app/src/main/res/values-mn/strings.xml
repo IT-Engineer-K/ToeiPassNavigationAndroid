@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei үнэгүй тасалбар</string>
+    <string name="header_badge_standard">Энгийн тариф</string>
+    <string name="header_subtitle">Toei үнэгүй тасалбар (¥0) + Тогтмол тасалбар + JR / Metro / Хувийн галт тэрэг</string>
+    <string name="cd_settings_billing">Тохиргоо, зар устгах ба хэл</string>
+
+    <string name="loading_transit_data">Тээврийн өгөгдлийг ачаалж байна…</string>
+    <string name="error_load_data">Тээврийн өгөгдлийг ачаалж чадсангүй: %1$s</string>
+    <string name="empty_same_station">Хөдлөх болон хүрэх өөр өртөө сонгоно уу.</string>
+    <string name="empty_no_routes">Тохирох маршрут олдсонгүй.</string>
+
+    <string name="label_from">Хөдлөх</string>
+    <string name="label_to">Хүрэх</string>
+    <string name="label_via">Дайрах %1$d</string>
+    <string name="via_summary_prefix">Дайрах</string>
+    <string name="via_summary_format">%1$s → (Дайрах: %2$s) → %3$s</string>
+    <string name="btn_add_via">Дайрах өртөө нэмэх</string>
+    <string name="picker_via_title">Дайрах өртөө сонгох</string>
+    <string name="cd_remove_via">Дайрах өртөө устгах</string>
+    <string name="via_error_max_limit">Хамгийн ихдээ %1$d дайрах өртөө нэмэх боломжтой.</string>
+    <string name="via_error_same_endpoint">Хөдлөх эсвэл хүрэх өртөөг дайрах өртөө болгон нэмэх боломжгүй.</string>
+    <string name="btn_back_to_search">Хайлт руу буцах</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Хөдлөх</string>
+    <string name="results_meta_time_arr_suffix">Хүрэх</string>
+    <string name="btn_swap">Солих</string>
+    <string name="cd_search_station">Өртөө хайх</string>
+    <string name="cd_select_time">Цаг сонгох</string>
+    <string name="time_mode_departure">Хөдлөх</string>
+    <string name="time_mode_arrival">Хүрэх</string>
+    <string name="btn_now">Одоо</string>
+
+    <string name="pass_mode_label">Тасалбарын горим</string>
+    <string name="pass_mode_toei">Toei тасалбар (¥0)</string>
+    <string name="pass_mode_none">Тасалбаргүй</string>
+    <string name="option_accessible_transfer">Хүртээмжтэй дамжих</string>
+    <string name="option_toei_bus">Toei автобус</string>
+    <string name="btn_search_routes">Маршрут хайх</string>
+
+    <string name="commuter_none">Тогтмол тасалбар тохируулах (Байхгүй)</string>
+    <string name="commuter_multi">Тогтмол тасалбар (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Тогтмол тасалбар (%1$d түр зогссон)</string>
+    <string name="commuter_single">Тогтмол тасалбар (%1$s↔%2$s)</string>
+    <string name="commuter_count">Тогтмол тасалбар (%1$d)</string>
+    <string name="commuter_register">Нэмэх</string>
+    <string name="commuter_settings">Засах</string>
+
+    <string name="presets_title">Түгээмэл ба сүүлийн маршрутууд (Дарж хайна уу)</string>
+    <string name="btn_clear_history">Арилгах</string>
+    <string name="picker_from_title">Хөдлөх өртөө сонгох</string>
+    <string name="picker_to_title">Хүрэх өртөө сонгох</string>
+
+    <string name="station_search_placeholder">Өртөө, дуудлага эсвэл бүсээр хайх</string>
+    <string name="cd_clear">Арилгах</string>
+    <string name="station_not_found">Тохирох өртөө олдсонгүй</string>
+
+    <string name="route_tab_title">Маршрут %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Ойролцоо</string>
+    <string name="tab_express_surcharge_suffix"> · Шуурхай төлбөр тусдаа</string>
+    <string name="fare_headline_approx_and_surcharge">Ойролцоо тариф орсон · Shinkansen нэмэлт төлбөр тусдаа</string>
+    <string name="fare_headline_approx_only">Ойролцоо тариф багтсан</string>
+    <string name="fare_headline_surcharge_only">Зөвхөн үндсэн тариф (Shinkansen нэмэлт төлбөр тусдаа)</string>
+    <string name="fare_notice_approx">\"Ойролцоо тариф\" гэж тэмдэглэсэн хэсгүүд нь стандарт зайны хүснэгт эсвэл дэмжигдээгүй нэмэлт төлбөр, онцгой тохиолдолд суурилсан жишиг үнийг харуулна. Бодит үнэ өөр байж болно.</string>
+    <string name="fare_notice_shinkansen">Shinkansen-ий дүн зөвхөн үндсэн тасалбарын үнийг харуулна. Шуурхай галт тэрэгний нэмэлт төлбөр (суудал захиалгатай эсвэл энгийн суудал) тусдаа төлөгдөнө.</string>
+    <string name="route_time_notice">Хөдлөх/хүрэх цаг болон зорчих хугацаа нь стандарт баримжаа бөгөөд бодит хуваариас ялгаатай байж болно.</string>
+    <string name="segment_badge_approx">Ойролцоо тариф</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Нэмэлт төлбөр тусдаа</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Дамжин тооцох</string>
+    <string name="route_summary_short">%1$d мин · %2$d дамжих</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d мин</string>
+    <string name="ride_minutes">Зорчих %1$d мин</string>
+    <string name="transfer_count_margin">Дамжих %1$d удаа (тус бүр %2$d мин)</string>
+    <string name="distance_km">%1$.1f км</string>
+    <string name="transfer_wait_minutes">Дамжих хүлээлт ~%1$d мин</string>
+    <string name="segment_ride_km">%1$d мин (%2$.1f км)</string>
+    <string name="segment_stops_short">%1$d зогсоол</string>
+    <string name="cd_segment_stops_expand">%1$d зогсоолыг харуулах (дундын %2$d)</string>
+    <string name="cd_segment_stops_collapse">%1$d зогсоолыг нуух (дундын %2$d)</string>
+    <string name="segment_direct">Шууд (1 хэсэг)</string>
+
+    <string name="mode_badge_cheapest">Хямд</string>
+    <string name="mode_badge_fastest">Хурдан</string>
+    <string name="mode_badge_easiest">Хялбар</string>
+    <string name="mode_badge_balanced">Энгийн</string>
+    <string name="mode_label_cheapest">Хамгийн хямд (Тасалбарын шугамыг эрэмбэлэх)</string>
+    <string name="mode_label_fastest">Хамгийн хурдан (Хамгийн богино хугацаа)</string>
+    <string name="mode_label_easiest">Хамгийн цөөн дамжих</string>
+    <string name="mode_label_balanced">Хугацаа ба тарифын тэнцвэр</string>
+
+    <string name="fare_label_toei_free">Toei үнэгүй тасалбар</string>
+    <string name="fare_label_commuter">Тогтмол тасалбар</string>
+    <string name="fare_label_commuter_out">%1$s Хүрээнээс гадна (%2$.1f км)</string>
+    <string name="fare_label_through">%1$s Дамжин тооцох</string>
+    <string name="fare_label_commuter_through">%1$s Дамжин тооцох (Тасалбар)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f км)</string>
+
+    <string name="cd_back">Буцах</string>
+    <string name="commuter_back_label">Тогтмол тасалбар руу буцах</string>
+    <string name="commuter_pick_from">Тасалбар: Хөдлөх өртөө сонгох</string>
+    <string name="commuter_pick_to">Тасалбар: Хүрэх өртөө сонгох</string>
+    <string name="commuter_pick_via">Тасалбар: Дайрах өртөө сонгох</string>
+    <string name="commuter_sheet_title">Тогтмол тасалбар</string>
+    <string name="btn_close">Хаах</string>
+    <string name="commuter_sheet_desc">Хамрагдсан хэсгийг ¥0 гэж тооцно (зөвхөн тасалбараас гадуурх хэсэгт төлбөр бодно).</string>
+    <string name="commuter_empty">Бүртгэгдсэн тогтмол тасалбар алга байна. Доор нэмнэ үү.</string>
+    <string name="commuter_registered_count">Бүртгэсэн тасалбар (%1$d)</string>
+    <string name="commuter_add_title">Шинэ тогтмол тасалбар нэмэх</string>
+    <string name="commuter_from_label">Хөдлөх</string>
+    <string name="commuter_to_label">Хүрэх</string>
+    <string name="commuter_via_label">Дайрах %1$d</string>
+    <string name="commuter_add_via">Дайрах өртөө нэмэх (заавал биш)</string>
+    <string name="commuter_via_summary">Дайрах: %1$s</string>
+    <string name="commuter_no_candidates">Сонгосон дайрах өртөөгөөр өнгөрөх маршрут олдсонгүй.</string>
+    <string name="commuter_select_station">Өртөө сонгох</string>
+    <string name="commuter_same_station_error">Өөр өртөө сонгоно уу.</string>
+    <string name="commuter_select_route">Тасалбарын маршрут сонгох</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f км · ~%3$d мин</string>
+    <string name="commuter_add_button">Энэ тогтмол тасалбарыг бүртгэх</string>
+    <string name="cd_delete">Устгах</string>
+    <string name="status_commuter_added">Тогтмол тасалбар нэмэгдлээ (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Тогтмол тасалбарыг устгалаа.</string>
+
+    <string name="settings_sheet_title">Тохиргоо, зар устгах ба хэл</string>
+    <string name="remove_ads_banner_cta">Зар устгах</string>
+    <string name="remove_ads_title">Зар устгах (Нэг удаагийн худалдан авалт)</string>
+    <string name="remove_ads_desc">Нэг удаа төлөөд апп доторх бүх сурталчилгааны баннерыг бүрмөсөн устгана уу.</string>
+    <string name="remove_ads_buy_btn">Зар устгах (%1$s)</string>
+    <string name="remove_ads_restore_btn">Худалдан авалтыг сэргээх</string>
+    <string name="remove_ads_active_badge">Заргүй горим идэвхтэй</string>
+    <string name="remove_ads_pending_note">Төлбөр хүлээгдэж байна. Баталгаажсаны дараа зар автоматаар нуугдана.</string>
+    <string name="remove_ads_offline_note">Офлайн горим: төхөөрөмжийн кэшээс заргүй төлөвийг хадгалж байна.</string>
+
+    <string name="billing_status_purchased">Баярлалаа! Зарыг устгалаа.</string>
+    <string name="billing_status_restored">Худалдан авалт синк хийгдлээ (Заргүй горим идэвхтэй).</string>
+    <string name="billing_status_not_found">Идэвхтэй худалдан авалт олдсонгүй.</string>
+    <string name="billing_status_pending">Төлбөрийн баталгаажуулалт хүлээгдэж байна.</string>
+    <string name="billing_status_canceled">Худалдан авалт цуцлагдлаа.</string>
+    <string name="billing_status_failed">Худалдан авалт амжилтгүй (%1$s). Холболтоо шалгаад дахин оролдоно уу.</string>
+
+    <string name="language_section_title">Хэл</string>
+    <string name="language_system_default">Систем</string>
+    <string name="language_more_btn">Бүх хэл</string>
+    <string name="language_picker_title">Апп-ын хэл сонгох</string>
+    <string name="language_search_placeholder">Хэл хайх…</string>
+    <string name="legal_section_title">Нууцлал ба хууль эрх зүй</string>
+    <string name="btn_privacy_policy">Нууцлалын бодлого</string>
+    <string name="btn_tokushoho">Хууль эрх зүйн мэдэгдэл (Япон)</string>
+    <string name="btn_ad_privacy_options">Зарын нууцлалын тохиргоо</string>
+    <string name="data_source_attribution">Өгөгдлийн эх сурвалж: MLIT Үндэсний газрын тоон мэдээлэл (Төмөр зам N02 ба Засаг захиргааны бүс N03), CC BY 4.0 лицензийн дагуу боловсруулсан, ODPT болон Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Хямд</string>
+    <string name="sort_tab_fastest">Хурдан</string>
+    <string name="sort_tab_easiest">Дамжих</string>
+    <string name="btn_back_to_route_list">Жагсаалт руу буцах</string>
+    <string name="results_candidate_count">%1$d маршрут</string>
+    <string name="results_time_estimate_short">Баримжаа цаг</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d дамжих</string>
+    <string name="route_list_walk_short">Алхах</string>
+    <string name="route_list_surcharge_tag">Шуурхай төлбөр</string>
+    <string name="cd_sort_by">%1$s-аар эрэмбэлэх</string>
+    <string name="cd_route_list_item">Хувилбар %1$d, %2$s-аас %3$s хүртэл, %4$d мин, %5$s, %6$d дамжих, дэлгэрэнгүй үзэх</string>
+</resources>

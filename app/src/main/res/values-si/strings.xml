@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei නොමිලේ අවසරපත</string>
+    <string name="header_badge_standard">සාමාන්‍ය ගාස්තුව</string>
+    <string name="header_subtitle">Toei නොමිලේ අවසරපත (¥0) + මගී අවසරපත + JR / මෙට්‍රෝ / පෞද්ගලික දුම්රිය</string>
+    <string name="cd_settings_billing">සැකසුම්, දැන්වීම් ඉවත් කිරීම සහ භාෂාව</string>
+
+    <string name="loading_transit_data">ගමනාගමන දත්ත පූරණය වෙමින් පවතී…</string>
+    <string name="error_load_data">ගමනාගමන දත්ත පූරණය කිරීමට අසමත් විය: %1$s</string>
+    <string name="empty_same_station">කරුණාකර පිටත්වන සහ පැමිණෙන දුම්රිය ස්ථාන සඳහා වෙනස් ස්ථාන තෝරන්න.</string>
+    <string name="empty_no_routes">ගැලපෙන මාර්ග කිසිවක් හමු නොවීය.</string>
+
+    <string name="label_from">සිට</string>
+    <string name="label_to">දක්වා</string>
+    <string name="label_via">හරහා %1$d</string>
+    <string name="via_summary_prefix">හරහා</string>
+    <string name="via_summary_format">%1$s → (හරහා: %2$s) → %3$s</string>
+    <string name="btn_add_via">අතරමැදි ස්ථානයක් එක් කරන්න</string>
+    <string name="picker_via_title">අතරමැදි ස්ථානය තෝරන්න</string>
+    <string name="cd_remove_via">අතරමැදි ස්ථානය ඉවත් කරන්න</string>
+    <string name="via_error_max_limit">ඔබට අතරමැදි ස්ථාන %1$d ක් දක්වා එක් කළ හැකිය.</string>
+    <string name="via_error_same_endpoint">පිටත්වන හෝ පැමිණෙන ස්ථානය අතරමැදි ස්ථානයක් ලෙස එක් කළ නොහැක.</string>
+    <string name="btn_back_to_search">සෙවුමට ආපසු යන්න</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">පිටත්</string>
+    <string name="results_meta_time_arr_suffix">පැමිණ</string>
+    <string name="btn_swap">මාරු කරන්න</string>
+    <string name="cd_search_station">ස්ථානය සොයන්න</string>
+    <string name="cd_select_time">වේලාව තෝරන්න</string>
+    <string name="time_mode_departure">පිටත්වීම</string>
+    <string name="time_mode_arrival">පැමිණීම</string>
+    <string name="btn_now">දැන්</string>
+
+    <string name="pass_mode_label">අවසරපත් ප්‍රකාරය</string>
+    <string name="pass_mode_toei">Toei අවසරපත (¥0)</string>
+    <string name="pass_mode_none">අවසරපතක් නැත</string>
+    <string name="option_accessible_transfer">පහසු මාරුව</string>
+    <string name="option_toei_bus">Toei බස්</string>
+    <string name="btn_search_routes">මාර්ග සොයන්න</string>
+
+    <string name="commuter_none">මගී අවසරපත සකසන්න (කිසිවක් නැත)</string>
+    <string name="commuter_multi">මගී අවසරපත (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">මගී අවසරපත (%1$d විරාම කර ඇත)</string>
+    <string name="commuter_single">මගී අවසරපත (%1$s↔%2$s)</string>
+    <string name="commuter_count">මගී අවසරපත (%1$d)</string>
+    <string name="commuter_register">එක් කරන්න</string>
+    <string name="commuter_settings">සංස්කරණය</string>
+
+    <string name="presets_title">ජනප්‍රිය සහ මෑත මාර්ග (සෙවීමට තට්ටු කරන්න)</string>
+    <string name="btn_clear_history">හිස් කරන්න</string>
+    <string name="picker_from_title">පිටත්වන ස්ථානය තෝරන්න</string>
+    <string name="picker_to_title">පැමිණෙන ස්ථානය තෝරන්න</string>
+
+    <string name="station_search_placeholder">ස්ථානයේ නම, උච්චාරණය හෝ ප්‍රදේශය අනුව සොයන්න</string>
+    <string name="cd_clear">හිස් කරන්න</string>
+    <string name="station_not_found">ගැලපෙන ස්ථාන හමු නොවීය</string>
+
+    <string name="route_tab_title">මාර්ගය %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">ඇස්ත.</string>
+    <string name="tab_express_surcharge_suffix"> · සීඝ්‍රගාමී අමතර</string>
+    <string name="fare_headline_approx_and_surcharge">ඇස්තමේන්තු ගාස්තුව ඇතුළත් · ෂින්කන්සෙන් අමතර ගාස්තුව වෙනම</string>
+    <string name="fare_headline_approx_only">ඇස්තමේන්තු ගාස්තුව ඇතුළත්</string>
+    <string name="fare_headline_surcharge_only">මූලික ගාස්තුව පමණි (ෂින්කන්සෙන් අමතර ගාස්තුව වෙනම)</string>
+    <string name="fare_notice_approx">“ඇස්තමේන්තු ගාස්තුව” ලෙස සලකුණු කළ කොටස් සම්මත දුර වගු හෝ සහාය නොදක්වන අමතර ගාස්තු/ව්‍යතිරේක මත පදනම් වූ යොමු ගාස්තු පෙන්වයි. සැබෑ ගාස්තුව වෙනස් විය හැකිය.</string>
+    <string name="fare_notice_shinkansen">ෂින්කන්සෙන් මුදල් මූලික ගාස්තුව පමණක් පෙන්වයි. සීඝ්‍රගාමී අමතර ගාස්තු (වෙන් කළ හෝ වෙන් නොකළ ආසන) වෙනම ගෙවිය යුතුය.</string>
+    <string name="route_time_notice">පිටත්වීමේ/පැමිණීමේ වේලාවන් සහ ගමන් කාලය සම්මත ඇස්තමේන්තු වන අතර සැබෑ කාලසටහන්වලින් වෙනස් විය හැකිය.</string>
+    <string name="segment_badge_approx">ඇස්තමේන්තු ගාස්තුව</string>
+    <string name="segment_badge_shinkansen_surcharge">ෂින්කන්සෙන් · අමතර ගාස්තුව වෙනම</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">අඛණ්ඩ ගමන</string>
+    <string name="route_summary_short">%1$d මිනි · මාරු %2$d</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d මිනි</string>
+    <string name="ride_minutes">ගමන %1$d මිනි</string>
+    <string name="transfer_count_margin">මාරුවීම් %1$d (එකකට %2$d මිනි)</string>
+    <string name="distance_km">%1$.1f කි.මී.</string>
+    <string name="transfer_wait_minutes">මාරු කාලය ~%1$d මිනි</string>
+    <string name="segment_ride_km">%1$d මිනි (%2$.1f කි.මී.)</string>
+    <string name="segment_stops_short">නැවතුම් %1$d</string>
+    <string name="cd_segment_stops_expand">නැවතුම් %1$d පෙන්වන්න (අතරමැදි %2$d)</string>
+    <string name="cd_segment_stops_collapse">නැවතුම් %1$d සඟවන්න (අතරමැදි %2$d)</string>
+    <string name="segment_direct">සෘජු (නැවතුම් 1)</string>
+
+    <string name="mode_badge_cheapest">ලාභ</string>
+    <string name="mode_badge_fastest">වේග</string>
+    <string name="mode_badge_easiest">පහසු</string>
+    <string name="mode_badge_balanced">සමබර</string>
+    <string name="mode_label_cheapest">ලාභදායීම (අවසරපත් මාර්ගවලට ප්‍රමුඛතාව)</string>
+    <string name="mode_label_fastest">වේගවත්ම (අඩුම ගමන් කාලය)</string>
+    <string name="mode_label_easiest">අඩුම මාරුවීම්</string>
+    <string name="mode_label_balanced">කාලය සහ ගාස්තු සමබරතාව</string>
+
+    <string name="fare_label_toei_free">Toei නොමිලේ අවසරපත</string>
+    <string name="fare_label_commuter">මගී අවසරපත</string>
+    <string name="fare_label_commuter_out">%1$s අමතර (%2$.1f කි.මී.)</string>
+    <string name="fare_label_through">%1$s අඛණ්ඩ</string>
+    <string name="fare_label_commuter_through">%1$s අඛණ්ඩ (අවසරපත)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f කි.මී.)</string>
+
+    <string name="cd_back">ආපසු</string>
+    <string name="commuter_back_label">මගී අවසරපත් වෙත ආපසු</string>
+    <string name="commuter_pick_from">අවසරපත: පිටත්වීම තෝරන්න</string>
+    <string name="commuter_pick_to">අවසරපත: පැමිණීම තෝරන්න</string>
+    <string name="commuter_pick_via">අවසරපත: අතරමැදි ස්ථානය තෝරන්න</string>
+    <string name="commuter_sheet_title">මගී අවසරපත්</string>
+    <string name="btn_close">වසන්න</string>
+    <string name="commuter_sheet_desc">ආවරණය වන කොටස් ¥0 ලෙස ගණනය කෙරේ (අවසරපතෙන් පිටත කොටස් සඳහා පමණක් ගාස්තු අය කෙරේ).</string>
+    <string name="commuter_empty">තවම මගී අවසරපත් ලියාපදිංචි කර නැත. පහතින් එක් කරන්න.</string>
+    <string name="commuter_registered_count">ලියාපදිංචි අවසරපත් (%1$d)</string>
+    <string name="commuter_add_title">නව මගී අවසරපතක් එක් කරන්න</string>
+    <string name="commuter_from_label">සිට</string>
+    <string name="commuter_to_label">දක්වා</string>
+    <string name="commuter_via_label">හරහා %1$d</string>
+    <string name="commuter_add_via">අතරමැදි ස්ථානයක් එක් කරන්න (විකල්ප)</string>
+    <string name="commuter_via_summary">හරහා: %1$s</string>
+    <string name="commuter_no_candidates">තෝරාගත් අතරමැදි ස්ථාන හරහා ගමන් කරන මාර්ගයක් හමු නොවීය.</string>
+    <string name="commuter_select_station">ස්ථානයක් තෝරන්න</string>
+    <string name="commuter_same_station_error">කරුණාකර වෙනස් ස්ථාන තෝරන්න.</string>
+    <string name="commuter_select_route">අවසරපත් මාර්ගය තෝරන්න</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f කි.මී. · ~%3$d මිනි</string>
+    <string name="commuter_add_button">මෙම මගී අවසරපත ලියාපදිංචි කරන්න</string>
+    <string name="cd_delete">මකන්න</string>
+    <string name="status_commuter_added">මගී අවසරපත එක් කරන ලදී (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">මගී අවසරපත ඉවත් කරන ලදී.</string>
+
+    <string name="settings_sheet_title">සැකසුම්, දැන්වීම් ඉවත් කිරීම සහ භාෂාව</string>
+    <string name="remove_ads_banner_cta">දැන්වීම් ඉවත් කරන්න</string>
+    <string name="remove_ads_title">දැන්වීම් ඉවත් කරන්න (එක් වරක් මිලදී ගැනීම)</string>
+    <string name="remove_ads_desc">යෙදුම තුළ ඇති සියලුම බැනර් දැන්වීම් ස්ථිරවම ඉවත් කිරීමට එක් වරක් ගෙවන්න.</string>
+    <string name="remove_ads_buy_btn">දැන්වීම් ඉවත් කරන්න (%1$s)</string>
+    <string name="remove_ads_restore_btn">මිලදී ගැනීම් ප්‍රතිස්ථාපනය කරන්න</string>
+    <string name="remove_ads_active_badge">දැන්වීම් රහිතව සක්‍රීයයි</string>
+    <string name="remove_ads_pending_note">ගෙවීම අපේක්ෂිතයි. තහවුරු කළ පසු දැන්වීම් ස්වයංක්‍රීයව සැඟවෙනු ඇත.</string>
+    <string name="remove_ads_offline_note">නොබැඳි ප්‍රකාරය: දේශීය හැඹිලියෙන් දැන්වීම් රහිත තත්ත්වය පවත්වා ගනී.</string>
+
+    <string name="billing_status_purchased">ස්තුතියි! දැන්වීම් දැන් ඉවත් කර ඇත.</string>
+    <string name="billing_status_restored">මිලදී ගැනීම් සමමුහුර්ත කරන ලදී (දැන්වීම් රහිතව සක්‍රීයයි).</string>
+    <string name="billing_status_not_found">සක්‍රීය මිලදී ගැනීම් කිසිවක් හමු නොවීය.</string>
+    <string name="billing_status_pending">ගෙවීම තහවුරු කිරීම අපේක්ෂිතයි.</string>
+    <string name="billing_status_canceled">මිලදී ගැනීම අවලංගු කරන ලදී.</string>
+    <string name="billing_status_failed">මිලදී ගැනීම අසාර්ථක විය (%1$s). ඔබගේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+
+    <string name="language_section_title">භාෂාව</string>
+    <string name="language_system_default">පද්ධතිය</string>
+    <string name="language_more_btn">සියලුම භාෂා</string>
+    <string name="language_picker_title">යෙදුම් භාෂාව තෝරන්න</string>
+    <string name="language_search_placeholder">භාෂාව සොයන්න…</string>
+    <string name="legal_section_title">පෞද්ගලිකත්වය සහ නෛතික</string>
+    <string name="btn_privacy_policy">පෞද්ගලිකත්ව ප්‍රතිපත්තිය</string>
+    <string name="btn_tokushoho">නෛතික දැන්වීම (ජපානය)</string>
+    <string name="btn_ad_privacy_options">දැන්වීම් පෞද්ගලිකත්ව සැකසුම්</string>
+    <string name="data_source_attribution">දත්ත මූලාශ්‍රය: MLIT ජාතික භූමි සංඛ්‍යාත්මක තොරතුරු (දුම්රිය N02 සහ පරිපාලන ප්‍රදේශ N03), CC BY 4.0 යටතේ සකසන ලදී, ODPT සහ Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">ලාභදායීම</string>
+    <string name="sort_tab_fastest">වේගවත්ම</string>
+    <string name="sort_tab_easiest">මාරුවීම්</string>
+    <string name="btn_back_to_route_list">මාර්ග වෙත ආපසු</string>
+    <string name="results_candidate_count">මාර්ග %1$d</string>
+    <string name="results_time_estimate_short">ඇස්ත. වේලාවන්</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">මාරු %1$d</string>
+    <string name="route_list_walk_short">පයින්</string>
+    <string name="route_list_surcharge_tag">සීඝ්‍ර ගාස්තුව</string>
+    <string name="cd_sort_by">%1$s අනුව පෙළගස්වන්න</string>
+    <string name="cd_route_list_item">විකල්පය %1$d, %2$s සිට %3$s, %4$d මිනි, %5$s, මාරුවීම් %6$d, විස්තර බලන්න</string>
+</resources>

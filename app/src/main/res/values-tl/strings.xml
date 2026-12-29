@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Libreng Pase ng Toei</string>
+    <string name="header_badge_standard">Karaniwang Pamasahe</string>
+    <string name="header_subtitle">Libreng Pase ng Toei (¥0) + Pase ng Mananakay + JR / Metro / Pribadong Tren</string>
+    <string name="cd_settings_billing">Mga Pagtatakda, Alisin ang Patalastas at Wika</string>
+
+    <string name="loading_transit_data">Ikinakarga ang datos ng biyahe…</string>
+    <string name="error_load_data">Nabigong ikarga ang datos ng biyahe: %1$s</string>
+    <string name="empty_same_station">Mangyaring pumili ng magkaibang estasyon ng pag-alis at pagdating.</string>
+    <string name="empty_no_routes">Walang natagpuang tugmang ruta.</string>
+
+    <string name="label_from">Mula sa</string>
+    <string name="label_to">Patungo sa</string>
+    <string name="label_via">Dadaan sa %1$d</string>
+    <string name="via_summary_prefix">Dadaan sa</string>
+    <string name="via_summary_format">%1$s → (Dadaan sa: %2$s) → %3$s</string>
+    <string name="btn_add_via">Magdagdag ng dadaanan</string>
+    <string name="picker_via_title">Pumili ng Dadaanan na Estasyon</string>
+    <string name="cd_remove_via">Alisin ang dadaanan na estasyon</string>
+    <string name="via_error_max_limit">Maaari kang magdagdag ng hanggang %1$d dadaanan na estasyon.</string>
+    <string name="via_error_same_endpoint">Hindi maaaring idagdag bilang dadaanan ang estasyon ng pag-alis o pagdating.</string>
+    <string name="btn_back_to_search">Bumalik sa paghahanap</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Alis</string>
+    <string name="results_meta_time_arr_suffix">Dating</string>
+    <string name="btn_swap">Pagpalitin</string>
+    <string name="cd_search_station">Maghanap ng estasyon</string>
+    <string name="cd_select_time">Pumili ng oras</string>
+    <string name="time_mode_departure">Pag-alis</string>
+    <string name="time_mode_arrival">Pagdating</string>
+    <string name="btn_now">Ngayon</string>
+
+    <string name="pass_mode_label">Uri ng Pase</string>
+    <string name="pass_mode_toei">Pase ng Toei (¥0)</string>
+    <string name="pass_mode_none">Walang Pase</string>
+    <string name="option_accessible_transfer">Maluwag na Paglipat</string>
+    <string name="option_toei_bus">Bus ng Toei</string>
+    <string name="btn_search_routes">Maghanap ng Ruta</string>
+
+    <string name="commuter_none">Itakda ang Pase ng Mananakay (Wala)</string>
+    <string name="commuter_multi">Pase ng Mananakay (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Pase ng Mananakay (%1$d nakahinto)</string>
+    <string name="commuter_single">Pase ng Mananakay (%1$s↔%2$s)</string>
+    <string name="commuter_count">Pase ng Mananakay (%1$d)</string>
+    <string name="commuter_register">Idagdag</string>
+    <string name="commuter_settings">Baguhin</string>
+
+    <string name="presets_title">Mga Sikat at Kamakailang Ruta (Pindutin para Maghanap)</string>
+    <string name="btn_clear_history">Burahin</string>
+    <string name="picker_from_title">Pumili ng Estasyon ng Pag-alis</string>
+    <string name="picker_to_title">Pumili ng Estasyon ng Pagdating</string>
+
+    <string name="station_search_placeholder">Maghanap ayon sa estasyon, bigkas, o lugar</string>
+    <string name="cd_clear">Burahin</string>
+    <string name="station_not_found">Walang natagpuang tugmang estasyon</string>
+
+    <string name="route_tab_title">Ruta %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Tantya</string>
+    <string name="tab_express_surcharge_suffix"> · Hiwalay ang ekspres</string>
+    <string name="fare_headline_approx_and_surcharge">May tantiyang pamasahe · Hiwalay ang dagdag-bayad sa Shinkansen</string>
+    <string name="fare_headline_approx_only">May kasamang tantiyang pamasahe</string>
+    <string name="fare_headline_surcharge_only">Batayang pamasahe lamang (hiwalay ang dagdag-bayad sa Shinkansen)</string>
+    <string name="fare_notice_approx">Ang mga bahaging may markang \"Tantiyang Pamasahe\" ay nagpapakita ng sangguniang pamasahe batay sa karaniwang talaan ng layo o hindi suportadong dagdag-bayad at eksepsiyon. Maaaring mag-iba ang aktwal na pamasahe.</string>
+    <string name="fare_notice_shinkansen">Batayang pamasahe lamang ang ipinapakita para sa Shinkansen. Hiwalay na binabayaran ang dagdag-bayad sa ekspres (nakalaan o malayang upuan).</string>
+    <string name="route_time_notice">Ang oras ng pag-alis/pagdating at tagal ng biyahe ay karaniwang tantiya lamang at maaaring mag-iba sa totoong talaorasan.</string>
+    <string name="segment_badge_approx">Tantiyang Pamasahe</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Hiwalay ang dagdag-bayad</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Tuloy-tuloy</string>
+    <string name="route_summary_short">%1$d min · %2$d lipat</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Sakay %1$d min</string>
+    <string name="transfer_count_margin">Paglipat %1$d (%2$d min bawat isa)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Palugit sa paglipat ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d hinto</string>
+    <string name="cd_segment_stops_expand">Ipakita ang %1$d hinto (%2$d sa pagitan)</string>
+    <string name="cd_segment_stops_collapse">Itago ang %1$d hinto (%2$d sa pagitan)</string>
+    <string name="segment_direct">Diretso (1 bahagi)</string>
+
+    <string name="mode_badge_cheapest">Mura</string>
+    <string name="mode_badge_fastest">Mabilis</string>
+    <string name="mode_badge_easiest">Madali</string>
+    <string name="mode_badge_balanced">Karaniwan</string>
+    <string name="mode_label_cheapest">Pinakamura (Unahin ang mga Linya ng Pase)</string>
+    <string name="mode_label_fastest">Pinakamabilis (Pinakamaikling Oras ng Biyahe)</string>
+    <string name="mode_label_easiest">Pinakakaunting Paglipat</string>
+    <string name="mode_label_balanced">Balanse sa Oras at Pamasahe</string>
+
+    <string name="fare_label_toei_free">Libreng Pase ng Toei</string>
+    <string name="fare_label_commuter">Pase ng Mananakay</string>
+    <string name="fare_label_commuter_out">%1$s Labas ng Sakop (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Tuloy-tuloy</string>
+    <string name="fare_label_commuter_through">%1$s Tuloy-tuloy (Pase)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Bumalik</string>
+    <string name="commuter_back_label">Bumalik sa Pase ng Mananakay</string>
+    <string name="commuter_pick_from">Pase: Piliin ang Pag-alis</string>
+    <string name="commuter_pick_to">Pase: Piliin ang Pagdating</string>
+    <string name="commuter_pick_via">Pase: Piliin ang Dadaanan</string>
+    <string name="commuter_sheet_title">Mga Pase ng Mananakay</string>
+    <string name="btn_close">Isara</string>
+    <string name="commuter_sheet_desc">Ang mga sakop na bahagi ay kinakalkula bilang ¥0 (ang mga bahagi lamang sa labas ng pase ang sinisingil).</string>
+    <string name="commuter_empty">Wala pang nakatalang pase ng mananakay. Magdagdag sa ibaba.</string>
+    <string name="commuter_registered_count">Mga Nakatalang Pase (%1$d)</string>
+    <string name="commuter_add_title">Magdagdag ng Bagong Pase ng Mananakay</string>
+    <string name="commuter_from_label">Mula sa</string>
+    <string name="commuter_to_label">Patungo sa</string>
+    <string name="commuter_via_label">Dadaan sa %1$d</string>
+    <string name="commuter_add_via">Magdagdag ng dadaanan (opsyonal)</string>
+    <string name="commuter_via_summary">Dadaan sa: %1$s</string>
+    <string name="commuter_no_candidates">Walang natagpuang rutang dumadaan sa napiling mga estasyon.</string>
+    <string name="commuter_select_station">Pumili ng estasyon</string>
+    <string name="commuter_same_station_error">Mangyaring pumili ng magkaibang mga estasyon.</string>
+    <string name="commuter_select_route">Piliin ang Ruta ng Pase</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Itala ang Pase na Ito</string>
+    <string name="cd_delete">Tanggalin</string>
+    <string name="status_commuter_added">Naidagdag ang pase ng mananakay (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Natanggal ang pase ng mananakay.</string>
+
+    <string name="settings_sheet_title">Mga Pagtatakda, Alisin ang Patalastas at Wika</string>
+    <string name="remove_ads_banner_cta">Alisin ang Patalastas</string>
+    <string name="remove_ads_title">Alisin ang mga Patalastas (Isang Beses na Bayad)</string>
+    <string name="remove_ads_desc">Magbayad nang isang beses upang tuluyang alisin ang lahat ng panandang patalastas sa loob ng aplikasyon.</string>
+    <string name="remove_ads_buy_btn">Alisin ang Patalastas (%1$s)</string>
+    <string name="remove_ads_restore_btn">Ibalik ang mga Binili</string>
+    <string name="remove_ads_active_badge">Aktibo ang Walang Patalastas</string>
+    <string name="remove_ads_pending_note">Nakabinbin ang bayad. Kusang itatago ang mga patalastas kapag nakumpirma na.</string>
+    <string name="remove_ads_offline_note">Walang internet: pinapanatili ang estadong walang patalastas mula sa lokal na imbakan.</string>
+
+    <string name="billing_status_purchased">Salamat! Naalis na ang mga patalastas.</string>
+    <string name="billing_status_restored">Naitugma ang mga binili (aktibo ang Walang Patalastas).</string>
+    <string name="billing_status_not_found">Walang natagpuang aktibong binili.</string>
+    <string name="billing_status_pending">Naghihintay ng kumpirmasyon ng bayad.</string>
+    <string name="billing_status_canceled">Kinansela ang pagbili.</string>
+    <string name="billing_status_failed">Nabigo ang pagbili (%1$s). Suriin ang iyong koneksyon at subukang muli.</string>
+
+    <string name="language_section_title">Wika</string>
+    <string name="language_system_default">Sistema</string>
+    <string name="language_more_btn">Lahat ng wika</string>
+    <string name="language_picker_title">Piliin ang Wika ng Aplikasyon</string>
+    <string name="language_search_placeholder">Maghanap ng wika…</string>
+    <string name="legal_section_title">Pagkapribado at Batas</string>
+    <string name="btn_privacy_policy">Patakaran sa Pagkapribado</string>
+    <string name="btn_tokushoho">Abisong Legal (Japan)</string>
+    <string name="btn_ad_privacy_options">Mga Pagtatakda sa Pagkapribado ng Patalastas</string>
+    <string name="data_source_attribution">Pinagmulan ng datos: MLIT Pambansang Impormasyong Numerikal ng Lupa (Riles N02 at Mga Lugar Administratibo N03), pinroseso sa ilalim ng CC BY 4.0, ODPT, at Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Pinakamura</string>
+    <string name="sort_tab_fastest">Pinakamabilis</string>
+    <string name="sort_tab_easiest">Paglipat</string>
+    <string name="btn_back_to_route_list">Bumalik sa mga ruta</string>
+    <string name="results_candidate_count">%1$d ruta</string>
+    <string name="results_time_estimate_short">Tantiyang oras</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d lipat</string>
+    <string name="route_list_walk_short">Lakad</string>
+    <string name="route_list_surcharge_tag">Bayad sa ekspres</string>
+    <string name="cd_sort_by">Ayusin ayon sa %1$s</string>
+    <string name="cd_route_list_item">Pagpipilian %1$d, %2$s hanggang %3$s, %4$d min, %5$s, %6$d paglipat, tingnan ang detalye</string>
+</resources>

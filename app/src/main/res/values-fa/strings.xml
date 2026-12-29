@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">کارت رایگان توئی</string>
+    <string name="header_badge_standard">کرایه عادی</string>
+    <string name="header_subtitle">کارت رایگان توئی (۰ ین) + کارت تردد + قطارهای JR، مترو و خطوط خصوصی</string>
+    <string name="cd_settings_billing">تنظیمات، حذف تبلیغات و زبان</string>
+
+    <string name="loading_transit_data">در حال بارگذاری داده‌های حمل‌ونقل…</string>
+    <string name="error_load_data">بارگذاری داده‌های حمل‌ونقل ناموفق بود: %1$s</string>
+    <string name="empty_same_station">لطفاً ایستگاه‌های مبدأ و مقصد متفاوتی را انتخاب کنید.</string>
+    <string name="empty_no_routes">هیچ مسیر مطابقی پیدا نشد.</string>
+
+    <string name="label_from">مبدأ</string>
+    <string name="label_to">مقصد</string>
+    <string name="label_via">از طریق %1$d</string>
+    <string name="via_summary_prefix">از طریق</string>
+    <string name="via_summary_format">%1$s ← (از طریق: %2$s) ← %3$s</string>
+    <string name="btn_add_via">افزودن ایستگاه میانی</string>
+    <string name="picker_via_title">انتخاب ایستگاه میانی</string>
+    <string name="cd_remove_via">حذف ایستگاه میانی</string>
+    <string name="via_error_max_limit">می‌توانید حداکثر %1$d ایستگاه میانی اضافه کنید.</string>
+    <string name="via_error_same_endpoint">ایستگاه مبدأ یا مقصد را نمی‌توان به عنوان ایستگاه میانی اضافه کرد.</string>
+    <string name="btn_back_to_search">بازگشت به جستجو</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">حرکت</string>
+    <string name="results_meta_time_arr_suffix">ورود</string>
+    <string name="btn_swap">جابه‌جایی</string>
+    <string name="cd_search_station">جستجوی ایستگاه</string>
+    <string name="cd_select_time">انتخاب زمان</string>
+    <string name="time_mode_departure">حرکت</string>
+    <string name="time_mode_arrival">ورود</string>
+    <string name="btn_now">اکنون</string>
+
+    <string name="pass_mode_label">حالت بلیت</string>
+    <string name="pass_mode_toei">کارت توئی (۰ ین)</string>
+    <string name="pass_mode_none">بدون کارت</string>
+    <string name="option_accessible_transfer">تعویض خط آسان</string>
+    <string name="option_toei_bus">اتوبوس توئی</string>
+    <string name="btn_search_routes">جستجوی مسیرها</string>
+
+    <string name="commuter_none">تنظیم کارت تردد (ثبت نشده)</string>
+    <string name="commuter_multi">کارت تردد (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">کارت تردد (%1$d متوقف شده)</string>
+    <string name="commuter_single">کارت تردد (%1$s↔%2$s)</string>
+    <string name="commuter_count">کارت تردد (%1$d)</string>
+    <string name="commuter_register">افزودن</string>
+    <string name="commuter_settings">ویرایش</string>
+
+    <string name="presets_title">مسیرهای پرکاربرد و اخیر (برای جستجو لمس کنید)</string>
+    <string name="btn_clear_history">پاک کردن</string>
+    <string name="picker_from_title">انتخاب ایستگاه مبدأ</string>
+    <string name="picker_to_title">انتخاب ایستگاه مقصد</string>
+
+    <string name="station_search_placeholder">جستجو بر اساس نام ایستگاه، تلفظ یا منطقه</string>
+    <string name="cd_clear">پاک کردن</string>
+    <string name="station_not_found">ایستگاه مطابقی یافت نشد</string>
+
+    <string name="route_tab_title">مسیر %1$d</string>
+    <string name="fare_yen">%1$d ین</string>
+    <string name="fare_yen_approx">~%1$d ین</string>
+    <string name="tab_approx_tag">تقریبی</string>
+    <string name="tab_express_surcharge_suffix"> · هزینه قطار سریع جداگانه</string>
+    <string name="fare_headline_approx_and_surcharge">شامل کرایه تقریبی · هزینه اضافی شینکانسن جداگانه محاسبه می‌شود</string>
+    <string name="fare_headline_approx_only">کرایه تقریبی در این مبلغ لحاظ شده است</string>
+    <string name="fare_headline_surcharge_only">فقط کرایه پایه نمایش داده می‌شود (هزینه شینکانسن جداگانه است)</string>
+    <string name="fare_notice_approx">بخش‌های دارای برچسب \"کرایه تقریبی\" بر اساس جدول‌های مسافت استاندارد یا موارد ویژه پشتیبانی‌نشده محاسبه شده‌اند و ممکن است با کرایه واقعی تفاوت داشته باشند.</string>
+    <string name="fare_notice_shinkansen">مبالغ شینکانسن فقط کرایه پایه را نشان می‌دهند و هزینه بلیت قطار سریع (صندلی رزروشده یا آزاد) جداگانه دریافت می‌شود.</string>
+    <string name="route_time_notice">زمان‌های حرکت و ورود و مدت سفر برآورد استاندارد هستند و ممکن است با برنامه زمانی واقعی تفاوت داشته باشند.</string>
+    <string name="segment_badge_approx">کرایه تقریبی</string>
+    <string name="segment_badge_shinkansen_surcharge">شینکانسن · هزینه اضافی جداگانه</string>
+    <string name="fare_free">۰ ین</string>
+    <string name="fare_through">پیوسته</string>
+    <string name="route_summary_short">%1$d د · %2$d تعویض</string>
+    <string name="route_depart_arrive">%1$s ← %2$s</string>
+    <string name="minutes_short">%1$d د</string>
+    <string name="ride_minutes">زمان سفر %1$d دقیقه</string>
+    <string name="transfer_count_margin">%1$d تعویض خط (%2$d دقیقه برای هر کدام)</string>
+    <string name="distance_km">%1$.1f کیلومتر</string>
+    <string name="transfer_wait_minutes">زمان تقریبی تعویض خط ~%1$d دقیقه</string>
+    <string name="segment_ride_km">%1$d دقیقه (%2$.1f کیلومتر)</string>
+    <string name="segment_stops_short">%1$d ایستگاه</string>
+    <string name="cd_segment_stops_expand">نمایش %1$d ایستگاه (%2$d ایستگاه میانی)</string>
+    <string name="cd_segment_stops_collapse">پنهان کردن %1$d ایستگاه (%2$d ایستگاه میانی)</string>
+    <string name="segment_direct">مستقیم (۱ ایستگاه)</string>
+
+    <string name="mode_badge_cheapest">ارزان</string>
+    <string name="mode_badge_fastest">سریع</string>
+    <string name="mode_badge_easiest">راحت</string>
+    <string name="mode_badge_balanced">متعادل</string>
+    <string name="mode_label_cheapest">ارزان‌ترین (اولویت با خطوط رایگان کارت)</string>
+    <string name="mode_label_fastest">سریع‌ترین (کوتاه‌ترین زمان سفر)</string>
+    <string name="mode_label_easiest">کمترین تعویض خط</string>
+    <string name="mode_label_balanced">تعادل زمان و کرایه</string>
+
+    <string name="fare_label_toei_free">کارت رایگان توئی</string>
+    <string name="fare_label_commuter">کارت تردد</string>
+    <string name="fare_label_commuter_out">%1$s خارج از مسیر کارت (%2$.1f کیلومتر)</string>
+    <string name="fare_label_through">%1$s مسیر پیوسته</string>
+    <string name="fare_label_commuter_through">%1$s مسیر پیوسته (کارت تردد)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f کیلومتر)</string>
+
+    <string name="cd_back">بازگشت</string>
+    <string name="commuter_back_label">بازگشت به کارت‌های تردد</string>
+    <string name="commuter_pick_from">کارت تردد: انتخاب مبدأ</string>
+    <string name="commuter_pick_to">کارت تردد: انتخاب مقصد</string>
+    <string name="commuter_pick_via">کارت تردد: انتخاب ایستگاه میانی</string>
+    <string name="commuter_sheet_title">کارت‌های تردد</string>
+    <string name="btn_close">بستن</string>
+    <string name="commuter_sheet_desc">بخش‌های تحت پوشش با کرایه ۰ ین محاسبه می‌شوند و فقط کرایه بخش‌های خارج از محدوده کارت دریافت می‌شود.</string>
+    <string name="commuter_empty">هنوز هیچ کارت ترددی ثبت نشده است. از بخش پایین یکی اضافه کنید.</string>
+    <string name="commuter_registered_count">کارت‌های ثبت‌شده (%1$d)</string>
+    <string name="commuter_add_title">افزودن کارت تردد جدید</string>
+    <string name="commuter_from_label">مبدأ</string>
+    <string name="commuter_to_label">مقصد</string>
+    <string name="commuter_via_label">از طریق %1$d</string>
+    <string name="commuter_add_via">افزودن ایستگاه میانی (اختیاری)</string>
+    <string name="commuter_via_summary">از طریق: %1$s</string>
+    <string name="commuter_no_candidates">هیچ مسیری که از ایستگاه‌های میانی انتخاب‌شده عبور کند پیدا نشد.</string>
+    <string name="commuter_select_station">یک ایستگاه انتخاب کنید</string>
+    <string name="commuter_same_station_error">لطفاً ایستگاه‌های متفاوتی انتخاب کنید.</string>
+    <string name="commuter_select_route">انتخاب مسیر کارت تردد</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f کیلومتر · ~%3$d دقیقه</string>
+    <string name="commuter_add_button">ثبت این کارت تردد</string>
+    <string name="cd_delete">حذف</string>
+    <string name="status_commuter_added">کارت تردد اضافه شد (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">کارت تردد حذف شد.</string>
+
+    <string name="settings_sheet_title">تنظیمات، حذف تبلیغات و زبان</string>
+    <string name="remove_ads_banner_cta">حذف تبلیغات</string>
+    <string name="remove_ads_title">حذف تبلیغات (خرید یک‌باره)</string>
+    <string name="remove_ads_desc">با یک بار پرداخت، تمام تبلیغات بنری داخل برنامه را برای همیشه حذف کنید.</string>
+    <string name="remove_ads_buy_btn">حذف تبلیغات (%1$s)</string>
+    <string name="remove_ads_restore_btn">بازیابی خریدها</string>
+    <string name="remove_ads_active_badge">حالت بدون تبلیغات فعال است</string>
+    <string name="remove_ads_pending_note">پرداخت در انتظار تأیید است. پس از تأیید، تبلیغات به طور خودکار پنهان می‌شوند.</string>
+    <string name="remove_ads_offline_note">حالت آفلاین: وضعیت بدون تبلیغات از حافظه داخلی دستگاه حفظ می‌شود.</string>
+
+    <string name="billing_status_purchased">سپاسگزاریم! تبلیغات اکنون حذف شده‌اند.</string>
+    <string name="billing_status_restored">خریدها همگام‌سازی شدند (حالت بدون تبلیغات فعال است).</string>
+    <string name="billing_status_not_found">هیچ خرید فعالی پیدا نشد.</string>
+    <string name="billing_status_pending">پرداخت در انتظار تأیید است.</string>
+    <string name="billing_status_canceled">خرید لغو شد.</string>
+    <string name="billing_status_failed">خرید ناموفق بود (%1$s). لطفاً اتصال اینترنت را بررسی کرده و دوباره تلاش کنید.</string>
+
+    <string name="language_section_title">زبان</string>
+    <string name="language_system_default">پیش‌فرض سیستم</string>
+    <string name="language_more_btn">همه زبان‌ها</string>
+    <string name="language_picker_title">انتخاب زبان برنامه</string>
+    <string name="language_search_placeholder">جستجوی زبان…</string>
+    <string name="legal_section_title">حریم خصوصی و موارد حقوقی</string>
+    <string name="btn_privacy_policy">سیاست حفظ حریم خصوصی</string>
+    <string name="btn_tokushoho">اطلاعیه حقوقی (ژاپن)</string>
+    <string name="btn_ad_privacy_options">تنظیمات حریم خصوصی تبلیغات</string>
+    <string name="data_source_attribution">منبع داده‌ها: اطلاعات ملی اراضی وزارت زمین، زیرساخت، حمل‌ونقل و گردشگری ژاپن (داده‌های راه‌آهن N02 و مناطق اداری N03) پردازش‌شده تحت مجوز CC BY 4.0، به همراه ODPT و Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">ارزان‌ترین</string>
+    <string name="sort_tab_fastest">سریع‌ترین</string>
+    <string name="sort_tab_easiest">تعویض خط</string>
+    <string name="btn_back_to_route_list">بازگشت به فهرست مسیرها</string>
+    <string name="results_candidate_count">%1$d مسیر</string>
+    <string name="results_time_estimate_short">زمان‌های تقریبی</string>
+    <string name="route_list_time_range">%1$s ← %2$s</string>
+    <string name="route_list_transfer_count">%1$d تعویض</string>
+    <string name="route_list_walk_short">پیاده‌روی</string>
+    <string name="route_list_surcharge_tag">هزینه سریع</string>
+    <string name="cd_sort_by">مرتب‌سازی بر اساس %1$s</string>
+    <string name="cd_route_list_item">گزینه %1$d، از %2$s به %3$s، %4$d دقیقه، %5$s، %6$d تعویض خط، مشاهده جزئیات</string>
+</resources>

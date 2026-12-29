@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei tasuta pilet</string>
+    <string name="header_badge_standard">Tavapiletihind</string>
+    <string name="header_subtitle">Toei tasuta pilet (¥0) + perioodipilet + JR / Metro / eraraudteed</string>
+    <string name="cd_settings_billing">Seaded, reklaamide eemaldamine ja keel</string>
+
+    <string name="loading_transit_data">Transpordiandmete laadimine…</string>
+    <string name="error_load_data">Transpordiandmete laadimine ebaõnnestus: %1$s</string>
+    <string name="empty_same_station">Palun valige erinev lähte- ja sihtjaam.</string>
+    <string name="empty_no_routes">Sobivaid marsruute ei leitud.</string>
+
+    <string name="label_from">Lähtekoht</string>
+    <string name="label_to">Sihtkoht</string>
+    <string name="label_via">Kaudu %1$d</string>
+    <string name="via_summary_prefix">Kaudu</string>
+    <string name="via_summary_format">%1$s → (Kaudu: %2$s) → %3$s</string>
+    <string name="btn_add_via">Lisa vahejaam</string>
+    <string name="picker_via_title">Vali vahejaam</string>
+    <string name="cd_remove_via">Eemalda vahejaam</string>
+    <string name="via_error_max_limit">Saate lisada kuni %1$d vahejaama.</string>
+    <string name="via_error_same_endpoint">Lähte- või sihtjaama ei saa lisada vahejaamana.</string>
+    <string name="btn_back_to_search">Tagasi otsingusse</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Väljumine</string>
+    <string name="results_meta_time_arr_suffix">Saabumine</string>
+    <string name="btn_swap">Vaheta</string>
+    <string name="cd_search_station">Otsi jaama</string>
+    <string name="cd_select_time">Vali aeg</string>
+    <string name="time_mode_departure">Väljumine</string>
+    <string name="time_mode_arrival">Saabumine</string>
+    <string name="btn_now">Praegu</string>
+
+    <string name="pass_mode_label">Piletirežiim</string>
+    <string name="pass_mode_toei">Toei pilet (¥0)</string>
+    <string name="pass_mode_none">Ilma piletita</string>
+    <string name="option_accessible_transfer">Mugav ümberistumine</string>
+    <string name="option_toei_bus">Toei buss</string>
+    <string name="btn_search_routes">Otsi marsruute</string>
+
+    <string name="commuter_none">Määra perioodipilet (puudub)</string>
+    <string name="commuter_multi">Perioodipilet (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Perioodipilet (%1$d peatatud)</string>
+    <string name="commuter_single">Perioodipilet (%1$s↔%2$s)</string>
+    <string name="commuter_count">Perioodipilet (%1$d)</string>
+    <string name="commuter_register">Lisa</string>
+    <string name="commuter_settings">Muuda</string>
+
+    <string name="presets_title">Populaarsed ja hiljutised marsruudid (puudutage otsinguks)</string>
+    <string name="btn_clear_history">Tühjenda</string>
+    <string name="picker_from_title">Vali lähtejaam</string>
+    <string name="picker_to_title">Vali sihtjaam</string>
+
+    <string name="station_search_placeholder">Otsi jaama, lugemise või piirkonna järgi</string>
+    <string name="cd_clear">Tühjenda</string>
+    <string name="station_not_found">Sobivaid jaamu ei leitud</string>
+
+    <string name="route_tab_title">Marsruut %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Hinnang.</string>
+    <string name="tab_express_surcharge_suffix"> · Kiirrongi lisatasu</string>
+    <string name="fare_headline_approx_and_surcharge">Sisaldab hinnangulist hinda · Shinkanseni lisatasu eraldi</string>
+    <string name="fare_headline_approx_only">Sisaldab hinnangulist piletihinda</string>
+    <string name="fare_headline_surcharge_only">Ainult põhihind (Shinkanseni lisatasu eraldi)</string>
+    <string name="fare_notice_approx">Märkega \"Hinnang. hind\" lõigud näitavad standardsetel kaugusetabelitel või toetamata lisatasudel/eranditel põhinevat orienteeruvat hinda. Tegelik hind võib erineda.</string>
+    <string name="fare_notice_shinkansen">Shinkanseni summad näitavad ainult põhipiletit. Kiirrongi lisatasu (reserveeritud või reserveerimata istekoht) tuleb maksta eraldi.</string>
+    <string name="route_time_notice">Väljumis-/saabumisajad ja sõidu kestus on standardhinnangud ning võivad tegelikest sõiduplaanidest erineda.</string>
+    <string name="segment_badge_approx">Hinnang. hind</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Lisatasu eraldi</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Läbiv hind</string>
+    <string name="route_summary_short">%1$d min · %2$d ümb.</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="ride_minutes">Sõit %1$d min</string>
+    <string name="transfer_count_margin">Ümberistumisi %1$d (%2$d min/tk)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Ümberistumisaeg ~%1$d min</string>
+    <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d peatust</string>
+    <string name="cd_segment_stops_expand">Kuva %1$d peatust (%2$d vahepeatust)</string>
+    <string name="cd_segment_stops_collapse">Peida %1$d peatust (%2$d vahepeatust)</string>
+    <string name="segment_direct">Otse (1 peatus)</string>
+
+    <string name="mode_badge_cheapest">Odav</string>
+    <string name="mode_badge_fastest">Kiire</string>
+    <string name="mode_badge_easiest">Lihtne</string>
+    <string name="mode_badge_balanced">Tavap.</string>
+    <string name="mode_label_cheapest">Odavaim (eelista piletiliine)</string>
+    <string name="mode_label_fastest">Kiireim (lühim sõiduaeg)</string>
+    <string name="mode_label_easiest">Vähim ümberistumisi</string>
+    <string name="mode_label_balanced">Tasakaalustatud aeg ja hind</string>
+
+    <string name="fare_label_toei_free">Toei tasuta pilet</string>
+    <string name="fare_label_commuter">Perioodipilet</string>
+    <string name="fare_label_commuter_out">%1$s lisalõik (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s läbiv</string>
+    <string name="fare_label_commuter_through">%1$s läbiv (pilet)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Tagasi</string>
+    <string name="commuter_back_label">Tagasi perioodipiletite juurde</string>
+    <string name="commuter_pick_from">Pilet: vali lähtejaam</string>
+    <string name="commuter_pick_to">Pilet: vali sihtjaam</string>
+    <string name="commuter_pick_via">Pilet: vali vahejaam</string>
+    <string name="commuter_sheet_title">Perioodipiletid</string>
+    <string name="btn_close">Sulge</string>
+    <string name="commuter_sheet_desc">Kaetud lõigud arvestatakse hinnaga ¥0 (tasuda tuleb ainult piletiväliste lõikude eest).</string>
+    <string name="commuter_empty">Ühtegi perioodipiletit pole veel lisatud. Lisage allpool.</string>
+    <string name="commuter_registered_count">Lisatud piletid (%1$d)</string>
+    <string name="commuter_add_title">Lisa uus perioodipilet</string>
+    <string name="commuter_from_label">Lähtekoht</string>
+    <string name="commuter_to_label">Sihtkoht</string>
+    <string name="commuter_via_label">Kaudu %1$d</string>
+    <string name="commuter_add_via">Lisa vahejaam (valikuline)</string>
+    <string name="commuter_via_summary">Kaudu: %1$s</string>
+    <string name="commuter_no_candidates">Valitud vahejaamu läbivat marsruuti ei leitud.</string>
+    <string name="commuter_select_station">Valige jaam</string>
+    <string name="commuter_same_station_error">Palun valige erinevad jaamad.</string>
+    <string name="commuter_select_route">Valige pileti marsruut</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d min</string>
+    <string name="commuter_add_button">Salvesta see perioodipilet</string>
+    <string name="cd_delete">Kustuta</string>
+    <string name="status_commuter_added">Perioodipilet lisatud (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Perioodipilet eemaldatud.</string>
+
+    <string name="settings_sheet_title">Seaded, reklaamide eemaldamine ja keel</string>
+    <string name="remove_ads_banner_cta">Eemalda reklaamid</string>
+    <string name="remove_ads_title">Eemalda reklaamid (ühekordne ost)</string>
+    <string name="remove_ads_desc">Makske üks kord, et eemaldada jäädavalt kõik rakendusesisesed ribareklaamid.</string>
+    <string name="remove_ads_buy_btn">Eemalda reklaamid (%1$s)</string>
+    <string name="remove_ads_restore_btn">Taasta ostud</string>
+    <string name="remove_ads_active_badge">Reklaamivaba olek aktiivne</string>
+    <string name="remove_ads_pending_note">Makse on ootel. Reklaamid peidetakse automaatselt pärast kinnitamist.</string>
+    <string name="remove_ads_offline_note">Võrguühenduseta režiim: reklaamivaba olek säilitatakse kohalikust vahemälust.</string>
+
+    <string name="billing_status_purchased">Aitäh! Reklaamid on nüüd eemaldatud.</string>
+    <string name="billing_status_restored">Ostud sünkroonitud (reklaamivaba olek aktiivne).</string>
+    <string name="billing_status_not_found">Aktiivseid oste ei leitud.</string>
+    <string name="billing_status_pending">Makse ootab kinnitamist.</string>
+    <string name="billing_status_canceled">Ost tühistati.</string>
+    <string name="billing_status_failed">Ost ebaõnnestus (%1$s). Kontrollige ühendust ja proovige uuesti.</string>
+
+    <string name="language_section_title">Keel</string>
+    <string name="language_system_default">Süsteemi keel</string>
+    <string name="language_more_btn">Kõik keeled</string>
+    <string name="language_picker_title">Valige rakenduse keel</string>
+    <string name="language_search_placeholder">Otsi keelt…</string>
+    <string name="legal_section_title">Privaatsus ja õiguslik teave</string>
+    <string name="btn_privacy_policy">Privaatsuspoliitika</string>
+    <string name="btn_tokushoho">Õiguslik teave (Jaapan)</string>
+    <string name="btn_ad_privacy_options">Reklaamide privaatsusseaded</string>
+    <string name="data_source_attribution">Andmeallikad: MLIT riiklik geoinfo (raudtee N02 ja halduspiirkonnad N03), töödeldud litsentsi CC BY 4.0 alusel, ODPT ja Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Odavaim</string>
+    <string name="sort_tab_fastest">Kiireim</string>
+    <string name="sort_tab_easiest">Ümberist.</string>
+    <string name="btn_back_to_route_list">Tagasi marsruutide juurde</string>
+    <string name="results_candidate_count">%1$d marsruuti</string>
+    <string name="results_time_estimate_short">Hinnang. ajad</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d ümb.</string>
+    <string name="route_list_walk_short">Jalgsi</string>
+    <string name="route_list_surcharge_tag">Kiirlisatasu</string>
+    <string name="cd_sort_by">Sordi: %1$s</string>
+    <string name="cd_route_list_item">Valik %1$d, %2$s kuni %3$s, %4$d min, %5$s, %6$d ümberistumist, vaata üksikasju</string>
+</resources>

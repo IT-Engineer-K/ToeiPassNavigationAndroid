@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Tiket Gratis Toei</string>
+    <string name="header_badge_standard">Tarif Normal</string>
+    <string name="header_subtitle">Tiket Gratis Toei (¥0) + Tiket Komuter + JR / Metro / Kereta Swasta</string>
+    <string name="cd_settings_billing">Pengaturan, Hapus Iklan &amp; Bahasa</string>
+
+    <string name="loading_transit_data">Memuat data rute…</string>
+    <string name="error_load_data">Gagal memuat data rute: %1$s</string>
+    <string name="empty_same_station">Pilih stasiun keberangkatan dan tujuan yang berbeda.</string>
+    <string name="empty_no_routes">Rute yang sesuai tidak ditemukan.</string>
+
+    <string name="label_from">Dari</string>
+    <string name="label_to">Ke</string>
+    <string name="label_via">Lewat %1$d</string>
+    <string name="via_summary_prefix">Lewat</string>
+    <string name="via_summary_format">%1$s → (Lewat: %2$s) → %3$s</string>
+    <string name="btn_add_via">Tambah stasiun singgah</string>
+    <string name="picker_via_title">Pilih Stasiun Singgah</string>
+    <string name="cd_remove_via">Hapus stasiun singgah</string>
+    <string name="via_error_max_limit">Anda dapat menambahkan maksimal %1$d stasiun singgah.</string>
+    <string name="via_error_same_endpoint">Stasiun asal atau tujuan tidak dapat dijadikan stasiun singgah.</string>
+    <string name="btn_back_to_search">Kembali ke pencarian</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Brkt</string>
+    <string name="results_meta_time_arr_suffix">Tiba</string>
+    <string name="btn_swap">Tukar</string>
+    <string name="cd_search_station">Cari stasiun</string>
+    <string name="cd_select_time">Pilih waktu</string>
+    <string name="time_mode_departure">Berangkat</string>
+    <string name="time_mode_arrival">Tiba</string>
+    <string name="btn_now">Sekarang</string>
+
+    <string name="pass_mode_label">Mode Tiket</string>
+    <string name="pass_mode_toei">Tiket Toei (¥0)</string>
+    <string name="pass_mode_none">Tanpa Tiket</string>
+    <string name="option_accessible_transfer">Transit Lebih Longgar</string>
+    <string name="option_toei_bus">Bus Toei</string>
+    <string name="btn_search_routes">Cari Rute</string>
+
+    <string name="commuter_none">Atur Tiket Komuter (Kosong)</string>
+    <string name="commuter_multi">Tiket Komuter (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Tiket Komuter (%1$d dijeda)</string>
+    <string name="commuter_single">Tiket Komuter (%1$s↔%2$s)</string>
+    <string name="commuter_count">Tiket Komuter (%1$d)</string>
+    <string name="commuter_register">Tambah</string>
+    <string name="commuter_settings">Ubah</string>
+
+    <string name="presets_title">Rute Populer &amp; Riwayat (Ketuk untuk Cari)</string>
+    <string name="btn_clear_history">Hapus</string>
+    <string name="picker_from_title">Pilih Stasiun Berangkat</string>
+    <string name="picker_to_title">Pilih Stasiun Tujuan</string>
+
+    <string name="station_search_placeholder">Cari nama stasiun, pelafalan, atau area</string>
+    <string name="cd_clear">Hapus</string>
+    <string name="station_not_found">Stasiun tidak ditemukan</string>
+
+    <string name="route_tab_title">Rute %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Est.</string>
+    <string name="tab_express_surcharge_suffix"> · Ekspres terpisah</string>
+    <string name="fare_headline_approx_and_surcharge">Termasuk tarif perkiraan · Biaya Shinkansen terpisah</string>
+    <string name="fare_headline_approx_only">Termasuk tarif perkiraan</string>
+    <string name="fare_headline_surcharge_only">Hanya tarif dasar (biaya ekspres Shinkansen terpisah)</string>
+    <string name="fare_notice_approx">Segmen bertanda \"Tarif Perkiraan\" menampilkan tarif acuan berdasarkan tabel jarak standar atau tambahan/pengecualian yang belum didukung. Tarif aktual dapat berbeda.</string>
+    <string name="fare_notice_shinkansen">Nominal Shinkansen hanya mencakup tarif dasar. Biaya tambahan ekspres (kursi reservasi atau non-reservasi) dibayar terpisah.</string>
+    <string name="route_time_notice">Waktu berangkat/tiba dan durasi perjalanan adalah perkiraan standar dan dapat berbeda dari jadwal resmi.</string>
+    <string name="segment_badge_approx">Tarif Perkiraan</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Biaya ekspres terpisah</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Tarif Gabungan</string>
+    <string name="route_summary_short">%1$d mnt · %2$d transit</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d mnt</string>
+    <string name="ride_minutes">Perjalanan %1$d mnt</string>
+    <string name="transfer_count_margin">Transit %1$d kali (%2$d mnt/kali)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Jeda transit ~%1$d mnt</string>
+    <string name="segment_ride_km">%1$d mnt (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d stasiun</string>
+    <string name="cd_segment_stops_expand">Tampilkan %1$d stasiun (%2$d stasiun antara)</string>
+    <string name="cd_segment_stops_collapse">Sembunyikan %1$d stasiun (%2$d stasiun antara)</string>
+    <string name="segment_direct">Langsung (1 segmen)</string>
+
+    <string name="mode_badge_cheapest">Hemat</string>
+    <string name="mode_badge_fastest">Cepat</string>
+    <string name="mode_badge_easiest">Mudah</string>
+    <string name="mode_badge_balanced">Standar</string>
+    <string name="mode_label_cheapest">Termurah (Utamakan Jalur Gratis)</string>
+    <string name="mode_label_fastest">Tercepat (Waktu Tempuh Tersingkat)</string>
+    <string name="mode_label_easiest">Paling Sedikit Transit</string>
+    <string name="mode_label_balanced">Seimbang Waktu &amp; Tarif</string>
+
+    <string name="fare_label_toei_free">Tiket Gratis Toei</string>
+    <string name="fare_label_commuter">Tiket Komuter</string>
+    <string name="fare_label_commuter_out">%1$s Di Luar Area (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Tarif Gabungan</string>
+    <string name="fare_label_commuter_through">%1$s Tarif Gabungan (Komuter)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Kembali</string>
+    <string name="commuter_back_label">Kembali ke Tiket Komuter</string>
+    <string name="commuter_pick_from">Tiket: Pilih Stasiun Berangkat</string>
+    <string name="commuter_pick_to">Tiket: Pilih Stasiun Tujuan</string>
+    <string name="commuter_pick_via">Tiket: Pilih Stasiun Singgah</string>
+    <string name="commuter_sheet_title">Tiket Komuter</string>
+    <string name="btn_close">Tutup</string>
+    <string name="commuter_sheet_desc">Rute dalam cakupan tiket dihitung ¥0 (hanya segmen di luar cakupan tiket yang dikenakan biaya).</string>
+    <string name="commuter_empty">Belum ada tiket komuter yang terdaftar. Tambahkan di bawah ini.</string>
+    <string name="commuter_registered_count">Tiket Terdaftar (%1$d)</string>
+    <string name="commuter_add_title">Tambah Tiket Komuter Baru</string>
+    <string name="commuter_from_label">Dari</string>
+    <string name="commuter_to_label">Ke</string>
+    <string name="commuter_via_label">Lewat %1$d</string>
+    <string name="commuter_add_via">Tambah stasiun singgah (opsional)</string>
+    <string name="commuter_via_summary">Lewat: %1$s</string>
+    <string name="commuter_no_candidates">Tidak ada rute yang melewati stasiun singgah pilihan Anda.</string>
+    <string name="commuter_select_station">Pilih stasiun</string>
+    <string name="commuter_same_station_error">Pilih stasiun yang berbeda.</string>
+    <string name="commuter_select_route">Pilih Rute Tiket Komuter</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d mnt</string>
+    <string name="commuter_add_button">Simpan Tiket Komuter Ini</string>
+    <string name="cd_delete">Hapus</string>
+    <string name="status_commuter_added">Tiket komuter ditambahkan (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Tiket komuter dihapus.</string>
+
+    <string name="settings_sheet_title">Pengaturan, Hapus Iklan &amp; Bahasa</string>
+    <string name="remove_ads_banner_cta">Hapus Iklan</string>
+    <string name="remove_ads_title">Hapus Iklan (Sekali Bayar)</string>
+    <string name="remove_ads_desc">Bayar sekali untuk menghilangkan seluruh iklan spanduk di dalam aplikasi secara permanen.</string>
+    <string name="remove_ads_buy_btn">Hapus Iklan (%1$s)</string>
+    <string name="remove_ads_restore_btn">Pulihkan Pembelian</string>
+    <string name="remove_ads_active_badge">Mode Bebas Iklan Aktif</string>
+    <string name="remove_ads_pending_note">Pembayaran tertunda. Iklan akan otomatis disembunyikan setelah pembayaran terkonfirmasi.</string>
+    <string name="remove_ads_offline_note">Mode luring: status bebas iklan dipertahankan dari cache perangkat.</string>
+
+    <string name="billing_status_purchased">Terima kasih! Iklan kini telah dihapus.</string>
+    <string name="billing_status_restored">Pembelian disinkronkan (Bebas Iklan aktif).</string>
+    <string name="billing_status_not_found">Tidak ditemukan pembelian aktif.</string>
+    <string name="billing_status_pending">Pembayaran menunggu konfirmasi.</string>
+    <string name="billing_status_canceled">Pembelian dibatalkan.</string>
+    <string name="billing_status_failed">Pembelian gagal (%1$s). Periksa koneksi Anda dan coba lagi.</string>
+
+    <string name="language_section_title">Bahasa</string>
+    <string name="language_system_default">Sistem</string>
+    <string name="language_more_btn">Semua bahasa</string>
+    <string name="language_picker_title">Pilih Bahasa Aplikasi</string>
+    <string name="language_search_placeholder">Cari bahasa…</string>
+    <string name="legal_section_title">Privasi &amp; Hukum</string>
+    <string name="btn_privacy_policy">Kebijakan Privasi</string>
+    <string name="btn_tokushoho">Pemberitahuan Hukum (Jepang)</string>
+    <string name="btn_ad_privacy_options">Pengaturan Privasi Iklan</string>
+    <string name="data_source_attribution">Sumber data: Informasi Numerik Lahan Nasional MLIT (Kereta N02 &amp; Wilayah Administratif N03), diolah dengan lisensi CC BY 4.0, ODPT, dan Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Termurah</string>
+    <string name="sort_tab_fastest">Tercepat</string>
+    <string name="sort_tab_easiest">Transit</string>
+    <string name="btn_back_to_route_list">Kembali ke daftar</string>
+    <string name="results_candidate_count">%1$d rute</string>
+    <string name="results_time_estimate_short">Perkiraan waktu</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d transit</string>
+    <string name="route_list_walk_short">Jalan kaki</string>
+    <string name="route_list_surcharge_tag">Biaya ekspres</string>
+    <string name="cd_sort_by">Urutkan berdasarkan %1$s</string>
+    <string name="cd_route_list_item">Opsi %1$d, %2$s ke %3$s, %4$d menit, %5$s, %6$d transit, lihat detail</string>
+</resources>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">សំបុត្រឥតគិតថ្លៃ Toei</string>
+    <string name="header_badge_standard">តម្លៃសំបុត្រធម្មតា</string>
+    <string name="header_subtitle">សំបុត្រឥតគិតថ្លៃ Toei (¥0) + សំបុត្រប្រចាំខែ + JR / Metro / រថភ្លើងឯកជន</string>
+    <string name="cd_settings_billing">ការកំណត់ លុបពាណិជ្ជកម្ម និងភាសា</string>
+
+    <string name="loading_transit_data">កំពុងផ្ទុកទិន្នន័យផ្លូវរថភ្លើង…</string>
+    <string name="error_load_data">បរាជ័យក្នុងការផ្ទុកទិន្នន័យផ្លូវរថភ្លើង៖ %1$s</string>
+    <string name="empty_same_station">សូមជ្រើសរើសស្ថានីយចេញដំណើរ និងស្ថានីយគោលដៅផ្សេងគ្នា។</string>
+    <string name="empty_no_routes">រកមិនឃើញផ្លូវដែលត្រូវគ្នាទេ។</string>
+
+    <string name="label_from">ចេញពី</string>
+    <string name="label_to">ទៅកាន់</string>
+    <string name="label_via">ឆ្លងកាត់ %1$d</string>
+    <string name="via_summary_prefix">ឆ្លងកាត់</string>
+    <string name="via_summary_format">%1$s → (ឆ្លងកាត់៖ %2$s) → %3$s</string>
+    <string name="btn_add_via">បន្ថែមស្ថានីយឆ្លងកាត់</string>
+    <string name="picker_via_title">ជ្រើសរើសស្ថានីយឆ្លងកាត់</string>
+    <string name="cd_remove_via">លុបស្ថានីយឆ្លងកាត់</string>
+    <string name="via_error_max_limit">អ្នកអាចបន្ថែមស្ថានីយឆ្លងកាត់បានរហូតដល់ %1$d កន្លែង។</string>
+    <string name="via_error_same_endpoint">មិនអាចបន្ថែមស្ថានីយចេញដំណើរ ឬគោលដៅជាស្ថានីយឆ្លងកាត់បានទេ។</string>
+    <string name="btn_back_to_search">ត្រឡប់ទៅការស្វែងរក</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">ចេញ</string>
+    <string name="results_meta_time_arr_suffix">ដល់</string>
+    <string name="btn_swap">ប្តូរទិស</string>
+    <string name="cd_search_station">ស្វែងរកស្ថានីយ</string>
+    <string name="cd_select_time">ជ្រើសរើសម៉ោង</string>
+    <string name="time_mode_departure">ចេញដំណើរ</string>
+    <string name="time_mode_arrival">មកដល់</string>
+    <string name="btn_now">ឥឡូវនេះ</string>
+
+    <string name="pass_mode_label">របៀបសំបុត្រ</string>
+    <string name="pass_mode_toei">សំបុត្រ Toei (¥0)</string>
+    <string name="pass_mode_none">គ្មានសំបុត្រ</string>
+    <string name="option_accessible_transfer">ប្តូររថភ្លើងបន្ថែមម៉ោង</string>
+    <string name="option_toei_bus">ឡានក្រុង Toei</string>
+    <string name="btn_search_routes">ស្វែងរកផ្លូវ</string>
+
+    <string name="commuter_none">កំណត់សំបុត្រប្រចាំខែ (មិនទាន់មាន)</string>
+    <string name="commuter_multi">សំបុត្រប្រចាំខែ (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">សំបុត្រប្រចាំខែ (ផ្អាក %1$d)</string>
+    <string name="commuter_single">សំបុត្រប្រចាំខែ (%1$s↔%2$s)</string>
+    <string name="commuter_count">សំបុត្រប្រចាំខែ (%1$d)</string>
+    <string name="commuter_register">បន្ថែម</string>
+    <string name="commuter_settings">កែសម្រួល</string>
+
+    <string name="presets_title">ផ្លូវពេញនិយម និងថ្មីៗ (ប៉ះដើម្បីស្វែងរក)</string>
+    <string name="btn_clear_history">សម្អាត</string>
+    <string name="picker_from_title">ជ្រើសរើសស្ថានីយចេញដំណើរ</string>
+    <string name="picker_to_title">ជ្រើសរើសស្ថានីយគោលដៅ</string>
+
+    <string name="station_search_placeholder">ស្វែងរកតាមឈ្មោះស្ថានីយ សូរសព្ទ ឬតំបន់</string>
+    <string name="cd_clear">សម្អាត</string>
+    <string name="station_not_found">រកមិនឃើញស្ថានីយដែលត្រូវគ្នាទេ</string>
+
+    <string name="route_tab_title">ផ្លូវ %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">ប៉ាន់ស្មាន</string>
+    <string name="tab_express_surcharge_suffix"> · រថភ្លើងលឿនបង់បន្ថែម</string>
+    <string name="fare_headline_approx_and_surcharge">រួមបញ្ចូលតម្លៃប៉ាន់ស្មាន · ថ្លៃបន្ថែម Shinkansen បង់ផ្សេង</string>
+    <string name="fare_headline_approx_only">រួមបញ្ចូលតម្លៃសំបុត្រប៉ាន់ស្មាន</string>
+    <string name="fare_headline_surcharge_only">តម្លៃសំបុត្រមូលដ្ឋានប៉ុណ្ណោះ (ថ្លៃបន្ថែម Shinkansen បង់ផ្សេង)</string>
+    <string name="fare_notice_approx">កំណាត់ផ្លូវដែលសម្គាល់ថា \"តម្លៃប៉ាន់ស្មាន\" បង្ហាញតម្លៃយោងតាមតារាងចម្ងាយស្តង់ដារ ឬថ្លៃបន្ថែម/ករណីលើកលែងដែលមិនទាន់គាំទ្រ។ តម្លៃពិតប្រាកដអាចខុសគ្នា។</string>
+    <string name="fare_notice_shinkansen">ទឹកប្រាក់សម្រាប់ Shinkansen បង្ហាញតែតម្លៃសំបុត្រមូលដ្ឋានប៉ុណ្ណោះ។ ថ្លៃសេវារថភ្លើងលឿន (កៅអីកក់ទុក ឬកៅអីសេរី) ត្រូវបង់ដោយឡែក។</string>
+    <string name="route_time_notice">ម៉ោងចេញ/ដល់ និងរយៈពេលធ្វើដំណើរគឺជាការប៉ាន់ស្មានស្តង់ដារ ហើយអាចខុសពីតារាងម៉ោងពិតប្រាកដ។</string>
+    <string name="segment_badge_approx">តម្លៃប៉ាន់ស្មាន</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · ថ្លៃបន្ថែមផ្សេង</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">គិតជាប់គ្នា</string>
+    <string name="route_summary_short">%1$d នាទី · ប្តូរ %2$d ដង</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d នាទី</string>
+    <string name="ride_minutes">ជិះ %1$d នាទី</string>
+    <string name="transfer_count_margin">ប្តូររថភ្លើង %1$d ដង (ម្តង %2$d នាទី)</string>
+    <string name="distance_km">%1$.1f គ.ម.</string>
+    <string name="transfer_wait_minutes">ម៉ោងបម្រុងប្តូររថភ្លើង ~%1$d នាទី</string>
+    <string name="segment_ride_km">%1$d នាទី (%2$.1f គ.ម.)</string>
+    <string name="segment_stops_short">%1$d ស្ថានីយ</string>
+    <string name="cd_segment_stops_expand">បង្ហាញ %1$d ស្ថានីយ (%2$d កណ្តាល)</string>
+    <string name="cd_segment_stops_collapse">លាក់ %1$d ស្ថានីយ (%2$d កណ្តាល)</string>
+    <string name="segment_direct">ត្រង់ (១ កំណាត់)</string>
+
+    <string name="mode_badge_cheapest">ថោក</string>
+    <string name="mode_badge_fastest">លឿន</string>
+    <string name="mode_badge_easiest">ងាយ</string>
+    <string name="mode_badge_balanced">ស្តង់ដារ</string>
+    <string name="mode_label_cheapest">ថោកបំផុត (ផ្តល់អាទិភាពខ្សែសំបុត្រ)</string>
+    <string name="mode_label_fastest">លឿនបំផុត (រយៈពេលខ្លីបំផុត)</string>
+    <string name="mode_label_easiest">ប្តូររថភ្លើងតិចបំផុត</string>
+    <string name="mode_label_balanced">តុល្យភាពពេលវេលា និងតម្លៃ</string>
+
+    <string name="fare_label_toei_free">សំបុត្រឥតគិតថ្លៃ Toei</string>
+    <string name="fare_label_commuter">សំបុត្រប្រចាំខែ</string>
+    <string name="fare_label_commuter_out">%1$s ក្រៅដែន (%2$.1f គ.ម.)</string>
+    <string name="fare_label_through">%1$s គិតជាប់គ្នា</string>
+    <string name="fare_label_commuter_through">%1$s គិតជាប់គ្នា (សំបុត្រ)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f គ.ម.)</string>
+
+    <string name="cd_back">ថយក្រោយ</string>
+    <string name="commuter_back_label">ត្រឡប់ទៅសំបុត្រប្រចាំខែ</string>
+    <string name="commuter_pick_from">សំបុត្រ៖ ជ្រើសរើសស្ថានីយចេញ</string>
+    <string name="commuter_pick_to">សំបុត្រ៖ ជ្រើសរើសស្ថានីយដល់</string>
+    <string name="commuter_pick_via">សំបុត្រ៖ ជ្រើសរើសស្ថានីយឆ្លងកាត់</string>
+    <string name="commuter_sheet_title">សំបុត្រប្រចាំខែ</string>
+    <string name="btn_close">បិទ</string>
+    <string name="commuter_sheet_desc">ផ្នែកដែលគ្របដណ្តប់ត្រូវបានគណនាជា ¥0 (គិតថ្លៃតែកំណាត់ដែលហួសពីសំបុត្រប៉ុណ្ណោះ)។</string>
+    <string name="commuter_empty">មិនទាន់មានសំបុត្រប្រចាំខែចុះឈ្មោះនៅឡើយទេ។ បន្ថែមខាងក្រោម។</string>
+    <string name="commuter_registered_count">សំបុត្របានចុះឈ្មោះ (%1$d)</string>
+    <string name="commuter_add_title">បន្ថែមសំបុត្រប្រចាំខែថ្មី</string>
+    <string name="commuter_from_label">ចេញពី</string>
+    <string name="commuter_to_label">ទៅកាន់</string>
+    <string name="commuter_via_label">ឆ្លងកាត់ %1$d</string>
+    <string name="commuter_add_via">បន្ថែមស្ថានីយឆ្លងកាត់ (ជាជម្រើស)</string>
+    <string name="commuter_via_summary">ឆ្លងកាត់៖ %1$s</string>
+    <string name="commuter_no_candidates">រកមិនឃើញផ្លូវដែលឆ្លងកាត់ស្ថានីយដែលបានជ្រើសរើសទេ។</string>
+    <string name="commuter_select_station">ជ្រើសរើសស្ថានីយ</string>
+    <string name="commuter_same_station_error">សូមជ្រើសរើសស្ថានីយផ្សេងគ្នា។</string>
+    <string name="commuter_select_route">ជ្រើសរើសផ្លូវសំបុត្រ</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f គ.ម. · ~%3$d នាទី</string>
+    <string name="commuter_add_button">ចុះឈ្មោះសំបុត្រប្រចាំខែនេះ</string>
+    <string name="cd_delete">លុប</string>
+    <string name="status_commuter_added">បានបន្ថែមសំបុត្រប្រចាំខែ (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">បានលុបសំបុត្រប្រចាំខែ។</string>
+
+    <string name="settings_sheet_title">ការកំណត់ លុបពាណិជ្ជកម្ម និងភាសា</string>
+    <string name="remove_ads_banner_cta">លុបពាណិជ្ជកម្ម</string>
+    <string name="remove_ads_title">លុបពាណិជ្ជកម្ម (ទិញម្តង)</string>
+    <string name="remove_ads_desc">បង់ប្រាក់ម្តងដើម្បីលុបផ្ទាំងពាណិជ្ជកម្មទាំងអស់ក្នុងកម្មវិធីជាអចិន្ត្រៃយ៍។</string>
+    <string name="remove_ads_buy_btn">លុបពាណិជ្ជកម្ម (%1$s)</string>
+    <string name="remove_ads_restore_btn">ស្តារការទិញឡើងវិញ</string>
+    <string name="remove_ads_active_badge">គ្មានពាណិជ្ជកម្មកំពុងដំណើរការ</string>
+    <string name="remove_ads_pending_note">ការទូទាត់កំពុងរង់ចាំ។ ពាណិជ្ជកម្មនឹងត្រូវបានលាក់ដោយស្វ័យប្រវត្តិបន្ទាប់ពីបញ្ជាក់រួច។</string>
+    <string name="remove_ads_offline_note">របៀបក្រៅបណ្តាញ៖ រក្សាស្ថានភាពគ្មានពាណិជ្ជកម្មពីឃ្លាំងសម្ងាត់ក្នុងឧបករណ៍។</string>
+
+    <string name="billing_status_purchased">សូមអរគុណ! ពាណិជ្ជកម្មត្រូវបានលុបហើយ។</string>
+    <string name="billing_status_restored">បានធ្វើសមកាលកម្មការទិញ (គ្មានពាណិជ្ជកម្មសកម្ម)។</string>
+    <string name="billing_status_not_found">រកមិនឃើញការទិញដែលសកម្មទេ។</string>
+    <string name="billing_status_pending">ការទូទាត់កំពុងរង់ចាំការបញ្ជាក់។</string>
+    <string name="billing_status_canceled">ការទិញត្រូវបានបោះបង់។</string>
+    <string name="billing_status_failed">ការទិញបានបរាជ័យ (%1$s)។ សូមពិនិត្យការតភ្ជាប់របស់អ្នក រួចព្យាយាមម្តងទៀត។</string>
+
+    <string name="language_section_title">ភាសា</string>
+    <string name="language_system_default">តាមប្រព័ន្ធ</string>
+    <string name="language_more_btn">ភាសាទាំងអស់</string>
+    <string name="language_picker_title">ជ្រើសរើសភាសាកម្មវិធី</string>
+    <string name="language_search_placeholder">ស្វែងរកភាសា…</string>
+    <string name="legal_section_title">ឯកជនភាព និងច្បាប់</string>
+    <string name="btn_privacy_policy">គោលការណ៍ឯកជនភាព</string>
+    <string name="btn_tokushoho">សេចក្តីជូនដំណឹងផ្លូវច្បាប់ (ជប៉ុន)</string>
+    <string name="btn_ad_privacy_options">ការកំណត់ឯកជនភាពពាណិជ្ជកម្ម</string>
+    <string name="data_source_attribution">ប្រភពទិន្នន័យ៖ ព័ត៌មានលេខដីជាតិ MLIT (ផ្លូវដែក N02 និងតំបន់រដ្ឋបាល N03) កែច្នៃក្រោមអាជ្ញាបណ្ណ CC BY 4.0, ODPT និង Wikidata (CC0)។</string>
+
+    <string name="sort_tab_cheapest">ថោកបំផុត</string>
+    <string name="sort_tab_fastest">លឿនបំផុត</string>
+    <string name="sort_tab_easiest">ប្តូររថភ្លើង</string>
+    <string name="btn_back_to_route_list">ត្រឡប់ទៅបញ្ជីផ្លូវ</string>
+    <string name="results_candidate_count">%1$d ផ្លូវ</string>
+    <string name="results_time_estimate_short">ម៉ោងប៉ាន់ស្មាន</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">ប្តូរ %1$d ដង</string>
+    <string name="route_list_walk_short">ដើរ</string>
+    <string name="route_list_surcharge_tag">ថ្លៃរថភ្លើងលឿន</string>
+    <string name="cd_sort_by">តម្រៀបតាម %1$s</string>
+    <string name="cd_route_list_item">ជម្រើស %1$d, %2$s ទៅ %3$s, %4$d នាទី, %5$s, ប្តូរ %6$d ដង, មើលព័ត៌មានលម្អិត</string>
+</resources>

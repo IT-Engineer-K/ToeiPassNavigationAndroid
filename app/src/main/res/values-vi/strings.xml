@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Vé miễn phí Toei</string>
+    <string name="header_badge_standard">Giá vé thông thường</string>
+    <string name="header_subtitle">Vé miễn phí Toei (¥0) + Vé tháng + Chuyển tuyến JR / Metro / Đường sắt tư nhân</string>
+    <string name="cd_settings_billing">Cài đặt, Xóa quảng cáo &amp; Ngôn ngữ</string>
+
+    <string name="loading_transit_data">Đang tải dữ liệu giao thông…</string>
+    <string name="error_load_data">Không thể tải dữ liệu giao thông: %1$s</string>
+    <string name="empty_same_station">Vui lòng chọn ga khởi hành và ga đến khác nhau.</string>
+    <string name="empty_no_routes">Không tìm thấy lộ trình phù hợp.</string>
+
+    <string name="label_from">Ga đi</string>
+    <string name="label_to">Ga đến</string>
+    <string name="label_via">Qua %1$d</string>
+    <string name="via_summary_prefix">Qua</string>
+    <string name="via_summary_format">%1$s → (Qua: %2$s) → %3$s</string>
+    <string name="btn_add_via">Thêm ga trung chuyển</string>
+    <string name="picker_via_title">Chọn ga trung chuyển</string>
+    <string name="cd_remove_via">Xóa ga trung chuyển</string>
+    <string name="via_error_max_limit">Bạn có thể thêm tối đa %1$d ga trung chuyển.</string>
+    <string name="via_error_same_endpoint">Không thể thêm ga khởi hành hoặc ga đến làm ga trung chuyển.</string>
+    <string name="btn_back_to_search">Quay lại tìm kiếm</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">Đi</string>
+    <string name="results_meta_time_arr_suffix">Đến</string>
+    <string name="btn_swap">Đảo chiều</string>
+    <string name="cd_search_station">Tìm ga</string>
+    <string name="cd_select_time">Chọn giờ</string>
+    <string name="time_mode_departure">Khởi hành</string>
+    <string name="time_mode_arrival">Đến nơi</string>
+    <string name="btn_now">Hiện tại</string>
+
+    <string name="pass_mode_label">Chế độ vé</string>
+    <string name="pass_mode_toei">Vé Toei (¥0)</string>
+    <string name="pass_mode_none">Không dùng vé</string>
+    <string name="option_accessible_transfer">Chuyển tuyến thong thả</string>
+    <string name="option_toei_bus">Xe buýt Toei</string>
+    <string name="btn_search_routes">Tìm lộ trình</string>
+
+    <string name="commuter_none">Cài đặt vé tháng (Chưa có)</string>
+    <string name="commuter_multi">Vé tháng (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">Vé tháng (%1$d tạm dừng)</string>
+    <string name="commuter_single">Vé tháng (%1$s↔%2$s)</string>
+    <string name="commuter_count">Vé tháng (%1$d)</string>
+    <string name="commuter_register">Thêm</string>
+    <string name="commuter_settings">Sửa</string>
+
+    <string name="presets_title">Tuyến phổ biến &amp; gần đây (Chạm để tìm)</string>
+    <string name="btn_clear_history">Xóa</string>
+    <string name="picker_from_title">Chọn ga khởi hành</string>
+    <string name="picker_to_title">Chọn ga đến</string>
+
+    <string name="station_search_placeholder">Tìm theo tên ga, cách đọc hoặc khu vực</string>
+    <string name="cd_clear">Xóa</string>
+    <string name="station_not_found">Không tìm thấy ga phù hợp</string>
+
+    <string name="route_tab_title">Lộ trình %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">Ước tính</string>
+    <string name="tab_express_surcharge_suffix"> · Tốc hành tính riêng</string>
+    <string name="fare_headline_approx_and_surcharge">Bao gồm giá ước tính · Phụ phí Shinkansen tính riêng</string>
+    <string name="fare_headline_approx_only">Bao gồm giá vé ước tính</string>
+    <string name="fare_headline_surcharge_only">Chỉ gồm giá vé cơ bản (Phụ phí Shinkansen tính riêng)</string>
+    <string name="fare_notice_approx">Các chặng có nhãn \"Giá ước tính\" hiển thị giá vé tham khảo dựa trên bảng cự ly tiêu chuẩn hoặc các phụ phí và ngoại lệ chưa được hỗ trợ. Giá vé thực tế có thể khác.</string>
+    <string name="fare_notice_shinkansen">Số tiền hiển thị cho Shinkansen chỉ là giá vé cơ bản. Phụ phí tàu tốc hành (ghế đặt trước hoặc ghế tự do) cần thanh toán riêng.</string>
+    <string name="route_time_notice">Giờ khởi hành/đến nơi và thời gian di chuyển là ước tính tiêu chuẩn và có thể khác với lịch trình thực tế.</string>
+    <string name="segment_badge_approx">Giá ước tính</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · Phụ phí tính riêng</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">Tính liền chặng</string>
+    <string name="route_summary_short">%1$d phút · %2$d lần chuyển</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d phút</string>
+    <string name="ride_minutes">Đi tàu %1$d phút</string>
+    <string name="transfer_count_margin">Chuyển tuyến %1$d lần (mỗi lần %2$d phút)</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="transfer_wait_minutes">Thời gian chờ chuyển tuyến ~%1$d phút</string>
+    <string name="segment_ride_km">%1$d phút (%2$.1f km)</string>
+    <string name="segment_stops_short">%1$d ga</string>
+    <string name="cd_segment_stops_expand">Hiện %1$d ga (%2$d ga trung gian)</string>
+    <string name="cd_segment_stops_collapse">Ẩn %1$d ga (%2$d ga trung gian)</string>
+    <string name="segment_direct">Đi thẳng (1 chặng)</string>
+
+    <string name="mode_badge_cheapest">Rẻ</string>
+    <string name="mode_badge_fastest">Nhanh</string>
+    <string name="mode_badge_easiest">Dễ</string>
+    <string name="mode_badge_balanced">Chuẩn</string>
+    <string name="mode_label_cheapest">Rẻ nhất (Ưu tiên tuyến miễn phí)</string>
+    <string name="mode_label_fastest">Nhanh nhất (Thời gian ngắn nhất)</string>
+    <string name="mode_label_easiest">Ít chuyển tuyến nhất</string>
+    <string name="mode_label_balanced">Cân bằng thời gian &amp; giá vé</string>
+
+    <string name="fare_label_toei_free">Vé miễn phí Toei</string>
+    <string name="fare_label_commuter">Vé tháng</string>
+    <string name="fare_label_commuter_out">%1$s Ngoài phạm vi (%2$.1f km)</string>
+    <string name="fare_label_through">%1$s Tính liền chặng</string>
+    <string name="fare_label_commuter_through">%1$s Tính liền chặng (Vé tháng)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f km)</string>
+
+    <string name="cd_back">Quay lại</string>
+    <string name="commuter_back_label">Quay lại Vé tháng</string>
+    <string name="commuter_pick_from">Vé tháng: Chọn ga khởi hành</string>
+    <string name="commuter_pick_to">Vé tháng: Chọn ga đến</string>
+    <string name="commuter_pick_via">Vé tháng: Chọn ga trung chuyển</string>
+    <string name="commuter_sheet_title">Quản lý vé tháng</string>
+    <string name="btn_close">Đóng</string>
+    <string name="commuter_sheet_desc">Các đoạn nằm trong phạm vi vé tháng được tính ¥0 (chỉ tính tiền phần đi vượt ra ngoài phạm vi vé tháng).</string>
+    <string name="commuter_empty">Chưa có vé tháng nào được đăng ký. Thêm vé tháng ở bên dưới.</string>
+    <string name="commuter_registered_count">Vé tháng đã đăng ký (%1$d)</string>
+    <string name="commuter_add_title">Thêm vé tháng mới</string>
+    <string name="commuter_from_label">Ga đi</string>
+    <string name="commuter_to_label">Ga đến</string>
+    <string name="commuter_via_label">Qua %1$d</string>
+    <string name="commuter_add_via">Thêm ga trung chuyển (tùy chọn)</string>
+    <string name="commuter_via_summary">Qua: %1$s</string>
+    <string name="commuter_no_candidates">Không tìm thấy tuyến đường đi qua các ga trung chuyển đã chọn.</string>
+    <string name="commuter_select_station">Chọn một ga</string>
+    <string name="commuter_same_station_error">Vui lòng chọn các ga khác nhau.</string>
+    <string name="commuter_select_route">Chọn tuyến đường vé tháng</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f km · ~%3$d phút</string>
+    <string name="commuter_add_button">Đăng ký vé tháng này</string>
+    <string name="cd_delete">Xóa</string>
+    <string name="status_commuter_added">Đã thêm vé tháng (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">Đã xóa vé tháng.</string>
+
+    <string name="settings_sheet_title">Cài đặt, Xóa quảng cáo &amp; Ngôn ngữ</string>
+    <string name="remove_ads_banner_cta">Xóa quảng cáo</string>
+    <string name="remove_ads_title">Xóa quảng cáo (Mua một lần)</string>
+    <string name="remove_ads_desc">Thanh toán một lần để xóa vĩnh viễn mọi biểu ngữ quảng cáo trong ứng dụng.</string>
+    <string name="remove_ads_buy_btn">Xóa quảng cáo (%1$s)</string>
+    <string name="remove_ads_restore_btn">Khôi phục giao dịch</string>
+    <string name="remove_ads_active_badge">Đã bật chế độ không quảng cáo</string>
+    <string name="remove_ads_pending_note">Thanh toán đang chờ xử lý. Quảng cáo sẽ tự động ẩn sau khi được xác nhận.</string>
+    <string name="remove_ads_offline_note">Chế độ ngoại tuyến: duy trì trạng thái không quảng cáo từ bộ nhớ đệm cục bộ.</string>
+
+    <string name="billing_status_purchased">Cảm ơn bạn! Quảng cáo đã được xóa.</string>
+    <string name="billing_status_restored">Đã đồng bộ giao dịch mua (Đang tắt quảng cáo).</string>
+    <string name="billing_status_not_found">Không tìm thấy giao dịch mua hợp lệ nào.</string>
+    <string name="billing_status_pending">Thanh toán đang chờ xác nhận.</string>
+    <string name="billing_status_canceled">Đã hủy giao dịch mua.</string>
+    <string name="billing_status_failed">Giao dịch thất bại (%1$s). Vui lòng kiểm tra kết nối và thử lại.</string>
+
+    <string name="language_section_title">Ngôn ngữ</string>
+    <string name="language_system_default">Hệ thống</string>
+    <string name="language_more_btn">Tất cả ngôn ngữ</string>
+    <string name="language_picker_title">Chọn ngôn ngữ ứng dụng</string>
+    <string name="language_search_placeholder">Tìm kiếm ngôn ngữ…</string>
+    <string name="legal_section_title">Quyền riêng tư &amp; Pháp lý</string>
+    <string name="btn_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="btn_tokushoho">Thông báo pháp lý (Nhật Bản)</string>
+    <string name="btn_ad_privacy_options">Cài đặt quyền riêng tư quảng cáo</string>
+    <string name="data_source_attribution">Nguồn dữ liệu: Thông tin số đất đai quốc gia MLIT (Đường sắt N02 &amp; Khu vực hành chính N03), xử lý theo giấy phép CC BY 4.0, ODPT và Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">Rẻ nhất</string>
+    <string name="sort_tab_fastest">Nhanh nhất</string>
+    <string name="sort_tab_easiest">Ít chuyển</string>
+    <string name="btn_back_to_route_list">Về danh sách tuyến</string>
+    <string name="results_candidate_count">%1$d lộ trình</string>
+    <string name="results_time_estimate_short">Giờ ước tính</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d chuyển</string>
+    <string name="route_list_walk_short">Đi bộ</string>
+    <string name="route_list_surcharge_tag">Phụ phí tốc hành</string>
+    <string name="cd_sort_by">Sắp xếp theo %1$s</string>
+    <string name="cd_route_list_item">Phương án %1$d, %2$s đến %3$s, %4$d phút, %5$s, %6$d lần chuyển, xem chi tiết</string>
+</resources>

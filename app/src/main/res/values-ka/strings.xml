@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">Toei უფასო ბილეთი</string>
+    <string name="header_badge_standard">სტანდარტული ტარიფი</string>
+    <string name="header_subtitle">Toei უფასო ბილეთი (¥0) + აბონემენტი + JR / მეტრო / კერძო რკინიგზა</string>
+    <string name="cd_settings_billing">პარამეტრები, რეკლამის მოშორება და ენა</string>
+
+    <string name="loading_transit_data">ტრანსპორტის მონაცემები იტვირთება…</string>
+    <string name="error_load_data">ტრანსპორტის მონაცემების ჩატვირთვა ვერ მოხერხდა: %1$s</string>
+    <string name="empty_same_station">გთხოვთ აირჩიოთ განსხვავებული გამგზავრებისა და ჩასვლის სადგურები.</string>
+    <string name="empty_no_routes">შესაბამისი მარშრუტები ვერ მოიძებნა.</string>
+
+    <string name="label_from">საიდან</string>
+    <string name="label_to">სად</string>
+    <string name="label_via">გავლით %1$d</string>
+    <string name="via_summary_prefix">გავლით</string>
+    <string name="via_summary_format">%1$s → (გავლით: %2$s) → %3$s</string>
+    <string name="btn_add_via">შუალედური სადგურის დამატება</string>
+    <string name="picker_via_title">აირჩიეთ შუალედური სადგური</string>
+    <string name="cd_remove_via">შუალედური სადგურის წაშლა</string>
+    <string name="via_error_max_limit">შეგიძლიათ დაამატოთ მაქსიმუმ %1$d შუალედური სადგური.</string>
+    <string name="via_error_same_endpoint">გამგზავრების ან ჩასვლის სადგური შუალედურად ვერ დაემატება.</string>
+    <string name="btn_back_to_search">ძიებაზე დაბრუნება</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">გამგზ.</string>
+    <string name="results_meta_time_arr_suffix">ჩასვ.</string>
+    <string name="btn_swap">შეცვლა</string>
+    <string name="cd_search_station">სადგურის ძებნა</string>
+    <string name="cd_select_time">დროის არჩევა</string>
+    <string name="time_mode_departure">გამგზავრება</string>
+    <string name="time_mode_arrival">ჩასვლა</string>
+    <string name="btn_now">ახლა</string>
+
+    <string name="pass_mode_label">ბილეთის რეჟიმი</string>
+    <string name="pass_mode_toei">Toei ბილეთი (¥0)</string>
+    <string name="pass_mode_none">ბილეთის გარეშე</string>
+    <string name="option_accessible_transfer">კომფორტული გადაჯდომა</string>
+    <string name="option_toei_bus">Toei ავტობუსი</string>
+    <string name="btn_search_routes">მარშრუტების ძებნა</string>
+
+    <string name="commuter_none">აბონემენტის დაყენება (არ არის)</string>
+    <string name="commuter_multi">აბონემენტი (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">აბონემენტი (%1$d შეჩერებულია)</string>
+    <string name="commuter_single">აბონემენტი (%1$s↔%2$s)</string>
+    <string name="commuter_count">აბონემენტი (%1$d)</string>
+    <string name="commuter_register">დამატება</string>
+    <string name="commuter_settings">რედაქტირება</string>
+
+    <string name="presets_title">პოპულარული და ბოლო მარშრუტები (შეეხეთ საძიებლად)</string>
+    <string name="btn_clear_history">გასუფთავება</string>
+    <string name="picker_from_title">აირჩიეთ გამგზავრების სადგური</string>
+    <string name="picker_to_title">აირჩიეთ ჩასვლის სადგური</string>
+
+    <string name="station_search_placeholder">ძებნა სადგურით, წაკითხვით ან რაიონით</string>
+    <string name="cd_clear">გასუფთავება</string>
+    <string name="station_not_found">შესაბამისი სადგურები ვერ მოიძებნა</string>
+
+    <string name="route_tab_title">მარშრუტი %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">სავარ.</string>
+    <string name="tab_express_surcharge_suffix"> · ექსპრეს დანამატი ცალკე</string>
+    <string name="fare_headline_approx_and_surcharge">მოიცავს სავარ. ტარიფს · სინკანსენის დანამატი ცალკეა</string>
+    <string name="fare_headline_approx_only">მოიცავს სავარაუდო ტარიფს</string>
+    <string name="fare_headline_surcharge_only">მხოლოდ საბაზო ტარიფი (სინკანსენის დანამატი ცალკეა)</string>
+    <string name="fare_notice_approx">\"სავარ. ტარიფი\" ნიშნულის მქონე მონაკვეთები აჩვენებს საორიენტაციო ფასებს სტანდარტული მანძილის ცხრილების ან მხარდაუჭერელი დანამატების/გამონაკლისების მიხედვით. რეალური ტარიფი შესაძლოა განსხვავდებოდეს.</string>
+    <string name="fare_notice_shinkansen">სინკანსენის თანხები აჩვენებს მხოლოდ საბაზო ტარიფს. ექსპრეს დანამატი (დაჯავშნილი ან თავისუფალი ადგილი) ცალკე იხდება.</string>
+    <string name="route_time_notice">გამგზავრება/ჩასვლის დრო და მგზავრობის ხანგრძლივობა სტანდარტული შეფასებებია და შესაძლოა განსხვავდებოდეს რეალური განრიგისგან.</string>
+    <string name="segment_badge_approx">სავარ. ტარიფი</string>
+    <string name="segment_badge_shinkansen_surcharge">სინკანსენი · დანამატი ცალკე</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">გამჭოლი</string>
+    <string name="route_summary_short">%1$d წთ · %2$d გადაჯ.</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d წთ</string>
+    <string name="ride_minutes">მგზავრობა %1$d წთ</string>
+    <string name="transfer_count_margin">გადაჯდომა %1$d (თითო %2$d წთ)</string>
+    <string name="distance_km">%1$.1f კმ</string>
+    <string name="transfer_wait_minutes">გადაჯდომის მარაგი ~%1$d წთ</string>
+    <string name="segment_ride_km">%1$d წთ (%2$.1f კმ)</string>
+    <string name="segment_stops_short">%1$d გაჩ.</string>
+    <string name="cd_segment_stops_expand">აჩვენე %1$d გაჩერება (%2$d შუალედური)</string>
+    <string name="cd_segment_stops_collapse">დამალე %1$d გაჩერება (%2$d შუალედური)</string>
+    <string name="segment_direct">პირდაპირი (1 გაჩერება)</string>
+
+    <string name="mode_badge_cheapest">იაფი</string>
+    <string name="mode_badge_fastest">სწრაფი</string>
+    <string name="mode_badge_easiest">მარტივი</string>
+    <string name="mode_badge_balanced">სტანდ.</string>
+    <string name="mode_label_cheapest">ყველაზე იაფი (ბილეთის ხაზების პრიორიტეტი)</string>
+    <string name="mode_label_fastest">ყველაზე სწრაფი (უმცირესი დრო)</string>
+    <string name="mode_label_easiest">უმცირესი გადაჯდომა</string>
+    <string name="mode_label_balanced">დაბალანსებული დრო და ფასი</string>
+
+    <string name="fare_label_toei_free">Toei უფასო ბილეთი</string>
+    <string name="fare_label_commuter">აბონემენტი</string>
+    <string name="fare_label_commuter_out">%1$s დამატებითი (%2$.1f კმ)</string>
+    <string name="fare_label_through">%1$s გამჭოლი</string>
+    <string name="fare_label_commuter_through">%1$s გამჭოლი (აბონ.)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f კმ)</string>
+
+    <string name="cd_back">უკან</string>
+    <string name="commuter_back_label">აბონემენტებზე დაბრუნება</string>
+    <string name="commuter_pick_from">აბონემენტი: აირჩიეთ გამგზავრება</string>
+    <string name="commuter_pick_to">აბონემენტი: აირჩიეთ ჩასვლა</string>
+    <string name="commuter_pick_via">აბონემენტი: აირჩიეთ შუალედური</string>
+    <string name="commuter_sheet_title">აბონემენტები</string>
+    <string name="btn_close">დახურვა</string>
+    <string name="commuter_sheet_desc">დაფარული მონაკვეთები ითვლება ¥0-ად (ფასი ემატება მხოლოდ აბონემენტის გარეთ მდებარე მონაკვეთებს).</string>
+    <string name="commuter_empty">აბონემენტები ჯერ არ არის დამატებული. დაამატეთ ქვემოთ.</string>
+    <string name="commuter_registered_count">დარეგისტრირებული აბონემენტები (%1$d)</string>
+    <string name="commuter_add_title">ახალი აბონემენტის დამატება</string>
+    <string name="commuter_from_label">საიდან</string>
+    <string name="commuter_to_label">სად</string>
+    <string name="commuter_via_label">გავლით %1$d</string>
+    <string name="commuter_add_via">შუალედური სადგურის დამატება (არასავალდებულო)</string>
+    <string name="commuter_via_summary">გავლით: %1$s</string>
+    <string name="commuter_no_candidates">არჩეულ შუალედურ სადგურებზე გამავალი მარშრუტი ვერ მოიძებნა.</string>
+    <string name="commuter_select_station">აირჩიეთ სადგური</string>
+    <string name="commuter_same_station_error">გთხოვთ აირჩიოთ განსხვავებული სადგურები.</string>
+    <string name="commuter_select_route">აირჩიეთ აბონემენტის მარშრუტი</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f კმ · ~%3$d წთ</string>
+    <string name="commuter_add_button">ამ აბონემენტის რეგისტრაცია</string>
+    <string name="cd_delete">წაშლა</string>
+    <string name="status_commuter_added">აბონემენტი დაემატა (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">აბონემენტი წაიშალა.</string>
+
+    <string name="settings_sheet_title">პარამეტრები, რეკლამის მოშორება და ენა</string>
+    <string name="remove_ads_banner_cta">რეკლამის მოშორება</string>
+    <string name="remove_ads_title">რეკლამის მოშორება (ერთჯერადი შეძენა)</string>
+    <string name="remove_ads_desc">გადაიხადეთ ერთხელ, რომ სამუდამოდ მოაშოროთ ყველა ბანერული რეკლამა აპში.</string>
+    <string name="remove_ads_buy_btn">რეკლამის მოშორება (%1$s)</string>
+    <string name="remove_ads_restore_btn">შენაძენების აღდგენა</string>
+    <string name="remove_ads_active_badge">ურეკლამო რეჟიმი აქტიურია</string>
+    <string name="remove_ads_pending_note">გადახდა დადასტურებას ელოდება. დადასტურებისთანავე რეკლამები ავტომატურად დაიმალება.</string>
+    <string name="remove_ads_offline_note">ოფლაინ რეჟიმი: ურეკლამო სტატუსი ინახება ლოკალური ქეშიდან.</string>
+
+    <string name="billing_status_purchased">მადლობა! რეკლამები მოშორებულია.</string>
+    <string name="billing_status_restored">შენაძენები სინქრონიზებულია (ურეკლამო რეჟიმი აქტიურია).</string>
+    <string name="billing_status_not_found">აქტიური შენაძენები ვერ მოიძებნა.</string>
+    <string name="billing_status_pending">გადახდა ელოდება დადასტურებას.</string>
+    <string name="billing_status_canceled">შეძენა გაუქმდა.</string>
+    <string name="billing_status_failed">შეძენა ვერ შესრულდა (%1$s). შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+
+    <string name="language_section_title">ენა</string>
+    <string name="language_system_default">სისტემური</string>
+    <string name="language_more_btn">ყველა ენა</string>
+    <string name="language_picker_title">აირჩიეთ აპის ენა</string>
+    <string name="language_search_placeholder">ენის ძებნა…</string>
+    <string name="legal_section_title">კონფიდენციალურობა და სამართლებრივი ინფორმაცია</string>
+    <string name="btn_privacy_policy">კონფიდენციალურობის პოლიტიკა</string>
+    <string name="btn_tokushoho">სამართლებრივი შეტყობინება (იაპონია)</string>
+    <string name="btn_ad_privacy_options">რეკლამის კონფიდენციალურობის პარამეტრები</string>
+    <string name="data_source_attribution">მონაცემთა წყარო: MLIT ეროვნული მიწის ციფრული ინფორმაცია (რკინიგზა N02 და ადმინისტრაციული ტერიტორიები N03), დამუშავებული CC BY 4.0-ით, ODPT და Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">უიაფესი</string>
+    <string name="sort_tab_fastest">უსწრაფესი</string>
+    <string name="sort_tab_easiest">გადაჯდომები</string>
+    <string name="btn_back_to_route_list">მარშრუტებზე დაბრუნება</string>
+    <string name="results_candidate_count">%1$d მარშრუტი</string>
+    <string name="results_time_estimate_short">სავარ. დრო</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d გადაჯ.</string>
+    <string name="route_list_walk_short">ფეხით</string>
+    <string name="route_list_surcharge_tag">ექსპრეს საფ.</string>
+    <string name="cd_sort_by">დალაგება: %1$s</string>
+    <string name="cd_route_list_item">ვარიანტი %1$d, %2$s-დან %3$s-მდე, %4$d წთ, %5$s, %6$d გადაჯდომა, დეტალების ნახვა</string>
+</resources>

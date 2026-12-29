@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">ບັດຟຣີ Toei</string>
+    <string name="header_badge_standard">ຄ່າໂດຍສານປົກກະຕິ</string>
+    <string name="header_subtitle">ບັດຟຣີ Toei (¥0) + ບັດປະຈຳ + ຕໍ່ລົດ JR / Metro / ລົດໄຟເອກະຊົນ</string>
+    <string name="cd_settings_billing">ການຕັ້ງຄ່າ, ລຶບໂຄສະນາ ແລະ ພາສາ</string>
+
+    <string name="loading_transit_data">ກຳລັງໂຫຼດຂໍ້ມູນເສັ້ນທາງ…</string>
+    <string name="error_load_data">ໂຫຼດຂໍ້ມູນເສັ້ນທາງບໍ່ສຳເລັດ: %1$s</string>
+    <string name="empty_same_station">ກະລຸນາເລືອກສະຖານີຕົ້ນທາງ ແລະ ສະຖານີປາຍທາງທີ່ແຕກຕ່າງກັນ.</string>
+    <string name="empty_no_routes">ບໍ່ພົບເສັ້ນທາງທີ່ກົງກັນ.</string>
+
+    <string name="label_from">ຈາກ</string>
+    <string name="label_to">ເຖິງ</string>
+    <string name="label_via">ຜ່ານ %1$d</string>
+    <string name="via_summary_prefix">ຜ່ານ</string>
+    <string name="via_summary_format">%1$s → (ຜ່ານ: %2$s) → %3$s</string>
+    <string name="btn_add_via">ເພີ່ມສະຖານີຜ່ານ</string>
+    <string name="picker_via_title">ເລືອກສະຖານີຜ່ານ</string>
+    <string name="cd_remove_via">ລຶບສະຖານີຜ່ານ</string>
+    <string name="via_error_max_limit">ທ່ານສາມາດເພີ່ມສະຖານີຜ່ານໄດ້ສູງສຸດ %1$d ສະຖານີ.</string>
+    <string name="via_error_same_endpoint">ບໍ່ສາມາດເພີ່ມສະຖານີຕົ້ນທາງ ຫຼື ປາຍທາງເປັນສະຖານີຜ່ານໄດ້.</string>
+    <string name="btn_back_to_search">ກັບໄປໜ້າຄົ້ນຫາ</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">ອອກ</string>
+    <string name="results_meta_time_arr_suffix">ຮອດ</string>
+    <string name="btn_swap">ສະຫຼັບ</string>
+    <string name="cd_search_station">ຄົ້ນຫາສະຖານີ</string>
+    <string name="cd_select_time">ເລືອກເວລາ</string>
+    <string name="time_mode_departure">ເວລາອອກ</string>
+    <string name="time_mode_arrival">ເວລາຮອດ</string>
+    <string name="btn_now">ຕອນນີ້</string>
+
+    <string name="pass_mode_label">ໂໝດບັດໂດຍສານ</string>
+    <string name="pass_mode_toei">ບັດ Toei (¥0)</string>
+    <string name="pass_mode_none">ບໍ່ໃຊ້ບັດ</string>
+    <string name="option_accessible_transfer">ປ່ຽນຂະບວນແບບເພື່ອເວລາ</string>
+    <string name="option_toei_bus">ລົດເມ Toei</string>
+    <string name="btn_search_routes">ຄົ້ນຫາເສັ້ນທາງ</string>
+
+    <string name="commuter_none">ຕັ້ງຄ່າບັດປະຈຳ (ຍັງບໍ່ມີ)</string>
+    <string name="commuter_multi">ບັດປະຈຳ (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">ບັດປະຈຳ (ຢຸດຊົ່ວຄາວ %1$d)</string>
+    <string name="commuter_single">ບັດປະຈຳ (%1$s↔%2$s)</string>
+    <string name="commuter_count">ບັດປະຈຳ (%1$d)</string>
+    <string name="commuter_register">ເພີ່ມ</string>
+    <string name="commuter_settings">ແກ້ໄຂ</string>
+
+    <string name="presets_title">ເສັ້ນທາງຍອດນິຍົມ ແລະ ລ່າສຸດ (ແຕະເພື່ອຄົ້ນຫາ)</string>
+    <string name="btn_clear_history">ລ້າງ</string>
+    <string name="picker_from_title">ເລືອກສະຖານີຕົ້ນທາງ</string>
+    <string name="picker_to_title">ເລືອກສະຖານີປາຍທາງ</string>
+
+    <string name="station_search_placeholder">ຄົ້ນຫາຕາມຊື່ສະຖານີ, ສຽງອ່ານ ຫຼື ພື້ນທີ່</string>
+    <string name="cd_clear">ລ້າງ</string>
+    <string name="station_not_found">ບໍ່ພົບສະຖານີທີ່ກົງກັນ</string>
+
+    <string name="route_tab_title">ເສັ້ນທາງ %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">ປະມານ</string>
+    <string name="tab_express_surcharge_suffix"> · ຄ່າດ່ວນຕ່າງຫາກ</string>
+    <string name="fare_headline_approx_and_surcharge">ລວມຄ່າໂດຍສານປະມານ · ຄ່າເພີ່ມ Shinkansen ຕ່າງຫາກ</string>
+    <string name="fare_headline_approx_only">ລວມຄ່າໂດຍສານໂດຍປະມານ</string>
+    <string name="fare_headline_surcharge_only">ສະເພາະຄ່າໂດຍສານພື້ນຖານ (ຄ່າເພີ່ມ Shinkansen ຕ່າງຫາກ)</string>
+    <string name="fare_notice_approx">ຊ່ວງທີ່ໝາຍວ່າ \"ຄ່າໂດຍສານປະມານ\" ສະແດງຄ່າໂດຍສານອ້າງອີງຕາມຕາຕະລາງໄລຍະທາງມາດຕະຖານ ຫຼື ຄ່າເພີ່ມ/ຂໍ້ຍົກເວັ້ນທີ່ຍັງບໍ່ຮອງຮັບ. ຄ່າໂດຍສານຕົວຈິງອາດແຕກຕ່າງກັນ.</string>
+    <string name="fare_notice_shinkansen">ຈຳນວນເງິນຂອງ Shinkansen ສະແດງສະເພາະຄ່າໂດຍສານພື້ນຖານເທົ່ານັ້ນ. ຄ່າທຳນຽມດ່ວນພິເສດ (ບ່ອນນັ່ງຈອງ ຫຼື ບ່ອນນັ່ງອິດສະຫຼະ) ຕ້ອງຈ່າຍຕ່າງຫາກ.</string>
+    <string name="route_time_notice">ເວລາອອກ/ຮອດ ແລະ ໄລຍະເວລາເດີນທາງເປັນການປະມານມາດຕະຖານ ແລະ ອາດແຕກຕ່າງຈາກຕາຕະລາງເວລາຕົວຈິງ.</string>
+    <string name="segment_badge_approx">ຄ່າໂດຍສານປະມານ</string>
+    <string name="segment_badge_shinkansen_surcharge">Shinkansen · ຄ່າດ່ວນຕ່າງຫາກ</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">ຄິດໄລ່ຕໍ່ເນື່ອງ</string>
+    <string name="route_summary_short">%1$d ນາທີ · ປ່ຽນ %2$d ຄັ້ງ</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d ນາທີ</string>
+    <string name="ride_minutes">ນັ່ງລົດ %1$d ນາທີ</string>
+    <string name="transfer_count_margin">ປ່ຽນຂະບວນ %1$d ຄັ້ງ (ຄັ້ງລະ %2$d ນາທີ)</string>
+    <string name="distance_km">%1$.1f ກມ.</string>
+    <string name="transfer_wait_minutes">ເວລາເພື່ອປ່ຽນຂະບວນ ~%1$d ນາທີ</string>
+    <string name="segment_ride_km">%1$d ນາທີ (%2$.1f ກມ.)</string>
+    <string name="segment_stops_short">%1$d ສະຖານີ</string>
+    <string name="cd_segment_stops_expand">ສະແດງ %1$d ສະຖານີ (ຜ່ານ %2$d ສະຖານີ)</string>
+    <string name="cd_segment_stops_collapse">ເຊື່ອງ %1$d ສະຖານີ (ຜ່ານ %2$d ສະຖານີ)</string>
+    <string name="segment_direct">ກົງ (1 ຊ່ວງ)</string>
+
+    <string name="mode_badge_cheapest">ຖືກສຸດ</string>
+    <string name="mode_badge_fastest">ໄວສຸດ</string>
+    <string name="mode_badge_easiest">ງ່າຍ</string>
+    <string name="mode_badge_balanced">ມາດຕະຖານ</string>
+    <string name="mode_label_cheapest">ຖືກທີ່ສຸດ (ເນັ້ນສາຍທີ່ໃຊ້ບັດໄດ້)</string>
+    <string name="mode_label_fastest">ໄວທີ່ສຸດ (ໃຊ້ເວລາເດີນທາງສັ້ນສຸດ)</string>
+    <string name="mode_label_easiest">ປ່ຽນຂະບວນໜ້ອຍທີ່ສຸດ</string>
+    <string name="mode_label_balanced">ສົມດຸນເວລາ ແລະ ຄ່າໂດຍສານ</string>
+
+    <string name="fare_label_toei_free">ບັດຟຣີ Toei</string>
+    <string name="fare_label_commuter">ບັດປະຈຳ</string>
+    <string name="fare_label_commuter_out">%1$s ນອກເຂດ (%2$.1f ກມ.)</string>
+    <string name="fare_label_through">%1$s ຄິດໄລ່ຕໍ່ເນື່ອງ</string>
+    <string name="fare_label_commuter_through">%1$s ຄິດໄລ່ຕໍ່ເນື່ອງ (ບັດ)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f ກມ.)</string>
+
+    <string name="cd_back">ກັບຄືນ</string>
+    <string name="commuter_back_label">ກັບໄປໜ້າບັດປະຈຳ</string>
+    <string name="commuter_pick_from">ບັດ: ເລືອກສະຖານີຕົ້ນທາງ</string>
+    <string name="commuter_pick_to">ບັດ: ເລືອກສະຖານີປາຍທາງ</string>
+    <string name="commuter_pick_via">ບັດ: ເລືອກສະຖານີຜ່ານ</string>
+    <string name="commuter_sheet_title">ບັດປະຈຳ</string>
+    <string name="btn_close">ປິດ</string>
+    <string name="commuter_sheet_desc">ຊ່ວງທີ່ຢູ່ໃນເຂດບັດຈະຄິດໄລ່ເປັນ ¥0 (ຄິດຄ່າໂດຍສານສະເພາະຊ່ວງທີ່ເກີນນອກເຂດບັດເທົ່ານັ້ນ).</string>
+    <string name="commuter_empty">ຍັງບໍ່ມີບັດປະຈຳທີ່ລົງທະບຽນເທື່ອ. ເພີ່ມຢູ່ດ້ານລຸ່ມ.</string>
+    <string name="commuter_registered_count">ບັດທີ່ລົງທະບຽນ (%1$d)</string>
+    <string name="commuter_add_title">ເພີ່ມບັດປະຈຳໃໝ່</string>
+    <string name="commuter_from_label">ຈາກ</string>
+    <string name="commuter_to_label">ເຖິງ</string>
+    <string name="commuter_via_label">ຜ່ານ %1$d</string>
+    <string name="commuter_add_via">ເພີ່ມສະຖານີຜ່ານ (ທາງເລືອກ)</string>
+    <string name="commuter_via_summary">ຜ່ານ: %1$s</string>
+    <string name="commuter_no_candidates">ບໍ່ພົບເສັ້ນທາງທີ່ຜ່ານສະຖານີທີ່ເລືອກ.</string>
+    <string name="commuter_select_station">ເລືອກສະຖານີ</string>
+    <string name="commuter_same_station_error">ກະລຸນາເລືອກສະຖານີທີ່ແຕກຕ່າງກັນ.</string>
+    <string name="commuter_select_route">ເລືອກເສັ້ນທາງບັດ</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f ກມ. · ~%3$d ນາທີ</string>
+    <string name="commuter_add_button">ລົງທະບຽນບັດປະຈຳນີ້</string>
+    <string name="cd_delete">ລຶບ</string>
+    <string name="status_commuter_added">ເພີ່ມບັດປະຈຳແລ້ວ (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">ລຶບບັດປະຈຳແລ້ວ.</string>
+
+    <string name="settings_sheet_title">ການຕັ້ງຄ່າ, ລຶບໂຄສະນາ ແລະ ພາສາ</string>
+    <string name="remove_ads_banner_cta">ລຶບໂຄສະນາ</string>
+    <string name="remove_ads_title">ລຶບໂຄສະນາ (ຊື້ຄັ້ງດຽວ)</string>
+    <string name="remove_ads_desc">ຈ່າຍຄັ້ງດຽວເພື່ອລຶບປ້າຍໂຄສະນາທັງໝົດພາຍໃນແອັບຢ່າງຖາວອນ.</string>
+    <string name="remove_ads_buy_btn">ລຶບໂຄສະນາ (%1$s)</string>
+    <string name="remove_ads_restore_btn">ກູ້ຄືນການຊື້</string>
+    <string name="remove_ads_active_badge">ໂໝດບໍ່ມີໂຄສະນາເປີດຢູ່</string>
+    <string name="remove_ads_pending_note">ກຳລັງລໍຖ້າການຢືນຢັນການຊຳລະເງິນ. ໂຄສະນາຈະຖືກເຊື່ອງໂດຍອັດຕະໂນມັດຫຼັງຈາກຢືນຢັນແລ້ວ.</string>
+    <string name="remove_ads_offline_note">ໂໝດອອບໄລນ໌: ຮັກສາສະຖານະບໍ່ມີໂຄສະນາຈາກແຄັຊໃນເຄື່ອງ.</string>
+
+    <string name="billing_status_purchased">ຂອບໃຈ! ລຶບໂຄສະນາຮຽບຮ້ອຍແລ້ວ.</string>
+    <string name="billing_status_restored">ຊິ້ງການຊື້ແລ້ວ (ເປີດໃຊ້ງານບໍ່ມີໂຄສະນາ).</string>
+    <string name="billing_status_not_found">ບໍ່ພົບການຊື້ທີ່ໃຊ້ງານໄດ້.</string>
+    <string name="billing_status_pending">ກຳລັງລໍຖ້າການຢືນຢັນການຊຳລະເງິນ.</string>
+    <string name="billing_status_canceled">ຍົກເລີກການຊື້ແລ້ວ.</string>
+    <string name="billing_status_failed">ການຊື້ລົ້ມເຫຼວ (%1$s). ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລ້ວລອງໃໝ່ອີກຄັ້ງ.</string>
+
+    <string name="language_section_title">ພາສາ</string>
+    <string name="language_system_default">ລະບົບ</string>
+    <string name="language_more_btn">ທຸກພາສາ</string>
+    <string name="language_picker_title">ເລືອກພາສາຂອງແອັບ</string>
+    <string name="language_search_placeholder">ຄົ້ນຫາພາສາ…</string>
+    <string name="legal_section_title">ຄວາມເປັນສ່ວນຕົວ ແລະ ກົດໝາຍ</string>
+    <string name="btn_privacy_policy">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</string>
+    <string name="btn_tokushoho">ແຈ້ງການທາງກົດໝາຍ (ຍີ່ປຸ່ນ)</string>
+    <string name="btn_ad_privacy_options">ການຕັ້ງຄ່າຄວາມເປັນສ່ວນຕົວຂອງໂຄສະນາ</string>
+    <string name="data_source_attribution">ແຫຼ່ງຂໍ້ມູນ: ຂໍ້ມູນຕົວເລກທີ່ດິນແຫ່ງຊາດ MLIT (ທາງລົດໄຟ N02 ແລະ ເຂດປົກຄອງ N03), ປະມວນຜົນພາຍໃຕ້ CC BY 4.0, ODPT ແລະ Wikidata (CC0).</string>
+
+    <string name="sort_tab_cheapest">ຖືກສຸດ</string>
+    <string name="sort_tab_fastest">ໄວສຸດ</string>
+    <string name="sort_tab_easiest">ປ່ຽນຂະບວນ</string>
+    <string name="btn_back_to_route_list">ກັບໄປລາຍການເສັ້ນທາງ</string>
+    <string name="results_candidate_count">%1$d ເສັ້ນທາງ</string>
+    <string name="results_time_estimate_short">ເວລາປະມານ</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">ປ່ຽນ %1$d ຄັ້ງ</string>
+    <string name="route_list_walk_short">ຍ່າງ</string>
+    <string name="route_list_surcharge_tag">ຄ່າດ່ວນ</string>
+    <string name="cd_sort_by">ຈັດລຽງຕາມ %1$s</string>
+    <string name="cd_route_list_item">ທາງເລືອກ %1$d, %2$s ຫາ %3$s, %4$d ນາທີ, %5$s, ປ່ຽນ %6$d ຄັ້ງ, ເບິ່ງລາຍລະອຽດ</string>
+</resources>

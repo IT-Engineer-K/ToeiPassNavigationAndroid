@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToeiPassNavi</string>
+    <string name="header_badge_toei">የቶኤይ ነጻ ፓስ</string>
+    <string name="header_badge_standard">መደበኛ ታሪፍ</string>
+    <string name="header_subtitle">የቶኤይ ነጻ ፓስ (¥0) + የመደበኛ ጉዞ ፓስ + JR / ሜትሮ / የግል ባቡር</string>
+    <string name="cd_settings_billing">ቅንብሮች፣ ማስታወቂያ ማጥፊያ እና ቋንቋ</string>
+
+    <string name="loading_transit_data">የትራንዚት መረጃ በመጫን ላይ…</string>
+    <string name="error_load_data">የትራንዚት መረጃን መጫን አልተቻለም: %1$s</string>
+    <string name="empty_same_station">እባክዎ የተለያዩ መነሻ እና መድረሻ ጣቢያዎችን ይምረጡ።</string>
+    <string name="empty_no_routes">ተዛማጅ መስመሮች አልተገኙም።</string>
+
+    <string name="label_from">መነሻ</string>
+    <string name="label_to">መድረሻ</string>
+    <string name="label_via">መካከለኛ %1$d</string>
+    <string name="via_summary_prefix">በኩል</string>
+    <string name="via_summary_format">%1$s → (በኩል: %2$s) → %3$s</string>
+    <string name="btn_add_via">መካከለኛ ጣቢያ ጨምር</string>
+    <string name="picker_via_title">መካከለኛ ጣቢያ ይምረጡ</string>
+    <string name="cd_remove_via">መካከለኛ ጣቢያ አስወግድ</string>
+    <string name="via_error_max_limit">እስከ %1$d መካከለኛ ጣቢያዎች ድረስ መጨመር ይችላሉ።</string>
+    <string name="via_error_same_endpoint">መነሻ ወይም መድረሻ ጣቢያ እንደ መካከለኛ ጣቢያ ሊጨመር አይችልም።</string>
+    <string name="btn_back_to_search">ወደ ፍለጋ ተመለስ</string>
+    <string name="results_condition_meta_time">%2$s %1$s</string>
+    <string name="results_meta_time_dep_suffix">መነሻ</string>
+    <string name="results_meta_time_arr_suffix">መድረሻ</string>
+    <string name="btn_swap">ቀያይር</string>
+    <string name="cd_search_station">ጣቢያ ፈልግ</string>
+    <string name="cd_select_time">ሰዓት ምረጥ</string>
+    <string name="time_mode_departure">መነሻ</string>
+    <string name="time_mode_arrival">መድረሻ</string>
+    <string name="btn_now">አሁን</string>
+
+    <string name="pass_mode_label">የፓስ ሁነታ</string>
+    <string name="pass_mode_toei">የቶኤይ ፓስ (¥0)</string>
+    <string name="pass_mode_none">ፓስ የለም</string>
+    <string name="option_accessible_transfer">ተደራሽ ቅያሬ</string>
+    <string name="option_toei_bus">የቶኤይ ባስ</string>
+    <string name="btn_search_routes">መስመሮችን ፈልግ</string>
+
+    <string name="commuter_none">የመደበኛ ጉዞ ፓስ አዘጋጅ (የለም)</string>
+    <string name="commuter_multi">የመደበኛ ጉዞ ፓስ (%1$s↔%2$s +%3$d)</string>
+    <string name="commuter_paused">የመደበኛ ጉዞ ፓስ (%1$d የቆመ)</string>
+    <string name="commuter_single">የመደበኛ ጉዞ ፓስ (%1$s↔%2$s)</string>
+    <string name="commuter_count">የመደበኛ ጉዞ ፓስ (%1$d)</string>
+    <string name="commuter_register">ጨምር</string>
+    <string name="commuter_settings">አስተካክል</string>
+
+    <string name="presets_title">ተወዳጅ እና የቅርብ ጊዜ መስመሮች (ለመፈለግ ይንኩ)</string>
+    <string name="btn_clear_history">አጽዳ</string>
+    <string name="picker_from_title">መነሻ ጣቢያ ይምረጡ</string>
+    <string name="picker_to_title">መድረሻ ጣቢያ ይምረጡ</string>
+
+    <string name="station_search_placeholder">በጣቢያ ስም፣ በአነባበብ ወይም በአካባቢ ይፈልጉ</string>
+    <string name="cd_clear">አጽዳ</string>
+    <string name="station_not_found">ምንም ተዛማጅ ጣቢያዎች አልተገኙም</string>
+
+    <string name="route_tab_title">መስመር %1$d</string>
+    <string name="fare_yen">¥%1$d</string>
+    <string name="fare_yen_approx">~¥%1$d</string>
+    <string name="tab_approx_tag">ግምት</string>
+    <string name="tab_express_surcharge_suffix"> · ፈጣን ባቡር ተጨማሪ</string>
+    <string name="fare_headline_approx_and_surcharge">ግምታዊ ታሪፍ ያካትታል · የሺንካንሰን ተጨማሪ ክፍያ ለብቻው</string>
+    <string name="fare_headline_approx_only">ግምታዊ ታሪፍ ተካትቷል</string>
+    <string name="fare_headline_surcharge_only">መደበኛ ታሪፍ ብቻ (የሺንካንሰን ተጨማሪ ክፍያ ለብቻው)</string>
+    <string name="fare_notice_approx">\"ግምታዊ ታሪፍ\" ተብለው የተመለከቱ ክፍሎች በመደበኛ የርቀት ሰንጠረዥ ወይም ባልተደገፉ ተጨማሪ ክፍያዎች/ልዩ ሁኔታዎች ላይ የተመሰረተ ማጣቀሻ ታሪፍ ያሳያሉ። ትክክለኛው ታሪፍ ሊለያይ ይችላል።</string>
+    <string name="fare_notice_shinkansen">የሺንካንሰን መጠኖች መደበኛ ታሪፍን ብቻ ያሳያሉ። የፈጣን ባቡር ተጨማሪ ክፍያዎች (የተያዘ ወይም ያልተያዘ መቀመጫ) ለብቻው ያስፈልጋሉ።</string>
+    <string name="route_time_notice">የመነሻ/መድረሻ ሰዓቶች እና የጉዞ ቆይታዎች መደበኛ ግምቶች ናቸው እና ከትክክለኛው የጊዜ ሰሌዳ ሊለያዩ ይችላሉ።</string>
+    <string name="segment_badge_approx">ግምታዊ ታሪፍ</string>
+    <string name="segment_badge_shinkansen_surcharge">ሺንካንሰን · ተጨማሪ ክፍያ ለብቻው</string>
+    <string name="fare_free">¥0</string>
+    <string name="fare_through">ቀጥታ ግንኙነት</string>
+    <string name="route_summary_short">%1$d ደቂቃ · %2$d ቅያሬ</string>
+    <string name="route_depart_arrive">%1$s → %2$s</string>
+    <string name="minutes_short">%1$d ደቂቃ</string>
+    <string name="ride_minutes">ጉዞ %1$d ደቂቃ</string>
+    <string name="transfer_count_margin">ቅያሬ %1$d (እያንዳንዱ %2$d ደቂቃ)</string>
+    <string name="distance_km">%1$.1f ኪ.ሜ.</string>
+    <string name="transfer_wait_minutes">የቅያሬ ጊዜ ~%1$d ደቂቃ</string>
+    <string name="segment_ride_km">%1$d ደቂቃ (%2$.1f ኪ.ሜ.)</string>
+    <string name="segment_stops_short">%1$d ጣቢያዎች</string>
+    <string name="cd_segment_stops_expand">%1$d ጣቢያዎችን አሳይ (%2$d መካከለኛ)</string>
+    <string name="cd_segment_stops_collapse">%1$d ጣቢያዎችን ደብቅ (%2$d መካከለኛ)</string>
+    <string name="segment_direct">ቀጥታ (1 ጣቢያ)</string>
+
+    <string name="mode_badge_cheapest">ርካሽ</string>
+    <string name="mode_badge_fastest">ፈጣን</string>
+    <string name="mode_badge_easiest">ቀላል</string>
+    <string name="mode_badge_balanced">መደበኛ</string>
+    <string name="mode_label_cheapest">በጣም ርካሽ (የፓስ መስመሮችን አስቀድም)</string>
+    <string name="mode_label_fastest">በጣም ፈጣን (አጭር የጉዞ ጊዜ)</string>
+    <string name="mode_label_easiest">አነስተኛ ቅያሬ</string>
+    <string name="mode_label_balanced">የተመጣጠነ ጊዜ እና ታሪፍ</string>
+
+    <string name="fare_label_toei_free">የቶኤይ ነጻ ፓስ</string>
+    <string name="fare_label_commuter">የመደበኛ ጉዞ ፓስ</string>
+    <string name="fare_label_commuter_out">%1$s ተጨማሪ (%2$.1f ኪ.ሜ.)</string>
+    <string name="fare_label_through">%1$s ቀጥታ ግንኙነት</string>
+    <string name="fare_label_commuter_through">%1$s ቀጥታ ግንኙነት (ፓስ)</string>
+    <string name="fare_label_operator_distance">%1$s (%2$.1f ኪ.ሜ.)</string>
+
+    <string name="cd_back">ተመለስ</string>
+    <string name="commuter_back_label">ወደ መደበኛ ጉዞ ፓሶች ተመለስ</string>
+    <string name="commuter_pick_from">ፓስ: መነሻ ይምረጡ</string>
+    <string name="commuter_pick_to">ፓስ: መድረሻ ይምረጡ</string>
+    <string name="commuter_pick_via">ፓስ: መካከለኛ ጣቢያ ይምረጡ</string>
+    <string name="commuter_sheet_title">የመደበኛ ጉዞ ፓሶች</string>
+    <string name="btn_close">ዝጋ</string>
+    <string name="commuter_sheet_desc">የተሸፈኑ ክፍሎች እንደ ¥0 ይሰላሉ (ከፓሱ ውጭ ያሉ ክፍሎች ብቻ ይከፈላሉ)።</string>
+    <string name="commuter_empty">እስካሁን የተመዘገቡ የመደበኛ ጉዞ ፓሶች የሉም። ከታች አንድ ያክሉ።</string>
+    <string name="commuter_registered_count">የተመዘገቡ ፓሶች (%1$d)</string>
+    <string name="commuter_add_title">አዲስ የመደበኛ ጉዞ ፓስ ጨምር</string>
+    <string name="commuter_from_label">መነሻ</string>
+    <string name="commuter_to_label">መድረሻ</string>
+    <string name="commuter_via_label">መካከለኛ %1$d</string>
+    <string name="commuter_add_via">መካከለኛ ጣቢያ ጨምር (አማራጭ)</string>
+    <string name="commuter_via_summary">በኩል: %1$s</string>
+    <string name="commuter_no_candidates">በተመረጡት መካከለኛ ጣቢያዎች የሚያልፍ መስመር አልተገኘም።</string>
+    <string name="commuter_select_station">ጣቢያ ይምረጡ</string>
+    <string name="commuter_same_station_error">እባክዎ የተለያዩ ጣቢያዎችን ይምረጡ።</string>
+    <string name="commuter_select_route">የፓስ መስመር ይምረጡ</string>
+    <string name="commuter_candidate_meta">%1$s · %2$.1f ኪ.ሜ. · ~%3$d ደቂቃ</string>
+    <string name="commuter_add_button">ይህን የመደበኛ ጉዞ ፓስ መዝግብ</string>
+    <string name="cd_delete">ሰርዝ</string>
+    <string name="status_commuter_added">የመደበኛ ጉዞ ፓስ ታክሏል (%1$s ↔ %2$s)</string>
+    <string name="status_commuter_removed">የመደበኛ ጉዞ ፓስ ተወግዷል።</string>
+
+    <string name="settings_sheet_title">ቅንብሮች፣ ማስታወቂያ ማጥፊያ እና ቋንቋ</string>
+    <string name="remove_ads_banner_cta">ማስታወቂያዎችን አጥፋ</string>
+    <string name="remove_ads_title">ማስታወቂያዎችን አጥፋ (የአንድ ጊዜ ግዢ)</string>
+    <string name="remove_ads_desc">በመተግበሪያው ውስጥ ያሉትን ሁሉንም ባነር ማስታወቂያዎች ለዘለቄታው ለማጥፋት አንድ ጊዜ ይክፈሉ።</string>
+    <string name="remove_ads_buy_btn">ማስታወቂያዎችን አጥፋ (%1$s)</string>
+    <string name="remove_ads_restore_btn">ግዢዎችን መልስ</string>
+    <string name="remove_ads_active_badge">ያለ ማስታወቂያ ነቅቷል</string>
+    <string name="remove_ads_pending_note">ክፍያ በመጠባበቅ ላይ ነው። እንደተረጋገጠ ማስታወቂያዎች በራስ-ሰር ይደበቃሉ።</string>
+    <string name="remove_ads_offline_note">ከመስመር ውጭ ሁነታ: ያለ ማስታወቂያ ሁኔታን ከመሣሪያ መሸጎጫ በማስቀጠል ላይ።</string>
+
+    <string name="billing_status_purchased">እናመሰግናለን! ማስታወቂያዎች አሁን ተወግደዋል።</string>
+    <string name="billing_status_restored">ግዢዎች ተመሳስለዋል (ያለ ማስታወቂያ ነቅቷል)።</string>
+    <string name="billing_status_not_found">ንቁ ግዢዎች አልተገኙም።</string>
+    <string name="billing_status_pending">ክፍያ ማረጋገጫ በመጠባበቅ ላይ ነው።</string>
+    <string name="billing_status_canceled">ግዢ ተሰርዟል።</string>
+    <string name="billing_status_failed">ግዢ አልተሳካም (%1$s)። እባክዎ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።</string>
+
+    <string name="language_section_title">ቋንቋ</string>
+    <string name="language_system_default">የስርዓት</string>
+    <string name="language_more_btn">ሁሉም ቋንቋዎች</string>
+    <string name="language_picker_title">የመተግበሪያ ቋንቋ ይምረጡ</string>
+    <string name="language_search_placeholder">ቋንቋ ፈልግ…</string>
+    <string name="legal_section_title">ግላዊነት እና ሕጋዊ</string>
+    <string name="btn_privacy_policy">የግላዊነት ፖሊሲ</string>
+    <string name="btn_tokushoho">የሕግ ማሳሰቢያ (ጃፓን)</string>
+    <string name="btn_ad_privacy_options">የማስታወቂያ ግላዊነት ቅንብሮች</string>
+    <string name="data_source_attribution">የመረጃ ምንጭ: MLIT ብሔራዊ የመሬት ቁጥራዊ መረጃ (ባቡር N02 እና አስተዳደራዊ ክልሎች N03)፣ በ CC BY 4.0 ስር የተዘጋጀ፣ ODPT እና Wikidata (CC0)።</string>
+
+    <string name="sort_tab_cheapest">በጣም ርካሽ</string>
+    <string name="sort_tab_fastest">በጣም ፈጣን</string>
+    <string name="sort_tab_easiest">ቅያሬዎች</string>
+    <string name="btn_back_to_route_list">ወደ መስመሮች ተመለስ</string>
+    <string name="results_candidate_count">%1$d መስመሮች</string>
+    <string name="results_time_estimate_short">ግምታዊ ሰዓቶች</string>
+    <string name="route_list_time_range">%1$s → %2$s</string>
+    <string name="route_list_transfer_count">%1$d ቅያሬ</string>
+    <string name="route_list_walk_short">እግር</string>
+    <string name="route_list_surcharge_tag">ተጨማሪ ክፍያ</string>
+    <string name="cd_sort_by">በ%1$s ደርድር</string>
+    <string name="cd_route_list_item">አማራጭ %1$d፣ ከ%2$s ወደ %3$s፣ %4$d ደቂቃ፣ %5$s፣ %6$d ቅያሬዎች፣ ዝርዝሮችን ይመልከቱ</string>
+</resources>
