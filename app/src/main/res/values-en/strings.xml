@@ -80,7 +80,9 @@
     <string name="distance_km">%1$.1f km</string>
     <string name="transfer_wait_minutes">Transfer buffer ~%1$d min</string>
     <string name="segment_ride_km">%1$d min (%2$.1f km)</string>
-    <string name="segment_stops_count">%1$d stops (%2$d intermediate)</string>
+    <string name="segment_stops_short">%1$d stops</string>
+    <string name="cd_segment_stops_expand">Show %1$d stops (%2$d intermediate)</string>
+    <string name="cd_segment_stops_collapse">Hide %1$d stops (%2$d intermediate)</string>
     <string name="segment_direct">Direct (1 stop)</string>
 
     <string name="mode_badge_cheapest">Cheap</string>

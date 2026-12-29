@@ -80,7 +80,9 @@
     <string name="distance_km">%1$.1fkm</string>
     <string name="transfer_wait_minutes">换乘参考 %1$d分钟</string>
     <string name="segment_ride_km">乘车%1$d分钟 (%2$.1fkm)</string>
-    <string name="segment_stops_count">%1$d站（途经%2$d站）</string>
+    <string name="segment_stops_short">%1$d站</string>
+    <string name="cd_segment_stops_expand">展开%1$d站（途经%2$d站）</string>
+    <string name="cd_segment_stops_collapse">收起%1$d站（途经%2$d站）</string>
     <string name="segment_direct">直达（1区间）</string>
 
     <string name="mode_badge_cheapest">省</string>

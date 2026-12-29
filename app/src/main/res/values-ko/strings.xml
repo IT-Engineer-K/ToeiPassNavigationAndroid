@@ -80,7 +80,9 @@
     <string name="distance_km">%1$.1fkm</string>
     <string name="transfer_wait_minutes">환승·이동 약 %1$d분</string>
     <string name="segment_ride_km">탑승 %1$d분 (%2$.1fkm)</string>
-    <string name="segment_stops_count">%1$d개 역(경유 %2$d개 역)</string>
+    <string name="segment_stops_short">%1$d개 역</string>
+    <string name="cd_segment_stops_expand">%1$d개 역(경유 %2$d개 역) 표시</string>
+    <string name="cd_segment_stops_collapse">%1$d개 역(경유 %2$d개 역) 닫기</string>
     <string name="segment_direct">직통(1구간)</string>
 
     <string name="mode_badge_cheapest">최저</string>

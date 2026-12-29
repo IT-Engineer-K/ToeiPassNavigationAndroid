@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -35,7 +36,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.konju.toeipassnavi.R
@@ -43,8 +50,10 @@ import com.konju.toeipassnavi.engine.FareLabelType
 import com.konju.toeipassnavi.engine.RouteSegment
 import com.konju.toeipassnavi.engine.TransitDataset
 import com.konju.toeipassnavi.ui.theme.AccentBlue
+import com.konju.toeipassnavi.ui.theme.SlateBorder
 import com.konju.toeipassnavi.ui.theme.SlateMuted
 import com.konju.toeipassnavi.ui.theme.SlateText
+import com.konju.toeipassnavi.ui.theme.ToeiGreen
 import com.konju.toeipassnavi.ui.theme.ToeiGreenDark
 import com.konju.toeipassnavi.ui.theme.ToeiGreenLight
 import java.util.Locale
@@ -64,24 +73,39 @@ fun SegmentBarRow(
     } else {
         emptyList()
     }
+    val totalStopSteps = (segment.stops.size - 1).coerceAtLeast(1)
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
             .drawBehind {
-                val barX = 51.dp.toPx()
-                val barWidth = 5.dp.toPx()
+                val dotCenterPx = (TimelineLeftColumnWidth + TimelineDotSize / 2).toPx()
+                val barWidthPx = TimelineBarWidth.toPx()
+                val barX = dotCenterPx - barWidthPx / 2f
                 val radius = 3.dp.toPx()
                 drawRoundRect(
                     color = lineColor,
                     topLeft = Offset(barX, 0f),
-                    size = Size(barWidth, size.height),
+                    size = Size(barWidthPx, size.height),
                     cornerRadius = CornerRadius(radius, radius)
                 )
             }
     ) {
-        Spacer(Modifier.width(70.dp))
+        Box(
+            modifier = Modifier.width(TimelineLeftColumnWidth),
+            contentAlignment = Alignment.TopStart
+        ) {
+            if (intermediateStops.isNotEmpty()) {
+                SegmentStopsToggleButton(
+                    stopCount = totalStopSteps,
+                    intermediateCount = intermediateStops.size,
+                    expanded = expanded,
+                    onToggle = { expanded = !expanded }
+                )
+            }
+        }
+        Spacer(Modifier.width(TimelineDotSize + TimelineContentGap))
         Row(
             modifier = Modifier
                 .weight(1f)
@@ -131,40 +155,10 @@ fun SegmentBarRow(
                 )
 
                 if (intermediateStops.isNotEmpty()) {
-                    Spacer(Modifier.height(4.dp))
-                    Surface(
-                        color = Color(0xFFF1F5F9),
-                        shape = RoundedCornerShape(6.dp),
-                        modifier = Modifier.clickable { expanded = !expanded }
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                                contentDescription = null,
-                                tint = SlateMuted,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Spacer(Modifier.width(2.dp))
-                            Text(
-                                text = stringResource(
-                                    R.string.segment_stops_count,
-                                    segment.stops.size - 1,
-                                    intermediateStops.size
-                                ),
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF334155)
-                            )
-                        }
-                    }
-
                     AnimatedVisibility(visible = expanded) {
                         Column(
                             modifier = Modifier
-                                .padding(top = 4.dp)
+                                .padding(top = 6.dp)
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(Color(0xFFF8FAFC))
                                 .padding(horizontal = 10.dp, vertical = 6.dp)
@@ -190,6 +184,67 @@ fun SegmentBarRow(
             Spacer(Modifier.width(8.dp))
 
             SegmentFareColumn(segment = segment, dataset = dataset, locale = locale)
+        }
+    }
+}
+
+@Composable
+private fun SegmentStopsToggleButton(
+    stopCount: Int,
+    intermediateCount: Int,
+    expanded: Boolean,
+    onToggle: () -> Unit
+) {
+    val actionCd = stringResource(
+        if (expanded) R.string.cd_segment_stops_collapse else R.string.cd_segment_stops_expand,
+        stopCount,
+        intermediateCount
+    )
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(end = 4.dp)
+            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onToggle)
+            .semantics {
+                role = Role.Button
+                contentDescription = actionCd
+            }
+    ) {
+        Surface(
+            color = if (expanded) ToeiGreenLight else Color(0xFFF1F5F9),
+            shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(
+                width = 1.dp,
+                color = if (expanded) ToeiGreen else SlateBorder
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 3.dp)
+                .clearAndSetSemantics {}
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.padding(horizontal = 3.dp, vertical = 4.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.segment_stops_short, stopCount),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (expanded) ToeiGreenDark else Color(0xFF334155),
+                    lineHeight = 12.sp,
+                    maxLines = 2,
+                    textAlign = TextAlign.Center
+                )
+                Icon(
+                    imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                    contentDescription = null,
+                    tint = if (expanded) ToeiGreenDark else SlateMuted,
+                    modifier = Modifier.size(15.dp)
+                )
+            }
         }
     }
 }

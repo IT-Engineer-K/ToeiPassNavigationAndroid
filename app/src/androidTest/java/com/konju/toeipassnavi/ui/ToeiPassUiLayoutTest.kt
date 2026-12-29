@@ -3,7 +3,9 @@ package com.konju.toeipassnavi.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -15,7 +17,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.konju.toeipassnavi.R
 import com.konju.toeipassnavi.engine.Operator
 import com.konju.toeipassnavi.engine.RouteHistoryEntry
+import com.konju.toeipassnavi.engine.RouteSegment
 import com.konju.toeipassnavi.engine.Station
+import com.konju.toeipassnavi.engine.StopPoint
 import com.konju.toeipassnavi.engine.TransitDataset
 import com.konju.toeipassnavi.engine.TransitLine
 import com.konju.toeipassnavi.ui.theme.ToeiPassTheme
@@ -234,5 +238,69 @@ class ToeiPassUiLayoutTest {
 
         composeTestRule.onNodeWithContentDescription(context.getString(R.string.cd_remove_via)).performClick()
         assertTrue(removedIndex == 0)
+    }
+
+    @Test
+    fun segmentBarRow_leftStopsToggleExpandsIntermediateStopsAt360dp() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val locale = Locale.JAPANESE
+        val segment = RouteSegment(
+            lineId = "JR_CHUO",
+            lineName = "JR中央線",
+            lineColor = "#F97316",
+            lineCode = "JC",
+            dirHint = "東京・新宿方面",
+            operatorId = "JR",
+            operatorName = "JR東日本",
+            isToeiFree = false,
+            fromStationId = "musashi_koganei",
+            toStationId = "shinjuku",
+            minutes = 18,
+            km = 14.5,
+            stops = listOf(
+                StopPoint("musashi_koganei", 0),
+                StopPoint("higashi_nakano", 12),
+                StopPoint("shinjuku", 18)
+            ),
+            fare = 209,
+            isThroughFare = false,
+            fareLabel = "JR東日本 (14.5km)",
+            depTime = "09:40",
+            arrTime = "09:58"
+        )
+
+        composeTestRule.setContent {
+            ToeiPassTheme {
+                Box(modifier = Modifier.width(360.dp)) {
+                    SegmentBarRow(
+                        segment = segment,
+                        lineColor = Color(0xFFF97316),
+                        dataset = sampleDataset,
+                        locale = locale
+                    )
+                }
+            }
+        }
+
+        val expandCd = context.getString(R.string.cd_segment_stops_expand, 2, 1)
+        val collapseCd = context.getString(R.string.cd_segment_stops_collapse, 2, 1)
+        val toggleNode = composeTestRule.onNodeWithContentDescription(expandCd)
+        toggleNode.assertIsDisplayed()
+
+        val toggleBounds = toggleNode.getUnclippedBoundsInRoot()
+        val lineBounds = composeTestRule.onNodeWithText("JR中央線").getUnclippedBoundsInRoot()
+        val toggleHeight = toggleBounds.bottom - toggleBounds.top
+        assertTrue(
+            "Expected toggle button (${toggleBounds.right}) to be left of line name (${lineBounds.left})",
+            toggleBounds.right <= lineBounds.left
+        )
+        assertTrue(
+            "Expected >= 48dp touch height, got $toggleHeight",
+            toggleHeight >= 48.dp
+        )
+
+        toggleNode.performClick()
+        composeTestRule.onNodeWithText("・東中野").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription(collapseCd).assertIsDisplayed()
     }
 }

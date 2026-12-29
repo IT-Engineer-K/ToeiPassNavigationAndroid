@@ -36,6 +36,11 @@ import com.konju.toeipassnavi.ui.theme.SlateMuted
 import com.konju.toeipassnavi.ui.theme.SlateText
 import com.konju.toeipassnavi.ui.theme.ToeiGreen
 
+internal val TimelineLeftColumnWidth = 56.dp
+internal val TimelineDotSize = 14.dp
+internal val TimelineBarWidth = 5.dp
+internal val TimelineContentGap = 8.dp
+
 @Composable
 internal fun StationNodeRow(
     time: String,
@@ -54,18 +59,18 @@ internal fun StationNodeRow(
             fontWeight = FontWeight.ExtraBold,
             color = SlateText,
             modifier = Modifier
-                .width(46.dp)
+                .width(TimelineLeftColumnWidth)
                 .padding(top = 1.dp)
         )
         Box(
             modifier = Modifier
                 .padding(top = 4.dp)
-                .size(14.dp)
+                .size(TimelineDotSize)
                 .clip(CircleShape)
                 .background(dotColor)
                 .border(2.dp, Color.White, CircleShape)
         )
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(TimelineContentGap))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stationName,

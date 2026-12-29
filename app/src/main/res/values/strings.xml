@@ -80,7 +80,9 @@
     <string name="distance_km">%1$.1fkm</string>
     <string name="transfer_wait_minutes">乗換・移動目安 %1$d分</string>
     <string name="segment_ride_km">乗車%1$d分 (%2$.1fkm)</string>
-    <string name="segment_stops_count">%1$d駅（途中%2$d駅）</string>
+    <string name="segment_stops_short">%1$d駅</string>
+    <string name="cd_segment_stops_expand">%1$d駅（途中%2$d駅）を表示</string>
+    <string name="cd_segment_stops_collapse">%1$d駅（途中%2$d駅）を閉じる</string>
     <string name="segment_direct">直行（1区間）</string>
 
     <string name="mode_badge_cheapest">安</string>
